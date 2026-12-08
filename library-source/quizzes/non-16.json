@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What does a maximal use PK trial (MUsT) measure for a topical drug?",
+  "options": [
+   "Patient preference",
+   "Efficacy versus vehicle",
+   "Skin irritation",
+   "The highest systemic exposure under worst-case use (extensive, frequent application)"
+  ],
+  "answer": 3,
+  "explanation": "Exposure is compared with a threshold for systemic effects to give an exposure margin."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In the ruxolitinib cream MUsT, mean Css was 104 nM against a 281 nM myelosuppression threshold. Why is the mean alone not enough?",
+  "options": [
+   "The threshold is wrong",
+   "Css cannot be measured",
+   "The margin was below 1",
+   "A large SD (309 nM) and higher values in patients with very high BSA mean individual exposures matter"
+  ],
+  "answer": 3,
+  "explanation": "The margin on the mean is about 2.7, but mean + 2 SD exceeds the threshold."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Which test detects delayed-type contact allergy to a topical product?",
+  "options": [
+   "Vasoconstrictor assay",
+   "Cumulative irritation test",
+   "Maximal use trial",
+   "Human repeat insult patch test (HRIPT)"
+  ],
+  "answer": 3,
+  "explanation": "HRIPT has induction, rest and challenge phases; photosafety testing follows ICH S10."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "The vasoconstrictor (skin-blanching) assay can show bioequivalence of a generic topical corticosteroid without a clinical endpoint trial.",
+  "answer": true,
+  "explanation": "FDA's final guidance was issued on 13 July 2026, after a 1995 guidance and a 2022 draft."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "Why are topical pivotal trials vehicle-controlled rather than 'no treatment'-controlled?",
+  "options": [
+   "Vehicles cannot be blinded",
+   "Vehicles are cheaper",
+   "The vehicle is itself an emollient with its own effect, so it is the right control",
+   "Regulators prohibit placebo"
+  ],
+  "answer": 2,
+  "explanation": "Pivotal programmes (PSOARING, DERMIS, TRuE-AD) used 2:1 or 2:2:1 drug:vehicle with twin replication."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "In TRuE-AD1 and 2, how did ruxolitinib 1.5% cream perform on IGA success at week 8?",
+  "options": [
+   "100%",
+   "About 10%, like vehicle",
+   "About 51–54% vs 8–15% with vehicle",
+   "Worse than 0.75% cream in both trials"
+  ],
+  "answer": 2,
+  "explanation": "Itch also fell within 12 hours of the first 1.5% application."
+ }
+]

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rc-t rc-d"><title id="rc-t">Review clocks at FDA and EMA (standard routes)</title><desc id="rc-d">FDA: 60-day filing review, then a 10-month review goal for a new molecular entity under PDUFA, ending in approval or a complete response letter. EMA: up to 210 active days with clock stops for the applicant's answers, a CHMP opinion, then a European Commission decision.</desc>
+<g font-family="inherit" font-size="12" fill="#493426">
+<text x="10" y="30" font-weight="700" font-size="14">FDA (new molecular entity, standard)</text>
+<rect x="10" y="42" width="110" height="38" rx="8" fill="#DDE5EA"/><text x="18" y="66">Filing: 60 days</text>
+<rect x="124" y="42" width="430" height="38" rx="8" fill="#CFE3E3"/><text x="134" y="66">Review: 10-month PDUFA goal from filing (6 months if priority)</text>
+<rect x="558" y="42" width="150" height="38" rx="8" fill="#FBEBC0"/><text x="566" y="66">Approval or CRL</text>
+<text x="10" y="128" font-weight="700" font-size="14">EMA (centralised, standard)</text>
+<rect x="10" y="140" width="120" height="38" rx="8" fill="#E4DEFA"/><text x="18" y="164">Day 1–120</text>
+<rect x="134" y="140" width="70" height="38" rx="8" fill="#F9D9D4"/><text x="140" y="158">clock</text><text x="140" y="172">stop</text>
+<rect x="208" y="140" width="120" height="38" rx="8" fill="#E4DEFA"/><text x="216" y="164">Day 121–180</text>
+<rect x="332" y="140" width="70" height="38" rx="8" fill="#F9D9D4"/><text x="338" y="158">clock</text><text x="338" y="172">stop</text>
+<rect x="406" y="140" width="120" height="38" rx="8" fill="#E4DEFA"/><text x="414" y="164">Day 181–210</text>
+<rect x="530" y="140" width="178" height="38" rx="8" fill="#FBEBC0"/><text x="538" y="158">CHMP opinion →</text><text x="538" y="172">Commission decision</text>
+<text x="10" y="212">150 active days under accelerated assessment. Clock-stop time is not counted.</text></g></svg>

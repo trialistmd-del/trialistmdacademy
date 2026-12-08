@@ -1,0 +1,35 @@
+{
+  "name": "trialistmd-academy",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "check:content": "node --experimental-strip-types --no-warnings scripts/check-content.ts",
+    "db:schema": "psql \"$DATABASE_URL\" -f db/schema.sql",
+    "prebuild": "npm run check:content"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "gray-matter": "^4.0.3",
+    "jose": "^6.3.0",
+    "marked": "^18.4.0",
+    "next": "^15.5.29",
+    "pdf-lib": "^1.17.1",
+    "postgres": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.42.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

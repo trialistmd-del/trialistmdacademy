@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "In a 3+3 design, what happens when 1 of 3 patients has a dose-limiting toxicity?",
+  "options": [
+   "Escalate to the next dose",
+   "Treat 3 more patients at the same dose",
+   "Drop to the previous dose",
+   "Stop the trial"
+  ],
+  "answer": 1,
+  "explanation": "1 of 3 triggers expansion to 6 at that dose; if only 1 of 6 has a DLT, escalation continues."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "How is the MTD defined in a 3+3 trial?",
+  "options": [
+   "The dose with a 50% DLT rate",
+   "The dose with the best response rate",
+   "The highest dose at which no more than 1 of 6 patients has a DLT",
+   "The highest dose given"
+  ],
+  "answer": 2,
+  "explanation": "Two or more DLTs means the dose is too toxic; the MTD is the next lower dose, tested in six patients with at most one DLT."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "The 3+3 design uses information from all earlier cohorts when deciding the next dose.",
+  "answer": false,
+  "explanation": "It is memoryless: each decision depends only on DLTs at the current dose, one of its main weaknesses."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "What was the dose-limiting toxicity in the docetaxel first-in-human trial?",
+  "options": [
+   "Neuropathy",
+   "Skin toxicity",
+   "Fluid retention",
+   "Neutropenia"
+  ],
+  "answer": 3,
+  "explanation": "Neutropenia was dose-dependent, reversible and dose-limiting; the RP2D was 100 mg/m² every 3 weeks. Fluid retention was characterised later."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "Why did vemurafenib's first escalation nearly mislead the trial?",
+  "options": [
+   "The DLT window was too long",
+   "Poor bioavailability of the crystalline formulation capped exposure",
+   "The drug had no target",
+   "Patients were not BRAF-mutated"
+  ],
+  "answer": 1,
+  "explanation": "Exposure plateaued with the crystalline capsule; reformulation as microprecipitated bulk powder restarted escalation, giving an RP2D of 960 mg twice daily."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "In the trastuzumab deruxtecan first-in-human trial, no MTD was reached, and its key toxicity (interstitial lung disease) appeared later than the cycle-1 DLT window.",
+  "answer": true,
+  "explanation": "There were no DLTs across 0.8–8.0 mg/kg; the RP2D was chosen on exposure and activity, and delayed ILD was the blind spot."
+ }
+]

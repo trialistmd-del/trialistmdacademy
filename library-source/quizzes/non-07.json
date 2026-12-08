@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What makes a design 'adaptive' in the regulatory sense?",
+  "options": [
+   "It is always Bayesian",
+   "The investigators change it when results look interesting",
+   "It has no fixed endpoint",
+   "Modifications follow rules written into the protocol before anyone sees unblinded results"
+  ],
+  "answer": 3,
+  "explanation": "The key word is prospectively; FDA finalised its adaptive design guidance in November 2019."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Why are boundaries stricter at early interim looks with an O'Brien–Fleming design?",
+  "options": [
+   "Because early data are always wrong",
+   "To save money",
+   "Repeated testing at p < 0.05 inflates the false-positive rate, so early boundaries are very strict and the final one stays close to 1.96",
+   "To make early stopping easy"
+  ],
+  "answer": 2,
+  "explanation": "With 4 looks, the z boundaries are about 4.05, 2.86, 2.34 and 2.02."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "SPRINT and JUPITER both stopped early because a pre-specified boundary for benefit was crossed.",
+  "answer": true,
+  "explanation": "SPRINT stopped at a median 3.26 years (HR 0.75); JUPITER at 1.9 years (HR 0.56), which started a debate about early stopping."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How did INHANCE combine dose-finding and confirmation?",
+  "options": [
+   "A single dose only",
+   "Adaptive randomisation by outcome",
+   "A seamless Phase IIb/III: doses selected at an interim by an independent firewall, then continued to confirmation",
+   "Two separate trials"
+  ],
+  "answer": 2,
+  "explanation": "Indacaterol 150 and 300 µg were selected; both raised trough FEV₁ by 180 mL versus placebo."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What is the main lesson of the neonatal ECMO trial's play-the-winner design?",
+  "options": [
+   "Adaptive allocation always proves benefit",
+   "ECMO is harmful",
+   "Urn designs need placebo",
+   "Extreme response-adaptive allocation can leave a single control patient, too few for a convincing comparison"
+  ],
+  "answer": 3,
+  "explanation": "After one conventional-therapy infant died, the next 11 received ECMO; response-adaptive randomisation needs enough sample size."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "In REMAP-CAP, tocilizumab and sarilumab met the Bayesian efficacy rule in critically ill COVID-19, ending those questions without ending the platform.",
+  "answer": true,
+  "explanation": "ORs were 1.64 and 1.76 for organ support-free days, with posterior probabilities of superiority above 99%."
+ }
+]

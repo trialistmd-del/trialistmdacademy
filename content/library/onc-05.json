@@ -1,0 +1,106 @@
+{
+ "id": "onc-05",
+ "title": "Phase II · Simon Two-Stage and Single-Arm Designs",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 5",
+ "minutes": 25,
+ "summary": "Single-arm screens that decide which drugs deserve a randomized trial, read through sunitinib and everolimus in neuroendocrine tumours, and vismodegib in basal cell carcinoma, which was approved on single-arm data.",
+ "page": "/library/oncology/vol-05.html",
+ "cover": "/library/covers/onc-05.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Stopping early when a drug is not working"
+  },
+  {
+   "id": "infocus",
+   "title": "Simon's two-stage design: stopping early for futility in single-arm Phase II"
+  },
+  {
+   "id": "sunitinib-net",
+   "title": "Sunitinib in advanced neuroendocrine tumours · Two cohorts, two answers"
+  },
+  {
+   "id": "everolimus-net",
+   "title": "Everolimus plus octreotide LAR · The lead-in to RADIANT"
+  },
+  {
+   "id": "erivance",
+   "title": "ERIVANCE BCC · Vismodegib, approved on a single-arm trial"
+  },
+  {
+   "id": "compare",
+   "title": "Three single-arm screens, three different next steps"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In Simon's two-stage design, what happens if r₁ or fewer of the first n₁ patients respond?",
+   "options": [
+    "The dose is increased",
+    "Stage 2 enrols twice as many patients",
+    "The trial stops for futility",
+    "The trial moves straight to Phase III"
+   ],
+   "answer": 2,
+   "explanation": "Stopping after stage 1 when a drug is inactive limits how many patients receive an ineffective treatment."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does Simon's optimal design minimise?",
+   "options": [
+    "The trial cost",
+    "The expected sample size if the drug is inactive",
+    "The type I error",
+    "The maximum sample size"
+   ],
+   "answer": 1,
+   "explanation": "Optimal minimises expected sample size under H₀ (EN₀); minimax minimises the maximum sample size n."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In the sunitinib Phase II, why was it important that pancreatic NET and carcinoid tumours were separate cohorts?",
+   "options": [
+    "Carcinoid patients could not have biopsies",
+    "The FDA required it",
+    "They needed different doses",
+    "Pooling would have diluted the pNET signal (ORR 16.7%) with carcinoid (2.4%)"
+   ],
+   "answer": 3,
+   "explanation": "Separate cohorts prevented dilution; the pNET signal was later confirmed in Phase III (PFS HR 0.42)."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "The everolimus plus octreotide Phase II result alone was enough for approval in neuroendocrine tumours.",
+   "answer": false,
+   "explanation": "It justified the RADIANT Phase III programme, which succeeded in two of three trials: a Phase II signal is not a Phase III result."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why could vismodegib be approved on the single-arm ERIVANCE trial?",
+   "options": [
+    "It used overall survival",
+    "It was compared with placebo",
+    "It had no side effects",
+    "A large effect in advanced basal cell carcinoma with no alternative treatment"
+   ],
+   "answer": 3,
+   "explanation": "ORR was 30% (metastatic, null 10%) and 43% (locally advanced, null 20%) by independent review; FDA approval followed in 2012."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "ERIVANCE used a single-stage exact binomial test rather than a two-stage design, so it had no early futility stop.",
+   "answer": true,
+   "explanation": "With a strong prior signal and registration intent, the trial chose a single stage, giving up the early stop."
+  }
+ ]
+}

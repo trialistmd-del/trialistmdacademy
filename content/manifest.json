@@ -1,0 +1,354 @@
+{
+  "courses": [
+    {
+      "id": "trialistmd-foundations",
+      "title": "Clinical Trial Foundations",
+      "short": "Foundations",
+      "certificateTitle": "Clinical Trial Foundations: Designs and Regulatory Approval",
+      "description": "Three modules on how trials are designed, in and outside oncology, and how the evidence becomes an approved medicine.",
+      "accent": "mint"
+    },
+    {
+      "id": "oncology-design-library",
+      "title": "Oncology Trial Designs",
+      "short": "Oncology designs",
+      "accent": "rose",
+      "certificateTitle": "Oncology Trial Designs: the 13-Volume Design Library",
+      "description": "Thirteen volumes, from Phase 0 microdosing to Phase IV registries, each read through three trials that defined the design."
+    },
+    {
+      "id": "non-oncology-design-library",
+      "title": "Non-oncology Trial Designs",
+      "short": "Non-oncology designs",
+      "accent": "lav",
+      "certificateTitle": "Non-oncology Trial Designs: the 16-Volume Design Library",
+      "description": "Sixteen volumes from microdosing to approval and post-marketing, including antibodies, paediatrics, rare diseases and topicals."
+    },
+    {
+      "id": "regulatory-approval-pathways",
+      "title": "Regulatory Approval Pathways",
+      "short": "Regulatory pathways",
+      "accent": "teal",
+      "certificateTitle": "Regulatory Approval Pathways: Eight Regulators, Real Drugs",
+      "description": "Ten modules on approval standards, review clocks, meetings, regional rules, dose justification and accelerated-approval case histories."
+    }
+  ],
+  "categories": [
+    {
+      "id": "trial-design",
+      "label": "Trial design",
+      "accent": "lav"
+    },
+    {
+      "id": "oncology",
+      "label": "Oncology",
+      "accent": "rose"
+    },
+    {
+      "id": "regulatory",
+      "label": "Regulatory",
+      "accent": "teal"
+    },
+    {
+      "id": "biostatistics",
+      "label": "Biostatistics",
+      "accent": "gold"
+    },
+    {
+      "id": "chart-reading",
+      "label": "Chart reading",
+      "accent": "sage"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "accent": "grey"
+    }
+  ],
+  "modules": [
+    {
+      "id": "non-oncology-designs",
+      "file": "modules/non-oncology-designs.md",
+      "course": "trialistmd-foundations",
+      "kind": "lesson"
+    },
+    {
+      "id": "oncology-designs",
+      "file": "modules/oncology-designs.md",
+      "course": "trialistmd-foundations",
+      "kind": "lesson"
+    },
+    {
+      "id": "regulatory-artifacts",
+      "file": "modules/regulatory-artifacts.md",
+      "course": "trialistmd-foundations",
+      "kind": "lesson"
+    },
+    {
+      "id": "onc-01",
+      "file": "library/onc-01.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-02",
+      "file": "library/onc-02.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-03",
+      "file": "library/onc-03.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-04",
+      "file": "library/onc-04.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-05",
+      "file": "library/onc-05.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-06",
+      "file": "library/onc-06.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-07",
+      "file": "library/onc-07.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-08",
+      "file": "library/onc-08.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-09",
+      "file": "library/onc-09.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-10",
+      "file": "library/onc-10.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-11",
+      "file": "library/onc-11.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-12",
+      "file": "library/onc-12.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "onc-13",
+      "file": "library/onc-13.json",
+      "course": "oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-01",
+      "file": "library/non-01.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-02",
+      "file": "library/non-02.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-03",
+      "file": "library/non-03.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-04",
+      "file": "library/non-04.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-05",
+      "file": "library/non-05.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-06",
+      "file": "library/non-06.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-07",
+      "file": "library/non-07.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-08",
+      "file": "library/non-08.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-09",
+      "file": "library/non-09.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-10",
+      "file": "library/non-10.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-11",
+      "file": "library/non-11.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-12",
+      "file": "library/non-12.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-13",
+      "file": "library/non-13.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-14",
+      "file": "library/non-14.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-15",
+      "file": "library/non-15.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "non-16",
+      "file": "library/non-16.json",
+      "course": "non-oncology-design-library",
+      "kind": "library"
+    },
+    {
+      "id": "reg-01",
+      "file": "library/reg-01.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-02",
+      "file": "library/reg-02.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-03",
+      "file": "library/reg-03.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-04",
+      "file": "library/reg-04.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-05",
+      "file": "library/reg-05.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-06",
+      "file": "library/reg-06.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-07",
+      "file": "library/reg-07.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-08",
+      "file": "library/reg-08.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-09",
+      "file": "library/reg-09.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    },
+    {
+      "id": "reg-10",
+      "file": "library/reg-10.json",
+      "course": "regulatory-approval-pathways",
+      "kind": "library"
+    }
+  ],
+  "tools": [
+    {
+      "id": "sample-size-two-proportions",
+      "file": "tools/sample-size-two-proportions.json",
+      "status": "preview"
+    },
+    {
+      "id": "sample-size-two-means",
+      "file": "tools/sample-size-two-means.json",
+      "status": "preview"
+    }
+  ],
+  "comingSoon": [
+    {
+      "title": "Biostatistics essentials",
+      "category": "biostatistics",
+      "kind": "module",
+      "blurb": "Hypothesis tests, confidence intervals, multiplicity and estimands, explained with trial examples."
+    },
+    {
+      "title": "Reading trial charts",
+      "category": "chart-reading",
+      "kind": "module",
+      "blurb": "Kaplan–Meier curves, forest plots, dose–response and PK profiles: what each one can and cannot tell you."
+    },
+    {
+      "title": "More trial designs",
+      "category": "trial-design",
+      "kind": "module",
+      "blurb": "Biosimilar comparability, crossover, cluster and N-of-1 designs."
+    }
+  ]
+}

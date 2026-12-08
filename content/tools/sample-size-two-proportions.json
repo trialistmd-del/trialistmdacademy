@@ -1,0 +1,27 @@
+{
+  "id": "sample-size-two-proportions",
+  "title": "Sample size: comparing two proportions",
+  "category": "tools",
+  "summary": "Patients needed to detect a difference between two response or event rates in a parallel-group superiority trial.",
+  "engine": "two-proportions",
+  "inputs": [
+    { "id": "p1", "label": "Expected rate in control arm", "type": "number", "min": 0.1, "max": 99.9, "step": 0.1, "default": 50, "unit": "%" },
+    { "id": "p2", "label": "Expected rate in treatment arm", "type": "number", "min": 0.1, "max": 99.9, "step": 0.1, "default": 65, "unit": "%" },
+    { "id": "alpha", "label": "Significance level (alpha)", "type": "number", "min": 0.1, "max": 20, "step": 0.1, "default": 5, "unit": "%" },
+    { "id": "sides", "label": "Test", "type": "select", "default": "2", "options": [ { "value": "2", "label": "Two-sided" }, { "value": "1", "label": "One-sided" } ] },
+    { "id": "power", "label": "Power", "type": "number", "min": 50, "max": 99, "step": 1, "default": 80, "unit": "%" },
+    { "id": "ratio", "label": "Allocation ratio (treatment : control)", "type": "number", "min": 0.25, "max": 4, "step": 0.25, "default": 1, "help": "1 means equal groups; 2 means twice as many on treatment." },
+    { "id": "dropout", "label": "Expected dropout", "type": "number", "min": 0, "max": 50, "step": 1, "default": 10, "unit": "%" }
+  ],
+  "outputs": [
+    { "id": "nControl", "label": "Control arm", "decimals": 0, "unit": "patients" },
+    { "id": "nTreatment", "label": "Treatment arm", "decimals": 0, "unit": "patients" },
+    { "id": "total", "label": "Total to enrol (after dropout)", "decimals": 0, "unit": "patients" },
+    { "id": "nBeforeDropout", "label": "Total before dropout adjustment", "decimals": 0, "unit": "patients" }
+  ],
+  "notes": [
+    "Normal approximation without continuity correction (pooled variance under the null hypothesis). Exact or continuity-corrected methods give slightly larger numbers.",
+    "For planning and teaching. A trial statistician should confirm the final sample size, including any interim analyses or multiplicity adjustments."
+  ],
+  "references": ["Chow SC, Shao J, Wang H. Sample Size Calculations in Clinical Research. 3rd ed. CRC Press; 2017."]
+}

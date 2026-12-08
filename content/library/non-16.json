@@ -1,0 +1,128 @@
+{
+ "id": "non-16",
+ "title": "Topical Drug Development",
+ "category": "trial-design",
+ "series": "Non-oncology Design Library · Vol. 16",
+ "minutes": 30,
+ "summary": "The route-specific studies of a topical programme: local tolerance, maximal use PK, vasoconstrictor bioequivalence and three twin vehicle-controlled pivotal programmes.",
+ "page": "/library/non-oncology/vol-16.html",
+ "cover": "/library/covers/non-16.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Topical development: the skin is the target and the barrier"
+  },
+  {
+   "id": "infocus",
+   "title": "Topical drugs: local safety, worst-case exposure, vehicle controls"
+  },
+  {
+   "id": "local-tolerance",
+   "title": "The local-tolerance package · What every topical must show"
+  },
+  {
+   "id": "rux-must",
+   "title": "Ruxolitinib cream MUsT · Worst-case exposure in extensive AD"
+  },
+  {
+   "id": "tap-must",
+   "title": "Tapinarof cream MUsT · When most concentrations are undetectable"
+  },
+  {
+   "id": "vca",
+   "title": "The vasoconstrictor assay · Bioequivalence measured by skin blanching"
+  },
+  {
+   "id": "psoaring",
+   "title": "PSOARING 1 and 2 · Tapinarof cream in psoriasis"
+  },
+  {
+   "id": "dermis",
+   "title": "DERMIS-1 and DERMIS-2 · Roflumilast cream in psoriasis"
+  },
+  {
+   "id": "true-ad",
+   "title": "TRuE-AD1 and TRuE-AD2 · Ruxolitinib cream in atopic dermatitis"
+  },
+  {
+   "id": "compare",
+   "title": "Topical studies side by side"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does a maximal use PK trial (MUsT) measure for a topical drug?",
+   "options": [
+    "Patient preference",
+    "Efficacy versus vehicle",
+    "Skin irritation",
+    "The highest systemic exposure under worst-case use (extensive, frequent application)"
+   ],
+   "answer": 3,
+   "explanation": "Exposure is compared with a threshold for systemic effects to give an exposure margin."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In the ruxolitinib cream MUsT, mean Css was 104 nM against a 281 nM myelosuppression threshold. Why is the mean alone not enough?",
+   "options": [
+    "The threshold is wrong",
+    "Css cannot be measured",
+    "The margin was below 1",
+    "A large SD (309 nM) and higher values in patients with very high BSA mean individual exposures matter"
+   ],
+   "answer": 3,
+   "explanation": "The margin on the mean is about 2.7, but mean + 2 SD exceeds the threshold."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which test detects delayed-type contact allergy to a topical product?",
+   "options": [
+    "Vasoconstrictor assay",
+    "Cumulative irritation test",
+    "Maximal use trial",
+    "Human repeat insult patch test (HRIPT)"
+   ],
+   "answer": 3,
+   "explanation": "HRIPT has induction, rest and challenge phases; photosafety testing follows ICH S10."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "The vasoconstrictor (skin-blanching) assay can show bioequivalence of a generic topical corticosteroid without a clinical endpoint trial.",
+   "answer": true,
+   "explanation": "FDA's final guidance was issued on 13 July 2026, after a 1995 guidance and a 2022 draft."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why are topical pivotal trials vehicle-controlled rather than 'no treatment'-controlled?",
+   "options": [
+    "Vehicles cannot be blinded",
+    "Vehicles are cheaper",
+    "The vehicle is itself an emollient with its own effect, so it is the right control",
+    "Regulators prohibit placebo"
+   ],
+   "answer": 2,
+   "explanation": "Pivotal programmes (PSOARING, DERMIS, TRuE-AD) used 2:1 or 2:2:1 drug:vehicle with twin replication."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "In TRuE-AD1 and 2, how did ruxolitinib 1.5% cream perform on IGA success at week 8?",
+   "options": [
+    "100%",
+    "About 10%, like vehicle",
+    "About 51–54% vs 8–15% with vehicle",
+    "Worse than 0.75% cream in both trials"
+   ],
+   "answer": 2,
+   "explanation": "Itch also fell within 12 hours of the first 1.5% application."
+  }
+ ]
+}

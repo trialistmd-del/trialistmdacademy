@@ -1,0 +1,126 @@
+{
+ "id": "non-10",
+ "title": "Cardiovascular Outcome and Safety Trials",
+ "category": "trial-design",
+ "series": "Non-oncology Design Library · Vol. 10",
+ "minutes": 35,
+ "summary": "Nine trials that set out to rule out harm: neutral results, a heart-failure signal, benefit found by hierarchy, an efficacy outcome trial, active-controlled post-marketing trials and a wider margin.",
+ "page": "/library/non-oncology/vol-10.html",
+ "cover": "/library/covers/non-10.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Cardiovascular outcome and safety trials: ruling out harm"
+  },
+  {
+   "id": "infocus",
+   "title": "CV outcome trials: rule out harm first"
+  },
+  {
+   "id": "savor-examine",
+   "title": "SAVOR-TIMI 53 and EXAMINE · Neutral on MACE, with a heart-failure signal"
+  },
+  {
+   "id": "carolina",
+   "title": "CAROLINA · Linagliptin against a sulfonylurea"
+  },
+  {
+   "id": "empa-reg",
+   "title": "EMPA-REG OUTCOME · A safety trial that showed benefit"
+  },
+  {
+   "id": "leader",
+   "title": "LEADER · Liraglutide: non-inferior and superior"
+  },
+  {
+   "id": "fourier",
+   "title": "FOURIER · From LDL reduction to fewer events"
+  },
+  {
+   "id": "precision",
+   "title": "PRECISION · Celecoxib against two NSAIDs"
+  },
+  {
+   "id": "cares",
+   "title": "CARES · Non-inferior on MACE, worse on death"
+  },
+  {
+   "id": "traverse",
+   "title": "TRAVERSE · Testosterone and MACE"
+  },
+  {
+   "id": "compare",
+   "title": "Nine safety and outcome trials side by side"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What statistical question does a cardiovascular safety outcome trial ask first?",
+   "options": [
+    "Does the drug lower LDL-C?",
+    "Is the drug cheaper?",
+    "Is the drug superior on MACE?",
+    "Is the upper confidence limit of the MACE hazard ratio below a pre-specified non-inferiority margin?"
+   ],
+   "answer": 3,
+   "explanation": "If non-inferiority is shown, superiority can then be tested hierarchically."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What did FDA's 2008 guidance for type 2 diabetes drugs require?",
+   "options": [
+    "Ruling out an HR of 1.8 before approval and 1.3 overall",
+    "Superiority on MACE",
+    "No CV assessment",
+    "Only HbA1c data"
+   ],
+   "answer": 0,
+   "explanation": "It created the modern CVOT; a March 2020 draft replaced it with a broader safety approach."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "SAVOR-TIMI 53 was neutral on MACE but showed more hospitalisation for heart failure with saxagliptin.",
+   "answer": true,
+   "explanation": "MACE HR 1.00; HF hospitalisation 3.5% vs 2.8% (HR 1.27)."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which trials designed to rule out harm ended up showing cardiovascular benefit?",
+   "options": [
+    "CARES and TRAVERSE",
+    "SAVOR and EXAMINE",
+    "CAROLINA and PRECISION",
+    "EMPA-REG OUTCOME and LEADER"
+   ],
+   "answer": 3,
+   "explanation": "EMPA-REG: MACE HR 0.86 with 38% lower CV death; LEADER: MACE HR 0.87 with CV death HR 0.78."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What safety finding in CARES led to a Boxed Warning for febuxostat?",
+   "options": [
+    "Liver failure",
+    "Higher MACE",
+    "Higher all-cause and CV death despite non-inferiority on MACE",
+    "More gout flares"
+   ],
+   "answer": 2,
+   "explanation": "MACE HR 1.03 met the 1.3 margin, but all-cause death HR 1.22 and CV death HR 1.34 were higher than with allopurinol."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "TRAVERSE used a wider non-inferiority margin (1.5) to show testosterone did not increase MACE in hypogonadal men.",
+   "answer": true,
+   "explanation": "MACE 7.0% vs 7.3% (HR 0.96); more AF, acute kidney injury and pulmonary embolism were seen with testosterone."
+  }
+ ]
+}

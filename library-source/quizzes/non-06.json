@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What is the main output of a Phase IIb dose-ranging trial?",
+  "options": [
+   "The dose (or doses) to take into Phase 3, from a described dose–response curve",
+   "Proof of the mechanism",
+   "Approval",
+   "The maximum tolerated dose in volunteers"
+  ],
+  "answer": 0,
+  "explanation": "Good designs span the curve from bottom to plateau, include placebo and model the response."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In the Emax model, what does ED₅₀ mean?",
+  "options": [
+   "The placebo effect",
+   "The dose that kills 50%",
+   "The dose with 50% side effects",
+   "The dose giving half the maximum drug effect"
+  ],
+  "answer": 3,
+  "explanation": "Doses well above ED₅₀ add little efficacy but often more side effects, which is why a plateau matters."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Why did the semaglutide obesity trial include liraglutide 3.0 mg?",
+  "options": [
+   "As an active benchmark to position the new drug",
+   "As placebo",
+   "To test a combination",
+   "For safety only"
+  ],
+  "answer": 0,
+  "explanation": "Weight loss was up to −13.8% with semaglutide 0.4 mg versus −7.8% with liraglutide and −2.3% with placebo."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "In the mepolizumab DREAM trial, the three doses (75, 250 and 750 mg) gave similar reductions in exacerbations, so the bottom of the curve was missed.",
+  "answer": true,
+  "explanation": "Reductions were 48%, 39% and 52%: a flat curve, showing why low doses should be included."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What happened in ASTIN, which used Bayesian adaptive allocation across 15 doses in acute stroke?",
+  "options": [
+   "It stopped early for futility (posterior probability 0.89)",
+   "It found an optimal dose",
+   "It showed harm",
+   "It was never completed for lack of patients"
+  ],
+  "answer": 0,
+  "explanation": "Adaptive allocation found no treatment effect efficiently, after 966 patients."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "For a topical such as tapinarof, 'dose' was defined by:",
+  "options": [
+   "Tube size",
+   "Strength × frequency (1% or 0.5%, once or twice daily)",
+   "Area treated only",
+   "Body weight"
+  ],
+  "answer": 1,
+  "explanation": "Success was 65% with 1% twice daily, but 1% once daily was the practical choice."
+ }
+]

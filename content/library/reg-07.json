@@ -1,0 +1,134 @@
+{
+ "id": "reg-07",
+ "title": "Accelerated Approval in Oncology: The Full Story of Each Case",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 7",
+ "minutes": 40,
+ "summary": "Eight cancer drugs followed from the early trial that won accelerated approval to the confirmatory trial that decided their fate: six failures of different kinds, one contested result and one model conversion.",
+ "page": "/library/regulatory/rap-07.html",
+ "cover": "/library/covers/reg-07.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "How accelerated approval succeeds or fails"
+  },
+  {
+   "id": "bev-breast",
+   "title": "Bevacizumab (Avastin) in metastatic breast cancer"
+  },
+  {
+   "id": "olaratumab",
+   "title": "Olaratumab (Lartruvo) in soft-tissue sarcoma"
+  },
+  {
+   "id": "belantamab",
+   "title": "Belantamab mafodotin (Blenrep) in multiple myeloma"
+  },
+  {
+   "id": "melflufen",
+   "title": "Melphalan flufenamide (Pepaxto) in multiple myeloma"
+  },
+  {
+   "id": "umbralisib",
+   "title": "Umbralisib (Ukoniq) in marginal zone and follicular lymphoma"
+  },
+  {
+   "id": "copanlisib",
+   "title": "Copanlisib (Aliqopa) in follicular lymphoma"
+  },
+  {
+   "id": "sotorasib",
+   "title": "Sotorasib (Lumakras) in KRAS G12C NSCLC"
+  },
+  {
+   "id": "osimertinib",
+   "title": "Osimertinib (Tagrisso) in EGFR T790M NSCLC · a successful conversion"
+  },
+  {
+   "id": "compare",
+   "title": "Eight oncology accelerated approvals compared"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why did bevacizumab's breast cancer indication have its accelerated approval revoked in 2011?",
+   "options": [
+    "Severe new toxicity",
+    "The drug was withdrawn for all cancers",
+    "The PFS benefit did not translate into longer overall survival in confirmatory trials",
+    "Manufacturing problems"
+   ],
+   "answer": 2,
+   "explanation": "E2100 showed PFS 11.8 vs 5.9 months but OS 26.7 vs 25.2 months (HR 0.88); the drug stayed approved for other cancers."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does the olaratumab story illustrate?",
+   "options": [
+    "Surrogates always work",
+    "A small randomised Phase 2 (OS HR 0.46, n = 133) overstated an effect that the Phase 3 did not confirm (HR 1.05, n = 509)",
+    "Dose optimisation",
+    "FDORA withdrawal"
+   ],
+   "answer": 1,
+   "explanation": "The Phase 2 survival result was a secondary endpoint in a trial judged at a lenient α of 0.2."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "Melflufen was the first drug withdrawn under FDORA's expedited procedures, after its confirmatory trial improved PFS but pointed to worse overall survival.",
+   "answer": true,
+   "explanation": "OCEAN: PFS HR 0.79 but OS HR 1.10 (19.8 vs 25.0 months); withdrawn 23 February 2024."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Why was copanlisib withdrawn even though one Phase 3 (CHRONOS-3) was positive?",
+   "options": [
+    "It was too expensive",
+    "CHRONOS-3 was fraudulent",
+    "The confirmatory trial FDA had required (CHRONOS-4, with chemoimmunotherapy) missed its primary endpoint",
+    "It caused deaths"
+   ],
+   "answer": 2,
+   "explanation": "A confirmatory trial in a different setting from the one required cannot rescue the approval."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Where did the safety signal that ended umbralisib's lymphoma approval come from?",
+   "options": [
+    "An animal study",
+    "UNITY-CLL, a randomised trial in a different disease",
+    "Its own lymphoma trials",
+    "Spontaneous reports only"
+   ],
+   "answer": 1,
+   "explanation": "A possible increased risk of death in CLL led to withdrawal on 1 June 2022: harm only a randomised trial could reveal."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "Osimertinib converted from accelerated to regular approval in about 16 months because its randomised confirmatory trial (AURA3) was already running and showed a large effect.",
+   "answer": true,
+   "explanation": "AURA3: PFS 10.1 vs 4.4 months (HR 0.30): accelerated approval working as intended."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="km-t km-d"><title id="km-t">How to read a Kaplan–Meier curve (illustrative data)</title><desc id="km-d">Two step-shaped curves start at 100 percent and fall over 36 months. The experimental arm stays above the control arm. A dashed line at 50 percent marks each arm's median, where the curve crosses it. Tick marks show censored patients. The data are illustrative, not from a real trial.</desc>
+<g font-family="inherit" font-size="12" fill="#493426">
+<line x1="70" y1="20" x2="70" y2="250" stroke="#493426"/><line x1="70" y1="250" x2="690" y2="250" stroke="#493426"/>
+<text x="20" y="25">100%</text><text x="28" y="139">50%</text><text x="34" y="254">0%</text>
+<text x="66" y="270">0</text><text x="266" y="270">12</text><text x="466" y="270">24</text><text x="666" y="270">36</text><text x="330" y="292">Months since randomisation</text>
+<line x1="70" y1="135" x2="690" y2="135" stroke="#8299A6" stroke-dasharray="5 5"/>
+<path d="M70 20 H140 V45 H200 V70 H250 V100 H300 V128 H360 V150 H430 V168 H520 V180 H600 V188 H690" stroke="#286D70" stroke-width="3" fill="none"/>
+<path d="M70 20 H110 V55 H150 V95 H190 V138 H240 V170 H300 V195 H380 V210 H470 V220 H690" stroke="#E97832" stroke-width="3" fill="none"/>
+<path d="M420 164v8M560 176v8M640 184v8M330 191v8M520 216v8" stroke="#493426"/>
+<circle cx="320" cy="135" r="5" fill="#286D70"/><circle cx="185" cy="135" r="5" fill="#E97832"/>
+<text x="470" y="150" fill="#286D70" font-weight="700">Experimental</text><text x="420" y="236" fill="#7A3414" font-weight="700">Control</text>
+<text x="330" y="125">median ≈ 15 mo</text><text x="96" y="125">median ≈ 7 mo</text>
+<text x="560" y="40">| = censored patient</text><text x="560" y="58">(illustrative data)</text></g></svg>

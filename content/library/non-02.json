@@ -1,0 +1,124 @@
+{
+ "id": "non-02",
+ "title": "First-in-Human: Single and Multiple Ascending Dose",
+ "category": "trial-design",
+ "series": "Non-oncology Design Library · Vol. 2",
+ "minutes": 60,
+ "summary": "Six first-in-human studies read side by side: two that went wrong (TGN1412, BIA 10-2474) and four that show how population, drug type and route change the design (evolocumab, inclisiran, nusinersen, tirzepatide).",
+ "page": "/library/non-oncology/vol-02.html",
+ "cover": "/library/covers/non-02.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "The first human doses: single, then multiple, ascending"
+  },
+  {
+   "id": "infocus",
+   "title": "First-in-human trials: starting dose, escalation, sentinels and SAD/MAD structure"
+  },
+  {
+   "id": "tgn1412",
+   "title": "TGN1412 · Six volunteers dosed at once"
+  },
+  {
+   "id": "bia",
+   "title": "BIA 10-2474 · Harm in the highest multiple-dose cohort"
+  },
+  {
+   "id": "evolocumab",
+   "title": "Evolocumab (AMG 145) · Reading the target effect in Phase 1"
+  },
+  {
+   "id": "inclisiran",
+   "title": "Inclisiran · One dose, six months of effect"
+  },
+  {
+   "id": "nusinersen",
+   "title": "Nusinersen · When healthy volunteers cannot be used"
+  },
+  {
+   "id": "tirzepatide",
+   "title": "Tirzepatide (LY3298176) · Titration enters at Phase 1"
+  },
+  {
+   "id": "compare",
+   "title": "Same aims, six different first-in-human designs"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "How does the FDA 2005 guidance derive the maximum recommended starting dose (MRSD)?",
+   "options": [
+    "From the MABEL only",
+    "NOAEL → human-equivalent dose by body-surface scaling → divided by a safety factor of at least 10",
+    "From the human MTD",
+    "From the dose in a similar marketed drug"
+   ],
+   "answer": 1,
+   "explanation": "For high-risk biologics such as agonists, the minimal anticipated biological effect level (MABEL) is used instead."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which design lesson is most associated with TGN1412?",
+   "options": [
+    "Patients-only first-in-human",
+    "Titration from the start",
+    "Overlapping SAD and MAD",
+    "Sentinel dosing and MABEL-based starting doses"
+   ],
+   "answer": 3,
+   "explanation": "All six volunteers received the anti-CD28 superagonist at 10-minute intervals and developed cytokine release syndrome within 90 minutes."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In the BIA 10-2474 study, harm appeared in which cohort?",
+   "options": [
+    "The food-effect cohort",
+    "The highest multiple-dose cohort (50 mg/day), from day 5",
+    "The placebo group",
+    "The first SAD cohort"
+   ],
+   "answer": 1,
+   "explanation": "84 earlier participants had no severe events; the lesson concerns repeated-dose risk and exposure caps. The SAD, food and MAD parts overlapped in time."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "The EMA first-in-human guideline was revised in 2017 after the BIA 10-2474 events and advocates sentinel dosing in any cohort.",
+   "answer": true,
+   "explanation": "It also says the starting dose should usually be just below pharmacologically active levels and requires an exposure limit in the protocol."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why was nusinersen's first-in-human study done in children with SMA rather than healthy volunteers?",
+   "options": [
+    "Children recruit faster",
+    "Regulators banned adult studies",
+    "Healthy volunteers refused",
+    "An intrathecal antisense drug for SMA could not justifiably be given to healthy volunteers"
+   ],
+   "answer": 3,
+   "explanation": "Patients were dosed from the first dose; the CSF half-life was 4–6 months and motor scores improved at 9 mg."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What did inclisiran's Phase 1 show early in development?",
+   "options": [
+    "No LDL-C effect",
+    "A cytokine reaction",
+    "Durability: a single dose lowered LDL-C up to about 50% at day 84, maintained at day 180 for ≥ 300 mg",
+    "QT prolongation"
+   ],
+   "answer": 2,
+   "explanation": "As an RNA interference therapy that blocks PCSK9 synthesis, its long duration of effect was visible in the first study."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "To have a 95% chance of seeing at least one case of an event occurring in 1 in 1000 patients, about how many patients must be exposed?",
+  "options": [
+   "1000",
+   "30,000",
+   "3000",
+   "300"
+  ],
+  "answer": 2,
+  "explanation": "n ≈ 3/p, so about 3000; most approval databases are near that size, which is why rare harms emerge after approval."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Why was the rosiglitazone meta-analysis signal weaker evidence than a randomised outcome trial?",
+  "options": [
+   "It was unpublished",
+   "It used summary data without patient-level data",
+   "It found no MI signal",
+   "It included too many trials"
+  ],
+  "answer": 1,
+  "explanation": "MI OR was 1.43; FDA imposed a REMS in 2010, then removed restrictions in 2013 after the RECORD readjudication."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "APPROVe, a polyp-prevention trial, revealed cardiovascular harm with rofecoxib that appeared after about 18 months, and the drug was withdrawn in 2004.",
+  "answer": true,
+  "explanation": "Thrombotic events RR 1.92: a harm found in a long-term trial run for another indication."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How did post-marketing data change natalizumab prescribing?",
+  "options": [
+   "The drug was withdrawn",
+   "Doses were doubled",
+   "It was restricted to children",
+   "PML risk was stratified (JCV antibody status, prior immunosuppressant, duration) so access could be preserved"
+  ],
+  "answer": 3,
+  "explanation": "Risk ranged from ≤ 0.09 per 1000 (JCV-negative) to 11.1 per 1000 in the highest-risk group, under the TOUCH REMS."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What did the PEER registry compare to check the topical calcineurin inhibitor boxed warning?",
+  "options": [
+   "Two doses",
+   "Observed malignancies vs age-standardised population (SEER) rates",
+   "A placebo group",
+   "Adults vs children"
+  ],
+  "answer": 1,
+  "explanation": "The standardised incidence ratio was 1.2 (0.5–2.8): no significant excess in 7457 children."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "TASTE randomised STEMI patients inside a national registry and lost no patients to follow-up.",
+  "answer": true,
+  "explanation": "Thrombus aspiration did not reduce 30-day death (HR 0.94): a registry-based RCT changed practice cheaply."
+ }
+]

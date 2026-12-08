@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What single question does a Phase 0 trial ask?",
+  "options": [
+   "Does the drug shrink tumours better than standard care?",
+   "Does the drug engage its target in human tissue at very low doses?",
+   "Is the drug safe in a large population?",
+   "What is the maximum tolerated dose?"
+  ],
+  "answer": 1,
+  "explanation": "Phase 0 has no therapeutic intent: it checks target engagement (a pharmacodynamic or PK endpoint) before a full programme is funded."
+ },
+ {
+  "id": "q2",
+  "type": "tf",
+  "prompt": "A Phase 0 trial uses toxicity or tumour response as its primary endpoint.",
+  "answer": false,
+  "explanation": "The endpoint is pharmacodynamic or pharmacokinetic, never toxicity or response."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "In the veliparib Phase 0 trial, what was the decision rule for calling a dose active?",
+  "options": [
+   "No dose-limiting toxicity in 6 patients",
+   "Plasma levels above a target concentration",
+   "Any tumour response",
+   "At least 2 of 3 patients with significant PAR reduction in tumour or blood cells"
+  ],
+  "answer": 3,
+  "explanation": "A dose was active if ≥ 2 of 3 patients showed a significant fall in PAR, each patient tested against their own baseline."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How did the rucaparib (AG-014699) trial choose the dose of the PARP inhibitor?",
+  "options": [
+   "By the highest dose without toxicity",
+   "By the PARP-inhibitory dose measured in peripheral lymphocytes",
+   "By matching the dose of olaparib",
+   "By tumour response"
+  ],
+  "answer": 1,
+  "explanation": "Part 1 defined the PARP-inhibitory dose (12 mg/m²) from lymphocyte PARP inhibition; part 2 then escalated temozolomide around it."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "In the ⁸⁹Zr-trastuzumab PET study, which protocol gave the best images in trastuzumab-naïve patients?",
+  "options": [
+   "50 mg antibody, imaged on day 1",
+   "50 mg antibody, imaged on day 4–5",
+   "10 mg antibody, imaged on day 2",
+   "No antibody mass added"
+  ],
+  "answer": 1,
+  "explanation": "A 50 mg antibody mass with imaging at day 4–5 gave the best tumour-to-background contrast; antibody mass changes how the tracer behaves."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "The ⁸⁹Zr-trastuzumab study replaced tumour biopsies with whole-body imaging and found uptake in lesions not seen on standard imaging, including brain metastases.",
+  "answer": true,
+  "explanation": "The imaging variant of Phase 0 shows where the antibody goes across the whole body, including previously unknown lesions."
+ }
+]

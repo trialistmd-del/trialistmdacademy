@@ -1,0 +1,118 @@
+{
+ "id": "reg-05",
+ "title": "Regional Requirements for Global Trials: China, Japan, India, Brazil and the UK",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 5",
+ "minutes": 20,
+ "summary": "Why China often asks for Chinese PK data or a safety run-in before Chinese patients join a pivotal trial, why Japan expected a Japanese Phase 1 until December 2023, and how India, Brazil and the UK let sponsors rely on other regulators.",
+ "page": "/library/regulatory/rap-05.html",
+ "cover": "/library/covers/reg-05.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "Ethnic factors, bridging and regional rules"
+  },
+  {
+   "id": "china",
+   "title": "China: early Chinese data, safety run-ins and consistency cohorts"
+  },
+  {
+   "id": "japan",
+   "title": "Japan: Japanese participants in early trials before Phase 3"
+  },
+  {
+   "id": "india",
+   "title": "India: local trials, SEC review and the Rule 101 waiver"
+  },
+  {
+   "id": "brazil-uk",
+   "title": "Brazil and the UK: reliance routes"
+  },
+  {
+   "id": "compare",
+   "title": "Regional requirements compared"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which ICH guidelines set out when foreign clinical data can be extrapolated and how to design multiregional trials?",
+   "options": [
+    "ICH M3 and S7B",
+    "ICH E6 and E8",
+    "ICH E5 (ethnic factors) and ICH E17 (MRCTs)",
+    "ICH E9 and E10"
+   ],
+   "answer": 2,
+   "explanation": "E5 covers ethnic factors and bridging; E17 covers planning and design of multiregional clinical trials."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What changed in Japan on 25 December 2023?",
+   "options": [
+    "Japan joined Project Orbis",
+    "A Phase 1 study in each race or region is in general no longer mandatory before joining an MRCT; need is judged case by case",
+    "Japanese Phase 1 became mandatory",
+    "PMDA stopped accepting foreign data"
+   ],
+   "answer": 1,
+   "explanation": "Late-phase safeguards such as a Japanese safety run-in may still be requested."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "A Chinese safety run-in before pivotal enrolment is a universal legal requirement for every drug.",
+   "answer": false,
+   "explanation": "It is a common CDE request for novel or high-risk drugs, not a universal rule; ask at a pre-IND meeting."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Japan's 'Method 1' consistency check requires that the Japanese effect is:",
+   "options": [
+    "Statistically significant on its own",
+    "Equal to the overall effect",
+    "At least half the overall effect, with at least 80% probability",
+    "Larger than the overall effect"
+   ],
+   "answer": 2,
+   "explanation": "About 23% Japanese patients are needed for Method 1 at 90% power."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What administrative step is specific to running trials in China?",
+   "options": [
+    "Human genetic resources (HGR) approval or filing",
+    "ILAP passport",
+    "SAKIGAKE designation",
+    "Rule 101 waiver"
+   ],
+   "answer": 0,
+   "explanation": "HGR oversight moved to the NHC; a consultation draft appeared on 8 May 2026. Start HGR early."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "For a global programme, a reference approval (for example in the US) can unlock reliance routes in India, Brazil and the UK.",
+   "answer": true,
+   "explanation": "Rule 101 waivers, ANVISA reliance (IN 289/2024) and the MHRA IRP reward careful sequencing of filings."
+  }
+ ]
+}

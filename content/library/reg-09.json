@@ -1,0 +1,106 @@
+{
+ "id": "reg-09",
+ "title": "Oncology Track: Evidence by Phase",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 9",
+ "minutes": 10,
+ "summary": "What regulators expect at each phase of a cancer-drug programme, the single-arm trial behind most accelerated approvals (with an exact binomial design calculator), and the programmes that exist only for oncology.",
+ "page": "/library/regulatory/rap-09.html",
+ "cover": "/library/covers/reg-09.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "How cancer drugs reach approval"
+  },
+  {
+   "id": "phases",
+   "title": "Phase-by-phase expectations, with real examples"
+  },
+  {
+   "id": "paths",
+   "title": "Oncology-specific programmes and their track record"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What most often forms the basis of oncology accelerated approval?",
+   "options": [
+    "Overall survival in a randomised trial",
+    "Quality of life",
+    "Objective response rate with duration of response from a single-arm trial in a refractory population",
+    "PK data"
+   ],
+   "answer": 2,
+   "explanation": "87% of oncology AAs from 1992 to 2017 rested on response rate and 72% on single-arm trials."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "When is a single-arm trial generally not acceptable for an oncology approval?",
+   "options": [
+    "When an effective therapy already exists, so a randomised comparison is expected",
+    "When the effect is large",
+    "When patients are refractory",
+    "When BICR is used"
+   ],
+   "answer": 0,
+   "explanation": "Unmet need decides whether a single-arm trial is acceptable."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "A tissue-agnostic approval covers a biomarker across tumour types, such as pembrolizumab for MSI-H/dMMR cancers.",
+   "answer": true,
+   "explanation": "Pembrolizumab MSI-H/dMMR rested on 149 patients from 5 trials (ORR 39.6%); larotrectinib NTRK on 55 patients (ORR 75%)."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What does Real-Time Oncology Review (RTOR) do?",
+   "options": [
+    "Lets FDA review top-line data before formal submission",
+    "Shortens the PDUFA goal",
+    "Replaces Phase 3",
+    "Approves drugs in other countries"
+   ],
+   "answer": 0,
+   "explanation": "RTOR gave a median of 3.3 months from submission to approval in its first two years."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "By August 2024, what proportion of 167 oncology accelerated approval indications had converted?",
+   "options": [
+    "About 61% (19% withdrawn)",
+    "None",
+    "About 20%",
+    "About 90%"
+   ],
+   "answer": 0,
+   "explanation": "Confirmation needs randomised PFS or OS; FDORA allows FDA to require the trial to be under way."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "Project Orbis lets FDA and partner agencies review oncology applications concurrently, while each agency keeps its own decision.",
+   "answer": true,
+   "explanation": "Orbis had 23 approvals in 2024; partners include TGA, ANVISA, Health Canada, HSA, Swissmedic, MHRA and Israel."
+  }
+ ]
+}

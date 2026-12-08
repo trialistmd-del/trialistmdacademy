@@ -1,0 +1,118 @@
+{
+ "id": "reg-08",
+ "title": "Accelerated Approval Outside Oncology: Surrogates on Trial",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 8",
+ "minutes": 20,
+ "summary": "Preterm birth, Alzheimer’s disease and sickle cell disease: three accelerated approvals that ended in withdrawal, each for a different reason, and one from the same class that converted within six months.",
+ "page": "/library/regulatory/rap-08.html",
+ "cover": "/library/covers/reg-08.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "Surrogates outside cancer"
+  },
+  {
+   "id": "makena",
+   "title": "Hydroxyprogesterone caproate (Makena) for recurrent preterm birth"
+  },
+  {
+   "id": "aducanumab",
+   "title": "Aducanumab (Aduhelm) in early Alzheimer’s disease"
+  },
+  {
+   "id": "voxelotor",
+   "title": "Voxelotor (Oxbryta) in sickle cell disease"
+  },
+  {
+   "id": "lecanemab",
+   "title": "Lecanemab (Leqembi) · the same class, done differently"
+  },
+  {
+   "id": "compare",
+   "title": "Four non-oncology cases compared"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why did Makena's accelerated approval end in withdrawal?",
+   "options": [
+    "The surrogate was too strict",
+    "It was never reviewed",
+    "The confirmatory PROLONG trial (n = 1,708, mostly outside the US) found no benefit, after one strong trial in a different population",
+    "A new toxicity"
+   ],
+   "answer": 2,
+   "explanation": "Meis 2003: RR 0.66 in 463 women; PROLONG: RR 0.95. FDA forced its removal on 6 April 2023: replicate in the target population."
+  },
+  {
+   "id": "q2",
+   "type": "tf",
+   "prompt": "A first trial with z ≈ 4.0 has about a 98% chance that a same-sized replication would be significant, if the true effect equals the first estimate.",
+   "answer": true,
+   "explanation": "Yet PROLONG was null: the populations differed, which no formula captures."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What was the evidence situation when aducanumab received accelerated approval?",
+   "options": [
+    "No Phase 3 data",
+    "Two positive Phase 3 trials",
+    "A positive outcome trial",
+    "Conflicting Phase 3 trials (EMERGE positive at high dose, ENGAGE negative), with approval on amyloid reduction"
+   ],
+   "answer": 3,
+   "explanation": "The EU recommended refusal; in the US the confirmatory ENVISION trial was terminated and the drug discontinued in January 2024."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Why was voxelotor withdrawn in 2024?",
+   "options": [
+    "Haemoglobin did not rise",
+    "It was replaced by gene therapy",
+    "Later trials and registries showed more vaso-occlusive crises and deaths: the surrogate missed harm",
+    "Manufacturing problems"
+   ],
+   "answer": 2,
+   "explanation": "HOPE showed a haemoglobin response in 51% vs 7%, but short surrogate trials can miss harm."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What made lecanemab's outcome different from aducanumab's, despite the same drug class and surrogate?",
+   "options": [
+    "European approval first",
+    "No ARIA",
+    "A clean, completed confirmatory trial (CLARITY AD) already in hand at accelerated approval",
+    "A lower dose"
+   ],
+   "answer": 2,
+   "explanation": "Lecanemab converted to traditional approval six months after accelerated approval."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "In their first decade, EU conditional marketing authorisations took about four years to convert, and none was revoked or suspended.",
+   "answer": true,
+   "explanation": "EU conditional authorisations have been slower to convert but have rarely failed."
+  }
+ ]
+}

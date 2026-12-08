@@ -1,0 +1,112 @@
+{
+ "id": "onc-11",
+ "title": "Phase III · Multi-Arm Multi-Stage Platform Trials",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 11",
+ "minutes": 25,
+ "summary": "Phase III designs that answer many questions at once, read through STAMPEDE's shared-control platform, PEACE-1's factorial, and ProBio's outcome-adaptive randomization, all in prostate cancer.",
+ "page": "/library/oncology/vol-11.html",
+ "cover": "/library/covers/onc-11.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Many arms, one control, and the freedom to drop losers"
+  },
+  {
+   "id": "infocus",
+   "title": "Multi-arm multi-stage trials: testing many treatments against one control"
+  },
+  {
+   "id": "stampede",
+   "title": "STAMPEDE · Two decades of questions against one control arm"
+  },
+  {
+   "id": "peace-1",
+   "title": "PEACE-1 · Two questions, one population"
+  },
+  {
+   "id": "probio",
+   "title": "ProBio · Outcome-adaptive randomization by ctDNA signature"
+  },
+  {
+   "id": "compare",
+   "title": "Three ways to ask many questions in one phase III"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a multi-arm multi-stage (MAMS) trial, how are research arms dropped?",
+   "options": [
+    "At interim stages, if they fail to beat a lenient threshold on an intermediate outcome",
+    "By investigator vote",
+    "When they cause any toxicity",
+    "Only at the final analysis"
+   ],
+   "answer": 0,
+   "explanation": "Interim stages use an intermediate outcome such as failure-free survival with large α (0.5, then 0.25), so good arms are rarely dropped by chance."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why is adding an arm to a MAMS platform cheaper than a new trial?",
+   "options": [
+    "No ethics approval is needed",
+    "All arms share one control group",
+    "Patients receive two drugs",
+    "Drugs are free"
+   ],
+   "answer": 1,
+   "explanation": "A shared, contemporaneous control serves every comparison, and new arms can join as old ones finish."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which STAMPEDE comparisons improved overall survival and became standards?",
+   "options": [
+    "Zoledronic acid and celecoxib",
+    "Celecoxib only",
+    "Docetaxel and abiraterone",
+    "None of them"
+   ],
+   "answer": 2,
+   "explanation": "Docetaxel (HR 0.78) and abiraterone (HR 0.63) improved OS; zoledronic acid did not and celecoxib was dropped at an interim."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What key assumption does a 2 × 2 factorial design like PEACE-1 rely on?",
+   "options": [
+    "No (or small) interaction between the two treatments",
+    "The intermediate outcome predicts OS",
+    "A placebo in every arm",
+    "Outcome-adaptive allocation"
+   ],
+   "answer": 0,
+   "explanation": "If the treatments do not interact, every patient informs both questions: two answers for roughly the price of one."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "In PEACE-1, prostate radiotherapy improved overall survival in de novo metastatic castration-sensitive prostate cancer.",
+   "answer": false,
+   "explanation": "Abiraterone improved rPFS and OS, including in the triplet with ADT and docetaxel; radiotherapy gave no OS gain but fewer serious GU events."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What did ProBio's outcome-adaptive randomisation by ctDNA signature show?",
+   "options": [
+    "Taxanes beat ARPIs in all patients",
+    "Physician's choice was best",
+    "ARPIs gave longer time to no longer clinically benefiting than taxanes overall, but not in TP53-altered disease",
+    "ctDNA has no role"
+   ],
+   "answer": 2,
+   "explanation": "About 11.1 vs 6.9 months (ARPI vs taxane) in the 'all' signature, with no ARPI–taxane difference in TP53-altered tumours."
+  }
+ ]
+}

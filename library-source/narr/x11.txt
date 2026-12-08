@@ -1,0 +1,110 @@
+##### clear
+CHAPTER 1Phase 3b head-to-head · Double-blind · Superiority · mAb
+ CLEAR · Secukinumab versus ustekinumab
+ Thaçi D, Blauvelt A, Reich K, et al. J Am Acad Dermatol 2015;73:400–9 · NCT02074982 · doi:10.1016/j.jaad.2015.05.013 · PMID 26092291
+ Randomized6761:1PASI 90, wk 1679.0% vs 57.6%p < 0.0001PASI 100, wk 1644.3% vs 28.4%PASI 75, wk 450.0% vs 20.6%speed of onsetDuration52 weeksprimary at week 16
+ Trial schematic
+ CLEAR 
+ Fact sheet
+ | Design | 52-week, double-blind, randomized 1:1 head-to-head
+ | Arms | Secukinumab 300 mg vs ustekinumab per label
+ | Primary | PASI 90 at week 16 (a higher bar than the pivotal PASI 75)
+ | Result | 79.0% vs 57.6%; PASI 100 44.3% vs 28.4%; DLQI 0/1 71.9% vs 57.4%
+ | Safety | Comparable; consistent with pivotal studies
+ Efficacy
+CLEAR: secukinumab vs ustekinumab 
+ Safety
+Safety comparable with ustekinumab. The authors list the absence of placebo and short-term duration (primary analysis) as limitations.
+
+##### sustain7
+CHAPTER 2Phase 3b head-to-head · Open-label · Dose-matched · NI then superiority
+ SUSTAIN 7 · Semaglutide versus dulaglutide at low and high doses
+ Pratley RE, Aroda VR, Lingvay I, et al. Lancet Diabetes Endocrinol 2018;6:275–86 · NCT02648204 · doi:10.1016/S2213-8587(18)30024-X · PMID 29397376
+ Randomized12016 Jan – 22 Jun 2016HbA1c, low dose−1.5 vs −1.1ETD −0.40HbA1c, high dose−1.8 vs −1.4ETD −0.41Weight, high dose−6.5 vs −3.0 kgETD −3.55Duration40 weeks
+ Trial schematic
+ SUSTAIN 7: two dose-matched pairs 
+ Fact sheet
+ | Design | Open-label, parallel-group Phase 3b; 1:1:1:1
+ | Comparisons | Low dose vs low dose; high dose vs high dose
+ | Hypothesis | Powered for HbA1c non-inferiority (margin 0.4%) and bodyweight superiority
+ | HbA1c | ETD −0.40 (−0.55 to −0.25) and −0.41 (−0.57 to −0.25)
+ | Weight | ETD −2.26 kg (−3.02 to −1.51) and −3.55 kg (−4.32 to −2.78)
+ Efficacy
+SUSTAIN 7: semaglutide minus dulaglutide at week 40 
+ Safety
+GI disorders 43% and 44% (semaglutide 0.5 and 1.0 mg) vs 33% and 48% (dulaglutide 0.75 and 1.5 mg); six deaths (one in each semaglutide group, two in each dulaglutide group).
+
+##### surmount5
+CHAPTER 3Phase 3b head-to-head · Open-label · Maximum tolerated dose · Peptides
+ SURMOUNT-5 · Tirzepatide versus semaglutide in obesity
+ Aronne LJ, Horn DB, le Roux CW, et al. N Engl J Med 2025;393:26–36 · NCT05822830 · doi:10.1056/NEJMoa2416394 · PMID 40353578
+ Randomized7511:1Weight change−20.2% vs −13.7%week 72Waist−18.4 vs −13.0 cmDosingMTDtirz 10/15 mg; sema 1.7/2.4 mgDuration72 weeks
+ Trial schematic
+ SURMOUNT-5 
+ Fact sheet
+ | Design | Phase 3b, open-label, controlled, 1:1
+ | Dosing | Maximum tolerated dose of each drug
+ | Primary | % weight change to week 72
+ | Key secondary | Weight reductions ≥ 10%, 15%, 20%, 25%; waist circumference
+ | Result | −20.2% (−21.4 to −19.1) vs −13.7% (−14.9 to −12.6); p < 0.001
+ Efficacy
+SURMOUNT-5: change at week 72 Bars show reductions (absolute values).
+ Safety
+GI events most common in both groups, mostly mild to moderate and mainly during dose escalation.
+
+##### liberty-ole
+CHAPTER 4Open-label extension · Long-term safety · Exposure-adjusted rates
+ LIBERTY AD OLE · Long-term safety without a control arm
+ Deleuran M, Thaçi D, Beck LA, et al. J Am Acad Dermatol 2020;82:377–88 · NCT01949311 · doi:10.1016/j.jaad.2019.07.074 · PMID 31374300
+ Enrolled14911042.9 patient-yearsOn treatment92.9%at cutoff (Apr 2016)AEs420.4per 100 PYSAEs8.5per 100 PYExposureup to 76 weeksmedian 24
+ Trial schematic
+ An open-label extension 
+ Fact sheet
+ | Design | Ongoing, multicentre, open-label extension
+ | Population | Adults who participated in earlier dupilumab AD trials
+ | Regimen | 300 mg weekly (not the approved every-2-week regimen)
+ | Primary | Safety
+ | Result | 420.4 AEs and 8.5 SAEs per 100 patient-years; no new safety signals; sustained efficacy
+ Efficacy
+LIBERTY AD OLE: exposure-adjusted event rates 
+ Safety
+Common adverse events: nasopharyngitis, conjunctivitis and injection-site reactions.
+
+##### solo-continue
+CHAPTER 5Randomized withdrawal / interval reduction · Responders · Double-blind
+ SOLO-CONTINUE · How often must you dose to keep a response?
+ Worm M, Simpson EL, Thaçi D, et al. JAMA Dermatol 2020;156:131–43 · NCT02395133 · doi:10.1001/jamadermatol.2019.3617 · PMID 31876900
+ Re-randomized422SOLO respondersEASI-75 kept71.6%QW or Q2WQ4W · Q8W58.3% · 54.9%Placebo30.4%ADA1.2% → 11.7%weekly → Q8W
+ Trial schematic
+ SOLO-CONTINUE: randomized responders 
+ Study design and timeline
+ From SOLO to SOLO-CONTINUE: one patient’s path (weeks) From the abstract: SOLO-CONTINUE ran 25 Mar 2015 – 18 Oct 2016 at 185 sites. Week numbers here count from the start of SOLO for one patient.
+ Fact sheet
+ | Design | Randomized, double-blind Phase 3; 2:1:1:1
+ | Population | 422 SOLO responders (IGA 0/1 or EASI-75 at week 16)
+ | Arms | Continue QW or Q2W; Q4W; Q8W; placebo for 36 weeks
+ | Result | EASI change −0.06% (QW/Q2W), −3.84% (Q4W), −6.84% (Q8W), −21.67% (placebo)
+ | Immunogenicity | Treatment-emergent ADA: 11.3% placebo; 11.7% Q8W, 6.0% Q4W, 4.3% Q2W, 1.2% QW
+ Efficacy
+SOLO-CONTINUE: EASI-75 maintained at week 36 
+ Safety
+AE incidence 70.7% (QW/Q2W), 73.6% (Q4W), 75.0% (Q8W), 81.7% (placebo); conjunctivitis similar across groups.
+
+##### juncture
+CHAPTER 6Device / usability trial · Placebo-controlled · Self-injection
+ JUNCTURE · Proving the autoinjector works in patients’ hands
+ Paul C, Lacour J-P, Tedremets L, et al. J Eur Acad Dermatol Venereol 2015;29:1082–90 · doi:10.1111/jdv.12751 · PMID 25243910
+ Arms3300 mg, 150 mg, placeboPASI 75, 300 mg86.7%vs 3.3% placeboIGA 0/1, 300 mg73.3%vs 0%Self-injection100%successful at week 1HazardsNone criticaluse-related
+ Trial schematic
+ JUNCTURE 
+ Fact sheet
+ | Design | Phase 3, randomized, placebo-controlled
+ | Device endpoints | Successful, hazard-free self-injection; Self-Injection Assessment Questionnaire
+ | Efficacy | PASI 75 86.7% (300 mg), 71.7% (150 mg) vs 3.3%; IGA 0/1 73.3%, 53.3% vs 0%
+ | Usability | All subjects self-administered successfully at week 1; acceptability high through 12 weeks
+ | Safety | AEs 70.0%, 63.9% vs 54.1%, driven mainly by mild/moderate nasopharyngitis
+ Efficacy
+JUNCTURE: week 12 coprimary endpoints 
+ Safety
+Adverse events higher with secukinumab, largely mild-to-moderate nasopharyngitis.
+

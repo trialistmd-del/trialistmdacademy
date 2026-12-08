@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What gap does a seamless Phase II/III design remove?",
+  "options": [
+   "The gap between approval and launch",
+   "The gap between preclinical and Phase I",
+   "The one-to-two-year pause between ending Phase II and starting a new Phase III protocol",
+   "The time to analyse safety data"
+  ],
+  "answer": 2,
+  "explanation": "Both stages are written into one protocol, and in inferentially seamless designs stage-1 patients count towards the final analysis."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Why must type I error be handled carefully in an inferentially seamless design?",
+  "options": [
+   "No interim is allowed",
+   "Regulators do not accept Bayesian methods",
+   "The same patients contribute to both looks, so the test statistics are correlated",
+   "Stage 2 is always smaller"
+  ],
+  "answer": 2,
+  "explanation": "Correlation between interim and final statistics (ρ = √(interim events ÷ final events)) makes the design efficient and must be accounted for."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Which FOCUS4 sub-trials were positive?",
+  "options": [
+   "B (aspirin) and D (AZD8931)",
+   "Only B",
+   "C (adavosertib, HR 0.35) and N (capecitabine, HR 0.40)",
+   "None"
+  ],
+  "answer": 2,
+  "explanation": "Two were positive, D was negative and B closed for poor accrual; 361 of 1,434 registered patients were randomised."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "In the National Lung Matrix Trial, benefit was concentrated in cancers associated with minimal tobacco exposure.",
+  "answer": true,
+  "explanation": "Most cohorts in smokers showed little activity; the trial used Bayesian single-arm cohorts reported as they went."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What statistical rule did TAPUR use for each cohort?",
+  "options": [
+   "Non-inferiority margin",
+   "Randomised comparison vs placebo",
+   "Bayesian posterior probability above 95%",
+   "A Simon-type rule: 10 patients, expand to 28 if ≥ 2 achieve disease control; promising if ≥ 7 of 28"
+  ],
+  "answer": 3,
+  "explanation": "TAPUR is a pragmatic, non-randomised study of approved drugs used off-label, with disease control as the endpoint."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "Of the three trials in this volume, only FOCUS4 randomised patients within its sub-trials.",
+  "answer": true,
+  "explanation": "NLMT and TAPUR were single-arm signal-finding designs; FOCUS4 bought comparative, potentially confirmatory evidence."
+ }
+]

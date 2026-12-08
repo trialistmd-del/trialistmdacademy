@@ -1,0 +1,106 @@
+{
+ "id": "onc-13",
+ "title": "Phase IV · Pragmatic and Registry-Based Designs",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 13",
+ "minutes": 25,
+ "summary": "What happens after approval, read through the CIBMTR CAR-T registry, CheckMate 153's pragmatic cohort with an embedded duration trial, and Flatiron Health's real-world study of immunotherapy in lung cancer.",
+ "page": "/library/oncology/vol-13.html",
+ "cover": "/library/covers/onc-13.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "What happens after approval, in the patients trials left out"
+  },
+  {
+   "id": "infocus",
+   "title": "After approval: Phase IV, registries and real-world evidence"
+  },
+  {
+   "id": "cibmtr",
+   "title": "CIBMTR Cellular Therapy Registry · Every commercial CAR-T patient, followed for years"
+  },
+  {
+   "id": "checkmate-153",
+   "title": "CheckMate 153 · Nivolumab in the patients pivotal trials left out, and how long to treat"
+  },
+  {
+   "id": "flatiron",
+   "title": "Flatiron Health real-world evidence · Checkpoint inhibitors in everyday NSCLC care"
+  },
+  {
+   "id": "compare",
+   "title": "Three kinds of evidence after approval"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why are Phase IV designs needed after approval?",
+   "options": [
+    "They are cheaper than Phase I",
+    "Pivotal trials are small, short and selective, and cannot detect toxicities rarer than about 1 in 100",
+    "Approval requires no trials",
+    "Phase IV replaces Phase III"
+   ],
+   "answer": 1,
+   "explanation": "Registries, pragmatic trials and real-world data fill gaps in rare harms, long-term follow-up and excluded populations."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "If no event has been seen in n patients, the 'rule of three' says the true rate could still be as high as about:",
+   "options": [
+    "1/n",
+    "3%",
+    "3/n",
+    "n/3"
+   ],
+   "answer": 2,
+   "explanation": "About 3/n is the upper 95% bound when zero events have been observed."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What did the CIBMTR registry analysis of commercial tisagenlecleucel find compared with the pivotal trials?",
+   "options": [
+    "No follow-up data",
+    "Similar effectiveness, with less frequent severe CRS and neurotoxicity",
+    "Much lower effectiveness",
+    "More severe CRS"
+   ],
+   "answer": 1,
+   "explanation": "ALL CR was 85.5% vs 82.3% in ELIANA, and grade ≥ 3 CRS 16.1% vs 48.1%."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "CheckMate 153 embedded a randomised comparison of continuing versus stopping nivolumab at 1 year.",
+   "answer": true,
+   "explanation": "Of 1,426 treated, 252 were randomised; continuing gave longer PFS (HR 0.56) and OS."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What is the main weakness of real-world data studies such as the Flatiron analysis?",
+   "options": [
+    "They are too small",
+    "Confounding, missing data and endpoint definitions",
+    "They cannot measure survival",
+    "They require randomisation"
+   ],
+   "answer": 1,
+   "explanation": "Without randomisation, differences reflect who received what; Phase IV evidence is strongest for safety and uptake, weakest for comparative effectiveness."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "In the Flatiron study, real-world PFS correlated with overall survival at the patient level (ρ about 0.75).",
+   "answer": true,
+   "explanation": "The study, co-authored with FDA scientists, also showed rapid uptake of PD-(L)1 therapy and PD-L1 testing."
+  }
+ ]
+}

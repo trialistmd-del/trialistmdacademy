@@ -1,0 +1,55 @@
+/* Academy theme for the reference library pages: same palette, fonts and navigation as TrialistMD Academy.
+   Loaded after each page's own styles; overrides its colour variables and adds the Academy header,
+   cover illustration and quiz panel (all classes prefixed ac-). */
+:root[data-theme="light"]{
+  --bg:#FCE0D0; --surface:#FFFFFF; --band:#FBF1EC; --ink:#493426; --muted:#6B5446;
+  --rule:#EBDDD4; --accent:#286D70; --accent-soft:#E9F4ED; --warn:#7A3414; --warn-soft:#FBEBC0;
+  --s1:#286D70; --s2:#E97832; --s3:#7760D8;
+  --f-display:"Newsreader", Georgia, serif;
+  --f-body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+body{font-size:16.5px; padding-block:0 48px}
+body > .wrap{background:#FFF8F5; border-radius:32px; padding:clamp(20px,4vw,48px); margin-top:18px}
+h1,h2,h3{color:var(--ink)}
+.topbar{border-bottom:1px solid var(--rule); margin-bottom:28px; padding-block:4px 14px}
+.brand{font-size:1rem}
+.callout{border-radius:16px}
+.fig,.facts,.glance,.toc a{border-radius:16px}
+
+/* Academy header */
+.ac-navwrap{position:sticky; top:10px; z-index:40; padding:10px 0 0; max-width:1140px; margin:0 auto}
+.ac-nav{background:#FFF8F5; border-radius:20px; box-shadow:0 8px 28px rgba(73,52,38,.10); display:flex; align-items:center; gap:14px; padding:10px 12px 10px 20px; flex-wrap:wrap; font-family:var(--f-body)}
+.ac-logo{font-family:"Newsreader",Georgia,serif; font-weight:600; font-size:21px; color:#493426; text-decoration:none; white-space:nowrap}
+.ac-logo span{color:#7A3414}
+.ac-nav ul{list-style:none; display:flex; gap:4px; margin:0 auto; padding:0; flex-wrap:wrap}
+.ac-nav ul a{display:block; padding:8px 12px; border-radius:10px; font-size:15px; font-weight:600; text-decoration:none; color:#493426}
+.ac-nav ul a:hover{background:#E9F4ED}
+.ac-nav ul a[aria-current="page"]{background:#E9F4ED; box-shadow:inset 0 -2px 0 #E97832}
+.ac-who{font-size:14px; font-weight:700; color:#493426; padding:9px 14px; border-radius:12px; text-decoration:none; background:#F3D17C}
+@media (max-width:720px){.ac-nav ul{order:3; width:100%; margin:0}}
+
+/* Cover and module strip */
+.ac-cover{margin:0 0 18px}
+.ac-cover img{display:block; width:100%; height:auto; border-radius:20px}
+.ac-meta{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:14px; color:var(--muted); margin:0 0 10px}
+.ac-tag{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:999px; color:#493426}
+.ac-tag.onc{background:#F9D9D4} .ac-tag.non{background:#E4DEFA} .ac-tag.reg{background:#CFE3E3}
+.ac-progress{display:none; align-items:center; gap:10px; font-size:14px; font-weight:600}
+.ac-progress.on{display:flex}
+.ac-track{width:140px; height:8px; border-radius:999px; background:#F1E3DA; overflow:hidden}
+.ac-track span{display:block; height:100%; width:0; background:#286D70; border-radius:999px; transition:width .3s}
+
+/* Quiz panel */
+.ac-quiz{margin:56px 0 8px; background:#FBEBC0; border-radius:28px; padding:clamp(22px,4vw,40px); display:grid; gap:12px}
+.ac-quiz h2{margin:0}
+.ac-quiz p{margin:0; max-width:62ch}
+.ac-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.ac-btn{display:inline-flex; align-items:center; gap:8px; font:700 16px/1.1 var(--f-body); padding:13px 20px; border-radius:14px; text-decoration:none; border:0; cursor:pointer}
+.ac-btn.primary{background:#E97832; color:#2B1C12}
+.ac-btn.quiet{background:transparent; color:#493426; box-shadow:inset 0 0 0 2px #493426}
+.ac-btn:hover{filter:brightness(1.05)}
+.ac-done{color:#1F6B45; font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
+section[id],[id].chapter{scroll-margin-top:96px}
+@media (max-width:720px){.ac-navwrap{position:static} section[id],[id].chapter{scroll-margin-top:16px}}

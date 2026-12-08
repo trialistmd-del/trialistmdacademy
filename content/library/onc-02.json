@@ -1,0 +1,106 @@
+{
+ "id": "onc-02",
+ "title": "Phase I · 3+3 Rule-Based Dose Escalation",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 2",
+ "minutes": 30,
+ "summary": "The cohort-of-three algorithm, read through three first-in-human trials: docetaxel, where it worked as designed; vemurafenib, where a formulation problem nearly fooled it; and trastuzumab deruxtecan, where no maximum dose was ever reached.",
+ "page": "/library/oncology/vol-02.html",
+ "cover": "/library/covers/onc-02.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "The oldest dose-finding rule, and why it is still everywhere"
+  },
+  {
+   "id": "infocus",
+   "title": "The 3+3 design: rules, dose selection and why it is being replaced"
+  },
+  {
+   "id": "docetaxel",
+   "title": "Docetaxel · Classic 3+3 escalation for a cytotoxic"
+  },
+  {
+   "id": "vemurafenib",
+   "title": "Vemurafenib (PLX4032) · When the ceiling is pharmaceutical, not biological"
+  },
+  {
+   "id": "t-dxd",
+   "title": "Trastuzumab deruxtecan (DS-8201a) · No MTD, and a toxicity that arrived later"
+  },
+  {
+   "id": "compare",
+   "title": "One algorithm, three drug classes, three different blind spots"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a 3+3 design, what happens when 1 of 3 patients has a dose-limiting toxicity?",
+   "options": [
+    "Escalate to the next dose",
+    "Treat 3 more patients at the same dose",
+    "Drop to the previous dose",
+    "Stop the trial"
+   ],
+   "answer": 1,
+   "explanation": "1 of 3 triggers expansion to 6 at that dose; if only 1 of 6 has a DLT, escalation continues."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "How is the MTD defined in a 3+3 trial?",
+   "options": [
+    "The dose with a 50% DLT rate",
+    "The dose with the best response rate",
+    "The highest dose at which no more than 1 of 6 patients has a DLT",
+    "The highest dose given"
+   ],
+   "answer": 2,
+   "explanation": "Two or more DLTs means the dose is too toxic; the MTD is the next lower dose, tested in six patients with at most one DLT."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "The 3+3 design uses information from all earlier cohorts when deciding the next dose.",
+   "answer": false,
+   "explanation": "It is memoryless: each decision depends only on DLTs at the current dose, one of its main weaknesses."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What was the dose-limiting toxicity in the docetaxel first-in-human trial?",
+   "options": [
+    "Neuropathy",
+    "Skin toxicity",
+    "Fluid retention",
+    "Neutropenia"
+   ],
+   "answer": 3,
+   "explanation": "Neutropenia was dose-dependent, reversible and dose-limiting; the RP2D was 100 mg/m² every 3 weeks. Fluid retention was characterised later."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why did vemurafenib's first escalation nearly mislead the trial?",
+   "options": [
+    "The DLT window was too long",
+    "Poor bioavailability of the crystalline formulation capped exposure",
+    "The drug had no target",
+    "Patients were not BRAF-mutated"
+   ],
+   "answer": 1,
+   "explanation": "Exposure plateaued with the crystalline capsule; reformulation as microprecipitated bulk powder restarted escalation, giving an RP2D of 960 mg twice daily."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "In the trastuzumab deruxtecan first-in-human trial, no MTD was reached, and its key toxicity (interstitial lung disease) appeared later than the cycle-1 DLT window.",
+   "answer": true,
+   "explanation": "There were no DLTs across 0.8–8.0 mg/kg; the RP2D was chosen on exposure and activity, and delayed ILD was the blind spot."
+  }
+ ]
+}

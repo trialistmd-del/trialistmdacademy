@@ -1,0 +1,7 @@
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ctd-t ctd-d"><title id="ctd-t">The Common Technical Document</title><desc id="ctd-d">A triangle with Module 1 regional information at the top, outside the common part. Below it, Module 2 summaries. The base has three modules side by side: Module 3 quality, Module 4 nonclinical study reports and Module 5 clinical study reports.</desc>
+<g font-family="inherit" font-size="13" fill="#493426">
+<path d="M360 20 L430 80 L290 80 Z" fill="#DDE5EA"/><text x="318" y="70" font-weight="700">Module 1</text><text x="450" y="50">Regional: forms, labelling,</text><text x="450" y="66">regional information (not part of the CTD proper)</text>
+<path d="M290 86 L430 86 L520 160 L200 160 Z" fill="#E4DEFA"/><text x="318" y="122" font-weight="700">Module 2</text><text x="292" y="142">Overviews and summaries</text>
+<rect x="110" y="166" width="160" height="110" fill="#FBEBC0"/><text x="124" y="196" font-weight="700">Module 3</text><text x="124" y="216">Quality (CMC):</text><text x="124" y="234">manufacture,</text><text x="124" y="252">specifications</text>
+<rect x="280" y="166" width="160" height="110" fill="#D7EEE0"/><text x="294" y="196" font-weight="700">Module 4</text><text x="294" y="216">Nonclinical</text><text x="294" y="234">study reports</text>
+<rect x="450" y="166" width="160" height="110" fill="#F9D9D4"/><text x="464" y="196" font-weight="700">Module 5</text><text x="464" y="216">Clinical study</text><text x="464" y="234">reports</text></g></svg>

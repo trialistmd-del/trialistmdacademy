@@ -1,0 +1,111 @@
+##### lira-adol
+CHAPTER 1Paediatric Phase 3 · Placebo-controlled · Age-appropriate endpoint · Off-drug follow-up
+ Liraglutide in adolescents · BMI SD score as the endpoint
+ Kelly AS, Auerbach P, Barrientos-Perez M, et al. N Engl J Med 2020;382:2117–28 · NCT02918279 · doi:10.1056/NEJMoa1916038 · PMID 32233338
+ Randomized251125 vs 126; age 12–BMI SD score−0.2295% CI −0.37 to −0.08≥ 5% BMI reduction43.3% vs 18.7%GI AEs64.8% vs 36.5%After stopping+0.15BMI SD score rebound vs placebo
+ Trial schematic
+ Liraglutide in adolescents 
+ Study design and timeline
+ Liraglutide in adolescents: on drug, then off drug (weeks) From the abstract: 56-week treatment period and 26-week follow-up; after discontinuation BMI SD score rose more with liraglutide (difference 0.15).
+ Fact sheet
+ | Design | Randomized, double-blind; 56-week treatment + 26-week follow-up
+ | Primary | BMI standard-deviation score (accounts for age and sex during growth)
+ | Result | Difference −0.22 (−0.37 to −0.08); BMI −4.64 points; weight −4.50 kg (−5.01%)
+ | Responders | ≥ 5% BMI reduction 43.3% vs 18.7%; ≥ 10% 26.1% vs 8.1%
+ | Safety | GI AEs 64.8% vs 36.5%; discontinuation for AEs 10.4% vs 0; SAEs 2.4% vs 4.0%; one suicide judged unlikely related
+ Efficacy
+Liraglutide in adolescents: BMI responders at week 56 
+ Safety
+GI adverse events 81/125 vs 46/126; AEs leading to discontinuation 13 vs 0.
+
+##### dupi-6-11
+CHAPTER 2Paediatric Phase 3 · Weight-tiered regimens · Add-on to topical steroid
+ Dupilumab in children 6–11 · Finding the right regimen by weight
+ Paller AS, Siegfried EC, Thaçi D, et al. J Am Acad Dermatol 2020;83:1282–93 · NCT03345914 · doi:10.1016/j.jaad.2020.06.054 · PMID 32574587
+ Randomized3671:1:1IGA 0/132.8% · 29.5%vs 11.4% placeboEASI-7569.7% · 67.2%vs 26.8%Itch ≥ 4 points50.8% · 58.3%vs 12.3%Duration16 weekssevere AD only
+ Trial schematic
+ Two weight-informed regimens 
+ Fact sheet
+ | Design | Double-blind, 16-week Phase 3; 1:1:1; concomitant TCS
+ | Regimens | 300 mg every 4 weeks; weight-based every 2 weeks (100 mg 
+ | Result | IGA 0/1 32.8%, 29.5% vs 11.4%; EASI-75 69.7%, 67.2% vs 26.8%
+ | Weight finding | Optimal: 300 mg Q4W if 
+ | Safety | More conjunctivitis and injection-site reactions with dupilumab
+ Efficacy
+Dupilumab 6–11: week 16 
+ Safety
+Conjunctivitis and injection-site reactions were more common with dupilumab + TCS.
+
+##### tofa-jia
+CHAPTER 3Randomized withdrawal · Paediatric · Oral JAK inhibitor
+ Tofacitinib in JIA · Withdrawal design minimizes placebo exposure
+ Ruperto N, Brunner HI, Synoverska O, et al. Lancet 2021;398:1984–96 · NCT02592434 · doi:10.1016/S0140-6736(21)01255-1 · PMID 34767764
+ Enrolled225184 polyarticular courseRandomized (part 2)14272 vs 70Flare by wk 4429% vs 53%HR 0.46 (0.27–0.79)Infections48%whole tofacitinib exposureDeaths0
+ Trial schematic
+ Randomized withdrawal 
+ Study design and timeline
+ Tofacitinib in JIA: open-label run-in, then randomized withdrawal (weeks) From the abstract. Enrolment 10 Jun 2016 – 16 May 2019 at 64 PRINTO/PRCSG centres in 14 countries.
+ Fact sheet
+ | Design | Double-blind, withdrawal Phase 3
+ | Part 1 | Open-label weight-based tofacitinib (≤ 5 mg twice daily) for 18 weeks
+ | Part 2 | Responders randomized to continue or placebo for 26 weeks
+ | Result | Flare 21/72 (29%) vs 37/70 (53%); HR 0.46 (0.27–0.79); p = 0.0031
+ | Safety | Part 2 AEs 77% vs 74%; SAEs 1% vs 2%; no deaths
+ Efficacy
+Tofacitinib JIA: flare by week 44 
+ Safety
+147 of 225 (65%) received concomitant methotrexate. Infections or infestations in 107 (48%) over the whole exposure period.
+
+##### kiwi
+CHAPTER 4Two-part single-arm · PK and safety · Weight-band dosing · Young children
+ KIWI · Ivacaftor in children aged 2–5
+ Davies JC, Cunningham S, Harris WT, et al. Lancet Respir Med 2016;4:107–15 · NCT01705145 · doi:10.1016/S2213-2600(15)00545-7 · PMID 26803277
+ Part A94-day dosingPart B3424 weeksDoses50 · 75 mgSweat chloride−46.9 mmol/Lweek 24LFT > 8× ULN5 (15%)
+ Trial schematic
+ KIWI 
+ Study design and timeline
+ KIWI: two parts (calendar 2013 and beyond) Enrolment dates from the abstract; the end of part B is inferred from 24 weeks of treatment after the last enrolment and is approximate. Eight part A children also entered part B.
+ Fact sheet
+ | Design | Open-label, single-arm, two-part
+ | Dosing | 50 mg if 
+ | PK | Exposure similar to adults (median AUC 9840 and 10,200 ng·h/mL)
+ | PD | Sweat chloride −46.9 mmol/L; weight Z +0.2; BMI Z +0.4
+ | Safety | Cough 56%, vomiting 29%; LFT > 8× ULN in 5; one discontinuation
+ Efficacy
+KIWI part B: common adverse events and LFT rises 
+ Safety
+Six (18%) of 34 had seven SAEs; raised transaminases was the only related SAE and the only cause of discontinuation.
+
+##### crisade
+CHAPTER 5Phase 4 open-label · Infants 3–<24 months · PK cohort · Topical
+ CrisADe CARE 1 · Bringing a topical to infants
+ Schlessinger J, Shepard JS, Gower R, et al. Am J Clin Dermatol 2020;21:275–84 · NCT03356977 · doi:10.1007/s40257-020-00510-6 · PMID 32212104
+ Infants137mean age 13.6 monthsPK cohort21moderate AD, BSA ≥ 35%TEAEs64.2%98.9% mild/moderateISGA success30.2%day 29EASI change−57.5%day 29
+ Trial schematic
+ CrisADe CARE 1 
+ Fact sheet
+ | Design | Phase 4, open-label, single-arm
+ | Population | 137 infants; PK cohort of 21 with extensive disease
+ | Safety | TEAEs 64.2%; treatment-related 16.1% (application-site pain 3.6%, discomfort 2.9%, erythema 2.9%)
+ | Efficacy | ISGA success 30.2%; EASI −57.5%; POEM −8.5
+ | PK | Systemic exposure comparable to patients ≥ 2 years (nonlinear regression)
+ Efficacy
+CrisADe CARE 1 at day 29 
+ Safety
+Most TEAEs were mild or moderate; application-site reactions were the most frequent related events.
+
+##### endear-ref
+CHAPTER 6Cross-reference · Sham-controlled infant trial
+ ENDEAR (see Vol. 12) · Randomized evidence in infants is possible
+ Finkel RS, Mercuri E, Darras BT, et al. N Engl J Med 2017;377:1723–32 · NCT02193074 · doi:10.1056/NEJMoa1702752 · PMID 29091570
+ Final analysis11073 vs 37Milestones51% vs 0%EFSHR 0.53OSHR 0.37ControlSham
+ Trial schematic
+ ENDEAR in one line 
+ Fact sheet
+ | Why it is here | It shows that a randomized, blinded efficacy trial is feasible in infants when the disease is severe and the endpoint objective
+ | Full chapter | Vol. 12, Chapter 1
+ Efficacy
+ENDEAR final analysis 
+ Safety
+Adverse events similar between groups.
+

@@ -1,0 +1,137 @@
+##### cream
+CHAPTER 1Phase 0 · AMS microdose vs therapeutic dose · Healthy volunteers
+ CREAM · Does a microdose predict therapeutic-dose PK?
+ Lappin G, Kuhnz W, Jochemsen R, et al. Clin Pharmacol Ther 2006;80:203–15 · doi:10.1016/j.clpt.2006.05.008 · PMID 16952487
+ Compounds5warfarin, ZK253, diazepam, midazolam, erythromycinMicrodose100 µg¹⁴C-labelledGood concordance3 of 5diazepam, midazolam, ZK253Warfarin volume67 vs 17.9L, microdose vs 5 mgOral erythromycinNot detectedat the microdose
+ Trial schematic
+ CREAM: design for each compound 
+ Fact sheet
+ | Population | Healthy volunteers
+ | Design | Crossover: microdose and therapeutic dose on separate occasions; simultaneous IV microdose + oral therapeutic dose for three compounds
+ | Compounds and therapeutic doses | Warfarin 5 mg, diazepam 10 mg, midazolam 7.5 mg, ZK253 50 mg (Schering development compound), erythromycin
+ | Microdose | 100 µg, ¹⁴C-labelled
+ | Analysis | HPLC followed by AMS; LC-MS/MS for ZK253, midazolam and erythromycin at therapeutic concentrations
+ | Primary comparison | PK parameters at microdose vs therapeutic dose
+ | Result | Good concordance for diazepam, midazolam and ZK253; warfarin clearance reasonably predicted but volume not; oral erythromycin microdose undetectable
+ Results
+CREAM: microdose value ÷ therapeutic-dose value Ratios are calculated from the values in the CREAM abstract (derived, not reported as ratios). Points between the ½× and 2× marks meet the usual 2-fold acceptance range. ZK253 oral bioavailability was below 1% at both 100 µg and 50 mg.
+Data table | | Compound | Parameter | Microdose (100 µg) | Therapeutic dose
+ | Diazepam | t½ · CL · V | 45.1 h · 1.38 L/h · 90.1 L | 35.7 h · 1.3 L/h · 123 L (10 mg)
+ | Midazolam | t½ · CL · V · F | 4.87 h · 21.2 L/h · 145 L · 0.23 | 3.31 h · 20.4 L/h · 75 L · 0.22 (7.5 mg)
+ | ZK253 | Oral F | | 
+ | Warfarin | CL · V | 0.17 L/h · 67 L | 0.26 L/h · 17.9 L (5 mg)
+ | Erythromycin | Oral microdose | No detectable plasma level | —
+ Safety and burden
+A 100 µg dose carries negligible pharmacological risk; the study was designed for PK, not safety. The radiation from a ¹⁴C microdose analysed by AMS is very low, which is why AMS rather than conventional radiolabel counting is used.
+
+##### eumapp
+CHAPTER 2Phase 0 · Oral and IV microdose · Source of non-linearity
+ EUMAPP · Where does non-linearity come from?
+ Lappin G, Shishikura Y, Jochemsen R, et al. Eur J Pharm Sci 2011;43:141–50 · doi:10.1016/j.ejps.2011.04.009 · PMID 21540108
+ Drugs5clarithromycin, sumatriptan, propafenone, paracetamol, phenobarbitalVolunteers6healthy men per drugMicrodose100 µg¹⁴C, oral and IVOutside 2-foldOral Fmarginally, for 3 of 5 drugsDispositionLinearIV microdose unaffected by therapeutic dose
+ Trial schematic
+ EUMAPP: three-way crossover (clarithromycin, sumatriptan, propafenone) 
+ Fact sheet
+ | Population | 6 healthy male volunteers per drug
+ | Drugs and design | Clarithromycin, sumatriptan, propafenone: 3-way crossover (oral microdose, IV microdose, IV tracer with oral therapeutic dose of 250, 50 and 150 mg). Paracetamol: 2-way (oral and IV microdose). Phenobarbital: oral microdose only
+ | Microdose | 100 µg ¹⁴C-labelled
+ | Comparator | Within-study therapeutic dose for three drugs; published literature for paracetamol and phenobarbital
+ | Analysis | AMS or HPLC + AMS; HPLC-electrochemical (clarithromycin) or HPLC-UV (sumatriptan, propafenone) at therapeutic doses
+ | Result | Oral microdose predicted therapeutic PK and plasma-profile shape for all five drugs; oral bioavailability marginally outside 2-fold for clarithromycin, sumatriptan and propafenone; IV PK unchanged by therapeutic concentrations
+ Results
+Companion study: fexofenadine microdose ÷ therapeutic dose Fexofenadine, an unmetabolized P-gp and OATP transporter substrate, was studied by the same group in 6 healthy men with the same three-way design (Lappin, Eur J Pharm Sci 2010;40:125–31; doi:10.1016/j.ejps.2010.03.009). Despite a 1200-fold dose difference (100 µg vs 120 mg), every parameter fell within 2-fold. Ratios are calculated from the published values. The 2011 paper reports its five drugs qualitatively in the abstract, so they are not plotted here.
+ Safety and burden
+All doses were single, and the microdoses were far below pharmacological levels; the studies were designed for PK, not safety.
+
+##### infant-para
+CHAPTER 3Phase 0 · Paediatric microdose · Observational
+ ¹⁴C-paracetamol in infants · Microdosing makes paediatric PK ethical
+ Garner CR, Park KB, French NS, et al. Br J Clin Pharmacol 2015;80:157–67 · doi:10.1111/bcp.12597 · PMID 25619398
+ Infants analysed3435–127 weeks post-menstrual ageGroups4oral or IV · microdose or therapeuticSample volume10–15 µlplasma per AMS sampleClearance1.46–2.93L/h, group meansCentres2in Europe
+ Trial schematic
+ Infant paracetamol: observational design 
+ Fact sheet
+ | Population | Infants 0–2 years (35–127 weeks post-menstrual age) at two European centres
+ | Design | Observational exploratory PK study; ¹⁴C-paracetamol given as an isolated microdose or mixed into a therapeutic dose
+ | Groups | Oral microdose (n = 4), IV microdose (n = 6), oral therapeutic (n = 6), IV therapeutic (n = 18)
+ | Assay | Accelerator mass spectrometry on 10–15 µl plasma samples
+ | Endpoints | Clearance, half-life, dose-normalised AUC; feasibility of paediatric AMS
+ | Conclusion of authors | PK parameters within a two-fold range after a therapeutic dose or a microdose
+ Results
+Infant paracetamol: mean clearance and half-life by group Group means from the abstract. Clearance at the microdose was about half the therapeutic-dose value, at the edge of the 2-fold range; mean half-lives differed about 3-fold (calculated). Standard deviations were large, and groups are different infants, not a crossover.
+Data table | | Group | n | CL, L/h (SD) | t½, h | Dose-normalised AUC₀₋ₜ (SD)
+ | Oral microdose | 4 | 1.46 (1.00) | 2.65 | 0.90 (0.43)
+ | IV microdose | 6 | 1.76 (1.07) | 2.55 | 0.84 (0.57)
+ | Oral therapeutic | 6 | 2.93 (2.08) | 8.36 | 0.7 (0.79)
+ | IV therapeutic | 18 | 2.72 (3.10) | 7.16 | 0.54 (0.26)
+ Safety and burden
+Most infants were already prescribed paracetamol, so the label was added to care they were receiving; the isolated microdose groups received an ng/kg dose. Blood volumes of 10–15 µl per sample are what make serial PK sampling acceptable in babies.
+
+##### zr-trastuzumab
+CHAPTER 4Phase 0 · Molecular imaging · Tracer dose
+ ⁸⁹Zr-trastuzumab PET · Imaging the target instead of biopsying it
+ Dijkers EC, Oude Munnink TH, Kosterink JG, et al. Clin Pharmacol Ther 2010;87:586–92 · University Medical Center Groningen
+ Patients14HER2+ metastatic breast cancerActivity37MBq ⁸⁹ZrAntibody mass10 or 50mg trastuzumabBest imagingDay 4–550 mg in trastuzumab-naïve⁸⁹Zr half-life78.4 hmatches antibody kinetics
+ Trial schematic
+ ⁸⁹Zr-trastuzumab PET: patient flow and decision points 
+ Fact sheet
+ | Indication | HER2-positive metastatic breast cancer
+ | Phase / design | Phase 0-type imaging study (tracer dose, no therapeutic intent), dose and time-point optimization
+ | Sample size | 14 patients
+ | Intervention | 37 MBq ⁸⁹Zr-trastuzumab with 10 mg or 50 mg total antibody mass; PET on at least two days between day 2 and day 5
+ | Primary endpoint | Optimal antibody mass dose and imaging day for tumour-to-background contrast
+ | Secondary endpoints | Biodistribution and organ uptake; detection of lesions not seen on standard imaging; heterogeneity of uptake between lesions
+ | Outcome | 50 mg in trastuzumab-naïve patients imaged at day 4–5 gave the best images; uptake in known and previously unknown lesions, including brain metastases
+ Efficacy
+Why zirconium-89 suits antibody imaging: physical half-life of common PET isotopes An intact antibody takes days to clear from blood and accumulate in tumour, so the label must last days. ⁸⁹Zr (78.4 h) allowed imaging at day 4–5, when contrast peaked; short-lived isotopes such as ¹⁸F decay long before the antibody reaches its target. Physical half-lives are standard nuclear data.
+Data table | | Group | Mass dose | Finding
+ | Trastuzumab-naïve | 10 mg | High blood-pool and liver uptake; weaker tumour contrast
+ | Trastuzumab-naïve | 50 mg | Best tumour-to-background contrast, at day 4–5
+ | On trastuzumab | 10 mg | Adequate images; circulating drug already saturates non-specific binding
+ Safety
+A tracer dose of an approved antibody carries little pharmacologic risk. The relevant exposure is radiation: ⁸⁹Zr's long half-life adds a meaningful effective dose and repeated scans add scheduling burden. No safety concerns from the tracer itself were reported.
+
+##### raclopride
+CHAPTER 5Exploratory · PET receptor occupancy · Patients
+ Raclopride · Confirming D₂ receptor occupancy by PET
+ Farde L, Wiesel FA, Jansson P, et al. Psychopharmacology (Berl) 1988;94:1–7 · doi:10.1007/BF00735871 · PMID 3126517
+ Patients10acute schizophreniaDose≤ 4 mgtwice daily, 4 weeksD₂ occupancy68% · 72%in the 2 patients scannedBPRS−55%mean reduction at endpointExtrapyramidal effects4 of 10resolved with dose reduction or biperiden
+ Trial schematic
+ Raclopride: open-label study with a PET sub-study 
+ Fact sheet
+ | Population | 10 patients with acute schizophrenia
+ | Design | Open-label, non-comparative, 4 weeks
+ | Drug | Raclopride, a highly selective D₂ receptor antagonist, up to 4 mg twice daily
+ | Endpoints | Safety, tolerability, BPRS, global improvement, prolactin, plasma homovanillic acid (HVA)
+ | Imaging | PET measurement of central D₂ occupancy in 2 patients
+ | Result | Occupancy 68% and 72%, the same as found with conventional neuroleptics; BPRS −55%; 7 of 10 "much" or "very much" improved
+ Results
+Raclopride: D₂ occupancy and clinical response Values from the abstract; 70% and 40% are calculated from 7 of 10 and 4 of 10. Occupancy was measured in only two patients, so it confirms the principle rather than defining a dose–occupancy curve.
+ Safety
+Raclopride was well tolerated with no major deviations in biochemical or physiological safety parameters. Extrapyramidal side effects in 4 patients disappeared after dose reduction or single doses of biperiden. Plasma prolactin rose briefly in both sexes, and plasma HVA fell significantly after 4 weeks.
+
+##### veliparib
+CHAPTER 6Phase 0 · Biopsy pharmacodynamics · Single dose
+ Veliparib (ABT-888) · First Phase 0 trial in oncology
+ Kummar S, Kinders R, Gutierrez ME, et al. J Clin Oncol 2009;27:2705–11 · NCT00387608 · NCI Center for Cancer Research
+ Patients dosed13single oral doseDose levels10 · 25 · 50mg (protocol allowed to 150 mg)Tumour PAR inhibition2/3 · 2/3patients at 25 and 50 mgPD window3–6 h> 90% PAR inhibition; pivotal data in 5 monthsOutcomeGocombination trials at 10 mg twice daily
+ Trial schematic
+ Veliparib Phase 0: patient flow and decision points 
+ Fact sheet
+ | Indication | Advanced solid tumours and lymphomas refractory to standard therapy, with lesions accessible for biopsy
+ | Phase / design | Phase 0, open-label, single-dose, PD-driven dose escalation under an exploratory IND
+ | Sample size | 13 patients dosed (3 at 10 mg, 3 at 25 mg, 7 at 50 mg); 9 paired tumour biopsies
+ | Intervention | Single oral dose of veliparib: 10, 25 or 50 mg (escalation planned to 150 mg)
+ | Primary endpoint | Inhibition of poly(ADP-ribose) (PAR) in tumour biopsies and PBMCs, measured with a validated immunoassay
+ | Secondary endpoints | Plasma pharmacokinetics; PAR in PBMCs as a surrogate tissue; safety
+ | Decision rule | Dose active if ≥ 2 of 3 patients show significant PAR reduction in tumour or PBMCs; each patient tested at one-sided α 0.10 (dose-level false-positive rate ≈ 0.03, 90% power for an 80% true response rate)
+ | Outcome | Target inhibition shown at 25 and 50 mg; 10 mg twice daily recommended as the starting dose for combination trials
+ Efficacy
+Patients with a significant PAR reduction, by dose and tissue No PD effect was seen at 10 mg. Bars show the share of assessed patients with a statistically significant fall in PAR; denominators are small (2–6), so each bar is a decision-rule count, not a precise estimate. PAR inhibition exceeded 90% at 3–6 h. Recovery was only partial: at 24 h, tumour PAR in the three 50-mg patients biopsied again was still at least 49% below baseline (significant in one).
+Data table | | Dose | Tumour: significant PAR reduction | PBMCs: significant PAR reduction | Decision
+ | 10 mg (n = 3) | not demonstrated | not demonstrated | inactive
+ | 25 mg (n = 3) | 2 of 3 (third borderline, P = 0.14) | 2 of 2 assessable | active
+ | 50 mg (n = 7) | 2 of 3 assessable | 4 of 6 evaluable | active
+ Safety
+No significant adverse effects occurred: one patient at 10 mg had mild dizziness and nausea (attributed to concurrent narcotics) and one at 25 mg had 3 days of mild dysgeusia. That is expected at single, limited exposures. The trial was not designed to characterize safety: a single dose says nothing about repeated-dose toxicity, which was left to Phase I.
+

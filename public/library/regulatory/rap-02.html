@@ -1,0 +1,406 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Module 2 · Review clocks · Regulatory Approval Pathways</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.rapbars .bar{opacity:.95}
+.rapbars text{font-size:12px;fill:var(--muted)}
+.rapbars text.v{fill:var(--ink);font-family:var(--f-mono)}
+.rapbars text.l{fill:var(--ink)}
+.rapbars rect.s1{fill:var(--s1)} .rapbars rect.s2{fill:var(--s2)}
+.calc .note{grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0}
+.calc .chk{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.calc .chk label{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--ink);margin:0}
+.calc .chk input{width:auto}
+.calc .out .hi b{color:var(--accent)}
+.scroll + .col,.dt + .col,table + .col,div + .col{margin-top:16px}
+#intro .col p,#evidence .col p{max-width:74ch}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="reg-02"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Regulatory Approval Pathways</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="rap-02.html" aria-current=page>Module 2 · Review clocks</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/reg-02.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag reg">Regulatory Approval Pathways · Module 2</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 2 OF 10 · SUBMISSION TO APPROVAL</p>
+  <h1>Review Clocks: From Submission to Approval</h1>
+  <p class="lede">The PDUFA goal-date arithmetic, how priority review, vouchers, breakthrough, fast track, RTOR, Orbis and major amendments change (or do not change) the timeline, and a calculator for all eight agencies.</p>
+  <p class="disc">Educational reference only; not regulatory advice; verify against current agency guidance.</p>
+  <div class="legend" aria-label="Series colours used in this module"><span><i class="s1"></i>Standard</span><span><i class="s3"></i>Priority</span><span><i class="s2"></i>Extension / selected</span></div>
+</div>
+<ul class="toc"><li><a href="#intro"><span class="n">INTRODUCTION</span><span class="t">Background</span><span class="d">History and key concepts</span></a></li><li><a href="#primer"><span class="n">PART ONE</span><span class="t">The clock</span><span class="d">PDUFA timeline</span></a></li><li><a href="#calculator"><span class="n">TOOL</span><span class="t">Calculator A</span><span class="d">Submission to approval, 8 agencies</span></a></li><li><a href="#variation"><span class="n">PART TWO</span><span class="t">Pathway effects</span><span class="d">What moves the date</span></a></li><li><a href="#evidence"><span class="n">EVIDENCE</span><span class="t">Evidence base</span><span class="d">Published data and benchmarks</span></a></li><li><a href="#takeaways"><span class="n">SUMMARY</span><span class="t">Key takeaways</span><span class="d">What to remember</span></a></li></ul>
+<section id="intro" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>Background and key concepts</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>The review clock is where development strategy meets calendar reality. Launch planning, manufacturing scale-up, health-technology assessment and supply decisions all depend on a predictable approval date. Agencies make that possible by publishing performance goals: FDA under the <b>Prescription Drug User Fee Act</b> (PDUFA), which has been reauthorised every five years since 1992 in return for industry user fees; the EMA through a fixed procedural timetable; and Japan, China, Australia, India and Brazil through targets written into regulations or laws.</p><p>FDA’s system works as follows. When an NDA or BLA arrives, FDA has 60 days to decide whether it is complete enough to review (the <b>filing</b> decision). By day 74 it tells the sponsor of any substantive problems found during filing review. For new molecular entities and original biologics, PDUFA VII’s goal clock then runs for 10 months (standard) or 6 months (priority) from the filing date — so roughly 12 or 8 months from submission. A major amendment submitted late in the review can extend the goal by three months, and a resubmission after a complete response letter starts a shorter Class 1 (2-month) or Class 2 (6-month) clock.</p><p>Two distinctions are worth holding on to. The first is between the <b>goal date</b> (a performance commitment) and the <b>approval date</b> (the outcome): its goal date for 96% of 2025 novel approvals, but a goal date can end in a complete response letter rather than an approval. The second is between programmes that <b>shorten the clock</b> (priority review, vouchers) and programmes that <b>start the clock earlier or run the review more efficiently</b> (rolling review under fast track or breakthrough, RTOR, Assessment Aid). The second group often delivers faster approvals in practice, but never changes the formal goal.</p><p>Outside the US the arithmetic differs. EMA counts only active assessment days and stops the clock while companies answer questions, and its CHMP opinion is followed by a European Commission decision. China counts working days. Japan sets total review-time targets in months. India and Brazil set statutory maxima. The calculator in this module applies each agency’s rule to a date you choose.</p></div><h3>Key concepts</h3><table class="facts"><tr><th>Filing date</th><td>Day 60 after submission; FDA decides whether the application is complete enough to review</td></tr><tr><th>Day-74 letter</th><td>FDA’s notice of substantive review issues identified during filing review</td></tr><tr><th>PDUFA goal date</th><td>The date by which FDA commits (for 90% of applications) to take action</td></tr><tr><th>First-cycle approval</th><td>Approval at the first goal date, without a complete response letter</td></tr><tr><th>Complete response letter (CRL)</th><td>FDA’s decision that the application cannot be approved in its current form</td></tr><tr><th>Clock stop</th><td>A pause in an agency’s timetable while the applicant responds (EMA, MHRA, NMPA, TGA)</td></tr><tr><th>Rolling review</th><td>Submission of completed modules before the whole application is ready (fast track, breakthrough)</td></tr></table></section>
+<section id="primer" class="part">
+  <p class="eyebrow">Part one · The PDUFA clock</p>
+  <h2>How long does review take?</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>Under PDUFA VII (fiscal years 2023–2027) FDA aims to act on 90% of applications by a <b>goal date</b>. For a new molecular entity (NME) NDA or an original BLA, the clock runs from the <b>60-day filing date</b>: 10 months for standard review, 6 months for priority, so about 12 or 8 months from submission. Non-NME NDAs run from receipt (10 or 6 months). A Class 1 resubmission gets 2 months, a Class 2 resubmission 6 months, and a major amendment in the last three months of review adds 3 months.</p><p>By day 74 FDA tells the sponsor about substantive issues found during filing review (the Day-74 letter). Breakthrough therapy, fast track, RTOR and Project Orbis change how the review runs; only priority review (or a voucher) shortens the goal itself. Other agencies run their own clocks in calendar days, working days or months — the calculator converts each to a date.</p></div><figure class="fig"><figcaption><span class="ft">FDA review of an NME NDA submitted on day 0 (standard vs priority)</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 232" role="img" aria-label="FDA review of an NME NDA submitted on day 0 (standard vs priority)"><line class="grid" x1="230.0" x2="230.0" y1="10" y2="202"/><text class="tick" x="230.0" y="218" text-anchor="middle">0</text><line class="grid" x1="314.4" x2="314.4" y1="10" y2="202"/><text class="tick" x="314.4" y="218" text-anchor="middle">3 mo</text><line class="grid" x1="399.8" x2="399.8" y1="10" y2="202"/><text class="tick" x="399.8" y="218" text-anchor="middle">6 mo</text><line class="grid" x1="484.2" x2="484.2" y1="10" y2="202"/><text class="tick" x="484.2" y="218" text-anchor="middle">9 mo</text><line class="grid" x1="568.6" x2="568.6" y1="10" y2="202"/><text class="tick" x="568.6" y="218" text-anchor="middle">12 mo</text><line class="grid" x1="653.0" x2="653.0" y1="10" y2="202"/><text class="tick" x="653.0" y="218" text-anchor="middle">15 mo</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Submission</text><text class="rls" x="8" y="37">day 0</text><g class="tipt" tabindex="0" data-tip="Submission: day 0"><rect class="bar sn" x="226.0" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="238.0" y="31" text-anchor="start">day 0</text><text class="rl" x="8" y="56">Filing review</text><text class="rls" x="8" y="69">to day 60</text><g class="tipt" tabindex="0" data-tip="Filing review: filing date"><rect class="bar s1" x="230.0" y="50" width="55.7" height="16" rx="3"/></g><text class="bv" x="291.7" y="63" text-anchor="start">filing date</text><rect class="band" x="0" y="74" width="680" height="32"/><text class="rl" x="8" y="88">Day-74 letter</text><text class="rls" x="8" y="101">filing issues</text><g class="tipt" tabindex="0" data-tip="Day-74 letter: day 74"><rect class="bar sn" x="294.6" y="82" width="8" height="16" rx="2"/></g><text class="bv" x="306.6" y="95" text-anchor="start">day 74</text><text class="rl" x="8" y="120">Priority review</text><text class="rls" x="8" y="133">6 months from filing</text><g class="tipt" tabindex="0" data-tip="Priority review: ≈ month 8"><rect class="bar s3" x="285.7" y="114" width="169.8" height="16" rx="3"/></g><text class="bv" x="461.4" y="127" text-anchor="start">≈ month 8</text><rect class="band" x="0" y="138" width="680" height="32"/><text class="rl" x="8" y="152">Standard review</text><text class="rls" x="8" y="165">10 months from filing</text><g class="tipt" tabindex="0" data-tip="Standard review: ≈ month 12"><rect class="bar s1" x="285.7" y="146" width="282.9" height="16" rx="3"/></g><text class="bv" x="574.6" y="159" text-anchor="start">≈ month 12</text><text class="rl" x="8" y="184">+ major amendment</text><text class="rls" x="8" y="197">+3 months</text><g class="tipt" tabindex="0" data-tip="+ major amendment: ≈ month 15"><rect class="bar s2" x="568.6" y="178" width="84.4" height="16" rx="3"/></g><text class="bv" x="562.6" y="191" text-anchor="end">≈ month 15</text></svg></div><p class="fnote">Illustrative; months approximated as 30.4 days.</p></figure><h3 id="calculator" style="scroll-margin-top:72px">Calculator A · from submission to approval</h3>
+  <form class="calc tool" id="tA" onsubmit="return false" aria-label="Submission to approval">
+    <p class="cgroup">Application</p>
+    <div><label for="tA-d">Submission date</label><input id="tA-d" type="date"></div>
+    <div><label for="tA-ag">Agency</label><select id="tA-ag"><option value="FDA">US FDA</option><option value="EMA">EMA</option><option value="MHRA">UK MHRA</option><option value="PMDA">Japan PMDA</option><option value="NMPA">China NMPA</option><option value="TGA">Australia TGA</option><option value="CDSCO">India CDSCO</option><option value="ANVISA">Brazil ANVISA</option></select></div>
+    <div id="tA-fda" style="display:contents">
+      <div><label for="tA-ty">Application type</label><select id="tA-ty"><option value="nme">NME NDA or original BLA</option><option value="non">Non-NME NDA</option><option value="c1">Class 1 resubmission</option><option value="c2">Class 2 resubmission</option></select></div>
+      <p class="cgroup">Designations granted</p>
+      <div class="chk"><label><input type="checkbox" id="tA-pri"> Priority review</label><label><input type="checkbox" id="tA-prv"> Voucher used</label><label><input type="checkbox" id="tA-btd"> Breakthrough</label><label><input type="checkbox" id="tA-ft"> Fast track</label><label><input type="checkbox" id="tA-rtor"> RTOR</label><label><input type="checkbox" id="tA-orb"> Project Orbis</label><label><input type="checkbox" id="tA-aa"> Accelerated approval</label><label><input type="checkbox" id="tA-maj"> Major amendment</label></div>
+    </div>
+    <div id="tA-oth" style="display:none"><label for="tA-p">Pathway</label><select id="tA-p"></select></div>
+    <div class="out full" id="tA-o" aria-live="polite"></div>
+    <div class="full" id="tA-r"></div>
+    <div class="full scroll" id="tA-t"></div>
+    <div class="full scroll" id="tA-ch"></div>
+  </form></section>
+<section id="variation" class="part">
+  <p class="eyebrow">Part two · How pathways change the timeline</p>
+  <h2>Which designations move the date?</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Designation</th><th>Effect on the FDA goal date</th><th>Real-world note</th></tr></thead><tbody><tr><td>Priority review</td><td>10 → 6 months</td><td>About 4 months sooner</td></tr><tr><td>Priority review voucher</td><td>Standard → priority</td><td>Transferable; rare paediatric programme to Sep 2029</td></tr><tr><td>Breakthrough therapy</td><td>None</td><td>Rolling review; often paired with priority review (e.g. dupilumab 2017)</td></tr><tr><td>Fast track</td><td>None</td><td>Rolling review; clock starts when complete</td></tr><tr><td>RTOR (oncology)</td><td>None</td><td>Median 3.3 months submission-to-approval in first two years (20 approvals)</td></tr><tr><td>Assessment Aid (oncology)</td><td>None</td><td>Structured review template</td></tr><tr><td>Project Orbis (oncology)</td><td>None for FDA</td><td>Partner submission gap 1.9 months; action gap 5.8 months (medians)</td></tr><tr><td>Accelerated approval</td><td>None</td><td>Changes the evidence basis</td></tr><tr><td>Major amendment</td><td>+3 months</td><td>In the last 3 months of review</td></tr></tbody></table></div><p class="fnote">Sources: PDUFA VII commitment letter; FDA OCE RTOR and Project Orbis publications. Other agencies’ clocks: <a href="rap-04.html">Module 4</a>.</p></section>
+<section id="evidence" class="part">
+  <p class="eyebrow">Evidence base</p>
+  <h2>What the data show</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>How fast are agencies in practice? The independent CIRS benchmark compares median approval times for new active substances across six regulators. In 2024, Japan’s PMDA was fastest and Swissmedic slowest, a spread of 154 days.</p></div><figure class="fig"><figcaption><span class="ft">Median approval time for new active substances, 2024 (days)</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 180" role="img" aria-label="Median approval time for new active substances, 2024 (days)"><line class="grid" x1="170.0" x2="170.0" y1="10" y2="150"/><text class="tick" x="170.0" y="166" text-anchor="middle">0 d</text><line class="grid" x1="252.0" x2="252.0" y1="10" y2="150"/><text class="tick" x="252.0" y="166" text-anchor="middle">100 d</text><line class="grid" x1="334.0" x2="334.0" y1="10" y2="150"/><text class="tick" x="334.0" y="166" text-anchor="middle">200 d</text><line class="grid" x1="416.0" x2="416.0" y1="10" y2="150"/><text class="tick" x="416.0" y="166" text-anchor="middle">300 d</text><line class="grid" x1="498.0" x2="498.0" y1="10" y2="150"/><text class="tick" x="498.0" y="166" text-anchor="middle">400 d</text><line class="grid" x1="580.0" x2="580.0" y1="10" y2="150"/><text class="tick" x="580.0" y="166" text-anchor="middle">500 d</text><g class="tipt" tabindex="0" data-tip="Japan PMDA: 290 d"><rect class="bar s3" x="170" y="12" width="237.8" height="18" rx="3"/></g><text class="tick" x="162" y="25" text-anchor="end">Japan PMDA</text><text class="bv" x="413.8" y="25">290 d</text><g class="tipt" tabindex="0" data-tip="US FDA: 356 d"><rect class="bar s1" x="170" y="34" width="291.9" height="18" rx="3"/></g><text class="tick" x="162" y="47" text-anchor="end">US FDA</text><text class="bv" x="467.9" y="47">356 d</text><g class="tipt" tabindex="0" data-tip="Health Canada: 363 d"><rect class="bar s1" x="170" y="56" width="297.7" height="18" rx="3"/></g><text class="tick" x="162" y="69" text-anchor="end">Health Canada</text><text class="bv" x="473.7" y="69">363 d</text><g class="tipt" tabindex="0" data-tip="Australia TGA: 369 d"><rect class="bar s1" x="170" y="78" width="302.6" height="18" rx="3"/></g><text class="tick" x="162" y="91" text-anchor="end">Australia TGA</text><text class="bv" x="478.6" y="91">369 d</text><g class="tipt" tabindex="0" data-tip="EMA: 430 d"><rect class="bar s1" x="170" y="100" width="352.6" height="18" rx="3"/></g><text class="tick" x="162" y="113" text-anchor="end">EMA</text><text class="bv" x="528.6" y="113">430 d</text><g class="tipt" tabindex="0" data-tip="Swissmedic: 444 d"><rect class="bar s2" x="170" y="122" width="364.1" height="18" rx="3"/></g><text class="tick" x="162" y="135" text-anchor="end">Swissmedic</text><text class="bv" x="540.1" y="135">444 d</text></svg></div><p class="fnote">CIRS R&D Briefing 101 (2015–2024), as reported by RAPS. Time from submission to approval, including company time; EMA includes the Commission decision.</p></figure><div class="scroll"><table class="dt cmp"><thead><tr><th>Measure</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>FDA goal dates met, 2025</td><td>96% (44 of 46 novel approvals)</td><td>CDER 2025 report</td></tr><tr><td>FDA first-cycle approvals, 2025</td><td>85%</td><td>CDER 2025 report</td></tr><tr><td>RTOR, Feb 2018 – Apr 2020</td><td>20 applications (2 NMEs, 18 supplements); all priority; 45% breakthrough</td><td>de Claro, Clin Cancer Res 2021</td></tr><tr><td>RTOR pre-submission lead time</td><td>Median 5.7 weeks before full submission (1.7–16.2)</td><td>de Claro 2021</td></tr><tr><td>RTOR submission to approval</td><td>Median 3.3 months (0.4–5.9)</td><td>de Claro 2021</td></tr><tr><td>FDA oncology approvals Jan 2017 – Sep 2023</td><td>96 NMEs and 261 new indications; average review ~6 months</td><td>FDA OCE presentation, Nov 2023</td></tr><tr><td>Swissmedic throughput time, 2025</td><td>413 days overall; 321 days for Project Orbis; 395 days for Access Consortium</td><td>Swissmedic / CIRS R&D Briefing 106</td></tr><tr><td>China NMPA oncology review, 2018–2021</td><td>Median 304 days (IQR 253–376), 137 approvals</td><td>Zhu & Liu, Front Pharmacol 2023</td></tr></tbody></table></div><div class="col"><p>The RTOR data illustrate the point about clocks: every RTOR application was already on priority review, and about half had breakthrough designation, so FDA’s own analysts note that the separate effect of RTOR is hard to isolate. What RTOR clearly does is let FDA start reading data about six weeks before the formal submission.</p></div><p class="fnote"><b>Sources:</b> RAPS report on CIRS R&D Briefing 101; Swissmedic press release on CIRS R&D Briefing 106 (Jul 2026); de Claro RA, et al. Clin Cancer Res 2021;27:11–14, doi:10.1158/1078-0432.CCR-20-2220; Gao YG, et al. Ther Innov Regul Sci 2022;56:212–19, doi:10.1007/s43441-021-00371-z; FDA OCE, Project Orbis update (Nov 2023); Zhu X, Liu B. Front Pharmacol 2023, doi:10.3389/fphar.2023.1151784.</p></section>
+<section id="takeaways" class="part">
+  <p class="eyebrow">Summary</p>
+  <h2>Key takeaways</h2>
+  <div style="margin-top:16px"></div><div class="callout"><b>Key takeaways</b><ul style="margin:8px 0 0 18px;padding:0"><li style="margin:4px 0">For an NME, standard FDA review is about 12 months from submission and priority review about 8 months, because the goal clock starts at the 60-day filing date.</li><li style="margin:4px 0">Only priority review or a voucher shortens the goal; breakthrough, fast track, RTOR and Orbis change how and when the review starts.</li><li style="margin:4px 0">A major amendment late in review adds three months; plan data cut-offs to avoid it.</li><li style="margin:4px 0">In 2024 median approval times ranged from 290 days (PMDA) to 444 days (Swissmedic); the FDA median was 356 days.</li><li style="margin:4px 0">Agency clocks count different things (calendar days, working days, active days, months) — compare like with like.</li></ul></div></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial figures are taken from the cited publications (PubMed DOIs given); regulatory dates and timelines from agency pages and regulations. Items marked “to verify” were not confirmed against a primary source. Fees are approximate: consult the current schedule. Data checked 2 December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Regulatory Approval Pathways</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/reg-02/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="rap-01.html">← Module 1 · Approval standards and expedited programmes</a><a href="rap-03.html">Module 3 · Sponsor meetings · FDA and other agencies →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  var MSD=86400000;
+  function dParse(s){ var p=(s||'').split('-').map(Number); if(p.length<3||!p[0]) return null; return new Date(Date.UTC(p[0],p[1]-1,p[2])); }
+  function dIso(d){ return d.toISOString().slice(0,10); }
+  function dFmt(d){ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}); }
+  function dAdd(d,n){ return new Date(d.getTime()+n*MSD); }
+  function dAddM(d,n){ var y=d.getUTCFullYear(), m=d.getUTCMonth()+n, day=d.getUTCDate(); var last=new Date(Date.UTC(y,m+1,0)).getUTCDate(); return new Date(Date.UTC(y,m,Math.min(day,last))); }
+  function dAddWD(d,n){ var x=new Date(d.getTime()), k=0, s=n<0?-1:1; while(k<Math.abs(n)){ x=dAdd(x,s); var w=x.getUTCDay(); if(w!==0&&w!==6) k++; } return x; }
+  function dMonths(a,b){ return (b-a)/MSD/30.4375; }
+  function dToday(){ var t=new Date(); return dIso(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))); }
+  function outCells(cells){ return cells.map(function(c){ return '<div'+(c[2]?' class="hi"':'')+'><b>'+c[1]+'</b><span>'+c[0]+'</span></div>'; }).join(''); }
+  function hbars(rows, hi, unit){ // rows [label, value]
+    var W=680, x0=250, pw=360, rh=26, mx=Math.max.apply(null, rows.map(function(r){return r[1];}))*1.08||1, h=rows.length*rh+30, o='';
+    var step = mx>14?3:(mx>6?2:1);
+    for(var t=0;t<=mx;t+=step){ var xx=x0+pw*t/mx; o+='<line class="grid" x1="'+xx.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y1="4" y2="'+(rows.length*rh+4)+'"/><text x="'+xx.toFixed(1)+'" y="'+(rows.length*rh+20)+'" text-anchor="middle">'+t+'</text>'; }
+    rows.forEach(function(r,i){ var y=6+i*rh, w=pw*r[1]/mx; o+='<text class="l" x="'+(x0-8)+'" y="'+(y+14)+'" text-anchor="end">'+r[0]+'</text><rect class="bar '+(i===hi?'s2':'s1')+'" x="'+x0+'" y="'+y+'" width="'+Math.max(w,2).toFixed(1)+'" height="17" rx="3"/><text class="v" x="'+(x0+w+6).toFixed(1)+'" y="'+(y+14)+'">'+r[1].toFixed(1)+(unit||'')+'</text>'; });
+    return '<svg class="chart rapbars" viewBox="0 0 '+W+' '+h+'" role="img" aria-label="Bar chart">'+o+'</svg>';
+  }
+
+  (function(){ if(!$('tA')) return;
+    var OTHER = {
+      EMA:{name:'EMA', paths:[['std','Standard centralised review',210,'cd',0,'','210 active days; clock stops and the Commission decision are not counted.'],['acc','Accelerated assessment',150,'cd',0,'','150 active days; request 2–3 months before submission; EMA can revert to 210 days.'],['cma','Conditional MA (standard clock)',210,'cd',0,'','A CMA changes the evidence standard, not the clock.']]},
+      MHRA:{name:'MHRA', paths:[['nat','National route',150,'cd',0,'','150 days (decision within 210 clock-on days if issues remain).'],['irpa','IRP Recognition A',60,'cd',14,'cd','14-day validation, then 60 days, no clock stop.'],['irpb','IRP Recognition B',110,'cd',14,'cd','14-day validation, then 110 days (clock stop at day 70 not counted).']]},
+      PMDA:{name:'PMDA', paths:[['std','Standard review',12,'mo',0,'','12-month target (met for ≥80% of applications).'],['pri','Priority review',9,'mo',0,'','9-month target.'],['sak','SAKIGAKE',6,'mo',0,'','6-month target.']]},
+      NMPA:{name:'NMPA', paths:[['std','Standard review',200,'wd',0,'','200 working days (Provisions for Drug Registration, 2020).'],['pri','Priority review',130,'wd',0,'','130 working days.'],['rare','Urgent overseas rare-disease drug',70,'wd',0,'','70 working days.']]},
+      TGA:{name:'TGA', paths:[['std','Standard',255,'wd',0,'','Legislated 255 working days (target 220).'],['pri','Priority review',150,'wd',20,'wd','~20 working days for designation, then 150 working days.']]},
+      CDSCO:{name:'CDSCO', paths:[['std','New drug application',90,'wd',0,'','90 working days (NDCT Rules 2019); SEC review and any local trial come first.']]},
+      ANVISA:{name:'ANVISA', paths:[['ord','Ordinary review',365,'cd',0,'','365 days (Law 13.411/2016).'],['ordx','Ordinary + ⅓ extension',487,'cd',0,'','365 + one third.'],['pri','Priority review',120,'cd',0,'','120 days.'],['prix','Priority + ⅓ extension',160,'cd',0,'','120 + one third.']]}
+    };
+    function endOf(S,p){ var st=S; if(p[4]) st = p[5]==='wd'? dAddWD(S,p[4]) : dAdd(S,p[4]); return p[3]==='cd'? dAdd(st,p[2]) : (p[3]==='wd'? dAddWD(st,p[2]) : dAddM(st,p[2])); }
+    function fda(S,type,pri,maj){ var fil=null,g; if(type==='nme'){ fil=dAdd(S,60); g=dAddM(fil,pri?6:10); } else if(type==='non'){ fil=dAdd(S,60); g=dAddM(S,pri?6:10); } else if(type==='c1'){ g=dAddM(S,2); } else { g=dAddM(S,6); } if(maj) g=dAddM(g,3); return {fil:fil,g:g}; }
+    function run(){
+      var S=dParse($('tA-d').value)||dParse(dToday()), ag=$('tA-ag').value, o=$('tA-o'), r=$('tA-r'), t=$('tA-t'), ch=$('tA-ch');
+      $('tA-fda').style.display = ag==='FDA'?'contents':'none'; $('tA-oth').style.display = ag==='FDA'?'none':'';
+      if(ag==='FDA'){
+        var ty=$('tA-ty').value, pri=$('tA-pri').checked||$('tA-prv').checked, maj=$('tA-maj').checked, x=fda(S,ty,pri,maj), cells=[];
+        if(x.fil){ cells.push(['filing date (day 60)',dFmt(x.fil)]); cells.push(['Day-74 letter by',dFmt(dAdd(S,74))]); }
+        cells.push(['PDUFA goal date',dFmt(x.g),1]); cells.push(['months from submission',f(dMonths(S,x.g),1)]);
+        o.innerHTML=outCells(cells);
+        var n=['<b>Rule used:</b> PDUFA VII (FY2023–2027), 90% goals. '+({nme:'NME NDA / original BLA: 60-day filing date + '+(pri?6:10)+' months',non:'Non-NME NDA: receipt + '+(pri?6:10)+' months',c1:'Class 1 resubmission: 2 months',c2:'Class 2 resubmission: 6 months'})[ty]+(maj?'; major amendment +3 months.':'.')];
+        if($('tA-prv').checked) n.push('Voucher: converts a standard review to 6-month priority review.');
+        if($('tA-btd').checked) n.push('Breakthrough therapy: intensive guidance and rolling review; does not move the goal date.');
+        if($('tA-ft').checked) n.push('Fast track: rolling submission; the clock starts when the application is complete.');
+        if($('tA-rtor').checked) n.push('RTOR: goal unchanged; observed median submission-to-approval 3.3 months (range 0.4–5.9) in the first two years.');
+        if($('tA-orb').checked) n.push('Project Orbis: FDA clock unchanged; partners (TGA, ANVISA, Health Canada, Israel, HSA, Swissmedic, MHRA) review in parallel; median gap between FDA and partner actions 5.8 months.');
+        if($('tA-aa').checked) n.push('Accelerated approval changes the evidence basis, not the clock.');
+        r.innerHTML=n.map(function(s){return '<p class="fnote">'+s+'</p>';}).join('');
+        var sc=[['Standard',fda(S,ty,false,false).g],['Priority or voucher',fda(S,ty,true,false).g],['Standard + major amendment',fda(S,ty,false,true).g],['Priority + major amendment',fda(S,ty,true,true).g]];
+        if(ty==='nme'||ty==='non') sc.push(['RTOR observed median',dAdd(S,Math.round(3.3*30.4375))]);
+        var sel=pri?(maj?3:1):(maj?2:0);
+        t.innerHTML='<table class="ttab"><thead><tr><th>Scenario</th><th>Date</th><th>Months</th></tr></thead><tbody>'+sc.map(function(s,i){return '<tr'+(i===sel?' style="font-weight:600"':'')+'><td style="text-align:left">'+s[0]+(i===sel?' ← selected':'')+'</td><td>'+dFmt(s[1])+'</td><td>'+f(dMonths(S,s[1]),1)+'</td></tr>';}).join('')+'</tbody></table>';
+        ch.innerHTML=hbars(sc.map(function(s){return [s[0],dMonths(S,s[1])];}),sel,' mo');
+      } else {
+        var A=OTHER[ag], sp=$('tA-p'); if(sp.dataset.ag!==ag){ sp.innerHTML=A.paths.map(function(p){return '<option value="'+p[0]+'">'+p[1]+'</option>';}).join(''); sp.dataset.ag=ag; }
+        var p=A.paths.filter(function(q){return q[0]===sp.value;})[0]||A.paths[0], e=endOf(S,p), cells=[];
+        cells.push(['review clock ends',dFmt(e),1]); cells.push(['months from submission',f(dMonths(S,e),1)]); cells.push(['clock',p[2]+' '+({cd:'days',wd:'working days',mo:'months'})[p[3]]]);
+        o.innerHTML=outCells(cells);
+        r.innerHTML='<p class="fnote"><b>Rule used:</b> '+p[6]+' Working days skip weekends only. Clocks exclude clock stops, inspections and queues.</p>';
+        var sel=A.paths.indexOf(p);
+        t.innerHTML='<table class="ttab"><thead><tr><th>Pathway</th><th>Clock ends</th><th>Months</th></tr></thead><tbody>'+A.paths.map(function(q,i){var d=endOf(S,q);return '<tr'+(i===sel?' style="font-weight:600"':'')+'><td style="text-align:left">'+q[1]+(i===sel?' ← selected':'')+'</td><td>'+dFmt(d)+'</td><td>'+f(dMonths(S,d),1)+'</td></tr>';}).join('')+'</tbody></table>';
+        ch.innerHTML=hbars(A.paths.map(function(q){return [q[1],dMonths(S,endOf(S,q))];}),sel,' mo');
+      }
+    }
+    if(!$('tA-d').value) $('tA-d').value=dToday();
+    bindTool('tA', run);
+  })();
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

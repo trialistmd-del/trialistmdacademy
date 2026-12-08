@@ -1,0 +1,118 @@
+{
+ "id": "non-01",
+ "title": "Phase 0 and Microdosing",
+ "category": "trial-design",
+ "series": "Non-oncology Design Library · Vol. 1",
+ "minutes": 60,
+ "summary": "Six exploratory studies read side by side: AMS microdosing in CREAM and EUMAPP, a paediatric microdose with paracetamol, PET tracers with ⁸⁹Zr-trastuzumab and raclopride, and a limited pharmacologic dose with veliparib.",
+ "page": "/library/non-oncology/vol-01.html",
+ "cover": "/library/covers/non-01.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Human data before Phase I: microdoses, tracers and limited doses"
+  },
+  {
+   "id": "microdosing",
+   "title": "Microdosing: definition, regulation, methods and the evidence behind it"
+  },
+  {
+   "id": "cream",
+   "title": "CREAM · Does a microdose predict therapeutic-dose PK?"
+  },
+  {
+   "id": "eumapp",
+   "title": "EUMAPP · Where does non-linearity come from?"
+  },
+  {
+   "id": "infant-para",
+   "title": "¹⁴C-paracetamol in infants · Microdosing makes paediatric PK ethical"
+  },
+  {
+   "id": "zr-trastuzumab",
+   "title": "⁸⁹Zr-trastuzumab PET · Imaging the target instead of biopsying it"
+  },
+  {
+   "id": "raclopride",
+   "title": "Raclopride · Confirming D₂ receptor occupancy by PET"
+  },
+  {
+   "id": "veliparib",
+   "title": "Veliparib (ABT-888) · First Phase 0 trial in oncology"
+  },
+  {
+   "id": "compare",
+   "title": "Six exploratory studies, six ways to look before Phase I"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is the endpoint of an exploratory (Phase 0) study?",
+   "options": [
+    "Maximum tolerated dose",
+    "Long-term safety",
+    "Pharmacokinetics, distribution or target engagement",
+    "Efficacy"
+   ],
+   "answer": 2,
+   "explanation": "Phase 0 has no therapeutic intent: it asks how the body handles the drug and whether it reaches its target."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why is the preclinical package smaller for a single microdose?",
+   "options": [
+    "It needs no ethics approval",
+    "It is given only to patients",
+    "Regulators do not review it",
+    "Exposure is tiny, so an extended single-dose toxicity study in one species is enough"
+   ],
+   "answer": 3,
+   "explanation": "Reduced preclinical requirements (EMEA 2004, FDA 2006, ICH M3(R2)) are what make comparing several candidates affordable."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "By what rule is a microdose PK parameter judged 'predictive' of therapeutic-dose PK?",
+   "options": [
+    "Within one standard deviation",
+    "Within ±10%",
+    "Exactly equal",
+    "Within a 2-fold range (half to double)"
+   ],
+   "answer": 3,
+   "explanation": "Microdose studies are judged against a 2-fold rule."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "In CREAM, microdosing predicted therapeutic-dose PK well for every compound, including warfarin's volume of distribution and oral erythromycin.",
+   "answer": false,
+   "explanation": "Concordance was good for 3 of 5 (diazepam, midazolam, ZK253); warfarin volume was not predicted and oral erythromycin was undetectable."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What made the infant paracetamol study possible ethically?",
+   "options": [
+    "Testing only in adults",
+    "Large blood samples",
+    "Using PET imaging",
+    "¹⁴C microdosing with accelerator mass spectrometry on 10–15 µl plasma samples, avoiding a research-only therapeutic dose"
+   ],
+   "answer": 3,
+   "explanation": "Paediatric PK was obtained in 34 infants without a research-only therapeutic dose."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "The veliparib study shows that a Phase 0 study is not always a microdose: a limited pharmacologic dose was used so a pharmacodynamic effect could be seen.",
+   "answer": true,
+   "explanation": "Doses of 10–50 mg inhibited tumour PAR, and 10 mg twice daily was recommended for combination trials."
+  }
+ ]
+}

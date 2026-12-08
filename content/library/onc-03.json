@@ -1,0 +1,106 @@
+{
+ "id": "onc-03",
+ "title": "Phase I · Model-Based Escalation (BOIN and CRM)",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 3",
+ "minutes": 30,
+ "summary": "Dose finding that targets a stated toxicity rate and uses every patient's data, read through three BOIN trials: a radiosensitizer combination that closed early, a pulsed TKI with weekly paclitaxel, and heated intraperitoneal chemotherapy.",
+ "page": "/library/oncology/vol-03.html",
+ "cover": "/library/covers/onc-03.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Letting every patient's data inform the next dose"
+  },
+  {
+   "id": "infocus",
+   "title": "Model-based and model-assisted escalation: CRM and BOIN"
+  },
+  {
+   "id": "nivix",
+   "title": "NIVIX · Niraparib with chemoradiation in cervical cancer"
+  },
+  {
+   "id": "lapatinib",
+   "title": "Lapatinib pulse plus weekly paclitaxel · Recurrent ovarian cancer"
+  },
+  {
+   "id": "hipec",
+   "title": "HIPEC paclitaxel + cisplatin · Ovarian cancer"
+  },
+  {
+   "id": "compare",
+   "title": "Same decision rule, three very different settings"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do model-based and model-assisted designs add compared with 3+3?",
+   "options": [
+    "A fixed cohort size of six",
+    "An explicit target DLT rate and use of all patients' data",
+    "Efficacy as the primary endpoint",
+    "Randomisation against placebo"
+   ],
+   "answer": 1,
+   "explanation": "They steer dosing towards the dose whose DLT probability is closest to a chosen target, commonly 25–33%."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "With a BOIN target DLT rate of 30%, the escalation and de-escalation boundaries are:",
+   "options": [
+    "0.30 and 0.30",
+    "0.17 and 0.33",
+    "0.10 and 0.50",
+    "0.2365 and 0.3585"
+   ],
+   "answer": 3,
+   "explanation": "Escalate if the observed DLT rate is ≤ 0.2365, de-escalate if ≥ 0.3585, otherwise stay."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "BOIN needs a statistician to refit a model after every cohort, while CRM can be run from a printed table.",
+   "answer": false,
+   "explanation": "It is the other way round: CRM refits a dose–toxicity model each time; BOIN's boundaries can be printed in the protocol."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Why did the NIVIX trial (niraparib with chemoradiation) end without an MTD?",
+   "options": [
+    "The BOIN boundaries were wrong",
+    "Niraparib was withdrawn",
+    "It closed early after 4 patients, during COVID-era accrual problems",
+    "Two DLTs at the first dose"
+   ],
+   "answer": 2,
+   "explanation": "Four patients had no protocol DLTs, but the trial closed before any escalation: a design cannot fix accrual."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why did the HIPEC paclitaxel trial use a 25% rather than 30% target DLT rate?",
+   "options": [
+    "Paclitaxel is not toxic",
+    "Curative-intent surgery tolerates less toxicity",
+    "Regulators require 25%",
+    "To finish faster"
+   ],
+   "answer": 1,
+   "explanation": "A lower target gives a more conservative MTD, chosen because patients were undergoing cytoreductive surgery. The MTD was 175 mg/m² with cisplatin 75 mg/m²."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "The lapatinib-pulse trial reported its MTD with a wide credible interval (DLT rate 0.17, 95% CrI 0.01–0.53), illustrating how uncertain an MTD from 16 patients is.",
+   "answer": true,
+   "explanation": "Reporting the MTD with its uncertainty was the main lesson of this single-centre trial."
+  }
+ ]
+}

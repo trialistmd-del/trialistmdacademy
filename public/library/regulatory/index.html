@@ -1,0 +1,178 @@
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<title>Regulatory Approval Pathways · TrialistMD</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+</style><div class="wrap"><header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Regulatory Approval Pathways</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html" aria-current=page>All modules</a></nav></header><div class="vhero"><p class="volno">A SERIES IN 10 MODULES · ONCOLOGY AND NON-ONCOLOGY</p><h1>Regulatory Approval Pathways, Explained Through Real Drugs</h1><p class="lede">How a drug moves from submission to approval at eight regulators (FDA, EMA, MHRA, PMDA, NMPA, TGA, CDSCO, ANVISA): review clocks and meeting timelines with calculators, regional requirements for China and Japan, dose justification, and the full Phase 2 → Phase 3 story of every major accelerated approval that failed or succeeded.</p><p style="background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px">Educational reference only; not regulatory advice; verify against current agency guidance.</p></div><div class="callout"><b>Each module</b> has a primer, an interactive calculator, chapters or case histories with schematics, timelines, fact sheets and charts, and references. Trial figures are checked against PubMed abstracts (DOIs given) and regulatory facts against agency pages, December 2026.</div><div class="shelf"><p class="phase">Foundations</p><a class="vol" href="rap-01.html"><span class="vn">1</span><span><span class="vt" style="display:block">Approval standards and expedited programmes</span><span class="vc" style="display:block">Full, accelerated and conditional approval · BTD, fast track, priority, PRIME, SAKIGAKE · programme screen</span></span><span class="badge live">Module</span></a><p class="phase">Timelines</p><a class="vol" href="rap-02.html"><span class="vn">2</span><span><span class="vt" style="display:block">Review clocks · submission to approval</span><span class="vc" style="display:block">PDUFA goal dates · priority, voucher, BTD, RTOR, Orbis, major amendment · calculator for 8 agencies</span></span><span class="badge live">Module</span></a><a class="vol" href="rap-03.html"><span class="vn">3</span><span><span class="vt" style="display:block">Sponsor meetings · FDA and other agencies</span><span class="vc" style="display:block">Type A, B, B-EOP, C, D, INTERACT · EMA, MHRA, PMDA, NMPA, CDSCO, TGA, ANVISA · date calculators</span></span><span class="badge live">Module</span></a><a class="vol" href="rap-04.html"><span class="vn">4</span><span><span class="vt" style="display:block">Eight agencies compared</span><span class="vc" style="display:block">Clocks, fees, accelerated mechanisms, reliance (Orbis, Access, IRP, Rule 101, AREE)</span></span><span class="badge live">Module</span></a><p class="phase">Global development</p><a class="vol" href="rap-05.html"><span class="vn">5</span><span><span class="vt" style="display:block">Regional requirements for global trials</span><span class="vc" style="display:block">China: Chinese PK, safety run-in, consistency cohort, HGR · Japan: Japanese Phase 1 before Phase 3 · India · Brazil · UK</span></span><span class="badge live">Module</span></a><p class="phase">Dose</p><a class="vol" href="rap-06.html"><span class="vn">6</span><span><span class="vt" style="display:block">Dose justification · Project Optimus</span><span class="vc" style="display:block">Ponatinib: suspension and OPTIC · Sotorasib 960 vs 240 mg</span></span><span class="badge live">Module</span></a><p class="phase">Accelerated approval: full case histories</p><a class="vol" href="rap-07.html"><span class="vn">7</span><span><span class="vt" style="display:block">Oncology</span><span class="vc" style="display:block">Bevacizumab · Olaratumab · Belantamab · Melflufen · Umbralisib · Copanlisib · Sotorasib · Osimertinib</span></span><span class="badge live">Module</span></a><a class="vol" href="rap-08.html"><span class="vn">8</span><span><span class="vt" style="display:block">Outside oncology</span><span class="vc" style="display:block">Makena · Aducanumab · Voxelotor · Lecanemab</span></span><span class="badge live">Module</span></a><p class="phase">Tracks</p><a class="vol" href="rap-09.html"><span class="vn">9</span><span><span class="vt" style="display:block">Oncology track · evidence by phase</span><span class="vc" style="display:block">Single-arm ORR, tissue-agnostic, RTOR, Orbis · exact binomial design calculator</span></span><span class="badge live">Module</span></a><a class="vol" href="rap-10.html"><span class="vn">10</span><span><span class="vt" style="display:block">Non-oncology track · evidence by phase</span><span class="vc" style="display:block">Replicate Phase 3, dupilumab, rare disease · two-trial calculator</span></span><span class="badge live">Module</span></a></div><section class="part"><p class="eyebrow">Reference</p><h2>Glossary</h2><dl style="margin-top:12px"><dt style="font-weight:600;margin-top:8px">AA</dt><dd style="margin:2px 0 0;color:var(--muted)">Accelerated approval (FDA): approval on a surrogate or intermediate endpoint; confirmatory trial required.</dd><dt style="font-weight:600;margin-top:8px">Access Consortium</dt><dd style="margin:2px 0 0;color:var(--muted)">TGA, Health Canada, HSA, Swissmedic and MHRA work-sharing.</dd><dt style="font-weight:600;margin-top:8px">AREE</dt><dd style="margin:2px 0 0;color:var(--muted)">ANVISA’s equivalent foreign regulatory authority (IN 289/2024).</dd><dt style="font-weight:600;margin-top:8px">BTD</dt><dd style="margin:2px 0 0;color:var(--muted)">Breakthrough therapy designation.</dd><dt style="font-weight:600;margin-top:8px">CMA</dt><dd style="margin:2px 0 0;color:var(--muted)">EU conditional marketing authorisation; valid one year, renewable.</dd><dt style="font-weight:600;margin-top:8px">Consistency (Method 1)</dt><dd style="margin:2px 0 0;color:var(--muted)">Japanese check that the local effect is at least half the overall effect with ≥80% probability.</dd><dt style="font-weight:600;margin-top:8px">CRL</dt><dd style="margin:2px 0 0;color:var(--muted)">Complete response letter.</dd><dt style="font-weight:600;margin-top:8px">Day-74 letter</dt><dd style="margin:2px 0 0;color:var(--muted)">FDA letter on filing-review issues.</dd><dt style="font-weight:600;margin-top:8px">Ethnobridging</dt><dd style="margin:2px 0 0;color:var(--muted)">Phase 1 in, e.g., Chinese- or Japanese-born volunteers at a Western site.</dd><dt style="font-weight:600;margin-top:8px">FDORA</dt><dd style="margin:2px 0 0;color:var(--muted)">Food and Drug Omnibus Reform Act 2022.</dd><dt style="font-weight:600;margin-top:8px">HGR</dt><dd style="margin:2px 0 0;color:var(--muted)">Human genetic resources (China).</dd><dt style="font-weight:600;margin-top:8px">ILAP / IRP</dt><dd style="margin:2px 0 0;color:var(--muted)">MHRA Innovative Licensing and Access Pathway / International Recognition Procedure.</dd><dt style="font-weight:600;margin-top:8px">J-Ph1</dt><dd style="margin:2px 0 0;color:var(--muted)">Phase 1 study in Japanese participants.</dd><dt style="font-weight:600;margin-top:8px">MRCT</dt><dd style="margin:2px 0 0;color:var(--muted)">Multiregional clinical trial (ICH E17).</dd><dt style="font-weight:600;margin-top:8px">PRIME</dt><dd style="margin:2px 0 0;color:var(--muted)">EMA PRIority MEdicines.</dd><dt style="font-weight:600;margin-top:8px">PRV</dt><dd style="margin:2px 0 0;color:var(--muted)">Priority review voucher.</dd><dt style="font-weight:600;margin-top:8px">RTOR</dt><dd style="margin:2px 0 0;color:var(--muted)">Real-Time Oncology Review.</dd><dt style="font-weight:600;margin-top:8px">Safety run-in</dt><dd style="margin:2px 0 0;color:var(--muted)">A first cohort of patients (e.g., Chinese or Japanese) treated and reviewed for safety and PK before further enrolment.</dd><dt style="font-weight:600;margin-top:8px">WRO</dt><dd style="margin:2px 0 0;color:var(--muted)">Written response only.</dd></dl></section><section class="part"><p class="eyebrow">Horizon</p><h2>What changes next</h2><ul><li><b>PDUFA VIII.</b> PDUFA VII covers FY2023–2027; the PDUFA VIII commitment letter was released in August 2026 (public meeting 16 Sep 2026). Goal dates may change from October 2027.</li><li><b>Accelerated approval guidance.</b> The December 2024 and January 2025 drafts may be finalised.</li><li><b>China HGR.</b> NHC consultation draft of 8 May 2026.</li><li><b>Brazil.</b> ANVISA reliance amendment of 6 May 2026.</li><li><b>Sotorasib.</b> New confirmatory requirement due February 2028.</li></ul></section><p class="fnote" style="margin-top:32px">Educational reference for trialistmd.com. Data checked 2 December 2026.</p></div><script src="/library/academy.js" defer></script></body></html>

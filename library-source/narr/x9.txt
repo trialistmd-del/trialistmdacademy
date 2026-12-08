@@ -1,0 +1,130 @@
+##### solo
+CHAPTER 1Twin identical Phase 3 · Placebo · Two regimens · mAb
+ SOLO 1 and SOLO 2 · Replication by design
+ Simpson EL, Bieber T, Guttman-Yassky E, et al. N Engl J Med 2016;375:2335–48 · NCT02277743, NCT02277769 · doi:10.1056/NEJMoa1610020 · PMID 27690741
+ Enrolled671 + 708SOLO 1 + SOLO 2Allocation1:1:1Q2W, QW, placeboIGA success, SOLO 138% · 37%vs 10% placeboIGA success, SOLO 236% · 36%vs 8% placeboDuration16 weeks
+ Trial schematic
+ SOLO 1 = SOLO 2 
+ Study design and timeline
+ SOLO 1 and SOLO 2: twin trials run in parallel (weeks) Identical design; bars aligned at week 0. Responders could continue into SOLO-CONTINUE (Vol. 11). Calendar dates are not given in the abstract.
+ Fact sheet
+ | Design | Two randomized, placebo-controlled Phase 3 trials of identical design
+ | Arms | Dupilumab 300 mg weekly; 300 mg every other week alternating with placebo; placebo
+ | Primary | IGA 0/1 with ≥ 2-point reduction at week 16
+ | Key secondary | EASI-75; pruritus; anxiety/depression; quality of life
+ | Result | SOLO 1: 38%, 37% vs 10%; SOLO 2: 36%, 36% vs 8% (all p < 0.001)
+ Efficacy
+IGA success at week 16 
+ Safety
+Injection-site reactions and conjunctivitis were more frequent with dupilumab than placebo.
+
+##### erasure-fixture
+CHAPTER 2Twin Phase 3 · Placebo + active (one trial) · Coprimary endpoints · mAb
+ ERASURE and FIXTURE · Beating placebo and the standard of care
+ Langley RG, Elewski BE, Lebwohl M, et al. N Engl J Med 2014;371:326–38 · NCT01365455, NCT01358578 · doi:10.1056/NEJMoa1314258 · PMID 25007392
+ Randomized738 + 1306ERASURE + FIXTUREPASI 75, 300 mg81.6% · 77.1%ERASURE · FIXTUREEtanercept44.0%PASI 75, FIXTUREPlacebo4.5% · 4.9%PASI 75Duration52 weeksprimary at week 12
+ Trial schematic
+ Twin trials, one with an active comparator 
+ Study design and timeline
+ ERASURE / FIXTURE: dosing schedules (weeks) From the abstract: secukinumab once weekly for 5 weeks (doses at weeks 0–4), then every 4 weeks; etanercept twice weekly for 12 weeks then weekly. Both trials ran 52 weeks; placebo handling after week 12 is not described in the abstract.
+ Fact sheet
+ | Design | Two Phase 3, double-blind, 52-week trials
+ | Arms | Secukinumab 300 or 150 mg; placebo; etanercept in FIXTURE only
+ | Coprimary | PASI 75 and modified IGA 0/1 at week 12 (both must succeed)
+ | PASI 75 | ERASURE 81.6%, 71.6% vs 4.5%; FIXTURE 77.1%, 67.0% vs 44.0% etanercept and 4.9% placebo
+ | IGA 0/1 | ERASURE 65.3%, 51.2% vs 2.4%; FIXTURE 62.5%, 51.1% vs 27.2% and 2.8%
+ Efficacy
+PASI 75 at week 12 
+ Safety
+Infection rates were higher with secukinumab than placebo and similar to etanercept.
+
+##### step1
+CHAPTER 3Phase 3 · 2:1 placebo · Coprimary · Treatment-policy estimand · Peptide
+ STEP 1 · Defining the question with an estimand
+ Wilding JPH, Batterham RL, Calanna S, et al. N Engl J Med 2021;384:989–1002 · NCT03548935 · doi:10.1056/NEJMoa2032183 · PMID 33567185
+ Randomized19612:1Weight change−14.9% vs −2.4%difference −12.4 points≥ 5% loss86.4% vs 31.5%≥ 15% loss50.5% vs 4.9%Duration68 weeksplus lifestyle intervention
+ Trial schematic
+ STEP 1 
+ Fact sheet
+ | Design | Double-blind, randomized 2:1, 68 weeks
+ | Coprimary | % change in body weight; ≥ 5% reduction
+ | Primary estimand | Effects regardless of treatment discontinuation or rescue interventions
+ | Result | −14.9% vs −2.4%; difference −12.4 (−13.4 to −11.5)
+ | Weight in kg | −15.3 vs −2.6 kg; difference −12.7 kg
+ Efficacy
+STEP 1: participants reaching weight-loss thresholds 
+ Safety
+Nausea and diarrhoea were most common, typically transient and mild-to-moderate. Discontinuation for GI events 4.5% vs 0.8%.
+
+##### paradigm
+CHAPTER 4Event-driven · Active comparator · Superiority · Stopped early
+ PARADIGM-HF · Beating an active drug on mortality
+ McMurray JJV, Packer M, Desai AS, et al. N Engl J Med 2014;371:993–1004 · NCT01035255 · doi:10.1056/NEJMoa1409077 · PMID 25176015
+ Randomized8442NYHA II–IV, EF ≤ 40%Primary21.8% vs 26.5%HR 0.80 (0.73–0.87)CV deathHR 0.800.71–0.89All-cause deathHR 0.840.76–0.93Stopped27 monthsmedian, overwhelming benefit
+ Trial schematic
+ PARADIGM-HF 
+ Fact sheet
+ | Design | Double-blind, randomized, active-controlled superiority trial
+ | Population | 8442 patients, NYHA II–IV, EF ≤ 40%
+ | Primary | CV death or HF hospitalization; trial designed to detect a difference in CV death
+ | Stop | Pre-specified boundary for overwhelming benefit crossed; median follow-up 27 months
+ | Result | Primary 914 (21.8%) vs 1117 (26.5%); HF hospitalization −21%
+ Efficacy
+PARADIGM-HF: LCZ696 vs enalapril 
+ Safety
+More hypotension and non-serious angioedema with LCZ696; less renal impairment, hyperkalaemia and cough.
+
+##### clarity-ad
+CHAPTER 5Single pivotal trial · Clinical scale · Biomarker-confirmed population · mAb
+ CLARITY AD · One trial, a small but significant difference
+ van Dyck CH, Swanson CJ, Aisen P, et al. N Engl J Med 2023;388:9–21 · NCT03887455 · doi:10.1056/NEJMoa2212948 · PMID 36449413
+ Randomized1795898 lecanemab, 897 placeboCDR-SB change1.21 vs 1.66difference −0.45Amyloid−59.1 CLsubstudy, 698ARIA-E12.6%oedema or effusionInfusion reactions26.4%
+ Trial schematic
+ CLARITY AD 
+ Fact sheet
+ | Design | 18-month, multicentre, double-blind Phase 3; 1:1
+ | Population | Early AD with confirmed amyloid
+ | Primary | CDR-SB change (0–18; higher worse)
+ | Result | 1.21 vs 1.66; difference −0.45 (−0.67 to −0.23)
+ | Key secondary | ADAS-cog14 −1.44; ADCOMS −0.050; ADCS-MCI-ADL +2.0; amyloid −59.1 centiloids
+ Efficacy
+CLARITY AD: lecanemab minus placebo at 18 months 
+ Safety
+Infusion-related reactions 26.4%; amyloid-related imaging abnormalities with oedema or effusions 12.6%.
+
+##### crisaborole
+CHAPTER 6Twin Phase 3 · Vehicle-controlled · 2:1 · Topical
+ Crisaborole AD-301 and AD-302 · Pivotal trials for a topical
+ Paller AS, Tom WL, Lebwohl MG, et al. J Am Acad Dermatol 2016;75:494–503 · NCT02118766, NCT02118792 · doi:10.1016/j.jaad.2016.05.046 · PMID 27417017
+ Design2 identicalvehicle-controlledAllocation2:1crisaborole : vehicleISGA success, 30132.8% vs 25.4%p = 0.038ISGA success, 30231.4% vs 18.0%p < 0.001Duration28 daysage ≥ 2 years
+ Trial schematic
+ AD-301 = AD-302 
+ Fact sheet
+ | Design | Two identical, vehicle-controlled, double-blind studies; 2:1
+ | Population | Children and adults ≥ 2 years with mild-to-moderate AD
+ | Primary | ISGA clear/almost clear with ≥ 2-grade improvement at day 29
+ | Result | 32.8% vs 25.4% (301); 31.4% vs 18.0% (302)
+ | Clear/almost clear | 51.7% vs 40.6%; 48.5% vs 29.7%
+ Efficacy
+ISGA success at day 29 
+ Safety
+Treatment-related adverse events were infrequent and mild to moderate.
+
+##### re-ly
+CHAPTER 7Non-inferiority · Blinded doses, open-label warfarin · Event-driven
+ RE-LY · Non-inferiority with a superiority bonus
+ Connolly SJ, Ezekowitz MD, Yusuf S, et al. N Engl J Med 2009;361:1139–51 · NCT00262600 · doi:10.1056/NEJMoa0905561 · PMID 19717844
+ Randomized18,113AF with stroke risk110 mgRR 0.91non-inferior150 mgRR 0.66superiorMajor bleeding2.71 · 3.11 vs 3.36%/yrFollow-up2.0 yearsmedian
+ Trial schematic
+ RE-LY: two blinded doses, one open comparator 
+ Fact sheet
+ | Design | Non-inferiority, randomized; dabigatran doses blinded, warfarin open-label
+ | Population | 18,113 with AF and stroke risk
+ | Primary | Stroke or systemic embolism
+ | Result | 1.69%/yr warfarin vs 1.53% (110 mg; RR 0.91, 0.74–1.11) and 1.11% (150 mg; RR 0.66, 0.53–0.82)
+ | Bleeding | Major 3.36 vs 2.71 (p = 0.003) and 3.11 (p = 0.31) %/yr; haemorrhagic stroke 0.38 vs 0.12 and 0.10
+ Efficacy
+RE-LY: dabigatran vs warfarin, stroke or systemic embolism 
+ Safety
+Mortality 4.13%/yr warfarin vs 3.75% (110 mg; p = 0.13) and 3.64% (150 mg; p = 0.051).
+

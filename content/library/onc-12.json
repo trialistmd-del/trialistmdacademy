@@ -1,0 +1,106 @@
+{
+ "id": "onc-12",
+ "title": "Phase III · Non-Inferiority Designs",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 12",
+ "minutes": 25,
+ "summary": "Proving that less is enough, read through PERSEPHONE (shorter trastuzumab), IDEA (shorter oxaliplatin, six trials pooled) and ACOSOG Z0011 (no axillary dissection).",
+ "page": "/library/oncology/vol-12.html",
+ "cover": "/library/covers/onc-12.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Proving \"not worse\" is harder than proving \"better\""
+  },
+  {
+   "id": "infocus",
+   "title": "Non-inferiority trials: showing a new treatment is not unacceptably worse"
+  },
+  {
+   "id": "persephone",
+   "title": "PERSEPHONE · Six versus twelve months of adjuvant trastuzumab"
+  },
+  {
+   "id": "idea",
+   "title": "IDEA · Three versus six months of adjuvant oxaliplatin"
+  },
+  {
+   "id": "z0011",
+   "title": "ACOSOG Z0011 · Omitting axillary dissection"
+  },
+  {
+   "id": "compare",
+   "title": "Three de-escalation questions, three non-inferiority verdicts"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "When is non-inferiority shown?",
+   "options": [
+    "When the p value is below 0.05 for superiority",
+    "When the upper confidence bound for the difference (or HR) lies below the pre-specified margin",
+    "When the trial stops early",
+    "When the point estimates are identical"
+   ],
+   "answer": 1,
+   "explanation": "The margin is the largest loss of efficacy still acceptable in exchange for another benefit such as less toxicity or shorter treatment."
+  },
+  {
+   "id": "q2",
+   "type": "tf",
+   "prompt": "In a non-inferiority trial, intention-to-treat analysis is always the conservative choice.",
+   "answer": false,
+   "explanation": "Poor adherence, crossover and misclassification make arms look alike, which helps the new arm; per-protocol analyses must agree."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What do M1 and M2 represent when choosing a margin?",
+   "options": [
+    "Two interim analyses",
+    "M1: the whole effect of the standard over no treatment; M2: the smaller loss patients and doctors would accept",
+    "Two sample sizes",
+    "Two endpoints"
+   ],
+   "answer": 1,
+   "explanation": "The margin must be justified statistically (preserve M1) and clinically (M2, usually smaller)."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What did PERSEPHONE show for 6 versus 12 months of adjuvant trastuzumab?",
+   "options": [
+    "Non-inferiority: 4-year DFS 89.4% vs 89.8%, though the upper bound was close to the margin",
+    "12 months was harmful",
+    "No conclusion",
+    "6 months was inferior"
+   ],
+   "answer": 0,
+   "explanation": "HR 1.07 (90% CI 0.93–1.24) within a 3% absolute margin, with fewer cardiac stops (3% vs 8%)."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Why did IDEA lead to a risk- and regimen-specific recommendation?",
+   "options": [
+    "All six trials were negative",
+    "FOLFOX was not used",
+    "Neuropathy was the same in both arms",
+    "Overall non-inferiority was not shown (HR 1.07, CI 1.00–1.15), but 3 months was non-inferior for CAPOX"
+   ],
+   "answer": 3,
+   "explanation": "Three months of CAPOX was non-inferior, six months was better for FOLFOX, and grade ≥ 2 neuropathy fell from about 46% to 15%."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "ACOSOG Z0011 showed that omitting axillary dissection did not worsen survival in its population, despite enrolling fewer than half the planned patients.",
+   "answer": true,
+   "explanation": "891 of 1,900 planned were randomised; 10-year OS was 86.3% vs 83.6%, and surgical morbidity fell from 70% to 25%. Its main caveat is being underpowered."
+  }
+ ]
+}

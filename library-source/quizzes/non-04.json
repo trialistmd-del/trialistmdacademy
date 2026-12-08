@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "How is 'no clinically relevant change' in exposure usually defined in these studies?",
+  "options": [
+   "The 90% confidence interval of the geometric mean ratio lies within 80–125%",
+   "The mean AUC ratio equals 1.0",
+   "p > 0.05",
+   "Cmax changes by less than 50%"
+  ],
+  "answer": 0,
+  "explanation": "Outside that range, the size of the change, the therapeutic window and the exposure–response relation decide the label."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In the dabigatran renal impairment study, how much did AUC rise in severe impairment?",
+  "options": [
+   "1.5-fold",
+   "No change",
+   "6.3-fold",
+   "3.2-fold"
+  ],
+  "answer": 2,
+  "explanation": "AUC rose 1.5-, 3.2- and 6.3-fold in mild, moderate and severe impairment; half-life doubled and dialysis removed 62–68%."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "Dabigatran needed a dose adjustment in moderate (Child–Pugh B) hepatic impairment.",
+  "answer": false,
+  "explanation": "AUC, half-life and renal clearance were comparable to healthy volunteers, so no adjustment was needed: one class may be enough."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "What did the gemfibrozil–cerivastatin crossover study quantify?",
+  "options": [
+   "The worst-case interaction: cerivastatin AUC 559% of placebo, with the CYP2C8 pathway blocked",
+   "A QT effect",
+   "A food effect",
+   "Renal clearance"
+  ],
+  "answer": 0,
+  "explanation": "The M-23 metabolite fell to 22%, showing the CYP2C8 route was inhibited; the label consequence was to avoid the combination."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "How much did meal timing raise abiraterone exposure in the worst case?",
+  "options": [
+   "About 57%",
+   "About 150%",
+   "About 649% (taken between meals)",
+   "No effect"
+  ],
+  "answer": 2,
+  "explanation": "AUC rose 57%, 595% and 649% versus overnight fasting, which is why strict fasting is required."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "Tocilizumab, an anti-IL-6 antibody, lowered simvastatin exposure because blocking IL-6 restores CYP3A4 activity.",
+  "answer": true,
+  "explanation": "Simvastatin AUC fell to 43% of baseline at week 1 and 61% at week 5 in rheumatoid arthritis patients."
+ }
+]

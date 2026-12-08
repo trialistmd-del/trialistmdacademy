@@ -1,0 +1,106 @@
+{
+ "id": "onc-10",
+ "title": "Classic Two-Arm Randomized Controlled Trials",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 10",
+ "minutes": 45,
+ "summary": "The fixed-design RCT, read through three landmark oncology trials: biomarker enrichment in KEYNOTE-024, the PFS-versus-OS gap in PALOMA-2, and a three-arm shared-control design in CheckMate 067.",
+ "page": "/library/oncology/vol-10.html",
+ "cover": "/library/covers/onc-10.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "How a classic randomized controlled trial earns its authority"
+  },
+  {
+   "id": "infocus",
+   "title": "The randomized controlled trial: the reference design for confirmation"
+  },
+  {
+   "id": "keynote-024",
+   "title": "KEYNOTE-024 · Pembrolizumab vs chemotherapy in PD-L1-high NSCLC"
+  },
+  {
+   "id": "paloma-2",
+   "title": "PALOMA-2 · Palbociclib plus letrozole in first-line HR+/HER2− advanced breast cancer"
+  },
+  {
+   "id": "checkmate-067",
+   "title": "CheckMate 067 · Nivolumab plus ipilimumab, nivolumab, or ipilimumab in untreated melanoma"
+  },
+  {
+   "id": "compare",
+   "title": "Three trials, one design, different lessons"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why can a difference in outcome in a randomised trial be attributed to treatment?",
+   "options": [
+    "Because the sample is large",
+    "Because the trial is open-label",
+    "Because randomisation balances known and unknown prognostic factors in expectation",
+    "Because patients choose their treatment"
+   ],
+   "answer": 2,
+   "explanation": "Randomisation removes selection bias; stratification tightens balance on key prognostic factors and blinding protects assessment."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In a time-to-event trial, where does statistical power come from?",
+   "options": [
+    "The number of patients screened",
+    "The length of the protocol",
+    "The number of events (progressions or deaths)",
+    "The number of sites"
+   ],
+   "answer": 2,
+   "explanation": "Schoenfeld's formula gives the events needed to detect a hazard ratio; patient numbers then follow from accrual and follow-up."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "Moving from 1:1 to 2:1 allocation, as PALOMA-2 did, costs about 12.5% more events for the same power.",
+   "answer": true,
+   "explanation": "p(1−p) falls from 0.25 to 0.222; at 3:1 the penalty is about 33%."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "KEYNOTE-024 enrolled only NSCLC patients with PD-L1 TPS ≥ 50%. What design feature is this?",
+   "options": [
+    "Non-inferiority margin",
+    "Biomarker enrichment",
+    "Crossover",
+    "Factorial allocation"
+   ],
+   "answer": 1,
+   "explanation": "Enrichment concentrated the effect: PFS HR 0.50 and OS HR 0.62, with 5-year OS 31.9% vs 16.3% despite 66% crossover."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What happened to overall survival in PALOMA-2?",
+   "options": [
+    "It was not significantly improved (HR 0.96) despite a large PFS benefit",
+    "It was never analysed",
+    "It improved significantly",
+    "It was worse with palbociclib"
+   ],
+   "answer": 0,
+   "explanation": "PFS improved from 14.5 to 24.8 months (HR 0.58), but final OS was 53.9 vs 51.2 months: the PFS-versus-OS gap."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "CheckMate 067 compared nivolumab plus ipilimumab and nivolumab alone each with a shared ipilimumab control, with α split across PFS and OS.",
+   "answer": true,
+   "explanation": "Both nivolumab-containing arms beat ipilimumab on PFS and OS; the combination-versus-nivolumab comparison was descriptive."
+  }
+ ]
+}

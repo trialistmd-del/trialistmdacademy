@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Why did ENDEAR use a sham procedure as its control?",
+  "options": [
+   "To save drug",
+   "Infants cannot receive injections",
+   "Nusinersen is given intrathecally; a sham blinds the invasive procedure",
+   "Regulators banned placebo"
+  ],
+  "answer": 2,
+  "explanation": "Motor milestone response was 51% vs 0%, with overall survival HR 0.37; the trial stopped early at an interim."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "What comparator did STR1VE use for onasemnogene abeparvovec?",
+  "options": [
+   "An untreated natural-history cohort",
+   "Nusinersen",
+   "Placebo",
+   "No comparison at all"
+  ],
+  "answer": 0,
+  "explanation": "13 of 22 treated infants sat independently versus 0 of 23 untreated; survival to 14 months was 91% vs 26%."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "By the rule of three, if 0 of 23 untreated infants sat independently, the true rate could still be up to about 13%.",
+  "answer": true,
+  "explanation": "The 95% upper limit is about 3/n: 3/23 ≈ 13%."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How did ATTR-ACT's hierarchical primary analysis compare patients?",
+  "options": [
+   "On 6-minute walk only",
+   "By biomarker",
+   "In pairs, first on death, then on hospitalisation frequency (Finkelstein–Schoenfeld)",
+   "On hospitalisation first"
+  ],
+  "answer": 2,
+  "explanation": "Death 29.5% vs 42.9% (HR 0.70); CV hospitalisation RR 0.68."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "On what evidence did eteplirsen receive FDA accelerated approval in 2016?",
+  "options": [
+   "European approval",
+   "A large outcome trial",
+   "Improved survival",
+   "An increase in muscle dystrophin, a surrogate, despite an advisory committee voting against"
+  ],
+  "answer": 3,
+  "explanation": "About 13% of DMD patients are amenable to exon 51 skipping; a confirmatory trial of motor function was required."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "Milasen was developed for a single child with CLN7 Batten disease and given under an FDA-authorised expanded-access protocol.",
+  "answer": true,
+  "explanation": "It went from first contact to treatment in under a year; EEG seizures fell 63%."
+ }
+]

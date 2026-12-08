@@ -1,0 +1,114 @@
+##### endear
+CHAPTER 1Randomized sham-controlled · Interim stop · Intrathecal ASO · Infants
+ ENDEAR · Nusinersen against a sham procedure
+ Finkel RS, Mercuri E, Darras BT, et al. N Engl J Med 2017;377:1723–32 · NCT02193074 · doi:10.1056/NEJMoa1702752 · PMID 29091570
+ Interim21/51 vs 0/27motor milestone responseFinal37/73 vs 0/3751% vs 0%Event-free survivalHR 0.53p = 0.005Overall survivalHR 0.37p = 0.004AEsSimilarincidence and severity
+ Trial schematic
+ ENDEAR 
+ Study design and timeline
+ ENDEAR: how the trial ended (analysis stages) The abstract gives no calendar dates. Only the first primary end point (motor milestones) was tested at the interim; event-free survival and secondary end points were tested hierarchically at the final analysis.
+ Fact sheet
+ | Design | Randomized, double-blind, sham-controlled Phase 3
+ | Primary | Motor-milestone response; event-free survival (death or permanent ventilation)
+ | Interim | Only the first primary end point tested; 41% vs 0% (p < 0.001) → early termination
+ | Final | 51% vs 0%; EFS HR 0.53 (p = 0.005); OS HR 0.37 (p = 0.004)
+ | Subgroups | Shorter disease duration at screening → more benefit
+ Efficacy
+ENDEAR: motor-milestone responders 
+ Safety
+Incidence and severity of adverse events were similar in the two groups.
+
+##### str1ve
+CHAPTER 2Single-arm · Natural-history comparator · One-time gene therapy
+ STR1VE · Onasemnogene abeparvovec against natural history
+ Day JW, Finkel RS, Chiriboga CA, et al. Lancet Neurol 2021;20:284–93 · NCT03306277 · doi:10.1016/S1474-4422(21)00001-6 · PMID 33743238
+ Treated2224 Oct 2017 – 12 Nov 2019Sitting ≥ 30 s13/22 (59%)vs 0/23 natural historySurvival, 14 mo20 (91%)vs 6 (26%)Dose1.1 × 10¹⁴ vg/kgsingle IV infusionRelated SAEs32 transaminases, 1 hydrocephalus
+ Trial schematic
+ STR1VE: one arm, external comparator 
+ Fact sheet
+ | Design | Open-label, single-arm, single-dose, multicentre Phase 3
+ | Comparator | Untreated infants ≤ 6 months with SMA type 1 (two SMN2 copies) from the PNCR dataset
+ | Follow-up | Weekly from day 7 for 4 weeks, then monthly to 18 months of age
+ | Result | Sitting 13/22 (59%, 97.5% CI 36–100) vs 0/23; survival 20 (91%) vs 6 (26%)
+ | Safety | All had ≥ 1 AE (pyrexia most common); 3 related SAEs
+ Efficacy
+STR1VE vs natural history 
+ Safety
+Most frequent SAEs: bronchiolitis, pneumonia, respiratory distress, RSV bronchiolitis. Related or possibly related: elevated aminotransferases (2), hydrocephalus (1).
+
+##### attr-act
+CHAPTER 3Hierarchical composite (Finkelstein–Schoenfeld) · Pooled doses · 30 months
+ ATTR-ACT · Death first, then hospitalizations
+ Maurer MS, Schwartz JH, Gundapaneni B, et al. N Engl J Med 2018;379:1007–16 · NCT01994889 · doi:10.1056/NEJMoa1805689 · PMID 30145929
+ Randomized4412:1:2 (80 mg, 20 mg, placebo)Death29.5% vs 42.9%HR 0.70 (0.51–0.96)CV hospitalizationRR 0.680.48 vs 0.70 per yearPrimaryp < 0.001hierarchicalDuration30 months
+ Trial schematic
+ ATTR-ACT 
+ Fact sheet
+ | Design | Multicentre, international, double-blind, placebo-controlled Phase 3; 2:1:2
+ | Primary method | Finkelstein–Schoenfeld: pairs of patients compared first on death, then on hospitalization frequency
+ | Result | Mortality 78/264 vs 76/177 (HR 0.70); CV hospitalization RR 0.68 (0.56–0.81)
+ | Key secondary | Less decline in 6-minute walk distance and KCCQ-OS (both p < 0.001)
+ | Safety | Adverse events similar
+ Efficacy
+ATTR-ACT: tafamidis (pooled) vs placebo 
+ Safety
+Incidence and types of adverse events were similar in the two groups.
+
+##### approach
+CHAPTER 4Biomarker primary endpoint · Ultra-rare · Conditional approval (EU)
+ APPROACH · Triglycerides as the endpoint in familial chylomicronaemia
+ Witztum JL, Gaudet D, Freedman SD, et al. N Engl J Med 2019;381:531–42 · NCT02211209 · doi:10.1056/NEJMoa1715944 · PMID 31390500
+ Randomized661:1Triglycerides, 3 mo−77% vs +18%TG < 750 mg/dL77% vs 10%Platelets < 100k15/33vs 0 placeboEU approval3 May 2019conditional
+ Trial schematic
+ APPROACH 
+ Fact sheet
+ | Design | Phase 3, double-blind, randomized, 52 weeks; 1:1
+ | Primary | Fasting triglycerides, baseline to 3 months
+ | Result | TG −77% (−1712 mg/dL) vs +18%; apoC-III −84% vs +6.1%
+ | Safety | Injection-site reactions 20/33; platelets 
+ | Regulatory | EU conditional marketing authorisation, 3 May 2019; platelet monitoring and dose adjustment in the label
+ Efficacy
+APPROACH at 3 months First pair shows the magnitude of change: decrease with volanesorsen, increase with placebo.
+ Safety
+No platelet count below 50,000/µL after enhanced platelet monitoring began.
+
+##### eteplirsen
+CHAPTER 5Accelerated approval · Surrogate endpoint (dystrophin) · Regulatory case
+ Eteplirsen · Approval on a surrogate in a rare disease
+ FDA news release, 19 September 2016: accelerated approval of Exondys 51 (eteplirsen)
+ Approval19 Sep 2016acceleratedBasisDystrophinincrease in skeletal musclePopulation~13%of DMD, exon 51 amenableAdvisory committeeAgainstApril 2016ObligationConfirmatory trialmotor function
+ Trial schematic
+ Accelerated approval logic 
+ Study design and timeline
+ Eteplirsen: the regulatory path in 2016 From the FDA news release (19 Sep 2016) and contemporaneous reports. The confirmatory bar indicates an obligation, not a dated study period.
+ Fact sheet
+ | Pathway | FDA accelerated approval (serious condition, surrogate reasonably likely to predict clinical benefit)
+ | Evidence | Increase in dystrophin in skeletal muscle observed in some treated patients
+ | Indication | DMD with a confirmed mutation amenable to exon 51 skipping (about 13% of patients)
+ | Controversy | An FDA advisory committee voted against approval in April 2016
+ | Obligation | Sponsor required to conduct a confirmatory trial of clinical benefit
+ Efficacy
+What the surrogate decision rested on 
+ Safety
+The FDA stated that clinical benefit, including improved motor function, had not been established at approval.
+
+##### milasen
+CHAPTER 6N-of-1 · Expanded access · Patient-customized ASO
+ Milasen · A drug designed for one child
+ Kim J, Hu C, Moufawad El Achkar C, et al. N Engl J Med 2019;381:1644–52 · doi:10.1056/NEJMoa1813279 · PMID 31597037
+ Patients1CLN7 Batten diseaseTime to treatmentfrom first contactDose3.5 → 42 mgintrathecalSeizures (EEG)−63%31.5 → 11.7/daySAEsNonefirst year
+ Trial schematic
+ An N-of-1 development path 
+ Study design and timeline
+ Milasen: from first contact to treatment within a year (sequence) Relative sequence from the paper; clinical dosing began 1 month after the animal toxicology studies started, and treatment began within 1 year of first contact with the patient. The x-axis is ordinal, not to scale.
+ Fact sheet
+ | Design | N-of-1 investigational treatment under an FDA-authorized expanded-access protocol
+ | Rationale | Same chemistry as nusinersen; target a cryptic splice site created by an SVA retrotransposon
+ | Dosing | Escalation about every 2 weeks from 3.5 to 42 mg, two loading doses, then about every 3 months
+ | Outcomes | Seizure count −63%, duration −52%, time in seizure −85% (EEG); Vineland subscores stabilized
+ | Safety | No serious adverse events in the first year; continued brain volume loss on MRI
+ Efficacy
+Milasen: EEG seizure measures (mean of first 2 vs next 3 recordings) Bars show % reduction.
+ Safety
+No serious adverse events; no changes to antiepileptic therapy and stable topiramate levels.
+

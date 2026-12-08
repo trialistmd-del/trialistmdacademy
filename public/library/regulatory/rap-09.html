@@ -1,0 +1,344 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Module 9 · Oncology track · Regulatory Approval Pathways</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.rapbars .bar{opacity:.95}
+.rapbars text{font-size:12px;fill:var(--muted)}
+.rapbars text.v{fill:var(--ink);font-family:var(--f-mono)}
+.rapbars text.l{fill:var(--ink)}
+.rapbars rect.s1{fill:var(--s1)} .rapbars rect.s2{fill:var(--s2)}
+.calc .note{grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0}
+.calc .chk{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.calc .chk label{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--ink);margin:0}
+.calc .chk input{width:auto}
+.calc .out .hi b{color:var(--accent)}
+.scroll + .col,.dt + .col,table + .col,div + .col{margin-top:16px}
+#intro .col p,#evidence .col p{max-width:74ch}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="reg-09"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Regulatory Approval Pathways</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="rap-09.html" aria-current=page>Module 9 · Oncology track</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/reg-09.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag reg">Regulatory Approval Pathways · Module 9</span><span>10 min read</span><span>6 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 9 OF 10 · ONCOLOGY TRACK</p>
+  <h1>Oncology Track: Evidence by Phase</h1>
+  <p class="lede">What regulators expect at each phase of a cancer-drug programme, the single-arm trial behind most accelerated approvals (with an exact binomial design calculator), and the programmes that exist only for oncology.</p>
+  <p class="disc">Educational reference only; not regulatory advice; verify against current agency guidance.</p>
+</div>
+<ul class="toc"><li><a href="#intro"><span class="n">INTRODUCTION</span><span class="t">Background</span><span class="d">History and key concepts</span></a></li><li><a href="#primer"><span class="n">PART ONE</span><span class="t">Primer</span><span class="d">Single-arm design calculator</span></a></li><li><a href="#phases"><span class="n">PART TWO</span><span class="t">By phase</span><span class="d">Expectations and examples</span></a></li><li><a href="#paths"><span class="n">PART THREE</span><span class="t">Pathways</span><span class="d">Oncology programmes</span></a></li><li><a href="#evidence"><span class="n">EVIDENCE</span><span class="t">Evidence base</span><span class="d">Published data and benchmarks</span></a></li><li><a href="#takeaways"><span class="n">SUMMARY</span><span class="t">Key takeaways</span><span class="d">What to remember</span></a></li></ul>
+<section id="intro" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>Background and key concepts</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>Oncology occupies a special place in drug regulation. The diseases are serious and often fatal; many patients exhaust standard options; tumour shrinkage is objective and rarely spontaneous; and molecular profiling now divides “one” cancer into many small, biomarker-defined diseases. These features have led regulators to accept evidence in oncology that would not suffice elsewhere — above all, single-arm trials with response rate as the basis for accelerated approval.</p><p>The FDA created a dedicated <b>Oncology Center of Excellence</b> (OCE) in January 2017 under the 21st Century Cures Act to coordinate cancer reviews across drugs, biologics and devices. The OCE has since launched programmes that exist only for oncology: Real-Time Oncology Review (2018), Assessment Aid (2018), Project Orbis (2019), Project Optimus (2021) and several others. In 2024 alone it facilitated 89 oncology approvals.</p><p>Yet the evidence ladder still runs from early, uncontrolled signals to randomised confirmation. A typical programme moves from dose escalation and dose optimisation, through single-arm or randomised Phase 2 trials that may support accelerated approval, to randomised Phase 3 trials with progression-free or overall survival that support full approval. The key regulatory judgements at each step — is the population refractory, is the effect large enough to rule out chance, is a randomised comparison feasible, is the dose justified — are explained in this module, with an exact-binomial calculator for sizing single-arm trials.</p></div><h3>Key concepts</h3><table class="facts"><tr><th>Objective response rate (ORR)</th><td>Proportion of patients with tumour shrinkage meeting RECIST or disease-specific criteria</td></tr><tr><th>Duration of response (DOR)</th><td>How long responses last; regulators weigh ORR and DOR together</td></tr><tr><th>Blinded independent central review (BICR)</th><td>Assessment of response or progression by reviewers unaware of treatment</td></tr><tr><th>Tissue-agnostic approval</th><td>Approval for a biomarker across tumour types (e.g. MSI-H/dMMR, NTRK)</td></tr><tr><th>PFS / OS</th><td>Progression-free survival / overall survival — the usual Phase 3 endpoints</td></tr><tr><th>Refractory population</th><td>Patients who have exhausted available effective therapies</td></tr></table></section>
+<section id="primer" class="part">
+  <p class="eyebrow">Part one · Primer</p>
+  <h2>How cancer drugs reach approval</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>The legal standard for a cancer drug is the same as for any drug. What differs is the evidence regulators accept for a serious, life-threatening disease with limited options: <b>full approval</b> usually rests on randomised trials with overall survival (OS), progression-free survival (PFS) or event-free survival; <b>accelerated approval</b> often rests on objective response rate (ORR) and duration of response from a single-arm trial in a refractory population, with a randomised confirmatory trial to follow.</p><p>Unmet need decides whether a single-arm trial is acceptable: if an effective therapy exists, a randomised comparison is expected. Oncology also has review programmes found nowhere else — RTOR, Assessment Aid, Project Orbis — and, since 2024, firm expectations on dose optimisation (<a href="rap-06.html">Module 6</a>).</p></div><figure class="fig schemfig"><figcaption><span class="ft">A typical oncology programme</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 326" role="img" aria-label="A typical oncology programme"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="224.5" y="12" width="271.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">Phase 1 escalation + dose expansion</text><text class="st" x="360.0" y="48.5">two or more doses (Project Optimus)</text><rect class="sb key" x="157.0" y="96" width="236.0" height="50" rx="8"/><text class="st b" x="275.0" y="116.5">Single-arm Phase 2 (ORR, DOR)</text><text class="st" x="275.0" y="132.5">refractory, biomarker-selected</text><rect class="sb note" x="411.0" y="96" width="152.0" height="50" rx="8"/><text class="st b" x="487.0" y="116.5">Randomised Phase 2</text><text class="st" x="487.0" y="132.5">when options exist</text><path class="sa" d="M319.4,62 L275.0,96" marker-end="url(#ah)"/><path class="sa" d="M400.6,62 L487.0,96" marker-end="url(#ah)"/><rect class="sb a3" x="221.0" y="180" width="278.0" height="50" rx="8"/><text class="st b" x="360.0" y="200.5">Accelerated approval</text><text class="st" x="360.0" y="216.5">confirmatory trial under way (FDORA)</text><path class="sa" d="M275.0,146 L275.0,163.0"/><path class="sa" d="M487.0,146 L487.0,163.0"/><path class="sa" d="M275.0,163.0 L487.0,163.0"/><path class="sa" d="M360.0,163.0 L360.0,180" marker-end="url(#ah)"/><rect class="sb end" x="250.0" y="264" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="284.5">Randomised Phase 3 (PFS/OS)</text><text class="st" x="360.0" y="300.5">conversion to full approval</text><path class="sa" d="M360.0,230 L360.0,264" marker-end="url(#ah)"/></svg></div></figure><h3>Sizing a single-arm trial for accelerated approval</h3><div class="col"><p>A single-arm trial must exclude a response rate that would not be worthwhile (p₀) and have good power if the drug achieves a useful rate (p₁). The calculator finds the smallest exact binomial design: n patients, success if at least r respond, with one-sided type I error ≤ α and power ≥ 1−β.</p></div>
+  <form class="calc tool" id="t9" onsubmit="return false" aria-label="Single-arm exact binomial design">
+    <p class="cgroup">Design targets</p>
+    <div><label for="t9-p0">Uninteresting ORR p₀ (%)</label><input id="t9-p0" type="number" min="1" max="90" step="1" value="15"></div>
+    <div><label for="t9-p1">Target ORR p₁ (%)</label><input id="t9-p1" type="number" min="2" max="99" step="1" value="35"></div>
+    <div><label for="t9-a">One-sided α</label><input id="t9-a" type="number" min="0.005" max="0.2" step="0.005" value="0.025"></div>
+    <div><label for="t9-pw">Power</label><input id="t9-pw" type="number" min="0.5" max="0.99" step="0.01" value="0.9"></div>
+    <div class="out full" id="t9-o" aria-live="polite"></div>
+  </form></section>
+<section id="phases" class="part">
+  <p class="eyebrow">Part two · Evidence by phase</p>
+  <h2>Phase-by-phase expectations, with real examples</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Phase</th><th>What regulators expect</th><th>Worked example</th><th>Source</th></tr></thead><tbody><tr><td><b>Phase 1</b></td><td>Safety, PK, more than one dose explored (Project Optimus)</td><td>Belantamab DREAMM-2 randomised 2.5 vs 3.4 mg/kg; 2.5 mg/kg chosen</td><td><a href="rap-07.html#belantamab">Module 7</a></td></tr><tr><td><b>Single-arm Phase 2</b></td><td>ORR with DOR, independent review, refractory population</td><td>Sotorasib CodeBreaK 100: n = 124 evaluable, ORR 37.1%; AA 28 May 2021</td><td>NEJM 2021</td></tr><tr><td><b>Pooled tissue-agnostic Phase 2</b></td><td>Response across tumour types sharing a biomarker</td><td>Pembrolizumab MSI-H/dMMR: 149 patients, 5 trials, ORR 39.6%; AA 23 May 2017. Larotrectinib NTRK: 55 patients, ORR 75%; 26 Nov 2018</td><td>FDA</td></tr><tr><td><b>Randomised Phase 3</b></td><td>PFS/OS vs standard of care; confirms AA</td><td>Osimertinib AURA3: PFS HR 0.30; converted 30 Mar 2017. Belantamab DREAMM-7: PFS HR 0.41; approved 23 Oct 2025</td><td><a href="rap-07.html">Module 7</a></td></tr><tr><td><b>Dose-optimisation trial</b></td><td>Randomised dose comparison</td><td>Ponatinib OPTIC: 45 → 15 mg label (Dec 2020)</td><td><a href="rap-06.html">Module 6</a></td></tr></tbody></table></div></section>
+<section id="paths" class="part">
+  <p class="eyebrow">Part three · Pathways used most in oncology</p>
+  <h2>Oncology-specific programmes and their track record</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Programme</th><th>What it does</th><th>Track record</th></tr></thead><tbody><tr><td>RTOR (Feb 2018)</td><td>FDA reviews top-line data before formal submission</td><td>20 approvals in first two years; median 3.3 months submission-to-approval</td></tr><tr><td>Assessment Aid (Apr 2018)</td><td>Sponsor drafts a structured review template</td><td>—</td></tr><tr><td>Project Orbis (May 2019)</td><td>Concurrent review with 7 partners</td><td>Median action gap 5.8 months</td></tr><tr><td>Accelerated approval</td><td>Response-based approval</td><td>167 indications: 61% converted, 19% withdrawn by Aug 2024</td></tr><tr><td>Breakthrough therapy</td><td>Intensive guidance</td><td>Most used in oncology; FDA decides within 60 days</td></tr></tbody></table></div><h3>Oncology at a glance</h3><table class="facts"><tr><th>Pivotal design</th><td>Randomised Phase 3 (PFS/OS); single-arm Phase 2 for AA in refractory settings</td></tr><tr><th>Typical endpoint</th><td>OS, PFS, EFS; ORR + DOR for AA</td></tr><tr><th>Confirmatory obligation</th><td>Randomised trial, usually under way at AA (FDORA)</td></tr><tr><th>Withdrawal experience</th><td>19% of 167 AA indications by Aug 2024; eight case histories in Module 7</td></tr><tr><th>Dose justification</th><td>Randomised dose comparison (Aug 2024 guidance)</td></tr><tr><th>Typical FDA timeline</th><td>NME priority ≈ 8 months from submission; RTOR median 3.3 months</td></tr></table></section>
+<section id="evidence" class="part">
+  <p class="eyebrow">Evidence base</p>
+  <h2>What the data show</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Measure</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>Oncology AAs based on response rate, 1992–2017</td><td>87% (81 of 93)</td><td>Beaver, JAMA Oncol 2018</td></tr><tr><td>Oncology AAs supported by single-arm trials</td><td>72% (67 of 93)</td><td>Beaver 2018</td></tr><tr><td>FDA oncology approvals, Jan 2017 – Sep 2023</td><td>96 NMEs, 261 new indications; average review ~6 months</td><td>FDA OCE (Nov 2023)</td></tr><tr><td>OCE-facilitated approvals, 2024</td><td>89</td><td>FDA OCE Annual Report 2024</td></tr><tr><td>Project Orbis approvals, 2024</td><td>23 (5 new products, 18 new indications)</td><td>FDA OCE Annual Report 2024</td></tr><tr><td>China oncology approvals 2018–2021 resting on surrogate endpoints</td><td>73.7%</td><td>Zhu & Liu 2023</td></tr><tr><td>Oncology AA outcomes by Aug 2024</td><td>61% converted, 19% withdrawn (167 indications)</td><td>eClinicalMedicine 2025</td></tr></tbody></table></div><div class="col"><p>The single-arm design calculator in Part one shows why response-based approvals usually involve 50–150 patients: excluding an uninteresting rate of 15% with 90% power when the true rate is 35% needs about 48 patients and 13 responders, and narrower differences need many more.</p></div><p class="fnote"><b>Sources:</b> Beaver JA, et al. JAMA Oncol 2018; FDA OCE presentation (Nov 2023); FDA OCE Annual Report 2024; Zhu & Liu 2023; eClinicalMedicine 2025.</p></section>
+<section id="takeaways" class="part">
+  <p class="eyebrow">Summary</p>
+  <h2>Key takeaways</h2>
+  <div style="margin-top:16px"></div><div class="callout"><b>Key takeaways</b><ul style="margin:8px 0 0 18px;padding:0"><li style="margin:4px 0">Single-arm ORR trials are acceptable in oncology mainly where patients are refractory and the effect is large and durable.</li><li style="margin:4px 0">Most oncology accelerated approvals (87%) rest on response rate; confirmation needs randomised PFS or OS.</li><li style="margin:4px 0">The OCE’s programmes (RTOR, Orbis, Optimus) are oncology-specific and widely used — 89 OCE-facilitated approvals in 2024.</li><li style="margin:4px 0">Dose must now be justified with randomised comparisons (Module 6).</li><li style="margin:4px 0">Plan the confirmatory trial before accelerated approval; FDORA allows FDA to require it to be under way.</li></ul></div></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial figures are taken from the cited publications (PubMed DOIs given); regulatory dates and timelines from agency pages and regulations. Items marked “to verify” were not confirmed against a primary source. Fees are approximate: consult the current schedule. Data checked 2 December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Regulatory Approval Pathways</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/reg-09/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="rap-08.html">← Module 8 · Accelerated approval outside oncology · case histories</a><a href="rap-10.html">Module 10 · Non-oncology track · evidence by phase →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  (function(){ if(!$('t9')) return;
+    function run(){ var p0=num('t9-p0')/100, p1=num('t9-p1')/100, a=num('t9-a'), pw=num('t9-pw'), o=$('t9-o');
+      if(!(p0>0&&p1>p0&&p1<1&&a>0&&pw>0&&pw<1)){ o.innerHTML='<p>Need 0 &lt; p₀ &lt; p₁ &lt; 100%.</p>'; return; }
+      for(var n=5;n<=400;n++){ for(var r=0;r<=n;r++){ var al=1-pbinom(r-1,n,p0); if(al<=a){ var p=1-pbinom(r-1,n,p1); if(p>=pw){ o.innerHTML='<div class="hi"><b>'+n+'</b><span>patients</span></div><div><b>≥'+r+'</b><span>responders needed ('+pct(r/n,0)+')</span></div><div><b>'+al.toFixed(4)+'</b><span>exact type I error</span></div><div><b>'+pct(p,1)+'</b><span>exact power</span></div>'; return; } break; } } }
+      o.innerHTML='<p>No design up to 400 patients.</p>'; }
+    bindTool('t9', run);
+  })();
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

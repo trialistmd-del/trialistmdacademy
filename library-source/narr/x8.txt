@@ -1,0 +1,113 @@
+##### recovery-dex
+CHAPTER 1Pragmatic multi-arm platform · Frequentist · Open-label · Hospital
+ RECOVERY dexamethasone · A platform answer in under three months
+ RECOVERY Collaborative Group. N Engl J Med 2021;384:693–704 · NCT04381936 · doi:10.1056/NEJMoa2021436 · PMID 32678530
+ Randomized64252104 dexamethasone, 4321 usual careAllocation2:1usual care : each active28-day death22.9% vs 25.7%RR 0.83 (0.75–0.93)VentilatedRR 0.6429.3% vs 41.4%Recruitment19 Mar – 8 Jun 2020176 NHS organizations
+ Trial schematic
+ RECOVERY main randomization (early 2020) 
+ Fact sheet
+ | Design | Controlled, open-label platform comparing several treatments; 2:1 usual care : each active
+ | Population | Hospitalized patients; 9355 of 11,303 eligible for dexamethasone
+ | Intervention | Dexamethasone 6 mg once daily oral or IV, up to 10 days
+ | Primary outcome | 28-day mortality
+ | Arm closure | Steering committee closed recruitment on 8 June 2020 once enrolment exceeded 2000
+ | Result | Age-adjusted rate ratio 0.83 (0.75–0.93)
+ Efficacy
+RECOVERY dexamethasone: 28-day mortality by respiratory support 
+ Safety
+Open-label; outcomes were mortality and hospital course, captured through routine NHS data and site forms.
+
+##### recovery-toci
+CHAPTER 2Platform · Factorial main randomization + second randomization · Open-label
+ RECOVERY tocilizumab · A second randomization inside the platform
+ RECOVERY Collaborative Group. Lancet 2021;397:1637–45 · NCT04381936 · doi:10.1016/S0140-6736(21)00676-0 · PMID 33933206
+ Randomized4116of 21,550 in RECOVERYOn steroids82%systemic corticosteroids28-day death31% vs 35%RR 0.85 (0.76–0.94)Discharge by 28 d57% vs 50%RR 1.22Recruitment23 Apr 2020 – 24 Jan 2021
+ Trial schematic
+ RECOVERY: two layers of randomization 
+ Fact sheet
+ | Design | Randomized, controlled, open-label platform; main randomization in up to 3 factorial parts, then a second randomization for progressive disease
+ | Population | Hypoxia and CRP ≥ 75 mg/L; 3385 (82%) on systemic corticosteroids
+ | Intervention | Tocilizumab 400–800 mg IV by weight; optional second dose 12–24 h later
+ | Result | 621/2022 (31%) vs 729/2094 (35%) died; RR 0.85 (0.76–0.94)
+ | Secondary | Ventilation or death 35% vs 42% (RR 0.84) in those not ventilated at baseline
+ Efficacy
+RECOVERY tocilizumab vs usual care 
+ Safety
+Consistent results across pre-specified subgroups, including patients receiving corticosteroids.
+
+##### heparin
+CHAPTER 3Multiplatform · Harmonized protocols · Bayesian · Response-adaptive
+ Therapeutic heparin · Three platforms, one trial
+ REMAP-CAP, ACTIV-4a, ATTACC Investigators. N Engl J Med 2021;385:777–89 · doi:10.1056/NEJMoa2103417 · PMID 34351722
+ Randomized (severe)1207393 sites, 10 countriesAnalysed534 vs 564therapeutic vs usual careOSFD OR0.8395% CrI 0.67–1.03Futility99.9%P(OR Major bleeding3.8% vs 2.3%
+ Trial schematic
+ Multiplatform: harmonized protocols 
+ Study design and timeline
+ Therapeutic heparin (severe cohort): adaptive events in 2020 From the full text. The response-adaptive change applied within the REMAP-CAP platform. The moderate-illness cohorts (stratified by D-dimer) continued and were reported separately.
+ Fact sheet
+ | Design | Open-label, adaptive, multiplatform randomized trial
+ | Population | Severe (ICU-level organ support) COVID-19; moderate cohorts reported separately
+ | Primary outcome | Organ support-free days to day 21 (death = −1)
+ | Stop | Futility met in the severe cohort on 19 December 2020
+ | Result | Median OSFD 1 vs 4; OR 0.83 (0.67–1.03); survival to discharge 62.7% vs 64.5%
+ Efficacy
+Therapeutic heparin vs usual care (severe COVID-19) 
+ Safety
+Major bleeding 3.8% with therapeutic-dose anticoagulation vs 2.3% with usual-care thromboprophylaxis.
+
+##### principle
+CHAPTER 4Remote primary-care platform · Bayesian · Coprimary endpoints
+ PRINCIPLE budesonide · A platform run from a central site
+ Yu L-M, Bafadhel M, Dorward J, et al. Lancet 2021;398:843–55 · ISRCTN86534580 · doi:10.1016/S0140-6736(21)01744-X · PMID 34388395
+ Randomized4700budesonide 1073, usual care 1988, other 1639Primary model2530SARS-CoV-2 positiveRecovery benefit2.94 days95% BCI 1.19–5.12P(superiority)> 0.999recovery; threshold 0.99Hosp./deathOR 0.75P 0.963 < threshold 0.975
+ Trial schematic
+ PRINCIPLE: remote, multi-arm, Bayesian 
+ Fact sheet
+ | Design | Multicentre, open-label, multi-arm, randomized, adaptive platform run remotely and in primary care
+ | Timing | Enrolment from 2 Apr 2020; budesonide arm 27 Nov 2020 – 31 Mar 2021
+ | Analysis population | All eligible SARS-CoV-2-positive participants from platform start until budesonide closed (includes non-concurrent usual care)
+ | Result: recovery | 11.8 vs 14.7 days; HR 1.21 (1.08–1.36); P(superiority) > 0.999
+ | Result: hospital/death | 6.8% vs 8.8%; OR 0.75 (0.55–1.03); P 0.963
+ Efficacy
+PRINCIPLE budesonide vs usual care 
+ Safety
+Serious adverse events: 2 budesonide vs 4 usual care (hospital admissions unrelated to COVID-19).
+
+##### panoramic
+CHAPTER 5Community platform · Bayesian · Very large · Null result
+ PANORAMIC molnupiravir · When the platform says no
+ Butler CC, Hobbs FDR, Gbinigie OA, et al. Lancet 2023;401:281–93 · ISRCTN30448031 · doi:10.1016/S0140-6736(22)02597-1 · PMID 36566761
+ Randomized26,4118 Dec 2021 – 27 Apr 2022Vaccinated94%≥ 3 dosesHosp./death1% vs 1%105 vs 98 eventsAdjusted OR1.0695% BCI 0.81–1.41P(superiority)0.33
+ Trial schematic
+ PANORAMIC: open-label, 1:1, Bayesian 
+ Fact sheet
+ | Design | National, multicentre, open-label, multigroup, prospective, platform-adaptive RCT
+ | Population | Mean age 56.6; 94% had ≥ 3 vaccine doses
+ | Primary outcome | All-cause hospitalization or death within 28 days (Bayesian)
+ | Result | 105/12,529 vs 98/12,525; OR 1.06 (0.81–1.41); P(superiority) 0.33
+ | Safety | SAEs 0.4% vs 0.3%; none judged related to molnupiravir
+ Efficacy
+PANORAMIC: events in the primary analysis 
+ Safety
+Serious adverse events 50/12,774 (0.4%) vs 45/12,934 (0.3%); none judged related to molnupiravir.
+
+##### dian-tu
+CHAPTER 6Rare-disease platform · Shared pooled placebo · Bayesian · Prevention
+ DIAN-TU · A shared placebo for a rare genetic dementia
+ Salloway S, Farlow M, McDade E, et al. Nat Med 2021;27:1187–96 · NCT01760005 · doi:10.1038/s41591-021-01369-8 · PMID 34155411
+ Carriers14452 gantenerumab, 52 solanezumab, 40 placeboAllocation3:1drug : placebo within each armTreatment4–7 yearsmean 4.0CognitionNo benefiteither drugARIA-E19.2%gantenerumab vs 2.5% placebo
+ Trial schematic
+ DIAN-TU: two drug arms, one pooled placebo 
+ Study design and timeline
+ DIAN-TU-001: one platform, a changing question (calendar years) From the full text: conducted at 25 sites in 7 countries; a common close kept double-blind treatment going until the last participant reached 4 years; treatment lasted 0.9–6.5 years (mean 4.0). Doses were later escalated toward target in both arms.
+ Fact sheet
+ | Design | Randomized, placebo-controlled, multi-arm platform with shared placebo; common-close double-blind
+ | Population | DIAD mutation carriers across asymptomatic and symptomatic stages
+ | Primary | Cognitive progression ratio vs pooled control; significance if P(CPR < 1) > 0.981
+ | Result | Gantenerumab CPR 1.063 (P(< 1) = 0.144); solanezumab CPR 1.255; no benefit
+ | Biomarkers | Gantenerumab reduced amyloid plaques, CSF total tau and p-tau181 and attenuated NfL increase
+ Efficacy
+DIAN-TU: ARIA-E (oedema) 
+ Safety
+Solanezumab showed greater decline on some cognitive measures. Asymptomatic groups did not decline, and symptomatic participants had declined before reaching target doses.
+

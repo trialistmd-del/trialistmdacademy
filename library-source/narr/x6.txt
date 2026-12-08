@@ -1,0 +1,109 @@
+##### sema-obesity
+CHAPTER 1Phase II dose-ranging · Titration · Placebo + active · Peptide
+ Semaglutide in obesity · Five doses, titrated, with liraglutide as a benchmark
+ O'Neil PM, Birkenfeld AL, McGowan B, et al. Lancet 2018;392:637–49 · NCT02453711 · doi:10.1016/S0140-6736(18)31773-2 · PMID 30122305
+ Randomized957102–103 per active group; 136 pooled placeboDoses0.05–0.4 mgdaily, escalated every 4 weeksWeight loss, top dose−13.8%vs −2.3% placebo at 52 weeksLiraglutide 3.0 mg−7.8%active reference≥ 10% loss37–65%with ≥ 0.1 mg vs 10% placebo
+ Trial schematic
+ Semaglutide Phase II: seven treatments, each with its own placebo 
+ Fact sheet
+ | Design | Randomized, double-blind, placebo- and active-controlled, multicentre, dose-ranging Phase 2
+ | Population | Adults without diabetes with BMI ≥ 30
+ | Allocation | 6:1 to each active treatment or its matching placebo; block size 56; masked to treatment but not target dose
+ | Arms | Semaglutide 0.05, 0.1, 0.2, 0.3, 0.4 mg daily; liraglutide 3.0 mg; placebo
+ | Primary endpoint | % weight loss at week 52
+ | Result | Placebo −2.3%; semaglutide −6.0%, −8.6%, −11.6%, −11.2%, −13.8%; liraglutide −7.8%
+ Efficacy
+Semaglutide dose–response: weight loss at week 52 Estimated mean % weight loss (ITT, ANCOVA). All semaglutide doses significant vs placebo after adjustment for multiplicity (p ≤ 0.0055).
+ Safety
+Generally well tolerated; the most common adverse events were dose-related gastrointestinal symptoms, mainly nausea.
+
+##### tirz-ph2
+CHAPTER 2Phase II dose-ranging · Bayesian analysis · Active comparator · Peptide
+ Tirzepatide Phase II · Four doses against dulaglutide and placebo
+ Frias JP, Nauck MA, Van J, et al. Lancet 2018;392:2180–93 · NCT03131687 · doi:10.1016/S0140-6736(18)32260-8 · PMID 30293770
+ Randomized3181:1:1:1:1:1Doses1, 5, 10, 15 mgweeklyHbA1c, 15 mg−1.94%vs −0.06% placebo, −1.21% dulaglutideWeightup to −11.3 kgvs −0.4 placebo, −2.7 dulaglutideGI events23–66%dose-related
+ Trial schematic
+ Tirzepatide Phase II: six parallel groups 
+ Fact sheet
+ | Design | Double-blind, randomized, Phase 2; stratified by HbA1c, metformin and BMI
+ | Population | Type 2 diabetes for ≥ 6 months, HbA1c 7.0–10.5%, BMI 23–50
+ | Arms | Tirzepatide 1, 5, 10, 15 mg; dulaglutide 1.5 mg; placebo (weekly, 26 weeks)
+ | Analysis | Bayesian; posterior mean differences with 80% credible sets
+ | Result | HbA1c −1.06, −1.73, −1.89, −1.94% vs −0.06% placebo and −1.21% dulaglutide; effect dose-dependent without plateau
+ Efficacy
+Tirzepatide: HbA1c change at 26 weeks Bars show the reduction (absolute value).
+ Safety
+Gastrointestinal adverse events 13 of 316 participants had serious adverse events; no severe hypoglycaemia.
+
+##### dupi-2b
+CHAPTER 3Phase IIb · Dose and interval · Double-dummy weekly placebo · mAb
+ Dupilumab Phase IIb · Choosing dose and interval for an antibody
+ Thaçi D, Simpson EL, Beck LA, et al. Lancet 2016;387:40–52 · NCT01859988 · doi:10.1016/S0140-6736(15)00388-8 · PMID 26454361
+ Randomized380379 dosed; 91 centresRegimens5 + placeboweekly to every 4 weeksEASI, 300 mg weekly−74%vs −18% placeboEASI, 100 mg Q4W−45%lowest regimenTEAEs81% vs 80%dupilumab vs placebo
+ Trial schematic
+ Dupilumab Phase IIb: six arms, weekly injections for all 
+ Fact sheet
+ | Design | Randomized, placebo-controlled, double-blind; stratified by severity and region
+ | Population | Adults, EASI ≥ 12 at screening and ≥ 16 at baseline, inadequate response to topicals
+ | Arms | 300 mg QW (n = 63), 300 mg Q2W (64), 200 mg Q2W (61), 300 mg Q4W (65), 100 mg Q4W (65), placebo (61), for 16 weeks
+ | Primary endpoint | LS mean % change in EASI to week 16
+ | Result | −74%, −68%, −65%, −64%, −45% vs −18% (all p 
+ Efficacy
+Dupilumab Phase IIb: EASI improvement at week 16 Least-squares mean % change from baseline.
+ Safety
+Treatment-emergent adverse events: 258/318 (81%) dupilumab vs 49/61 (80%) placebo; nasopharyngitis most frequent (28% vs 26%).
+
+##### dream
+CHAPTER 4Dose-ranging · Flat dose–response · mAb
+ Mepolizumab DREAM · When three doses work the same
+ Pavord ID, Korn S, Howarth P, et al. Lancet 2012;380:651–9 · NCT01000506 · doi:10.1016/S0140-6736(12)60988-X · PMID 22901886
+ Randomized62181 centres, 13 countriesDoses75 · 250 · 750 mgIV every 4 weeks × 13Rate, placebo2.40exacerbations/patient-yearReduction48% · 39% · 52%by doseExacerbations776clinically significant
+ Trial schematic
+ DREAM: four parallel arms 
+ Fact sheet
+ | Design | Multicentre, double-blind, placebo-controlled; 1:1:1:1, stratified by oral corticosteroid use
+ | Population | Age 12–74, recurrent severe exacerbations, eosinophilic inflammation
+ | Arms | Mepolizumab 75, 250, 750 mg IV or placebo; 13 infusions every 4 weeks
+ | Primary endpoint | Rate of clinically significant exacerbations
+ | Result | Rates 1.24, 1.46, 1.15 vs 2.40 per patient-year: 48% (31–61), 39% (19–54), 52% (36–64) reductions
+ Efficacy
+DREAM: exacerbation rate per patient-year Reductions with 95% CIs: 31–61%, 19–54%, 36–64%. The overlapping intervals show no clear dose–response.
+ Safety
+Three patients died during the study; deaths were not deemed treatment-related. The abstract describes mepolizumab as well tolerated.
+
+##### astin-dr
+CHAPTER 5Bayesian adaptive dose-response · 15 doses · Stopped for futility
+ ASTIN · Adaptive allocation across 15 doses
+ Krams M, Lees KR, Hacke W, et al. Stroke 2003;34:2543–8 · doi:10.1161/01.STR.0000092527.33910.89 · PMID 14563972
+ Patients966acute stroke, treated Doses15 + placebo10–120 mgTarget+3 pointsSSS over placeboFutility0.89posterior probabilityOutcomeStopped earlyfor futility
+ Trial schematic
+ ASTIN: Bayesian adaptive allocation 
+ Fact sheet
+ | Drug | UK-279,276 (neutrophil inhibitory factor)
+ | Design | Bayesian sequential, adaptive allocation, double-blind, placebo-controlled
+ | Doses | 15 doses, 10–120 mg, plus placebo
+ | Primary endpoint | Change in Scandinavian Stroke Scale to day 90; target +3 points over placebo
+ | Result | No treatment effect (posterior probability of futility 0.89); stopped early; 966 treated
+ Efficacy
+ASTIN: key numbers Post hoc, the tPA subset showed 1.6 points (credible interval 0.5–2.6), below the 3-point target.
+ Safety
+UK-279,276 was generally well tolerated, with no increase in infections.
+
+##### tapinarof-2
+CHAPTER 6Phase II dose-finding · Strength × frequency · Topical
+ Tapinarof cream · Dose for a topical is strength and frequency
+ Robbins K, Bissonnette R, Maeda-Chubachi T, et al. J Am Acad Dermatol 2019;80:714–21 · doi:10.1016/j.jaad.2018.10.037 · PMID 30612986
+ Arms61:1:1:1:1:1Best success65%1% twice dailyVehicle success11% · 5%twice · once dailyTEAEs56% vs 25%tapinarof vs vehicleDuration12 weeks+ 4 weeks off treatment
+ Trial schematic
+ Tapinarof Phase II: 2 strengths × 2 frequencies + 2 vehicles 
+ Fact sheet
+ | Design | Double-blind, vehicle-controlled, randomized, 6 arms (1:1:1:1:1:1)
+ | Population | Adults with psoriasis, BSA 1–15%, PGA ≥ 2
+ | Arms | Tapinarof 1% and 0.5%, each once or twice daily; vehicle once or twice daily
+ | Primary endpoint | PGA 0/1 and ≥ 2-grade improvement at week 12
+ | Result | Success 65%, 56%, 46%, 36% vs 11% and 5%; maintained 4 weeks after treatment
+ Efficacy
+Tapinarof: treatment success at week 12 
+ Safety
+Treatment-emergent adverse events 85/152 (56%) tapinarof vs 19/75 (25%) vehicle, mostly mild to moderate; severe events occurred in all tapinarof arms except 0.5% once daily.
+

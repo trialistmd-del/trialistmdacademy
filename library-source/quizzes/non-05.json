@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What is a proof-of-concept (Phase IIa) study designed to deliver?",
+  "options": [
+   "Regulatory approval",
+   "A go/no-go decision on whether the mechanism produces a meaningful signal",
+   "A dose for Phase 3",
+   "Long-term safety data"
+  ],
+  "answer": 1,
+  "explanation": "It is small and short, using surrogates, sensitive scales or enriched events to maximise signal per patient."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "How did the dupilumab asthma PoC provoke exacerbations quickly?",
+  "options": [
+   "By enriching for eosinophilic asthma and withdrawing LABA and ICS",
+   "By doubling the dose",
+   "By using healthy volunteers",
+   "By a crossover design"
+  ],
+  "answer": 0,
+  "explanation": "Exacerbations occurred in 6% on dupilumab vs 44% on placebo (87% reduction)."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "Ketamine's antidepressant effect was shown in only 7 patients because a crossover design makes each patient their own control.",
+  "answer": true,
+  "explanation": "HDRS fell 14 points within 72 h after ketamine versus 0 after saline; the within-person SD is smaller."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Why was LDL-C a good endpoint for alirocumab's PoC?",
+  "options": [
+   "It is a fast, validated surrogate for cardiovascular risk",
+   "It measures inflammation",
+   "It needs no laboratory",
+   "It is slow to change"
+  ],
+  "answer": 0,
+  "explanation": "LDL-C fell 40–72% with every-2-week dosing versus 5% on placebo over 12 weeks."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What did the secukinumab PoC test?",
+  "options": [
+   "Several doses in psoriasis only",
+   "Secukinumab vs adalimumab",
+   "Paediatric dosing",
+   "One mechanism (IL-17A) across three diseases: psoriasis, RA and uveitis"
+  ],
+  "answer": 3,
+  "explanation": "Responses were clinically relevant but variable across the three diseases; the risk of this design is small groups."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "A dose-dependent fall in brain amyloid on PET in aducanumab's PRIME study proved clinical benefit in Alzheimer's disease.",
+  "answer": false,
+  "explanation": "Imaging biomarkers must be interpreted cautiously: a biomarker effect may not translate into clinical benefit."
+ }
+]

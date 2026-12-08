@@ -1,0 +1,150 @@
+##### tgn1412
+CHAPTER 1FIH · Healthy volunteers · Agonist antibody · No sentinel
+ TGN1412 · Six volunteers dosed at once
+ Suntharalingam G, Perry MR, Ward S, et al. N Engl J Med 2006;355:1018–28 · doi:10.1056/NEJMoa063842 · PMID 16908486
+ Volunteers6 + 2TGN1412 + placebo, healthy young menOnsetcytokine release after one IV doseCritical illness12–16 hlung injury, renal failure, DICOrgan support8 and 16 daysin the 2 most severe casesSurvival6 of 6all survived
+ Trial schematic
+ TGN1412: what happened 
+ Study design and timeline
+ Arrangement: one single-dose cohort, nothing else. Only one cohort was ever dosed. On the trial day, eight healthy men were randomized double-blind: six received TGN1412 and two placebo, as a single intravenous dose. According to the lead author, doses were given about 10 minutes apart, so all eight had been dosed before the first reaction appeared within 90 minutes. There was no sentinel pair dosed a day ahead, and no MAD part was reached.
+Order of events: all eight dosed (same morning, about 10-minute intervals) → cytokine release in all six active participants within 90 minutes → critical illness at 12–16 hours → lymphocyte and monocyte depletion within 24 hours → intensive care; all six survived.
+What sentinel dosing would have changed. With one active and one placebo participant dosed first and watched for 24 hours or more, the reaction would have appeared in one person before anyone else was dosed.
+ Fact sheet
+ | Drug | TGN1412, a superagonist anti-CD28 monoclonal antibody that directly stimulates T cells
+ | Population | Eight healthy young male volunteers at a contract research organization: six received TGN1412 and two placebo
+ | Design | Double-blind, randomized, placebo-controlled Phase 1, single intravenous dose; all eight dosed on the same day, at 10-minute intervals according to the lead author (BMJ 2006;332:683)
+ | Clinical course | Cytokine release syndrome within 90 minutes; critical illness at 12–16 hours; lymphocyte and monocyte depletion within 24 hours
+ | Treatment | Intensive cardiopulmonary support including dialysis, high-dose methylprednisolone and an anti-IL-2 receptor antibody
+ | Outcome | All survived; 2 had prolonged shock and ARDS needing organ support for 8 and 16 days
+ Clinical course
+TGN1412: timing of events after a single dose Upper bounds of the time windows reported in the abstract; bars show "by this time", not exact onset.
+Data table | | Outcome | Patients
+ | Systemic inflammatory response | 6 of 6
+ | Critical illness requiring ICU | 6 of 6
+ | Prolonged shock and ARDS | 2 (organ support 8 and 16 days)
+ | Survived | 6 of 6
+ Safety lesson
+The trial produced no efficacy data; its importance is entirely about safety. The authors documented a systemic inflammatory response syndrome in the absence of infection, endotoxin or underlying disease.
+
+##### bia
+CHAPTER 2FIH · Healthy volunteers · Combined SAD/food/MAD protocol · Small molecule
+ BIA 10-2474 · Harm in the highest multiple-dose cohort
+ Kerbrat A, Ferré JC, Fillatre P, et al. N Engl J Med 2016;375:1717–25 · doi:10.1056/NEJMoa1604221 · PMID 27806235
+ Earlier participants84no severe adverse eventsSAD range0.25–100 mgsingle oral dosesMAD range2.5–20 mgdaily × 10 daysFinal cohort50 mg/day6 active, 2 placeboOnsetDay 5neurologic syndrome in 3 of 4 reported
+ Trial schematic
+ BIA 10-2474: programme structure 
+ Study design and timeline
+ Arrangement: one combined protocol with staggered overlap (pattern C). The protocol was a "combined single and multiple ascending dose study including food interaction". The parts were not strictly sequential: the first MAD cohort (2.5 mg daily) began on 6 October 2015, three days before the last SAD cohort received 100 mg on 9 October. The food-interaction part (40 mg fasted on 21 October, fed on 10 November) ran between MAD cohorts 1 and 3. MAD cohorts then followed one after another, each 10 days of dosing, 2.5 → 5 → 10 → 20 mg.
+Sentinels. Only SAD cohort 1 used a sentinel pair: one active and one placebo participant on 9 July, the other six 24 hours later. According to ANSM, the next seven SAD cohorts were each dosed at the same time.
+The final step. The 50 mg MAD cohort started on 6 January 2016, 19 days after cohort 4 ended. The first participant developed symptoms on 10 January (day 5) and was hospitalised that evening; the trial was stopped on 11 January, and five more participants on the drug were hospitalised between 13 and 15 January.
+BIA 10-2474: when each part was dosed (July 2015 to January 2016) Dates from the ANSM chronology of trial BIA-102474-101 (27 January 2016). Blue: single ascending dose (8 cohorts of 8: 6 active, 2 placebo). Green: multiple ascending dose (8 per cohort: 6 active, 2 placebo, once daily for 10 days) and the food-interaction part (12 volunteers, 40 mg fasted then fed). Orange: the 50 mg cohort. Bars show dosing days only, not follow-up.
+Counting active participants before the 50 mg cohort: 48 in SAD (8 cohorts × 6), 12 in the food part and 24 in MAD cohorts 1–4 (4 × 6) = 84, which matches the 84 reported by Kerbrat and colleagues (calculated).
+ Fact sheet
+ | Drug | BIA 10-2474, an orally administered reversible fatty acid amide hydrolase (FAAH) inhibitor
+ | Population | Healthy volunteers
+ | Design | One combined double-blind, placebo-controlled protocol with SAD (0.25–100 mg), food-interaction (40 mg) and MAD (2.5–20 mg daily for 10 days) parts that overlapped in time; 84 active participants dosed, then a 50 mg/day MAD cohort (6 active, 2 placebo)
+ | Report | Neurologic adverse events in the final cohort; 4 of 6 active participants consented to publication
+ | Findings | Acute, rapidly progressive neurologic syndrome in 3 of 4 from day 5; MRI showed bilateral symmetric lesions with microhaemorrhages, mainly pons and hippocampi
+ | Outcome | One brain death; two improved with residual memory impairment or cerebellar syndrome; one asymptomatic
+ Clinical course
+BIA 10-2474: highest daily dose reached in each part The final cohort was 2.5 times the previous highest repeated daily
+
+##### evolocumab
+CHAPTER 3FIH · SAD in volunteers, MAD in patients · Monoclonal antibody
+ Evolocumab (AMG 145) · Reading the target effect in Phase 1
+ Dias CS, Shaywitz AJ, Wasserman SM, et al. J Am Coll Cardiol 2012;60:1888–98 · doi:10.1016/j.jacc.2012.08.986 · PMID 23083772
+ Participants11385 AMG 145, 28 placeboSingle dose−64%LDL-C, up to, ≥ 21 mgRepeated dose−81%LDL-C, up to, ≥ 35 mg weeklySerious AEs0none reportedTEAEs69% vs 71%AMG 145 vs placebo, Phase 1a
+ Trial schematic
+ Evolocumab Phase 1: two studies, two populations 
+ Study design and timeline
+ Arrangement: two separate studies (pattern A). The paper reports two randomized, double-blind, placebo-controlled studies, each with its own population. Phase 1a gave a single dose to 56 healthy adults in seven cohorts (five subcutaneous, two intravenous). Phase 1b gave repeated doses to 57 patients with hypercholesterolaemia on statins.
+Order inside Phase 1b. According to the registry entry (NCT01133522), patients on low-to-moderate statin doses were randomized 1:3 (placebo : evolocumab) and enrolled sequentially into five dose-escalation cohorts: 14 mg weekly ×6, 35 mg weekly ×6, 140 mg every 2 weeks ×3, 280 mg every 2 weeks ×3, then 420 mg every 4 weeks ×2. Two further cohorts tested 140 mg every 2 weeks ×3 in patients on high-dose statins (1:3) and in heterozygous FH (1:2). The registry gives a start of June 2010 and completion in September 2011.
+What cannot be stated. Phase 1a dates are not in the abstract or a registry entry found, so whether Phase 1b started after Phase 1a was complete, or overlapped it, cannot be confirmed from the accessible sources.
+Evolocumab: two studies, two populations 
+ Fact sheet
+ | Drug | AMG 145 (evolocumab), a fully human monoclonal antibody to PCSK9
+ | Phase 1a | Healthy adults randomized to a single dose: 7, 21, 70, 210 or 420 mg SC; 21 or 420 mg IV; or placebo
+ | Phase 1b | Hypercholesterolaemic adults on low- to moderate-dose statins: 14 or 35 mg weekly ×6, 140 or 280 mg every 2 weeks ×3, 420 mg every 4 weeks ×2, or placebo
+ | Additional cohorts | 11 participants on high-dose statins and 6 with heterozygous familial hypercholesterolaemia: 140 mg or placebo every 2 weeks ×3
+ | Sample size | AMG 145 n = 85; placebo n = 28
+ | Result | LDL-C reduced up to 64% after one dose ≥ 21 mg and up to 81% with repeated doses ≥ 35 mg weekly; no serious adverse events
+ Pharmacodynamics
+Evolocumab Phase 1: maximum LDL-C reduction vs placebo "Up to" values from the abstract: the largest reductions observed, not means across all doses.
+ Safety
+Treatment-emergent adverse events No serious adverse events occurred in either study.
+
+##### inclisiran
+CHAPTER 4FIH · SAD and multiple-dose phases in one study · siRNA
+ Inclisiran · One dose, six months of effect
+ Fitzgerald K, White S, Borodovsky A, et al. N Engl J Med 2017;376:41–51 · NCT02314442 · doi:10.1056/NEJMoa1609243 · PMID 27959715
+ SAD doses25–800 mgsingle SC injectionRandomization3:1inclisiran vs placeboLDL-C, single dose−50.6%up to, at day 84LDL-C, multiple doses−59.7%up to, at day 84Serious AEs0no discontinuations for AEs
+ Trial schematic
+ Inclisiran Phase 1: two phases in one protocol 
+ Study design and timeline
+ Arrangement: one protocol, two stages in sequence (pattern B). The paper describes "two stages — a single-dose phase (with ascending doses for sequential cohorts…), followed by a multiple-dose phase". The study was randomized, single-blind and placebo-controlled, with a prospectively defined adaptive design: a safety review committee could change dosing regimens, evaluation schedules and follow-up for later cohorts on the basis of the participants already enrolled.
+Stage 1, single dose. Six cohorts of four (randomized 3:1): 25, 100, 300, 500 and 800 mg, with two cohorts at 800 mg; 18 on inclisiran and 6 on placebo. Planned follow-up 56 days.
+Stage 2, multiple doses. Six cohorts of four to eight (3:1): 125 mg weekly ×4; 250 mg every 2 weeks for 4 weeks; 300 mg monthly ×2 (two cohorts, one on a statin); 500 mg monthly ×2 (two cohorts, one on a statin). Planned follow-up up to 84 days, with pharmacodynamics followed to day 196. No participant took part in more than one cohort.
+Inclisiran: stage 1 then stage 2 
+ Fact sheet
+ | Drug | Inclisiran (ALN-PCSsc), a long-acting RNA interference therapeutic that inhibits PCSK9 synthesis
+ | Population | Healthy volunteers with LDL-C ≥ 100 mg/dL
+ | Design | Randomized 3:1, single-blind, placebo-controlled, adaptive (safety review committee); single-dose phase followed by a multiple-dose phase. Single-ascending-dose phase (25, 100, 300, 500, 800 mg) and multiple-dose phase (125 mg weekly ×4; 250 mg every other week ×2; 300 or 500 mg monthly ×2), with or without statin; 4–8 per cohort
+ | Endpoints | Safety; PCSK9, LDL-C and exploratory lipids
+ | Result | Single doses ≥ 300 mg cut PCSK9 up to 74.5% and doses ≥ 100 mg cut LDL-C up to 50.6% at day 84; effects maintained at day 180 for ≥ 300 mg
+ | Safety | Adverse events mild or moderate; no serious adverse events; one grade 3 γ-glutamyltransferase rise attributed to statin
+ Pharmacodynamics
+Inclisiran: maximum reduction from baseline at day 84 "Up to" values from the abstract: the largest least-squares mean reductions across dose cohorts. Reductions with single doses of 300 mg or more were maintained at day 180.
+ Safety
+The most common adverse events were cough, musculoskeletal pain, nasopharyngitis, headache, back pain and diarrhoea, all mild or moderate. There were no serious adverse events or discontinuations due to adverse events.
+
+##### nusinersen
+CHAPTER 5FIH · Patients only · Intrathecal antisense oligonucleotide
+ Nusinersen · When healthy volunteers cannot be used
+ Chiriboga CA, Swoboda KJ, Darras BT, et al. Neurology 2016;86:890–7 · doi:10.1212/WNL.0000000000002445 · PMID 26865511
+ Children28SMA types 2 and 3, aged 2–14Doses1 · 3 · 6 · 9mg, single intrathecalCSF half-life4–6 monthsafter initial clearanceHFMSE at 3 months+3.1points, 9 mg (p = 0.016)HFMSE at 9–14 months+5.8points, 9 mg (p = 0.008)
+ Trial schematic
+ Nusinersen Phase 1: open-label single ascending dose in children 
+ Study design and timeline
+ Arrangement: SAD only, in patients, strictly sequential. Four dose levels (1, 3, 6 and 9 mg) were given as a single 5 ml intrathecal injection in sequential groups. Escalation to the next group depended on review by a data and safety monitoring board (DSMB) of safety data through day 8 of the preceding group. There was no MAD part in this study.
+After the single dose. Participants could join an open-label extension 9–14 months after their first dose to receive more drug; 24 of the 28 did. Repeat dosing was therefore studied later, in the extension, not in a MAD part.
+Nusinersen: sequential single-dose groups 
+ Fact sheet
+ | Drug | Nusinersen (ISIS-SMNRx), an antisense oligonucleotide that alters SMN2 splicing
+ | Population | Medically stable children with SMA types 2 and 3, aged 2–14 years
+ | Design | Open-label Phase 1 with long-term extension; four ascending single intrathecal doses (1, 3, 6, 9 mg) in cohorts of 6–10
+ | Sample size | 28 (6, 6, 6 and 10)
+ | Endpoints | Safety and tolerability; CSF and plasma PK; exploratory Hammersmith Functional Motor Scale Expanded (HFMSE) and Pediatric Quality of Life Inventory
+ | Result | Well tolerated; dose-dependent drug levels; CSF half-life 4–6 months; HFMSE +3.1 at 3 months and +5.8 at 9–14 months at 9 mg
+ Exploratory efficacy
+Nusinersen 9 mg: change in HFMSE score Exploratory, open-label, uncontrolled change from baseline in the 9 mg cohort (n = 10). Class IV evidence by the authors' classification.
+ Safety
+Intrathecal nusinersen was well tolerated with no safety or tolerability concerns identified. Plasma and CSF drug levels were dose-dependent and consistent with preclinical data.
+
+##### tirzepatide
+CHAPTER 6FIH · SAD and MAD in volunteers, Phase 1b in patients · Peptide
+ Tirzepatide (LY3298176) · Titration enters at Phase 1
+ Coskun T, Sloop KW, Loghin C, et al. Mol Metab 2018;18:3–14 · NCT02759107 · doi:10.1016/j.molmet.2018.09.009 · PMID 30473097
+ Participants142received ≥ 1 dose (drug, dulaglutide or placebo)SAD range0.25–8 mghealthy subjectsMAD range0.5–10 mg4 weeks, healthy subjectsPhase 1b range0.5–15 mg4 weeks, type 2 diabetesTitration> 5 mgdoses above 5 mg reached by titration
+ Trial schematic
+ Tirzepatide Phase 1: three parts in one study 
+ Study design and timeline
+ Arrangement: one protocol, three parts; patient part last. The study ran from 11 May 2016 to 26 June 2017 at two sites (USA and Singapore). It comprised a SAD part and a 4-week MAD part in healthy subjects, "followed by" a 4-week Phase 1b proof-of-concept part in type 2 diabetes. The paper does not state whether MAD cohorts began before all SAD cohorts had finished.
+SAD. Six cohorts, 0.25–8 mg, randomized 3:1 (drug : placebo); 56 participants dosed.
+MAD. Once-weekly doses on days 1, 8, 15 and 22; three fixed-dose arms (0.5 to 4.5 mg) and one titrated arm (5/5/8/10 mg), plus dulaglutide 1.5 mg as an active control; randomized 6:1:1 (drug : placebo : dulaglutide); 33 dosed.
+Phase 1b in type 2 diabetes. Fixed 0.5 and 5 mg, and titration to 10 mg (5/5/10/10) and 15 mg (5/5/10/15); randomized 4:1 (drug : placebo); 53 dosed. Dulaglutide was used only in the healthy-subject MAD.
+Tirzepatide: three parts in one protocol 
+ Fact sheet
+ | Drug | LY3298176 (tirzepatide), a once-weekly dual GIP and GLP-1 receptor agonist peptide
+ | Design | Phase 1, randomized, placebo-controlled, double-blind, three parts; dulaglutide 1.5 mg weekly as active control in the healthy-subject MAD
+ | Parts | SAD 0.25–8 mg and 4-week MAD 0.5–10 mg in healthy subjects; 4-week Phase 1b proof of concept 0.5–15 mg in type 2 diabetes
+ | Primary objective | Safety and tolerability
+ | Sample size | 142 received at least one dose
+ | Result | PK supported once-weekly dosing; fasting glucose fell 49.12 mg/dL (10 mg) and 43.15 mg/dL (15 mg) vs placebo in type 2 diabetes
+ Pharmacodynamics
+Tirzepatide Phase 1: weight loss vs placebo (least-squares mean) Bars show the reduction in body weight vs placebo (published as negative differences). 95% CIs from the abstract.
+Data table | | Population · dose | Fasting glucose vs placebo (mg/dL, 95% CI)
+ | Type 2 diabetes · 10 mg | −49.12 (−78.14 to −20.12)
+ | Type 2 diabetes · 15 mg | −43.15 (−73.06 to −13.21)
+ Safety
+The most frequent side effects were gastrointestinal (vomiting, nausea, decreased appetite, diarrhoea and abdominal distension) in both healthy subjects and patients; all were dose-dependent and mild to moderate.
+

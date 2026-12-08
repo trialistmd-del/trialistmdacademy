@@ -1,0 +1,436 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Module 8 · Non-oncology AA case histories · Regulatory Approval Pathways</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.rapbars .bar{opacity:.95}
+.rapbars text{font-size:12px;fill:var(--muted)}
+.rapbars text.v{fill:var(--ink);font-family:var(--f-mono)}
+.rapbars text.l{fill:var(--ink)}
+.rapbars rect.s1{fill:var(--s1)} .rapbars rect.s2{fill:var(--s2)}
+.calc .note{grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0}
+.calc .chk{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.calc .chk label{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--ink);margin:0}
+.calc .chk input{width:auto}
+.calc .out .hi b{color:var(--accent)}
+.scroll + .col,.dt + .col,table + .col,div + .col{margin-top:16px}
+#intro .col p,#evidence .col p{max-width:74ch}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="reg-08"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Regulatory Approval Pathways</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="rap-08.html" aria-current=page>Module 8 · Non-oncology AA case histories</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/reg-08.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag reg">Regulatory Approval Pathways · Module 8</span><span>20 min read</span><span>9 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 8 OF 10 · ACCELERATED APPROVAL · NON-ONCOLOGY</p>
+  <h1>Accelerated Approval Outside Oncology: Surrogates on Trial</h1>
+  <p class="lede">Preterm birth, Alzheimer’s disease and sickle cell disease: three accelerated approvals that ended in withdrawal, each for a different reason, and one from the same class that converted within six months.</p>
+  <p class="disc">Educational reference only; not regulatory advice; verify against current agency guidance.</p>
+  <div class="legend" aria-label="Series colours used in this module"><span><i class="s1"></i>Basis for approval</span><span><i class="s3"></i>Confirmed</span><span><i class="s2"></i>Failed / withdrawn</span></div>
+</div>
+<ul class="toc"><li><a href="#intro"><span class="n">INTRODUCTION</span><span class="t">Background</span><span class="d">History and key concepts</span></a></li><li><a href="#primer"><span class="n">PART ONE</span><span class="t">Primer</span><span class="d">Replication probability calculator</span></a></li><li><a href="#makena"><span class="n">CASE 1</span><span class="t">Makena</span><span class="d">Failed replication</span></a></li><li><a href="#aducanumab"><span class="n">CASE 2</span><span class="t">Aducanumab</span><span class="d">Biomarker, conflicting trials</span></a></li><li><a href="#voxelotor"><span class="n">CASE 3</span><span class="t">Voxelotor</span><span class="d">Harm after approval</span></a></li><li><a href="#lecanemab"><span class="n">CASE 4</span><span class="t">Lecanemab</span><span class="d">Contrast: converted</span></a></li><li><a href="#compare"><span class="n">PART THREE</span><span class="t">Across the cases</span><span class="d">Table and comparison</span></a></li><li><a href="#evidence"><span class="n">EVIDENCE</span><span class="t">Evidence base</span><span class="d">Published data and benchmarks</span></a></li><li><a href="#takeaways"><span class="n">SUMMARY</span><span class="t">Key takeaways</span><span class="d">What to remember</span></a></li></ul>
+<section id="intro" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>Background and key concepts</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>Accelerated approval began outside oncology — its first uses were for HIV, where viral load and CD4 counts were accepted as surrogates — and it remains available for any serious disease. But in non-oncology settings it is used less often and is harder to get right. Diseases such as Alzheimer’s, sickle cell disease or preterm birth have long natural histories, heterogeneous populations and endpoints that take years to read out, so the gap between a biomarker and a meaningful outcome is wider.</p><p>Surrogates outside cancer are often biomarkers that sit on a plausible but unproven causal path (amyloid plaque, haemoglobin level) or intermediate clinical endpoints measured earlier than the outcome that matters (birth before 37 weeks rather than neonatal death or disability). When the biomarker is not truly on the causal path, or when the drug has off-target effects the biomarker cannot capture, the confirmatory trial can be null or even show harm.</p><p>Europe’s equivalent, the <b>conditional marketing authorisation</b>, has a different track record: in its first ten years 30 CMAs were granted, 11 converted to standard authorisations after an average of four years, and none was revoked or suspended. The EU tends to require more comprehensive data at the outset, which partly explains both its slower access and its lower failure rate — and why, for aducanumab, the EU refused what the US approved.</p><p>The four cases here cover an intermediate endpoint that did not replicate (Makena), a biomarker approval after conflicting Phase 3 trials (aducanumab), harm that emerged after a biomarker approval (voxelotor), and a successful conversion in the same class (lecanemab).</p></div><h3>Key concepts</h3><table class="facts"><tr><th>Biomarker surrogate</th><td>A laboratory or imaging measure (amyloid, haemoglobin) used in place of a clinical outcome</td></tr><tr><th>Intermediate clinical endpoint</th><td>A clinical event measured earlier than the outcome of ultimate interest</td></tr><tr><th>Replication</th><td>Confirmation of an effect in an independent trial, ideally in the target population</td></tr><tr><th>Conditional MA (EU)</th><td>Authorisation on less comprehensive data, renewed annually, with specific obligations</td></tr><tr><th>Article 20 referral (EU)</th><td>A formal EMA review of a marketed medicine’s benefit–risk</td></tr></table></section>
+<style>.story{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:8px 0 4px}.story p{margin:0 0 12px}.story .sh{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:14px 0 4px}</style><section id="primer" class="part">
+  <p class="eyebrow">Part one · Primer</p>
+  <h2>Surrogates outside cancer</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>Outside cancer, accelerated approval is used less often, and its best-known cases are cautionary. The surrogate is often an <b>intermediate clinical endpoint</b> (preterm birth before 37 weeks) or a <b>biomarker</b> (amyloid on PET, haemoglobin). The question is always the same: does moving the marker change how patients feel, function or survive?</p><p>This module follows three withdrawals and one contrast case. Makena shows a single positive trial failing to replicate in a different population; aducanumab shows an approval on a biomarker after conflicting Phase 3 trials; voxelotor shows harm emerging after approval. Lecanemab, from the same drug class as aducanumab, shows the system working: accelerated approval followed by traditional approval within six months.</p></div><figure class="fig schemfig"><figcaption><span class="ft">Why a strong first trial may not replicate</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 258" role="img" aria-label="Why a strong first trial may not replicate"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="250.0" y="12" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">Trial 1 strongly positive</text><text class="st" x="360.0" y="48.5">e.g. Meis 2003: RR 0.66</text><rect class="sb note" x="12.0" y="96" width="220.0" height="66" rx="8"/><text class="st b" x="122.0" y="116.5">Different population in</text><text class="st b" x="122.0" y="132.5">trial 2</text><text class="st" x="122.0" y="148.5">lower baseline risk</text><rect class="sb note" x="250.0" y="96" width="220.0" height="66" rx="8"/><text class="st b" x="360.0" y="124.5">Chance or early stopping</text><text class="st b" x="360.0" y="140.5">inflated trial 1</text><rect class="sb note" x="488.0" y="96" width="220.0" height="66" rx="8"/><text class="st b" x="598.0" y="124.5">Biomarker not on the causal</text><text class="st b" x="598.0" y="140.5">path</text><path class="sa" d="M316.0,62 L122.0,96" marker-end="url(#ah)"/><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><path class="sa" d="M404.0,62 L598.0,96" marker-end="url(#ah)"/><rect class="sb a2" x="250.0" y="196" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="216.5">Trial 2 null</text><text class="st" x="360.0" y="232.5">e.g. PROLONG: RR 0.95</text><path class="sa" d="M122.0,162 L122.0,179.0"/><path class="sa" d="M360.0,162 L360.0,179.0"/><path class="sa" d="M598.0,162 L598.0,179.0"/><path class="sa" d="M122.0,179.0 L598.0,179.0"/><path class="sa" d="M360.0,179.0 L360.0,196" marker-end="url(#ah)"/></svg></div></figure><h3>How likely was replication?</h3><div class="col"><p>If the true effect equalled the first trial’s estimate, the chance that a second trial of the same size is significant (two-sided 0.05) is Φ(|z₁| − 1.96), where z₁ is the first trial’s z-statistic. Enter a relative risk (or hazard ratio) and its 95% CI. The Meis trial (RR 0.66; 0.54–0.81) gives z ≈ 4.0 and a replication probability near 98%, yet PROLONG was null: the populations differed, which no formula captures.</p></div>
+  <form class="calc tool" id="t8" onsubmit="return false" aria-label="Replication probability">
+    <p class="cgroup">First trial result</p>
+    <div><label for="t8-e">Relative risk or hazard ratio</label><input id="t8-e" type="number" min="0.01" step="0.01" value="0.66"></div>
+    <div><label for="t8-l">Lower 95% CI</label><input id="t8-l" type="number" min="0.01" step="0.01" value="0.54"></div>
+    <div><label for="t8-u">Upper 95% CI</label><input id="t8-u" type="number" min="0.01" step="0.01" value="0.81"></div>
+    <div><label for="t8-k">Second trial size relative to first (×)</label><input id="t8-k" type="number" min="0.1" step="0.1" value="1"></div>
+    <div class="out full" id="t8-o" aria-live="polite"></div>
+    <p class="note">Assumes the true effect equals the first estimate (optimistic) and the same population. Default: Meis et al. 2003, delivery before 37 weeks.</p>
+  </form></section>
+<div class="part" style="margin-top:56px"><p class="eyebrow">Part two · The cases</p></div>
+
+<section class="chapter" id="makena">
+  <div class="strip"><span class="chn">CASE 1</span><span class="tag">One Phase 3 on an intermediate endpoint → AA → larger Phase 3 null → forced withdrawal</span></div>
+  <h2>Hydroxyprogesterone caproate (Makena) for recurrent preterm birth</h2>
+  <p class="cite">Meis PJ, et al. N Engl J Med 2003;348:2379–85 · doi:<a href="https://doi.org/10.1056/NEJMoa035140">10.1056/NEJMoa035140</a> · PMID 12802023 · PROLONG: Blackwell SC, et al. Am J Perinatol 2020;37:127–36 · doi:<a href="https://doi.org/10.1055/s-0039-3400227">10.1055/s-0039-3400227</a> · PMID 31652479</p>
+  <div class="glance"><div><div class="k">Meis 2003</div><div class="v">RR 0.66</div><div class="s">birth <37 wk, n = 463</div></div><div><div class="k">PROLONG</div><div class="v">RR 0.95</div><div class="s">birth <35 wk, n = 1,708</div></div><div><div class="k">US AA</div><div class="v">4 Feb 2011</div><div class="s">intermediate endpoint</div></div><div><div class="k">Withdrawn</div><div class="v">6 Apr 2023</div><div class="s">Commissioner and Chief Scientist</div></div></div>
+  <h3>The story, in plain words</h3><div class="col story"><p class="sh">Why it was approved early</p><p>Preterm birth is a major cause of infant death and disability, and no drug was approved to prevent it. In 2003 a US trial (Meis et al.) randomised 463 women with a previous spontaneous preterm birth to weekly hydroxyprogesterone caproate injections or placebo. Births before 37 weeks fell from 54.9% to 36.3%, and the trial was stopped early because the benefit looked so large. Babies also had fewer serious complications. On 4 February 2011 FDA granted accelerated approval, treating birth before 37 weeks as an intermediate endpoint and requiring a confirmatory trial.</p><p class="sh">What happened next</p><p>The confirmatory PROLONG trial enrolled 1,708 women at 93 centres, most of them outside the US. It found no benefit: births before 35 weeks were 11.0% with the drug and 11.5% with placebo, and newborn complications were no different. Even among US women, who had higher risk, there was no significant effect. The women in PROLONG had a far lower baseline risk than those in the original trial.</p><p class="sh">How it ended</p><p>FDA’s drug centre proposed withdrawal in 2020. The company fought it, a public hearing followed, and on 6 April 2023 FDA Commissioner Robert Califf and Chief Scientist Namandjé Bumpus withdrew approval of Makena and its generics with immediate effect. FDA acknowledged that preterm birth falls hardest on Black women, but said a favourable benefit–risk assessment is the touchstone of approval.</p><p class="sh">Why it matters</p><p>A single positive trial, especially one stopped early in a very high-risk population, may not replicate. The years it took to remove the drug helped drive the faster withdrawal rules in FDORA.</p></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Makena: from Meis to PROLONG</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 378" role="img" aria-label="Makena: from Meis to PROLONG"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="217.5" y="12" width="285.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">Meis trial (US)</text><text class="st" x="360.0" y="48.5">310 vs 153; stopped early for benefit</text><rect class="sb key" x="193.0" y="96" width="334.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">AA 4 Feb 2011</text><text class="st" x="360.0" y="132.5">intermediate endpoint: birth before 37 weeks</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb a3" x="210.5" y="180" width="299.0" height="50" rx="8"/><text class="st b" x="360.0" y="200.5">PROLONG (93 centres, 2:1, double-blind)</text><text class="st" x="360.0" y="216.5">n = 1,708; 23% enrolled in the US</text><path class="sa" d="M360.0,146 L360.0,180" marker-end="url(#ah)"/><rect class="sb a2" x="172.0" y="264" width="376.0" height="34" rx="8"/><text class="st b" x="360.0" y="284.5">No effect on birth &lt;35 weeks or neonatal morbidity</text><path class="sa" d="M360.0,230 L360.0,264" marker-end="url(#ah)"/><rect class="sb a2" x="98.5" y="332" width="523.0" height="34" rx="8"/><text class="st b" x="360.0" y="352.5">CDER proposes withdrawal (2020) → hearing → final withdrawal 6 Apr 2023</text><path class="sa" d="M360.0,298 L360.0,332" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Makena: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 200" role="img" aria-label="Makena: key dates"><line class="grid" x1="230.0" x2="230.0" y1="10" y2="170"/><text class="tick" x="230.0" y="186" text-anchor="middle">2003</text><line class="grid" x1="292.3" x2="292.3" y1="10" y2="170"/><text class="tick" x="292.3" y="186" text-anchor="middle">2006</text><line class="grid" x1="354.6" x2="354.6" y1="10" y2="170"/><text class="tick" x="354.6" y="186" text-anchor="middle">2009</text><line class="grid" x1="416.9" x2="416.9" y1="10" y2="170"/><text class="tick" x="416.9" y="186" text-anchor="middle">2012</text><line class="grid" x1="479.1" x2="479.1" y1="10" y2="170"/><text class="tick" x="479.1" y="186" text-anchor="middle">2015</text><line class="grid" x1="541.4" x2="541.4" y1="10" y2="170"/><text class="tick" x="541.4" y="186" text-anchor="middle">2018</text><line class="grid" x1="603.7" x2="603.7" y1="10" y2="170"/><text class="tick" x="603.7" y="186" text-anchor="middle">2021</text><line class="grid" x1="666.0" x2="666.0" y1="10" y2="170"/><text class="tick" x="666.0" y="186" text-anchor="middle">2024</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Meis publication</text><text class="rls" x="8" y="37">NEJM, Jun 2003</text><g class="tipt" tabindex="0" data-tip="Meis publication: RR 0.66"><rect class="bar sn" x="235.3" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="247.3" y="31" text-anchor="start">RR 0.66</text><text class="rl" x="8" y="56">Accelerated approval</text><text class="rls" x="8" y="69">4 Feb 2011</text><g class="tipt" tabindex="0" data-tip="Accelerated approval: AA"><rect class="bar s3" x="394.2" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="406.2" y="63" text-anchor="start">AA</text><rect class="band" x="0" y="74" width="680" height="32"/><text class="rl" x="8" y="88">PROLONG publication</text><text class="rls" x="8" y="101">Am J Perinatol 2020</text><g class="tipt" tabindex="0" data-tip="PROLONG publication: RR 0.95"><rect class="bar sn" x="579.0" y="82" width="8" height="16" rx="2"/></g><text class="bv" x="591.0" y="95" text-anchor="start">RR 0.95</text><text class="rl" x="8" y="120">CDER proposal to withdraw</text><text class="rls" x="8" y="133">2020</text><g class="tipt" tabindex="0" data-tip="CDER proposal to withdraw: proposal"><rect class="bar sn" x="595.6" y="114" width="8" height="16" rx="2"/></g><text class="bv" x="607.6" y="127" text-anchor="start">proposal</text><rect class="band" x="0" y="138" width="680" height="32"/><text class="rl" x="8" y="152">Final withdrawal</text><text class="rls" x="8" y="165">6 Apr 2023</text><g class="tipt" tabindex="0" data-tip="Final withdrawal: withdrawn"><rect class="bar s2" x="646.6" y="146" width="8" height="16" rx="2"/></g><text class="bv" x="644.6" y="159" text-anchor="end">withdrawn</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Indication</th><td>Reduce the risk of preterm birth in a singleton pregnancy with a history of spontaneous preterm birth</td></tr><tr><th>AA basis</th><td>Delivery before 37 weeks in one trial (intermediate endpoint)</td></tr><tr><th>Confirmatory</th><td>PROLONG: co-primary birth <35 weeks and neonatal morbidity composite</td></tr><tr><th>Outcome</th><td>Withdrawn with generics on 6 Apr 2023; reported as the first time FDA formally forced removal of an AA drug</td></tr></table>
+  <h3>The trial behind approval (Meis 2003)</h3><div class="col"><p>Meis et al. randomised 463 women (310 vs 153). 17P reduced delivery before 37 weeks (36.3% vs 54.9%; RR 0.66, 0.54–0.81), before 35 weeks (20.6% vs 30.7%) and before 32 weeks (11.4% vs 19.6%), with less necrotising enterocolitis and intraventricular haemorrhage. The placebo-group preterm rate was very high.</p></div><figure class="fig"><figcaption><span class="ft">Preterm birth: Meis vs PROLONG</span></figcaption><div class="scroll"><svg class="chart forest" viewBox="0 0 680 216" role="img" aria-label="Preterm birth: Meis vs PROLONG"><text class="axt" x="250" y="16">Relative risk (log scale)</text><text class="axt" x="672" y="16" text-anchor="end">Estimate (95% CI)</text><line class="grid" x1="323.5" x2="323.5" y1="28" y2="170"/><text class="tick" x="323.5" y="186" text-anchor="middle">0.5</text><line class="ref" x1="423.3" x2="423.3" y1="28" y2="170"/><text class="tick" x="423.3" y="186" text-anchor="middle">1</text><line class="grid" x1="523.0" x2="523.0" y1="28" y2="170"/><text class="tick" x="523.0" y="186" text-anchor="middle">2</text><text class="tick" x="415.3" y="204" text-anchor="end">← Favours 17P</text><text class="tick" x="431.3" y="204">Favours placebo →</text><rect class="band" x="0" y="34" width="680" height="34"/><text class="rl" x="8" y="49">Meis: birth &lt;37 weeks</text><text class="rls" x="8" y="63">n = 463</text><g class="tipt" tabindex="0" data-tip="Meis: birth &lt;37 weeks: 0.66 (0.54–0.81)"><line class="ci s1" x1="334.6" x2="392.9" y1="51.0" y2="51.0"/><rect class="pt s1" x="357.5" y="45.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="55.0" text-anchor="end">0.66 (0.54–0.81)</text><text class="rl" x="8" y="83">Meis: birth &lt;35 weeks</text><text class="rls" x="8" y="97"></text><g class="tipt" tabindex="0" data-tip="Meis: birth &lt;35 weeks: 0.67 (0.48–0.93)"><line class="ci s1" x1="317.6" x2="412.8" y1="85.0" y2="85.0"/><rect class="pt s1" x="359.6" y="79.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="89.0" text-anchor="end">0.67 (0.48–0.93)</text><rect class="band" x="0" y="102" width="680" height="34"/><text class="rl" x="8" y="117">PROLONG: birth &lt;35 weeks</text><text class="rls" x="8" y="131">n = 1,708</text><g class="tipt" tabindex="0" data-tip="PROLONG: birth &lt;35 weeks: 0.95 (0.71–1.26)"><line class="ci s2" x1="374.0" x2="456.5" y1="119.0" y2="119.0"/><rect class="pt s2" x="409.9" y="113.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="123.0" text-anchor="end">0.95 (0.71–1.26)</text><text class="rl" x="8" y="151">PROLONG: US subgroup (n = 391)</text><text class="rls" x="8" y="165">birth &lt;35 weeks</text><g class="tipt" tabindex="0" data-tip="PROLONG: US subgroup (n = 391): 0.88 (0.55–1.40)"><line class="ci s2" x1="337.2" x2="471.7" y1="153.0" y2="153.0"/><rect class="pt s2" x="398.9" y="147.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="157.0" text-anchor="end">0.88 (0.55–1.40)</text></svg></div></figure>
+  <h3>The confirmatory trial (PROLONG)</h3><div class="col"><p>PROLONG randomised 1,708 women (1,130 vs 578) at 93 centres, 41 in the US. Birth before 35 weeks was 11.0% vs 11.5% (RR 0.95; 0.71–1.26) and the neonatal composite 5.6% vs 5.0%. Even the US subgroup, with a higher event rate, showed no significant difference. Most participants were enrolled outside the US and had a much lower baseline risk than in Meis.</p></div>
+  <h3>Regulatory outcome</h3><div class="col"><p>CDER proposed withdrawal in 2020. After a sponsor-requested hearing, FDA Commissioner Robert Califf and Chief Scientist Namandjé Bumpus issued the final decision on 6 April 2023, effective immediately for Makena and its generics. Califf said the touchstone of approval is a favourable benefit–risk assessment.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>One trial is fragile.</b> Meis was stopped early and drew from a very high-risk population.</p><p><b>Population shift can erase an effect.</b> PROLONG’s placebo preterm rate was a fraction of Meis’s.</p><p><b>Withdrawal took 3+ years.</b> This case helped motivate FDORA’s faster procedures.</p>
+<div class="callout caveat"><b>Caveat · Equity</b> FDA acknowledged the disproportionate burden of preterm birth on Black women; withdrawal left no approved drug for this use.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>Meis PJ, et al. N Engl J Med 2003;348:2379–85. doi:10.1056/NEJMoa035140</li><li>Blackwell SC, et al. Am J Perinatol 2020;37:127–36. doi:10.1055/s-0039-3400227</li><li>FDA. Commissioner and Chief Scientist announce decision to withdraw approval of Makena (6 Apr 2023).</li></ol>
+</section>
+
+<section class="chapter" id="aducanumab">
+  <div class="strip"><span class="chn">CASE 2</span><span class="tag">Two Phase 3s, one positive and one negative → US AA on amyloid → EU refusal → discontinued</span></div>
+  <h2>Aducanumab (Aduhelm) in early Alzheimer’s disease</h2>
+  <p class="cite">Budd Haeberlein S, et al. J Prev Alzheimers Dis 2022;9:197–210 · doi:<a href="https://doi.org/10.14283/jpad.2022.30">10.14283/jpad.2022.30</a> · PMID 35542991 · Biogen statement, 31 Jan 2024 · EMA withdrawal page</p>
+  <div class="glance"><div><div class="k">EMERGE high dose</div><div class="v">−22% CDR-SB</div><div class="s">difference −0.39, P = 0.012</div></div><div><div class="k">ENGAGE high dose</div><div class="v">+2% CDR-SB</div><div class="s">difference +0.03, P = 0.83</div></div><div><div class="k">US AA</div><div class="v">7 Jun 2021</div><div class="s">amyloid reduction</div></div><div><div class="k">Discontinued</div><div class="v">31 Jan 2024</div><div class="s">ENVISION terminated</div></div></div>
+  <h3>The story, in plain words</h3><div class="col story"><p class="sh">Why it was approved early</p><p>Alzheimer’s disease had no treatment that targeted its underlying biology. Aducanumab clears amyloid plaques from the brain. Biogen ran two identical Phase 3 trials, EMERGE and ENGAGE, and stopped both after an interim analysis suggested they would fail. Later analysis of more data found that EMERGE’s high dose slowed decline by 22% on the CDR-SB scale, while ENGAGE showed no benefit. FDA’s advisory committee concluded that EMERGE alone did not provide convincing evidence. FDA nevertheless granted accelerated approval on 7 June 2021, using amyloid reduction as the surrogate, and required a confirmatory trial (ENVISION).</p><p class="sh">What happened next</p><p>The decision was controversial. In Europe the CHMP recommended refusal in December 2021 and Biogen withdrew its application in April 2022. In the US, insurance coverage was limited.</p><p class="sh">How it ended</p><p>On 31 January 2024 Biogen announced it would stop selling aducanumab and end the ENVISION trial, saying the decision was not related to safety or efficacy but to resources; it would focus on lecanemab. The question of whether aducanumab works was never answered by a confirmatory trial.</p><p class="sh">Why it matters</p><p>When two identical trials disagree, regulators can reach opposite conclusions on the same data. A biomarker approval leaves the key clinical question open.</p></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Aducanumab: conflicting trials, a biomarker approval</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 394" role="img" aria-label="Aducanumab: conflicting trials, a biomarker approval"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="214.0" y="12" width="292.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">EMERGE and ENGAGE (identical Phase 3s)</text><text class="st" x="360.0" y="48.5">stopped after a futility analysis</text><rect class="sb note" x="235.0" y="96" width="250.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">Re-analysis with more data</text><text class="st" x="360.0" y="132.5">EMERGE positive; ENGAGE negative</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb a2" x="101.0" y="180" width="285.0" height="50" rx="8"/><text class="st b" x="243.5" y="208.5">Advisory committee (Nov 2020) against</text><rect class="sb key" x="404.0" y="180" width="215.0" height="50" rx="8"/><text class="st b" x="511.5" y="200.5">FDA AA 7 Jun 2021</text><text class="st" x="511.5" y="216.5">on amyloid plaque reduction</text><path class="sa" d="M322.5,146 L243.5,180" marker-end="url(#ah)"/><path class="sa" d="M397.5,146 L511.5,180" marker-end="url(#ah)"/><rect class="sb a2" x="46.0" y="264" width="339.0" height="50" rx="8"/><text class="st b" x="215.5" y="284.5">EU: CHMP refusal (Dec 2021) → application</text><text class="st b" x="215.5" y="300.5">withdrawn 20 Apr 2022</text><rect class="sb a3" x="403.0" y="264" width="271.0" height="50" rx="8"/><text class="st b" x="538.5" y="292.5">ENVISION confirmatory trial started</text><path class="sa" d="M243.5,230 L243.5,247.0 L215.5,247.0 L215.5,264" marker-end="url(#ah)"/><path class="sa" d="M511.5,230 L511.5,247.0 L538.5,247.0 L538.5,264" marker-end="url(#ah)"/><rect class="sb a2" x="158.0" y="348" width="404.0" height="34" rx="8"/><text class="st b" x="360.0" y="368.5">Biogen discontinues; ENVISION terminated (31 Jan 2024)</text><path class="sa" d="M215.5,314 L215.5,331.0"/><path class="sa" d="M538.5,314 L538.5,331.0"/><path class="sa" d="M215.5,331.0 L538.5,331.0"/><path class="sa" d="M360.0,331.0 L360.0,348" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Aducanumab: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 200" role="img" aria-label="Aducanumab: key dates"><line class="grid" x1="284.5" x2="284.5" y1="10" y2="170"/><text class="tick" x="284.5" y="186" text-anchor="middle">2021</text><line class="grid" x1="393.5" x2="393.5" y1="10" y2="170"/><text class="tick" x="393.5" y="186" text-anchor="middle">2022</text><line class="grid" x1="502.5" x2="502.5" y1="10" y2="170"/><text class="tick" x="502.5" y="186" text-anchor="middle">2023</text><line class="grid" x1="611.5" x2="611.5" y1="10" y2="170"/><text class="tick" x="611.5" y="186" text-anchor="middle">2024</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Advisory committee</text><text class="rls" x="8" y="37">Nov 2020</text><g class="tipt" tabindex="0" data-tip="Advisory committee: against"><rect class="bar sn" x="264.1" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="276.1" y="31" text-anchor="start">against</text><text class="rl" x="8" y="56">US accelerated approval</text><text class="rls" x="8" y="69">7 Jun 2021</text><g class="tipt" tabindex="0" data-tip="US accelerated approval: AA"><rect class="bar s3" x="327.4" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="339.4" y="63" text-anchor="start">AA</text><rect class="band" x="0" y="74" width="680" height="32"/><text class="rl" x="8" y="88">CHMP negative opinion</text><text class="rls" x="8" y="101">Dec 2021</text><g class="tipt" tabindex="0" data-tip="CHMP negative opinion: refusal"><rect class="bar s2" x="384.1" y="82" width="8" height="16" rx="2"/></g><text class="bv" x="396.1" y="95" text-anchor="start">refusal</text><text class="rl" x="8" y="120">EU application withdrawn</text><text class="rls" x="8" y="133">20 Apr 2022</text><g class="tipt" tabindex="0" data-tip="EU application withdrawn: withdrawn"><rect class="bar s2" x="422.2" y="114" width="8" height="16" rx="2"/></g><text class="bv" x="434.2" y="127" text-anchor="start">withdrawn</text><rect class="band" x="0" y="138" width="680" height="32"/><text class="rl" x="8" y="152">Discontinuation</text><text class="rls" x="8" y="165">31 Jan 2024</text><g class="tipt" tabindex="0" data-tip="Discontinuation: stopped"><rect class="bar s2" x="616.2" y="146" width="8" height="16" rx="2"/></g><text class="bv" x="614.2" y="159" text-anchor="end">stopped</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Basis for AA</th><td>Reduction of amyloid-β plaque (surrogate)</td></tr><tr><th>Clinical trials</th><td>EMERGE (positive at high dose) and ENGAGE (negative), both halted for futility then re-analysed</td></tr><tr><th>Confirmatory</th><td>ENVISION (Phase 4), terminated 2024</td></tr><tr><th>Biogen’s stated reason</th><td>Not related to safety or efficacy; resources moved to lecanemab</td></tr><tr><th>Main adverse event</th><td>Amyloid-related imaging abnormalities with oedema (ARIA-E)</td></tr></table>
+  <h3>The trials behind approval (EMERGE and ENGAGE)</h3><div class="col"><p>EMERGE and ENGAGE were stopped after a futility analysis of pooled data from the first ~50% of patients. A later analysis with more data found the primary endpoint met in EMERGE (CDR-SB difference −0.39 for high dose; 95% CI −0.69 to −0.09; 22% less decline) but not in ENGAGE (+0.03; −0.26 to 0.33). Biomarker substudies confirmed dose-dependent amyloid reduction.</p></div><figure class="fig"><figcaption><span class="ft">CDR-SB difference vs placebo (high dose)</span></figcaption><div class="scroll"><svg class="chart forest" viewBox="0 0 680 148" role="img" aria-label="CDR-SB difference vs placebo (high dose)"><text class="axt" x="250" y="16">Difference in CDR-SB change (negative = less decline)</text><text class="axt" x="672" y="16" text-anchor="end">Estimate (95% CI)</text><line class="grid" x1="258.6" x2="258.6" y1="28" y2="102"/><text class="tick" x="258.6" y="118" text-anchor="middle">-0.75</text><line class="grid" x1="301.5" x2="301.5" y1="28" y2="102"/><text class="tick" x="301.5" y="118" text-anchor="middle">-0.5</text><line class="grid" x1="344.3" x2="344.3" y1="28" y2="102"/><text class="tick" x="344.3" y="118" text-anchor="middle">-0.25</text><line class="ref" x1="387.2" x2="387.2" y1="28" y2="102"/><text class="tick" x="387.2" y="118" text-anchor="middle">0</text><line class="grid" x1="430.1" x2="430.1" y1="28" y2="102"/><text class="tick" x="430.1" y="118" text-anchor="middle">0.25</text><text class="tick" x="379.2" y="136" text-anchor="end">← Favours aducanumab</text><text class="tick" x="395.2" y="136">Favours placebo →</text><rect class="band" x="0" y="34" width="680" height="34"/><text class="rl" x="8" y="49">EMERGE</text><text class="rls" x="8" y="63">P = 0.012</text><g class="tipt" tabindex="0" data-tip="EMERGE: -0.39 (-0.69 to -0.09)"><line class="ci s1" x1="268.9" x2="371.8" y1="51.0" y2="51.0"/><rect class="pt s1" x="314.3" y="45.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="55.0" text-anchor="end">-0.39 (-0.69 to -0.09)</text><text class="rl" x="8" y="83">ENGAGE</text><text class="rls" x="8" y="97">P = 0.833</text><g class="tipt" tabindex="0" data-tip="ENGAGE: 0.03 (-0.26 to 0.33)"><line class="ci s2" x1="342.6" x2="443.8" y1="85.0" y2="85.0"/><rect class="pt s2" x="386.4" y="79.0" width="12" height="12" rx="2"/></g><text class="rv" x="672" y="89.0" text-anchor="end">0.03 (-0.26 to 0.33)</text></svg></div></figure>
+  <h3>Confirmatory evidence (ENVISION)</h3><div class="col"><p>Rather than require a new Phase 3, FDA granted accelerated approval on amyloid reduction and required a confirmatory trial (ENVISION). The FDA advisory committee had voted 10–0 (1 uncertain) that EMERGE did not provide primary evidence of efficacy.</p></div>
+  <h3>Regulatory outcome</h3><div class="col"><p>In the EU, the CHMP recommended refusal in December 2021 and Biogen withdrew the application on 20 April 2022. On 31 January 2024 Biogen discontinued Aduhelm and terminated ENVISION, saying the decision was not related to safety or efficacy.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>Conflicting replicate trials are a red flag.</b> Regulators normally expect consistency between identical trials.</p><p><b>A biomarker “reasonably likely” to predict benefit is a judgement.</b> FDA and EMA reached opposite conclusions on the same data.</p><p><b>Withdrawal can happen commercially.</b> The confirmatory question was never answered.</p>
+<div class="callout caveat"><b>Caveat · Post-hoc analysis</b> The positive EMERGE result came from data collected after the futility decision; its interpretation remains debated.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>Budd Haeberlein S, et al. J Prev Alzheimers Dis 2022;9:197–210. doi:10.14283/jpad.2022.30</li><li>Biogen. Biogen to realign resources for Alzheimer’s disease franchise (31 Jan 2024).</li><li>EMA. Aduhelm: withdrawal of the marketing authorisation application.</li></ol>
+</section>
+
+<section class="chapter" id="voxelotor">
+  <div class="strip"><span class="chn">CASE 3</span><span class="tag">Phase 3 on haemoglobin → AA → deaths and crises in later studies → worldwide withdrawal</span></div>
+  <h2>Voxelotor (Oxbryta) in sickle cell disease</h2>
+  <p class="cite">HOPE: Vichinsky E, et al. N Engl J Med 2019;381:509–19 · doi:<a href="https://doi.org/10.1056/NEJMoa1903212">10.1056/NEJMoa1903212</a> · PMID 31199090 · Pfizer statement, 25 Sep 2024 · FDA alert, 26 Sep 2024</p>
+  <div class="glance"><div><div class="k">HOPE Hb response</div><div class="v">51% vs 7%</div><div class="s">1,500 mg vs placebo, n = 274</div></div><div><div class="k">US AA</div><div class="v">2019</div><div class="s">age ≥12; extended to 4–11 in 2021</div></div><div><div class="k">Signal</div><div class="v">More VOC and deaths</div><div class="s">post-marketing trials and registries</div></div><div><div class="k">Withdrawn</div><div class="v">25 Sep 2024</div><div class="s">all markets</div></div></div>
+  <h3>The story, in plain words</h3><div class="col story"><p class="sh">Why it was approved early</p><p>Sickle cell disease causes chronic anaemia and painful vaso-occlusive crises. Voxelotor makes haemoglobin hold oxygen more tightly, which is meant to reduce sickling. In the HOPE trial, 274 patients were randomised; 51% on the higher dose had a meaningful rise in haemoglobin, compared with 7% on placebo, and markers of red-cell destruction improved. FDA granted accelerated approval in November 2019 for patients aged 12 and over, and extended it to children aged 4–11 in 2021, using haemoglobin as the surrogate.</p><p class="sh">What happened next</p><p>Later trials and two real-world registries told a worrying story: more vaso-occlusive crises and more deaths in patients taking voxelotor than in those on placebo. In one study of 236 participants there were eight deaths on the drug and two on placebo. In July 2024 the EMA began a formal review.</p><p class="sh">How it ended</p><p>On 25 September 2024 Pfizer withdrew voxelotor from every market and stopped all trials, saying the overall benefit no longer outweighed the risk. FDA told doctors to stop prescribing it the next day.</p><p class="sh">Why it matters</p><p>Raising haemoglobin was not the goal in itself; patients need fewer crises and longer lives. A 24-week surrogate trial could not show the harm that emerged later.</p></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Voxelotor: a surrogate that hid harm</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 378" role="img" aria-label="Voxelotor: a surrogate that hid harm"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="235.0" y="12" width="250.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">HOPE (Phase 3, n = 274)</text><text class="st" x="360.0" y="48.5">haemoglobin response at 24 weeks</text><rect class="sb key" x="250.0" y="96" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">US AA 2019</text><text class="st" x="360.0" y="132.5">surrogate: haemoglobin</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb a2" x="168.5" y="180" width="383.0" height="50" rx="8"/><text class="st b" x="360.0" y="200.5">Post-marketing trials and two real-world registries</text><text class="st" x="360.0" y="216.5">imbalance in vaso-occlusive crises and deaths</text><path class="sa" d="M360.0,146 L360.0,180" marker-end="url(#ah)"/><rect class="sb note" x="235.0" y="264" width="250.0" height="34" rx="8"/><text class="st b" x="360.0" y="284.5">EMA Article 20 review (Jul 2024)</text><path class="sa" d="M360.0,230 L360.0,264" marker-end="url(#ah)"/><rect class="sb a2" x="175.5" y="332" width="369.0" height="34" rx="8"/><text class="st b" x="360.0" y="352.5">Pfizer withdraws all lots worldwide (25 Sep 2024)</text><path class="sa" d="M360.0,298 L360.0,332" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Voxelotor: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 200" role="img" aria-label="Voxelotor: key dates"><line class="grid" x1="230.0" x2="230.0" y1="10" y2="170"/><text class="tick" x="230.0" y="186" text-anchor="middle">2019</text><line class="grid" x1="302.7" x2="302.7" y1="10" y2="170"/><text class="tick" x="302.7" y="186" text-anchor="middle">2020</text><line class="grid" x1="375.3" x2="375.3" y1="10" y2="170"/><text class="tick" x="375.3" y="186" text-anchor="middle">2021</text><line class="grid" x1="448.0" x2="448.0" y1="10" y2="170"/><text class="tick" x="448.0" y="186" text-anchor="middle">2022</text><line class="grid" x1="520.7" x2="520.7" y1="10" y2="170"/><text class="tick" x="520.7" y="186" text-anchor="middle">2023</text><line class="grid" x1="593.3" x2="593.3" y1="10" y2="170"/><text class="tick" x="593.3" y="186" text-anchor="middle">2024</text><line class="grid" x1="666.0" x2="666.0" y1="10" y2="170"/><text class="tick" x="666.0" y="186" text-anchor="middle">2025</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">HOPE publication</text><text class="rls" x="8" y="37">NEJM, Aug 2019</text><g class="tipt" tabindex="0" data-tip="HOPE publication: Hb 51% vs 7%"><rect class="bar sn" x="269.6" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="281.6" y="31" text-anchor="start">Hb 51% vs 7%</text><text class="rl" x="8" y="56">Accelerated approval</text><text class="rls" x="8" y="69">Nov 2019</text><g class="tipt" tabindex="0" data-tip="Accelerated approval: AA"><rect class="bar s3" x="289.9" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="301.9" y="63" text-anchor="start">AA</text><rect class="band" x="0" y="74" width="680" height="32"/><text class="rl" x="8" y="88">Paediatric extension</text><text class="rls" x="8" y="101">2021</text><g class="tipt" tabindex="0" data-tip="Paediatric extension: ages 4–11"><rect class="bar s3" x="436.7" y="82" width="8" height="16" rx="2"/></g><text class="bv" x="448.7" y="95" text-anchor="start">ages 4–11</text><text class="rl" x="8" y="120">EMA referral</text><text class="rls" x="8" y="133">Jul 2024</text><g class="tipt" tabindex="0" data-tip="EMA referral: Article 20"><rect class="bar sn" x="627.8" y="114" width="8" height="16" rx="2"/></g><text class="bv" x="625.8" y="127" text-anchor="end">Article 20</text><rect class="band" x="0" y="138" width="680" height="32"/><text class="rl" x="8" y="152">Worldwide withdrawal</text><text class="rls" x="8" y="165">25 Sep 2024</text><g class="tipt" tabindex="0" data-tip="Worldwide withdrawal: withdrawn"><rect class="bar s2" x="642.4" y="146" width="8" height="16" rx="2"/></g><text class="bv" x="640.4" y="159" text-anchor="end">withdrawn</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Indication</th><td>Sickle cell disease, age ≥12 (2019), extended to 4–11 (2021)</td></tr><tr><th>Mechanism</th><td>Increases haemoglobin’s affinity for oxygen</td></tr><tr><th>AA basis</th><td>Haemoglobin response (surrogate)</td></tr><tr><th>Signal</th><td>Higher VOC rate and deaths in post-marketing trials and two registries</td></tr><tr><th>Outcome</th><td>Voluntary worldwide withdrawal; all trials stopped</td></tr></table>
+  <h3>Phase 3 (HOPE): the evidence behind approval</h3><div class="col"><p>HOPE randomised 274 participants 1:1:1 to voxelotor 1,500 mg, 900 mg or placebo; two-thirds were on hydroxyurea. Haemoglobin response occurred in 51% (95% CI 41–61) with 1,500 mg vs 7% (1–12) with placebo, with lower indirect bilirubin and reticulocytes. Grade ≥3 adverse events were similar (26% vs 26%).</p></div><figure class="fig"><figcaption><span class="ft">HOPE: haemoglobin response at 24 weeks</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 92" role="img" aria-label="HOPE: haemoglobin response at 24 weeks"><line class="grid" x1="200.0" x2="200.0" y1="10" y2="62"/><text class="tick" x="200.0" y="78" text-anchor="middle">0%</text><line class="grid" x1="336.7" x2="336.7" y1="10" y2="62"/><text class="tick" x="336.7" y="78" text-anchor="middle">25%</text><line class="grid" x1="473.3" x2="473.3" y1="10" y2="62"/><text class="tick" x="473.3" y="78" text-anchor="middle">50%</text><line class="grid" x1="610.0" x2="610.0" y1="10" y2="62"/><text class="tick" x="610.0" y="78" text-anchor="middle">75%</text><g class="tipt" tabindex="0" data-tip="Voxelotor 1,500 mg: 51%; 95% CI 41–61"><rect class="bar s1" x="200" y="12" width="278.8" height="18" rx="3"/></g><text class="tick" x="192" y="25" text-anchor="end">Voxelotor 1,500 mg</text><text class="bv" x="484.8" y="25">51%</text><g class="tipt" tabindex="0" data-tip="Placebo: 7%; 95% CI 1–12"><rect class="bar s2" x="200" y="34" width="38.3" height="18" rx="3"/></g><text class="tick" x="192" y="47" text-anchor="end">Placebo</text><text class="bv" x="244.3" y="47">7%</text></svg></div></figure>
+  <h3>Post-approval evidence</h3><div class="col"><p>After approval, post-marketing clinical trials showed more vaso-occlusive crises and more deaths on voxelotor than placebo, and two real-world registries showed higher VOC rates. In one study of 236 participants there were 8 deaths on voxelotor and 2 on placebo (Reuters). The EMA started an Article 20 review in July 2024.</p></div>
+  <h3>Regulatory outcome</h3><div class="col"><p>On 25 September 2024 Pfizer withdrew all lots worldwide and stopped all trials and expanded access, saying the overall benefit no longer outweighed the risk. FDA advised prescribers the next day to stop prescribing.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>Raising haemoglobin is not the goal itself.</b> Patients care about crises, organ damage and survival.</p><p><b>Harm can surface only in larger or longer studies.</b> HOPE showed similar adverse-event rates over 24 weeks.</p><p><b>Real-world registries added weight.</b> Two registries pointed the same way as the trials.</p>
+<div class="callout caveat"><b>Caveat · Causality</b> EMA noted no clear evidence that the drug caused individual deaths; the imbalance was enough to change benefit–risk.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>Vichinsky E, et al. N Engl J Med 2019;381:509–19. doi:10.1056/NEJMoa1903212</li><li>Pfizer. Pfizer voluntarily withdraws all lots of Oxbryta (25 Sep 2024).</li><li>FDA. Alert on voluntary withdrawal of Oxbryta (26 Sep 2024).</li></ol>
+</section>
+
+<section class="chapter" id="lecanemab">
+  <div class="strip"><span class="chn">CASE 4</span><span class="tag">Contrast case · AA on amyloid → Phase 3 positive → traditional approval in six months</span></div>
+  <h2>Lecanemab (Leqembi) · the same class, done differently</h2>
+  <p class="cite">FDA press announcement, 6 Jul 2023 · AJMC, 31 Jan 2024</p>
+  <div class="glance"><div><div class="k">US AA</div><div class="v">6 Jan 2023</div><div class="s">amyloid reduction</div></div><div><div class="k">CLARITY AD</div><div class="v">27% slower decline</div><div class="s">at 18 months</div></div><div><div class="k">Traditional approval</div><div class="v">6 Jul 2023</div><div class="s">6 months after AA</div></div><div><div class="k">Contrast</div><div class="v">Aducanumab</div><div class="s">never confirmed</div></div></div>
+  <h3>The story, in plain words</h3><div class="col story"><p class="sh">Why it was approved early</p><p>Lecanemab, like aducanumab, is an antibody that removes amyloid. It received accelerated approval on 6 January 2023 on the basis of amyloid reduction.</p><p class="sh">What happened next</p><p>Unlike aducanumab, its large confirmatory trial, CLARITY AD, was essentially complete. It showed that lecanemab slowed cognitive and functional decline by 27% over 18 months compared with placebo.</p><p class="sh">How it ended</p><p>FDA converted the approval to traditional approval on 6 July 2023, just six months after accelerated approval.</p><p class="sh">Why it matters</p><p>Same drug class, same surrogate, opposite outcome: the difference was a clean, completed confirmatory trial.</p></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Lecanemab: confirmation already in hand</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 226" role="img" aria-label="Lecanemab: confirmation already in hand"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb key" x="250.0" y="12" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">AA 6 Jan 2023</text><text class="st" x="360.0" y="48.5">amyloid reduction</text><rect class="sb a3" x="207.0" y="96" width="306.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">CLARITY AD (Phase 3) already completed</text><text class="st" x="360.0" y="132.5">clinical decline slowed 27% at 18 months</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb end" x="238.5" y="180" width="243.0" height="34" rx="8"/><text class="st b" x="360.0" y="200.5">Traditional approval 6 Jul 2023</text><path class="sa" d="M360.0,146 L360.0,180" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Lecanemab: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 104" role="img" aria-label="Lecanemab: key dates"><line class="grid" x1="317.2" x2="317.2" y1="10" y2="74"/><text class="tick" x="317.2" y="90" text-anchor="middle">2023</text><line class="grid" x1="535.2" x2="535.2" y1="10" y2="74"/><text class="tick" x="535.2" y="90" text-anchor="middle">mid-2023</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Accelerated approval</text><text class="rls" x="8" y="37">6 Jan 2023</text><g class="tipt" tabindex="0" data-tip="Accelerated approval: AA"><rect class="bar s3" x="321.9" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="333.9" y="31" text-anchor="start">AA</text><text class="rl" x="8" y="56">Traditional approval</text><text class="rls" x="8" y="69">6 Jul 2023</text><g class="tipt" tabindex="0" data-tip="Traditional approval: converted"><rect class="bar s3" x="535.6" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="547.6" y="63" text-anchor="start">converted</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Class</th><td>Anti-amyloid-β antibody, like aducanumab</td></tr><tr><th>Confirmatory</th><td>CLARITY AD</td></tr><tr><th>Outcome</th><td>Traditional approval 6 Jul 2023</td></tr></table>
+  <h3>The basis for accelerated approval</h3><div class="col"><p>Lecanemab received accelerated approval on 6 January 2023 on amyloid reduction, as aducanumab had.</p></div>
+  <h3>The confirmatory trial (CLARITY AD)</h3><div class="col"><p>The confirmatory Phase 3 CLARITY AD slowed cognitive and functional decline by 27% at 18 months compared with placebo.</p></div>
+  <h3>Regulatory outcome</h3><div class="col"><p>FDA converted the approval to traditional approval on 6 July 2023, six months after accelerated approval.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>The confirmatory trial was nearly done at AA.</b> This is the design FDORA now encourages.</p><p><b>A single, clean positive trial beat two conflicting ones.</b> Contrast with EMERGE/ENGAGE.</p>
+<div class="callout caveat"><b>Caveat · Effect size debate</b> The clinical meaningfulness of a 27% slowing and ARIA risk are still debated.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>FDA. FDA converts novel Alzheimer’s disease treatment to traditional approval (6 Jul 2023).</li><li>AJMC. Biogen abandons aducanumab, pivots focus to lecanemab (31 Jan 2024).</li></ol>
+</section>
+<section id="compare" class="part">
+  <p class="eyebrow">Part three · Across the cases</p>
+  <h2>Four non-oncology cases compared</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Drug</th><th>Surrogate</th><th>Confirmatory evidence</th><th>Outcome</th><th>Lesson</th></tr></thead><tbody><tr><td>Makena</td><td>Birth <37 weeks (intermediate)</td><td>PROLONG null</td><td>Withdrawn 2023</td><td>Replicate in the target population</td></tr><tr><td>Aducanumab</td><td>Amyloid (biomarker)</td><td>Never completed</td><td>Discontinued 2024; EU refused</td><td>Conflicting Phase 3s</td></tr><tr><td>Voxelotor</td><td>Haemoglobin</td><td>Harm signal post-approval</td><td>Withdrawn 2024</td><td>Surrogate missed harm</td></tr><tr><td>Lecanemab</td><td>Amyloid (biomarker)</td><td>CLARITY AD positive</td><td>Traditional approval 2023</td><td>Confirmation in hand early</td></tr></tbody></table></div><h3>Oncology vs non-oncology accelerated approval</h3><div class="col"><p>Oncology AAs mostly rest on response rate in single-arm trials, and failures usually come from survival or toxicity data in randomised trials. Non-oncology AAs more often rest on an intermediate endpoint or biomarker in a randomised trial, and failures come from non-replication or harm that the biomarker could not show. See <a href="rap-07.html">Module 7</a> for the oncology cases.</p></div></section>
+<section id="evidence" class="part">
+  <p class="eyebrow">Evidence base</p>
+  <h2>What the data show</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Measure</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>All CDER accelerated approvals, 1992–2021</td><td>278; 104 (37%) with incomplete confirmatory trials</td><td>HHS OIG 2022</td></tr><tr><td>EU conditional MAs, 2006–Jun 2016</td><td>30 granted (14 orphan); 11 converted; average ~4 years to convert; none revoked or suspended</td><td>EMA 10-year report (2017)</td></tr><tr><td>Makena: Meis vs PROLONG</td><td>RR 0.66 (n = 463) vs 0.95 (n = 1,708); placebo preterm rate 54.9% (<37 wk) vs 11.5% (<35 wk)</td><td>NEJM 2003; Am J Perinatol 2020</td></tr><tr><td>Makena: time from failed confirmation to withdrawal</td><td>PROLONG published 2019/2020; withdrawal 6 Apr 2023</td><td>FDA</td></tr><tr><td>Aducanumab: EMERGE vs ENGAGE</td><td>CDR-SB difference −0.39 vs +0.03 at high dose</td><td>J Prev Alzheimers Dis 2022</td></tr><tr><td>Voxelotor: HOPE vs post-marketing</td><td>Hb response 51% vs 7%; later 8 vs 2 deaths in a 236-person study</td><td>NEJM 2019; Reuters</td></tr><tr><td>Lecanemab: AA to traditional approval</td><td>6 months (Jan → Jul 2023)</td><td>FDA</td></tr></tbody></table></div><div class="col"><p>Across these examples the surrogate itself was reproducible — amyloid fell, haemoglobin rose, early births fell in one trial — but in three of four cases the clinical consequence was absent, inconsistent or adverse. The one success combined a biomarker approval with a clinical-outcome trial that was already complete.</p></div><p class="fnote"><b>Sources:</b> HHS OIG 2022; EMA, CMA report on ten years of experience; References listed with each case.</p></section>
+<section id="takeaways" class="part">
+  <p class="eyebrow">Summary</p>
+  <h2>Key takeaways</h2>
+  <div style="margin-top:16px"></div><div class="callout"><b>Key takeaways</b><ul style="margin:8px 0 0 18px;padding:0"><li style="margin:4px 0">Non-oncology accelerated approvals rely on biomarkers or intermediate endpoints whose link to outcomes is often less certain than tumour response.</li><li style="margin:4px 0">Replication in the target population is essential: Makena’s single strong trial did not survive a larger trial with lower baseline risk.</li><li style="margin:4px 0">Conflicting replicate trials (aducanumab) are a warning, and regulators may diverge on them.</li><li style="margin:4px 0">Short surrogate trials can miss harm (voxelotor); plan outcome and safety follow-up from the start.</li><li style="margin:4px 0">EU conditional authorisations have been slower but have rarely failed; none was revoked in their first decade.</li></ul></div></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial figures are taken from the cited publications (PubMed DOIs given); regulatory dates and timelines from agency pages and regulations. Items marked “to verify” were not confirmed against a primary source. Fees are approximate: consult the current schedule. Data checked 2 December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Regulatory Approval Pathways</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/reg-08/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="rap-07.html">← Module 7 · Accelerated approval in oncology · case histories</a><a href="rap-09.html">Module 9 · Oncology track · evidence by phase →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  (function(){ if(!$('t8')) return;
+    function run(){ var e=num('t8-e'), l=num('t8-l'), u=num('t8-u'), k=num('t8-k'), o=$('t8-o');
+      if(!(e>0&&l>0&&u>l&&k>0)){ o.innerHTML='<p>Enter a positive estimate with lower &lt; upper CI.</p>'; return; }
+      var se=(Math.log(u)-Math.log(l))/3.92, z=Math.log(e)/se, p=2*(1-Phi(Math.abs(z))), rep=Phi(Math.abs(z)*Math.sqrt(k)-1.96);
+      o.innerHTML='<div><b>'+f(Math.abs(z),2)+'</b><span>|z| of first trial</span></div><div><b>'+(p<0.0001?'&lt;0.0001':p.toFixed(4))+'</b><span>two-sided P</span></div><div><b>'+pct(rep,0)+'</b><span>chance a ×'+k+' replication is significant</span></div>';
+    }
+    bindTool('t8', run);
+  })();
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

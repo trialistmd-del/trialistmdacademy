@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What are Phase 3b trials for?",
+  "options": [
+   "Questions the pivotal programme did not answer: head-to-head, maintenance, long-term safety, devices, broader populations",
+   "Dose-ranging",
+   "First-in-human dosing",
+   "Establishing efficacy for approval"
+  ],
+  "answer": 0,
+  "explanation": "The term is industry usage, not defined in ICH, for studies supporting labelling, access and practice."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In CLEAR, PASI 90 was 79.0% with secukinumab vs 57.6% with ustekinumab. What is the number needed to treat?",
+  "options": [
+   "About 4.7",
+   "About 1.4",
+   "About 57",
+   "About 21"
+  ],
+  "answer": 0,
+  "explanation": "NNT = 1 ÷ (0.790 − 0.576) ≈ 4.7: about five patients on secukinumab instead of ustekinumab for one extra PASI 90 responder."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "How did SURMOUNT-5 dose the two drugs it compared?",
+  "options": [
+   "Matched by mg",
+   "Both at the lowest dose",
+   "By body weight",
+   "Each at its maximum tolerated dose"
+  ],
+  "answer": 3,
+  "explanation": "Tirzepatide gave −20.2% vs −13.7% with semaglutide at week 72."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "Open-label extension studies like LIBERTY AD OLE report adverse events per 100 patient-years because there is no control arm and follow-up varies.",
+  "answer": true,
+  "explanation": "Exposure-adjusted rates (420.4 AEs, 8.5 SAEs per 100 patient-years) make long-term safety comparable."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What did SOLO-CONTINUE's randomised withdrawal of responders show?",
+  "options": [
+   "Placebo was as good as dupilumab",
+   "Any interval works equally",
+   "Responders needed higher doses",
+   "Weekly or every-2-week dosing best kept the response; longer intervals and placebo lost more, and ADA rose with less frequent dosing"
+  ],
+  "answer": 3,
+  "explanation": "EASI-75 was kept in 71.6% (QW/Q2W) vs 58.3% (Q4W), 54.9% (Q8W) and 30.4% (placebo)."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "What was JUNCTURE's distinctive endpoint?",
+  "options": [
+   "Weight",
+   "Mortality",
+   "Cost",
+   "Successful, hazard-free self-injection with an autoinjector"
+  ],
+  "answer": 3,
+  "explanation": "All subjects self-injected successfully at week 1, alongside efficacy (PASI 75 86.7% at 300 mg)."
+ }
+]

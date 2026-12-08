@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "How does an umbrella trial differ from a basket trial?",
+  "options": [
+   "It only runs in healthy volunteers",
+   "It enrols one disease and routes patients to different biomarker-matched sub-studies",
+   "It tests one drug in many cancers",
+   "It never uses biomarkers"
+  ],
+  "answer": 1,
+  "explanation": "An umbrella is the mirror image of a basket: one disease, one screening panel, many matched drug questions, plus a non-match sub-study."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Which number dominates the feasibility of an umbrella trial?",
+  "options": [
+   "The length of the protocol",
+   "The number of sites",
+   "The screening yield: prevalence × assay success × proportion of matched patients who enrol",
+   "The number of drugs"
+  ],
+  "answer": 2,
+  "explanation": "If a biomarker occurs in 5% and half of matched patients enrol, each enrolled patient costs about 40 screens; the rarest biomarker sets the screening requirement."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "In Lung-MAP's first period, most of the 1,864 enrolled patients were registered to a sub-study.",
+  "answer": false,
+  "explanation": "Only 655 registered (46.7% of the 1,404 assigned); targeted sub-studies were largely negative, but the infrastructure was kept for new questions."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "What was distinctive about how BATTLE allocated patients?",
+  "options": [
+   "Investigator choice",
+   "Fixed 1:1 randomisation",
+   "Bayesian response-adaptive randomisation within biomarker groups",
+   "All patients received sorafenib"
+  ],
+  "answer": 2,
+  "explanation": "Randomisation probabilities were updated by outcome within biomarker groups, using an 8-week disease control endpoint; sorafenib was favoured in KRAS-mutant tumours."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What was the main lesson of ALCHEMIST's EGFR adjuvant sub-trial (erlotinib)?",
+  "options": [
+   "Umbrella trials cannot run in the adjuvant setting",
+   "Erlotinib clearly improved overall survival",
+   "EGFR testing is unreliable",
+   "Slow trials with an OS endpoint can be overtaken by practice; it showed no OS gain and closed after adjuvant osimertinib was approved"
+  ],
+  "answer": 3,
+  "explanation": "DFS HR was 0.75 (not significant) with no OS benefit; the trial was overtaken by osimertinib's approval."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "BATTLE's adaptive allocation produced hypotheses, such as sorafenib in KRAS-mutant NSCLC, rather than confirmed proof.",
+  "answer": true,
+  "explanation": "Adaptive allocation learns but does not prove; findings need confirmation in later trials."
+ }
+]

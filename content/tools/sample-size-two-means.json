@@ -1,0 +1,27 @@
+{
+  "id": "sample-size-two-means",
+  "title": "Sample size: comparing two means",
+  "category": "tools",
+  "summary": "Patients needed to detect a difference in a continuous outcome, such as blood pressure or a symptom score, between two parallel groups.",
+  "engine": "two-means",
+  "inputs": [
+    { "id": "delta", "label": "Difference to detect", "type": "number", "min": 0.01, "max": 1000, "step": 0.01, "default": 5, "help": "In the outcome's own units, e.g. 5 mmHg." },
+    { "id": "sd", "label": "Standard deviation", "type": "number", "min": 0.01, "max": 1000, "step": 0.01, "default": 12, "help": "Assumed common SD in both groups." },
+    { "id": "alpha", "label": "Significance level (alpha)", "type": "number", "min": 0.1, "max": 20, "step": 0.1, "default": 5, "unit": "%" },
+    { "id": "sides", "label": "Test", "type": "select", "default": "2", "options": [ { "value": "2", "label": "Two-sided" }, { "value": "1", "label": "One-sided" } ] },
+    { "id": "power", "label": "Power", "type": "number", "min": 50, "max": 99, "step": 1, "default": 90, "unit": "%" },
+    { "id": "ratio", "label": "Allocation ratio (treatment : control)", "type": "number", "min": 0.25, "max": 4, "step": 0.25, "default": 1 },
+    { "id": "dropout", "label": "Expected dropout", "type": "number", "min": 0, "max": 50, "step": 1, "default": 10, "unit": "%" }
+  ],
+  "outputs": [
+    { "id": "nControl", "label": "Control arm", "decimals": 0, "unit": "patients" },
+    { "id": "nTreatment", "label": "Treatment arm", "decimals": 0, "unit": "patients" },
+    { "id": "total", "label": "Total to enrol (after dropout)", "decimals": 0, "unit": "patients" },
+    { "id": "nBeforeDropout", "label": "Total before dropout adjustment", "decimals": 0, "unit": "patients" }
+  ],
+  "notes": [
+    "Normal approximation; a t-distribution correction adds one or two patients per arm for small trials.",
+    "For planning and teaching. A trial statistician should confirm the final sample size."
+  ],
+  "references": ["Chow SC, Shao J, Wang H. Sample Size Calculations in Clinical Research. 3rd ed. CRC Press; 2017."]
+}

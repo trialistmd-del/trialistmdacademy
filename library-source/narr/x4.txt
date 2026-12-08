@@ -1,0 +1,106 @@
+##### dabi-renal
+CHAPTER 1Renal impairment · Full parallel-group design · Single dose
+ Dabigatran in renal impairment · A full renal design
+ Stangier J, Rathgen K, Stähle H, Mazur D. Clin Pharmacokinet 2010;49:259–68 · doi:10.2165/11318170-000000000-00000 · PMID 20214409
+ Groups5normal, mild, moderate, severe, ESRDEnrolled3523 impaired, 6 ESRD, 6 healthyAUC ratio1.5 · 3.2 · 6.3mild · moderate · severeHalf-life, severe28 vs 14 hdoubledHaemodialysis62–68%of the dose removed
+ Trial schematic
+ Dabigatran renal study: open-label, parallel groups 
+ Fact sheet
+ | Design | Open-label, parallel-group, single-centre, single dose
+ | Groups | Mild (CrCl > 50 to ≤ 80), moderate (> 30 to ≤ 50), severe (≤ 30 mL/min) renal impairment (23 in total), 6 ESRD on haemodialysis, 6 healthy
+ | Dose | 150 mg (renal impairment and healthy); 50 mg (ESRD)
+ | Sampling | Blood and urine to 96 h; aPTT and ecarin clotting time
+ | Result | AUC 1.5-, 3.2- and 6.3-fold higher in mild, moderate and severe impairment; Cmax changed modestly; tmax unchanged; ESRD dose-normalized AUC about twice control; dialysis removed 62–68%
+ Results
+Dabigatran exposure relative to healthy subjects (AUC ratio) Ratios from the abstract. ESRD received 50 mg, so its AUC is dose-normalized; dialysis removed 62–68% of the dose.
+ Safety and pharmacodynamics
+Dabigatran etexilate was well tolerated in all groups. Anticoagulant effect (aPTT and ECT AUC) rose in line with exposure, so the PK change translates directly into more anticoagulation.
+
+##### dabi-hepatic
+CHAPTER 2Hepatic impairment · Reduced design (Child–Pugh B) · Single dose
+ Dabigatran in hepatic impairment · One class may be enough
+ Stangier J, Stähle H, Rathgen K, et al. J Clin Pharmacol 2008;48:1411–9 · doi:10.1177/0091270008324179 · PMID 18827075
+ Groups2Child–Pugh B vs healthyn12 + 12parallelDose150 mgsingle oralAUCComparablebetween groupsDose adjustmentNoneneeded in moderate impairment
+ Trial schematic
+ Dabigatran hepatic study: reduced parallel design 
+ Fact sheet
+ | Design | Open, parallel-group, single dose
+ | Groups | Healthy volunteers (n = 12) and Child–Pugh B hepatic impairment (n = 12)
+ | Dose | Dabigatran etexilate 150 mg
+ | Endpoints | AUC, terminal half-life, renal clearance, prodrug conversion, glucuronidation; aPTT, ECT, thrombin time
+ | Result | AUC, half-life and renal clearance comparable; slower conversion of the intermediate BIBR1087 but total exposure similar; PD relations identical
+ Results
+Total dabigatran exposure was comparable between groups. Conversion of the intermediate BIBR1087 to dabigatran was slower in hepatic impairment, showing the liver takes part in prodrug activation, but not enough to change total exposure. Glucuronidation was unchanged.
+ Safety
+Moderate hepatic impairment did not affect the safety profile; the authors concluded that no dose adjustment is needed in Child–Pugh B.
+
+##### gem-ceri
+CHAPTER 3DDI · Randomized double-blind crossover · Healthy volunteers
+ Gemfibrozil and cerivastatin · An inhibitor study quantifies the worst case
+ Backman JT, Kyrklund C, Neuvonen M, Neuvonen PJ. Clin Pharmacol Ther 2002;72:685–91 · doi:10.1067/mcp.2002.128469 · PMID 12496749
+ Volunteers10healthyCerivastatin AUC559%of placebo phase (range 138–995%)Cmax307%range 138–809%Metabolite M-2322%AUC, CYP2C8 pathway blockedDesignCrossoverdouble-blind, placebo
+ Trial schematic
+ Gemfibrozil–cerivastatin: two-phase crossover 
+ Fact sheet
+ | Design | Randomized, double-blind, placebo-controlled crossover
+ | Population | 10 healthy volunteers
+ | Perpetrator | Gemfibrozil 600 mg or placebo twice daily for 3 days
+ | Victim | Cerivastatin 0.3 mg single dose on day 3
+ | Result | Cerivastatin AUC 559% and Cmax 307% of placebo; lactone AUC 440%; M-1 435%; M-23 22%
+ Results
+Gemfibrozil effect on cerivastatin and metabolites (% of placebo phase) 100% = no change. Values from the abstract.
+ Safety
+The study used a single low statin dose and reports no adverse events of concern; its point is mechanistic. The authors link the raised exposure to the high incidence of myopathy seen with the combination.
+
+##### grapefruit
+CHAPTER 4Food–drug interaction · Within-subject comparison · Patients
+ Grapefruit juice and felodipine · A serendipitous food interaction
+ Bailey DG, Spence JD, Munoz C, Arnold JM. Lancet 1991;337:268–9 · doi:10.1016/0140-6736(91)90872-m · PMID 1671113
+ Participants6men with borderline hypertensionFelodipine5 mgwith water, grapefruit or orange juiceBioavailability284%with grapefruit juice (range 164–469%)Orange juiceNo effectNifedipine134%in 6 healthy men (range 108–169%)
+ Trial schematic
+ Citrus juice study: each man took each drink 
+ Fact sheet
+ | Population | Six men with borderline hypertension (felodipine); six healthy men (nifedipine)
+ | Interventions | Felodipine 5 mg with water, grapefruit juice or orange juice; nifedipine 10 mg with water or grapefruit juice
+ | Endpoints | Bioavailability, dehydrofelodipine/felodipine AUC ratio, blood pressure, heart rate, side effects
+ | Result | Felodipine bioavailability 284% with grapefruit juice; lower metabolite ratio; lower diastolic BP, higher heart rate and more vasodilatory side effects; orange juice no effect; nifedipine 134%
+ Results
+Bioavailability with grapefruit juice (% of water) 100% = same as with water. The orange-juice bar shows "no effect" at 100% for scale; the abstract reports no numeric value.
+ Safety
+Vasodilatation-related side effects were more frequent with grapefruit juice, and diastolic blood pressure was lower: the exposure increase was clinically visible.
+
+##### abiraterone-food
+CHAPTER 5Food effect · Meal-timing crossover · Two ethnic groups
+ Abiraterone · When meal timing changes exposure several-fold
+ Inoue K, Shishido A, Vaccaro N, et al. Cancer Chemother Pharmacol 2015;75:49–58 · doi:10.1007/s00280-014-2616-4 · PMID 25344090
+ Studies2dose proportionality; food timingFood study22 + 23Japanese + Caucasian healthy menDose1000 mgabiraterone acetateAUC rise57% · 595% · 649%1 h pre-meal · 2 h post-meal · between mealsEthnicityNo differenceclinically meaningful
+ Trial schematic
+ Abiraterone food-timing study: four conditions per person 
+ Fact sheet
+ | Study 1 | Dose proportionality: 30 Japanese healthy men, single doses 250, 500 and 1000 mg
+ | Study 2 | Food timing: 22 Japanese and 23 Caucasian healthy men, 1000 mg under overnight fasting and three modified fasting conditions
+ | Result 1 | Cmax and AUC rose with dose, but the 90% CI was outside the dose-proportionality criteria
+ | Result 2 | AUC increased by 57% (1 h pre-meal), 595% (2 h post-meal) and 649% (between meals 4 h apart) vs overnight fasting
+ | Ethnicity | No clinically meaningful PK difference between Japanese and Caucasian men
+ Results
+Abiraterone AUC increase vs overnight fasting Percentage increases as reported in the abstract (geometric mean ratios vs overnight fasting).
+ Safety
+Healthy men received single doses; the abstract reports no safety concerns. The size of the food effect is the safety issue: dosing near food could multiply exposure.
+
+##### toci-simva
+CHAPTER 6Disease–drug–drug interaction · Biologic perpetrator · Patients
+ Tocilizumab and simvastatin · A monoclonal antibody changes CYP3A4 activity
+ Schmitt C, Kuhn B, Zhang X, Kivitz AJ, Grange S. Clin Pharmacol Ther 2011;89:735–40 · doi:10.1038/clpt.2011.35 · PMID 21430660
+ Patients12rheumatoid arthritisWeek 143%simvastatin AUC vs baseline (90% CI 34–55%)Week 561%90% CI 47–78%CRPNormalizedwithin 1 weekMechanismIL-6suppresses CYP3A4; blockade reverses it
+ Trial schematic
+ Tocilizumab–simvastatin: before and after in the same patients 
+ Fact sheet
+ | Population | 12 patients with rheumatoid arthritis
+ | Design | Simvastatin PK at baseline and 1 and 5 weeks after a tocilizumab infusion
+ | Hypothesis | IL-6 suppresses CYP3A4; blocking IL-6 restores activity and lowers exposure to CYP3A4 substrates
+ | Result | Simvastatin AUC 43% of baseline at week 1 and 61% at week 5; both below the 80–125% bioequivalence range; CRP normalized within 1 week
+ Results
+Simvastatin AUC after tocilizumab (% of baseline) The 80% bar marks the lower bioequivalence bound for scale.
+ Clinical relevance
+The study was designed to measure exposure; the clinical message is that starting tocilizumab may reduce the effect of simvastatin and other CYP3A4 substrates.
+

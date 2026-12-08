@@ -1,0 +1,106 @@
+{
+ "id": "onc-08",
+ "title": "Phase II · Bayesian Adaptive Platform Trials",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 8",
+ "minutes": 25,
+ "summary": "Trials that learn as they go, read through I-SPY2, which graduated pembrolizumab toward approval in early breast cancer; GBM AGILE, a registration platform for glioblastoma; and BATTLE-2, which tested a biomarker hypothesis adaptively and found it wanting.",
+ "page": "/library/oncology/vol-08.html",
+ "cover": "/library/covers/onc-08.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "A trial that learns, drops losers and graduates winners"
+  },
+  {
+   "id": "infocus",
+   "title": "Bayesian adaptive platform trials: learning while randomizing"
+  },
+  {
+   "id": "i-spy2",
+   "title": "I-SPY2 · Graduating drugs by biomarker signature"
+  },
+  {
+   "id": "gbm-agile",
+   "title": "GBM AGILE · A registration platform for glioblastoma"
+  },
+  {
+   "id": "battle-2",
+   "title": "BATTLE-2 · Testing a KRAS-based hypothesis adaptively"
+  },
+  {
+   "id": "compare",
+   "title": "Three platforms that learn, and what they learned"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a Bayesian adaptive platform, what happens when an arm 'graduates'?",
+   "options": [
+    "It becomes the new control",
+    "It is stopped for harm",
+    "It is given to all patients",
+    "It leaves the platform with a recommended population for confirmatory testing"
+   ],
+   "answer": 3,
+   "explanation": "Graduation occurs when the predictive probability of success in a future confirmatory trial passes a threshold (85% in I-SPY2)."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why did pathological complete response (pCR) suit I-SPY2?",
+   "options": [
+    "It needs no surgery",
+    "Regulators require it for all cancers",
+    "It is observed quickly at surgery and predicts long-term outcome",
+    "It is the same as overall survival"
+   ],
+   "answer": 2,
+   "explanation": "A fast, predictive endpoint lets the model update allocation and graduation decisions within a neoadjuvant setting."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "Pembrolizumab graduated from I-SPY2 and its signal was confirmed by KEYNOTE-522, leading to approval in early triple-negative breast cancer.",
+   "answer": true,
+   "explanation": "Estimated pCR was 60% vs 22% in I-SPY2; KEYNOTE-522 confirmed it (pCR 64.8% vs 51.2%)."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What does GBM AGILE's paxalisib result illustrate?",
+   "options": [
+    "That OS is a poor endpoint",
+    "How the choice of controls changes conclusions: the OS signal appeared against concurrent controls but shrank against all accumulated controls",
+    "That glioblastoma cannot be studied",
+    "That adaptive randomisation is always biased"
+   ],
+   "answer": 1,
+   "explanation": "Median OS was 15.5 vs 11.9 months against concurrent controls, but 14.8 vs 13.8 months against all accumulated controls."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What primary endpoint did GBM AGILE use for all arms?",
+   "options": [
+    "Pathological complete response",
+    "8-week disease control",
+    "Overall survival",
+    "Objective response rate"
+   ],
+   "answer": 2,
+   "explanation": "Because OS is slow, the platform added a seamless Stage 2 to turn a graduated arm into registration evidence."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "BATTLE-2 used adaptive randomisation to confirm that KRAS status predicts which regimen works in NSCLC.",
+   "answer": false,
+   "explanation": "The predictive KRAS hypothesis was not confirmed: adaptation cannot rescue a weak biomarker."
+  }
+ ]
+}

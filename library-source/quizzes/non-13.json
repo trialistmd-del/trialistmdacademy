@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Under ICH E11(R1), what allows paediatric trials to focus on dose, PK and safety?",
+  "options": [
+   "Extrapolation of efficacy from adults when disease and response are similar",
+   "Children never need efficacy data",
+   "Using adult doses directly",
+   "Skipping safety monitoring"
+  ],
+  "answer": 0,
+  "explanation": "Extrapolation can be full, partial or none, depending on how similar disease and response are."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "For a 20 kg child and an adult dose of 300 mg, allometric scaling (weight^0.75) gives about:",
+  "options": [
+   "20 mg",
+   "86 mg",
+   "117 mg",
+   "300 mg"
+  ],
+  "answer": 2,
+  "explanation": "Linear scaling (× W/70) gives 86 mg and underdoses small children; allometry gives about 117 mg (39% of the adult dose)."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Why did the liraglutide adolescent trial use BMI standard-deviation score as its endpoint?",
+  "options": [
+   "It is easier to measure",
+   "It responds faster",
+   "Regulators banned weight",
+   "It accounts for age and sex during growth"
+  ],
+  "answer": 3,
+  "explanation": "BMI SDS fell by 0.22 versus placebo, and rebounded (+0.15) after stopping treatment."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "The tofacitinib JIA trial randomised responders to continue or switch to placebo, which limits placebo exposure in children.",
+  "answer": true,
+  "explanation": "Flare by week 44 was 29% vs 53% (HR 0.46) in this randomised withdrawal design."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "How was dupilumab dosed in children aged 6–11?",
+  "options": [
+   "By body surface area",
+   "A single fixed dose for all",
+   "By age only",
+   "Weight-tiered regimens around a 30 kg cut-off"
+  ],
+  "answer": 3,
+  "explanation": "Optimal: 300 mg every 4 weeks if < 30 kg; 200 mg every 2 weeks if ≥ 30 kg."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "What did KIWI (ivacaftor, ages 2–5) need to show, given efficacy was extrapolated?",
+  "options": [
+   "Adult-like exposure with weight-band dosing, plus safety",
+   "Mortality benefit",
+   "Superiority over placebo",
+   "A crossover effect"
+  ],
+  "answer": 0,
+  "explanation": "Exposure was similar to adults, sweat chloride fell 46.9 mmol/L, and 15% had LFTs above 8× ULN."
+ }
+]

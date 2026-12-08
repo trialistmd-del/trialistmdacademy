@@ -1,0 +1,8 @@
+<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-t pp-d"><title id="pp-t">The phases of clinical development</title><desc id="pp-d">Phase 1 tests safety and dosing in small groups, phase 2 explores efficacy and dose, phase 3 confirms benefit in large randomised trials, and phase 4 follows the medicine after approval.</desc>
+<g font-family="inherit" font-size="13" fill="#493426">
+<rect x="10" y="40" width="160" height="110" rx="18" fill="#E4DEFA"/><text x="28" y="70" font-weight="700" font-size="15">Phase 1</text><text x="28" y="94">Safety, tolerability</text><text x="28" y="112">and PK; tens of</text><text x="28" y="130">participants</text>
+<rect x="190" y="40" width="160" height="110" rx="18" fill="#D7EEE0"/><text x="208" y="70" font-weight="700" font-size="15">Phase 2</text><text x="208" y="94">Does it work?</text><text x="208" y="112">Which dose?</text><text x="208" y="130">Tens to hundreds</text>
+<rect x="370" y="40" width="160" height="110" rx="18" fill="#FBEBC0"/><text x="388" y="70" font-weight="700" font-size="15">Phase 3</text><text x="388" y="94">Confirm benefit</text><text x="388" y="112">and safety; often</text><text x="388" y="130">thousands</text>
+<rect x="550" y="40" width="160" height="110" rx="18" fill="#CFE3E3"/><text x="568" y="70" font-weight="700" font-size="15">Phase 4</text><text x="568" y="94">After approval:</text><text x="568" y="112">long-term safety,</text><text x="568" y="130">new populations</text>
+<path d="M172 95h14M352 95h14M532 95h14" stroke="#E97832" stroke-width="3"/>
+<text x="10" y="180" font-size="12">Approval decision falls between phase 3 and phase 4. Phases often overlap in modern programmes.</text></g></svg>

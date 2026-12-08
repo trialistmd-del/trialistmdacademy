@@ -1,0 +1,106 @@
+{
+ "id": "reg-10",
+ "title": "Non-Oncology Track: Evidence by Phase",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 10",
+ "minutes": 10,
+ "summary": "Replicate randomised trials, clinical endpoints and confirmatory evidence; why regulators ask for two trials (with a calculator); and the flexibility available in rare disease.",
+ "page": "/library/regulatory/rap-10.html",
+ "cover": "/library/covers/reg-10.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "How non-oncology drugs reach approval"
+  },
+  {
+   "id": "phases",
+   "title": "Phase-by-phase expectations, with real examples"
+  },
+  {
+   "id": "rare",
+   "title": "Unmet need, rare-disease flexibility and the pathways used most"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is the default evidence standard for non-oncology drugs in the US?",
+   "options": [
+    "One single-arm trial",
+    "Real-world data",
+    "Approval elsewhere",
+    "Two adequate and well-controlled trials, or one plus confirmatory evidence"
+   ],
+   "answer": 3,
+   "explanation": "The 1997 FDA Modernization Act made explicit that one trial plus confirmatory evidence can suffice."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "With one-sided α = 0.025 in each of two trials, what is the chance both are positive for an ineffective drug?",
+   "options": [
+    "0.05",
+    "0.81",
+    "0.000625",
+    "0.025"
+   ],
+   "answer": 2,
+   "explanation": "0.025² = 0.000625; the cost is that at 90% power each, both succeed only 81% of the time."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "FDA's September 2023 draft guidance listed kinds of confirmatory evidence that can support approval on a single adequate and well-controlled trial.",
+   "answer": true,
+   "explanation": "It listed seven kinds, including evidence from a closely related indication and mechanistic or pharmacodynamic evidence."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How did dupilumab's atopic dermatitis programme use expedited programmes?",
+   "options": [
+    "It used accelerated approval on a biomarker",
+    "It relied on Rule 101",
+    "Breakthrough therapy and priority review gave intensive input and a 6-month goal, while the evidence was still replicate Phase 3 trials",
+    "It skipped Phase 3"
+   ],
+   "answer": 2,
+   "explanation": "SOLO 1, SOLO 2 and CHRONOS supported approval on 28 March 2017: expedited programmes are not only for cancer."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "About what share of CDER non-oncology breakthrough therapy requests were granted in 2017–2019?",
+   "options": [
+    "About 90%",
+    "About 39%",
+    "All of them",
+    "About 5%"
+   ],
+   "answer": 1,
+   "explanation": "93 of 240 decided requests were granted."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "Orphan designation lowers the efficacy bar for approval.",
+   "answer": false,
+   "explanation": "It gives incentives and exclusivity without lowering the bar, though trials can be smaller and single-trial or natural-history evidence is more often accepted in ultra-rare disease."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+##### alirocumab
+CHAPTER 1Phase II · Add-on to statin · Surrogate endpoint · mAb
+ Alirocumab (SAR236553) · LDL-C as a fast, validated read-out
+ McKenney JM, Koren MJ, Kereiakes DJ, et al. J Am Coll Cardiol 2012;59:2344–53 · NCT01288443 · doi:10.1016/j.jacc.2012.03.007 · PMID 22463922
+ Patients183LDL-C ≥ 100 mg/dL on atorvastatinRegimens5 + placeboevery 2 or 4 weeksDuration12 weeksLDL-C fall40–72%every 2 weeks, dose-dependentPlacebo−5%at week 12
+ Trial schematic
+ Alirocumab Phase II: six parallel arms 
+ Fact sheet
+ | Design | Double-blind, parallel-group, placebo-controlled, 12 weeks
+ | Population | LDL-C ≥ 100 mg/dL on stable atorvastatin 10, 20 or 40 mg for ≥ 6 weeks
+ | Arms | Placebo Q2W; alirocumab 50, 100, 150 mg Q2W; 200 or 300 mg Q4W alternating with placebo
+ | Primary endpoint | % change in LDL-C at week 12
+ | Result | LDL-C −40%, −64%, −72% (50, 100, 150 mg Q2W); −43%, −48% (200, 300 mg Q4W); placebo −5%
+ Efficacy
+Alirocumab: LDL-C reduction at week 12 Mean % reductions from the abstract.
+ Safety
+Generally well tolerated; one serious adverse event of leukocytoclastic vasculitis on alirocumab.
+
+##### dupi-asthma
+CHAPTER 2PoC · Enriched population · Controller-withdrawal design · mAb
+ Dupilumab in eosinophilic asthma · Provoking events by withdrawing therapy
+ Wenzel S, Ford L, Pearlman D, et al. N Engl J Med 2013;368:2455–66 · NCT01312961 · doi:10.1056/NEJMoa1304048 · PMID 23688323
+ Patients10452 dupilumab, 52 placeboEnrichmentEosinophils≥ 300/µL blood or ≥ 3% sputumExacerbations6% vs 44%dupilumab vs placeboOdds ratio0.0895% CI 0.02–0.28Reduction87%P 
+ Trial schematic
+ Dupilumab asthma PoC 
+ Study design and timeline
+ Dupilumab asthma: background therapy withdrawn while on study drug (weeks) From the methods in the abstract. Exacerbations were provoked by removing controllers while patients continued study drug.
+ Fact sheet
+ | Population | Persistent moderate-to-severe asthma with eosinophils ≥ 300/µL or sputum ≥ 3%, on ICS + LABA
+ | Arms | Dupilumab 300 mg or placebo SC once weekly
+ | Withdrawal | LABA stopped at week 4; ICS tapered and stopped during weeks 6–9
+ | Duration | 12 weeks or until an exacerbation
+ | Primary endpoint | Occurrence of an asthma exacerbation
+ | Result | Exacerbations 3/52 (6%) vs 23/52 (44%); OR 0.08 (0.02–0.28); improved lung function and Th2 biomarkers
+ Efficacy
+Asthma exacerbations during controller withdrawal 87% reduction; odds ratio 0.08 (95% CI 0.02–0.28).
+ Safety
+Injection-site reactions, nasopharyngitis, nausea and headache were more frequent with dupilumab than placebo.
+
+##### dupi-ad
+CHAPTER 3PoC · Second indication · Four studies · mAb
+ Dupilumab in atopic dermatitis · Same mechanism, new disease
+ Beck LA, Thaçi D, Hamilton JD, et al. N Engl J Med 2014;371:130–9 · NCT01259323, NCT01385657, NCT01639040, NCT01548404 · doi:10.1056/NEJMoa1314768 · PMID 25006719
+ Studies4two 4-week, one 12-week monotherapy; one combinationEASI-50, 12 weeks85% vs 35%dupilumab vs placeboIGA 0–140% vs 7%12-week studyPruritus−55.7% vs −15.1%12-week studyCombination EASI-50100% vs 50%with topical steroids
+ Trial schematic
+ Dupilumab AD programme 
+ Study design and timeline
+ Dupilumab AD: four separate studies run as one programme (weeks of treatment) Bars show treatment duration only, aligned at week 0 for comparison; the paper reports them as four trials (four ClinicalTrials.gov numbers), not as one study with parallel parts, and their calendar timing is not given in the abstract.
+ Fact sheet
+ | Design | Randomized, double-blind, placebo-controlled trials
+ | Population | Adults with moderate-to-severe AD despite topical glucocorticoids and calcineurin inhibitors
+ | Studies | Two 4-week monotherapy, one 12-week monotherapy, one 4-week combination with topical glucocorticoids
+ | Endpoints | EASI, IGA, pruritus, biomarkers, transcriptome
+ | Result (12-week) | EASI-50 85% vs 35%; IGA 0–1 40% vs 7%; pruritus −55.7% vs −15.1% (all P 
+ | Result (combination) | EASI-50 100% vs 50% (P = 0.002), with less than half the topical steroid use
+ Efficacy
+Dupilumab AD: 12-week monotherapy and combination results 
+ Safety
+Skin infections were more frequent with placebo; nasopharyngitis and headache were the most frequent adverse events with dupilumab. Side effects were not dose-limiting.
+
+##### secukinumab-poc
+CHAPTER 4PoC · One mechanism, three diseases · mAb
+ Secukinumab (AIN457) · Testing IL-17A across psoriasis, RA and uveitis
+ Hueber W, Patel DD, Dryja T, et al. Sci Transl Med 2010;2:52ra72 · doi:10.1126/scitranslmed.3001107 · PMID 20926833
+ Diseases3psoriasis, RA, uveitisPatients10436 + 52 + 16Dose3–10 mg/kgintravenousResponseVariableclinically relevant in eachAEs incl. infectionsSimilarto placebo
+ Trial schematic
+ Secukinumab PoC programme 
+ Fact sheet
+ | Drug | AIN457 (secukinumab), fully human anti-IL-17A antibody
+ | Populations | Chronic plaque psoriasis (36), rheumatoid arthritis (52), chronic non-infectious uveitis (16)
+ | Dose | 3–10 mg/kg intravenously
+ | Endpoints | PASI (psoriasis), ACR20 (RA), responder status by vision, inflammation or steroid dose (uveitis)
+ | Result | Clinically relevant responses of variable magnitude in all three; AE and infection rates similar to placebo
+ Efficacy
+Secukinumab PoC: patients enrolled per disease The abstract reports responses qualitatively ("variable magnitude"), so effect sizes are not plotted.
+ Safety
+Rates of adverse events, including infections, were similar with AIN457 and placebo.
+
+##### ketamine
+CHAPTER 5PoC · Randomized double-blind crossover · Small molecule
+ Ketamine in depression · A crossover for a fast-acting drug
+ Berman RM, Cappiello A, Anand A, et al. Biol Psychiatry 2000;47:351–4 · doi:10.1016/s0006-3223(99)00230-9 · PMID 10686270
+ Patients7major depression, completed both daysDose0.5 mg/kgIV ketamine vs salineHDRS change−14 vs 0points within 72 hDesignCrossover2 test daysFirstPlacebo-controlledNMDA antagonist trial in depression
+ Trial schematic
+ Ketamine PoC: each patient received both treatments 
+ Fact sheet
+ | Design | Randomized, double-blind, placebo-controlled crossover, 2 test days
+ | Population | 7 patients with major depression who completed both days
+ | Treatments | Ketamine hydrochloride 0.5 mg/kg IV vs saline
+ | Endpoint | 25-item Hamilton Depression Rating Scale
+ | Result | HDRS fell 14 ± 10 points within 72 h after ketamine vs 0 ± 12 after saline
+ Efficacy
+Ketamine: fall in HDRS within 72 hours Mean decreases; saline mean was 0 (bar drawn minimally for visibility).
+ Safety
+The abstract reports efficacy only; the transient dissociative effects of ketamine make blinding difficult, a known weakness of later ketamine trials.
+
+##### prime
+CHAPTER 6PoC · Imaging biomarker · mAb · Neurology
+ Aducanumab PRIME · An amyloid-PET signal
+ Sevigny J, Chiao P, Bussière T, et al. Nature 2016;537:50–6 · doi:10.1038/nature19323 · PMID 27582220
+ PopulationProdromal or mild ADamyloid-positiveTreatmentMonthly IVfor one yearAmyloid↓ dose- and time-dependentPETClinicalSlowingCDR-SB and MMSE (exploratory)Main safetyARIAamyloid-related imaging abnormalities
+ Trial schematic
+ PRIME: imaging biomarker PoC 
+ Fact sheet
+ | Drug | Aducanumab, human antibody selective for aggregated Aβ
+ | Population | Prodromal or mild AD
+ | Treatment | Monthly IV infusions for one year
+ | Primary readout | Brain Aβ by PET
+ | Result | Dose- and time-dependent Aβ reduction; slowing of decline on CDR-SB and MMSE
+ | Safety | Amyloid-related imaging abnormalities (ARIA)
+ Efficacy
+The abstract reports the amyloid and clinical effects qualitatively ("dose- and time-dependent"); numeric values are not given there and are not reproduced here.
+ Safety
+ARIA, seen on MRI as oedema or microhaemorrhage, was the main safety and tolerability finding.
+

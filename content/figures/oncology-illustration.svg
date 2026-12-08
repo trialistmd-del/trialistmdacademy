@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="oi-t"><title id="oi-t">Illustration: tumour cells, a targeted drug and a survival curve</title>
+<rect x="0" y="0" width="720" height="220" rx="24" fill="#F9D9D4"/>
+<g stroke="#493426" stroke-width="2">
+<circle cx="120" cy="110" r="46" fill="#FFF8F5"/><circle cx="120" cy="110" r="16" fill="#7760D8"/>
+<circle cx="200" cy="70" r="30" fill="#FFF8F5"/><circle cx="200" cy="70" r="10" fill="#7760D8"/>
+<circle cx="210" cy="160" r="34" fill="#FFF8F5"/><circle cx="210" cy="160" r="12" fill="#7760D8"/>
+<path d="M150 80 l10 -6 M156 128 l12 8 M232 60 l10 -2" stroke="#E97832" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 110 h70" stroke="#E97832" stroke-width="4"/><path d="M362 100 l14 10 l-14 10" fill="none" stroke="#E97832" stroke-width="4"/>
+<rect x="400" y="40" width="280" height="140" rx="16" fill="#FFF8F5"/>
+<path d="M420 60 V160 H660" fill="none"/>
+<path d="M420 66 H470 V86 H520 V104 H580 V120 H650" stroke="#286D70" stroke-width="3" fill="none"/>
+<path d="M420 66 H450 V100 H490 V130 H550 V146 H650" stroke="#E97832" stroke-width="3" fill="none"/>
+</g></svg>

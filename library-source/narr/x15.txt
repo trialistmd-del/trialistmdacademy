@@ -1,0 +1,110 @@
+##### rosiglitazone
+CHAPTER 1Meta-analysis signal · Summary-level data · Regulatory reversal
+ Rosiglitazone · A meta-analysis signal, restrictions, then their removal
+ Nissen SE, Wolski K. N Engl J Med 2007;356:2457–71 · doi:10.1056/NEJMoa072761 · PMID 17517853; FDA Drug Safety Communications 2010, 25 Nov 2013, 16 Dec 2015
+ Trials pooled42of 116 screenedMIOR 1.431.03–1.98CV deathOR 1.640.98–2.74FDA REMSSep 2010restricted accessRestrictions removed25 Nov 2013after RECORD readjudication
+ Trial schematic
+ From meta-analysis to regulatory action and back 
+ Fact sheet
+ | Design | Meta-analysis: trials > 24 weeks with a non-rosiglitazone randomized control and MI/CV death data
+ | Method | Fixed-effects model on summary data; no access to patient-level data
+ | Result | MI OR 1.43 (1.03–1.98; p = 0.03); CV death OR 1.64 (0.98–2.74; p = 0.06)
+ | FDA 2010 | REMS restricting access; comprehensive readjudication of RECORD required
+ | FDA 2013/2015 | Data did not show increased MI risk vs metformin and sulfonylurea; restrictions removed (2013); REMS eliminated (2015)
+ Efficacy
+Rosiglitazone meta-analysis (2007) 
+ Safety
+The authors noted their study was limited by lack of access to original source data that would have enabled time-to-event analysis.
+
+##### approve
+CHAPTER 2Harm found in a long-term trial for another indication · Placebo-controlled
+ APPROVe · A polyp-prevention trial that revealed CV harm
+ Bresalier RS, Sandler RS, Quan H, et al. N Engl J Med 2005;352:1092–102 · doi:10.1056/NEJMoa050493 · PMID 15713943; FDA, 30 Sep 2004
+ Randomized25861287 rofecoxib, 1299 placeboThrombotic events1.50 vs 0.78per 100 patient-yearsRelative risk1.921.19–3.11SeparationAfter 18 monthsActionWithdrawnby Merck, 30 Sep 2004
+ Trial schematic
+ APPROVe 
+ Fact sheet
+ | Design | Long-term, multicentre, randomized, placebo-controlled, double-blind
+ | Original question | Effect of 3 years of rofecoxib on recurrent adenomas
+ | Safety result | 46 vs 26 confirmed thrombotic events; RR 1.92 (1.19–3.11)
+ | Timing | Increased risk apparent after 18 months; HF/oedema separated at about 5 months (HR 4.61)
+ | Mortality | Overall and CV mortality similar
+ Efficacy
+APPROVe: rofecoxib vs placebo 
+ Safety
+Excess driven mainly by myocardial infarction and ischaemic cerebrovascular events.
+
+##### scout
+CHAPTER 3Required outcome trial · Lead-in · Harm confirmed · Withdrawal
+ SCOUT · Sibutramine in a high-risk population
+ James WPT, Caterson ID, Coutinho W, et al. N Engl J Med 2010;363:905–17 · NCT00234832 · doi:10.1056/NEJMoa1003114 · PMID 20818901; FDA DSC 8 Oct 2010
+ Lead-in10,7446 weeks on sibutramineRandomized98044906 vs 4898Primary11.4% vs 10.0%HR 1.16 (1.03–1.31)Non-fatal MIHR 1.281.04–1.57Non-fatal strokeHR 1.361.04–1.77
+ Trial schematic
+ SCOUT 
+ Study design and timeline
+ SCOUT: lead-in then randomized treatment (years) From the abstract. The lead-in selected participants who tolerated sibutramine before randomization.
+ Fact sheet
+ | Design | Randomized, double-blind after a single-blind active lead-in
+ | Population | High CV risk, including pre-existing CVD (a population in which the drug was contraindicated)
+ | Result | Primary HR 1.16 (1.03–1.31); MI HR 1.28; stroke HR 1.36; CV and all-cause death not increased
+ | Weight | Lead-in −2.6 kg; further −1.7 kg with sibutramine
+ | Regulatory | FDA DSC 8 Oct 2010: Abbott agreed to withdraw sibutramine from the US market
+ Efficacy
+SCOUT: sibutramine vs placebo 
+ Safety
+Mean blood pressure fell in both groups, more with placebo (difference 1.2/1.4 mm Hg).
+
+##### natalizumab
+CHAPTER 4Pooled post-marketing data · Risk stratification · REMS
+ Natalizumab PML · Turning a rare harm into a stratified risk
+ Bloomgren G, Richman S, Hotermans C, et al. N Engl J Med 2012;366:1870–80 · doi:10.1056/NEJMoa1107829 · PMID 22591293; Tysabri label (TOUCH REMS)
+ Patients99,571treated, to 29 Feb 2012PML cases2122.1 per 1000JCV antibody-negative≤ 0.09per 1000Highest-risk group11.1per 1000 (8.3–14.5)Pre-PML samples54/54JCV antibody-positive
+ Trial schematic
+ Three risk factors 
+ Fact sheet
+ | Design | Pooled analysis of post-marketing data, clinical studies and an independent registry
+ | Testing | Anti-JCV antibody status in 5896 MS patients and 54 who later developed PML
+ | Overall | 212 PML cases among 99,571 treated (2.1 per 1000)
+ | Stratified | JCV-negative ≤ 0.09/1000; JCV-positive + prior immunosuppressant + 25–48 months 11.1/1000
+ | Use | Risk stratification underpins prescribing under the TOUCH REMS
+ Efficacy
+PML incidence by risk profile (per 1000 patients) 
+ Safety
+All 54 patients with pre-diagnosis samples were anti-JCV antibody positive.
+
+##### peer
+CHAPTER 5Registry cohort vs population rates · Boxed-warning follow-up · Children
+ PEER · Checking a boxed warning in children
+ Margolis DJ, Abuabara K, Hoffstad OJ, et al. JAMA Dermatol 2015;151:594–9 · doi:10.1001/jamadermatol.2014.4305 · PMID 25692459; FDA, 19 Jan 2006
+ Children7457Pediatric Eczema Elective RegistryPerson-years26,792to May 2014Malignancies52 leukaemia, 1 osteosarcoma, 2 lymphomaSIR1.20.5–2.8Skin cancers0
+ Trial schematic
+ PEER 
+ Fact sheet
+ | Context | Boxed warning on topical calcineurin inhibitors (FDA, January 2006) based on mechanism and spontaneous reports
+ | Design | Longitudinal cohort in a nationwide registry
+ | Comparator | Age-standardized SEER population rates
+ | Result | SIR 1.2 (0.5–2.8); lymphoma 2.9 (0.7–11.7); leukaemia 2.0 (0.5–8.2); none significant
+ | Exposure | Mean 793 g pimecrolimus
+ Efficacy
+PEER: standardized incidence ratios 
+ Safety
+No skin cancers were reported.
+
+##### taste
+CHAPTER 6Registry-based randomized trial · Pragmatic · Open-label
+ TASTE · Randomizing inside a national registry
+ Fröbert O, Lagerqvist B, Olivecrona GK, et al. N Engl J Med 2013;369:1587–97 · NCT01093404 · doi:10.1056/NEJMoa1308789 · PMID 23991656
+ Randomized7244STEMI undergoing PCI30-day death2.8% vs 3.0%HR 0.94 (0.72–1.22)Lost to follow-up0national registriesReinfarction0.5% vs 0.9%HR 0.61Stent thrombosis0.2% vs 0.5%HR 0.47
+ Trial schematic
+ TASTE 
+ Fact sheet
+ | Design | Multicentre, prospective, randomized, controlled, open-label, registry-based
+ | Platform | SCAAR registry for enrolment; national registries for outcomes
+ | Result | 103/3621 vs 110/3623; HR 0.94 (0.72–1.22); p = 0.63
+ | Secondary | Reinfarction HR 0.61 (0.34–1.07); stent thrombosis HR 0.47 (0.20–1.02)
+ | Completeness | No patients lost to follow-up
+ Efficacy
+TASTE: thrombus aspiration vs PCI only 
+ Safety
+No difference in stroke or neurological complications at discharge (p = 0.87).
+

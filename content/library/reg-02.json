@@ -1,0 +1,102 @@
+{
+ "id": "reg-02",
+ "title": "Review Clocks: From Submission to Approval",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 2",
+ "minutes": 10,
+ "summary": "The PDUFA goal-date arithmetic, how priority review, vouchers, breakthrough, fast track, RTOR, Orbis and major amendments change (or do not change) the timeline, and a calculator for all eight agencies.",
+ "page": "/library/regulatory/rap-02.html",
+ "cover": "/library/covers/reg-02.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "How long does review take?"
+  },
+  {
+   "id": "variation",
+   "title": "Which designations move the date?"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "For a new molecular entity under PDUFA VII, when does the goal clock start?",
+   "options": [
+    "At the Day-74 letter",
+    "On the day of submission",
+    "At the pre-NDA meeting",
+    "At the 60-day filing date"
+   ],
+   "answer": 3,
+   "explanation": "Standard review is 10 months and priority 6 months from filing: about 12 or 8 months from submission."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which designation shortens the FDA goal date?",
+   "options": [
+    "Breakthrough therapy",
+    "RTOR",
+    "Fast track",
+    "Priority review (or a priority review voucher)"
+   ],
+   "answer": 3,
+   "explanation": "Breakthrough, fast track, RTOR and Orbis change how the review runs, not the goal date."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "A major amendment submitted in the last three months of review adds three months to the FDA goal date.",
+   "answer": true,
+   "explanation": "Planning data cut-offs to avoid a late major amendment protects the timeline."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What is a complete response letter (CRL)?",
+   "options": [
+    "An approval letter",
+    "The Day-74 filing letter",
+    "A meeting request",
+    "FDA's decision that the application cannot be approved in its current form"
+   ],
+   "answer": 3,
+   "explanation": "First-cycle approval means approval at the first goal date without a CRL; 85% of 2025 novel approvals were first-cycle."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "In 2024 CIRS data, which regulator had the shortest median approval time for new active substances?",
+   "options": [
+    "FDA",
+    "Swissmedic",
+    "EMA",
+    "PMDA (Japan)"
+   ],
+   "answer": 3,
+   "explanation": "Medians ranged from 290 days (PMDA) to 444 days (Swissmedic); FDA was 356 days."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "EMA's published timetable counts calendar days including the time the applicant spends answering questions.",
+   "answer": false,
+   "explanation": "EMA counts active review days and stops the clock while the applicant responds, so its 210 days became a much longer real median."
+  }
+ ]
+}

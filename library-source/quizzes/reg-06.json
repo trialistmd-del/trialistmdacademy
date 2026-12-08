@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Why is the maximum tolerated dose often the wrong dose for targeted drugs?",
+  "options": [
+   "The MTD is always too low",
+   "Regulators forbid using it",
+   "Targeted drugs have no toxicity",
+   "Exposure–response often plateaus once the target is saturated, so more drug adds toxicity but little efficacy"
+  ],
+  "answer": 3,
+  "explanation": "Chronic low-grade toxicity on long-term oral therapy also causes interruptions and reductions a 21-day DLT window never captures."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "What does FDA's final dosage-optimisation guidance (August 2024) expect from sponsors?",
+  "options": [
+   "More than one dose compared, ideally randomised, before or during registrational trials",
+   "Dose decisions after approval",
+   "A single dose chosen by PK alone",
+   "Only the MTD"
+  ],
+  "answer": 0,
+  "explanation": "The chosen dose should be justified with exposure–response, safety, tolerability and patient-reported data."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What happened to ponatinib after its 2012 accelerated approval at 45 mg?",
+  "options": [
+   "Arterial occlusive events led to suspension in 2013; OPTIC later supported response-based reduction to 15 mg",
+   "The dose was raised",
+   "Nothing changed",
+   "It was withdrawn permanently"
+  ],
+  "answer": 0,
+  "explanation": "Serious arterial occlusive events fell from 18% in PACE to 4% in the OPTIC 45-mg cohort."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "In the OPTIC exposure–safety model, each 15 mg increase in ponatinib dose roughly doubled the hazard of arterial occlusive events.",
+  "answer": true,
+  "explanation": "The hazard ratio per 15 mg was 2.05 (95% CI 1.43–2.93)."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What dose comparison did FDA require for sotorasib after approval?",
+  "options": [
+   "960 vs 1,200 mg",
+   "960 vs 240 mg",
+   "None",
+   "480 vs 120 mg"
+  ],
+  "answer": 1,
+  "explanation": "The post-marketing requirement was fulfilled and 960 mg remains the labelled dose; deferring the dose question is possible but risky."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "For novel oncology drugs approved in 2012–2022, more than half of post-marketing requirements addressed dosing.",
+  "answer": true,
+  "explanation": "376 PMRs for 112 drugs; labelled dose = MTD is a risk factor for severe toxicity and a dose PMR."
+ }
+]

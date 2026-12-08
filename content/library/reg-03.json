@@ -1,0 +1,102 @@
+{
+ "id": "reg-03",
+ "title": "Sponsor Meetings: FDA Types A to D and Equivalents Elsewhere",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 3",
+ "minutes": 10,
+ "summary": "The August 2026 FDA meeting clocks for Type A, B, B (End-of-Phase), C, D and INTERACT, with a date calculator, plus scientific-advice and pre-submission timings for EMA, MHRA, PMDA, NMPA, CDSCO, TGA and ANVISA.",
+ "page": "/library/regulatory/rap-03.html",
+ "cover": "/library/covers/reg-03.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "Six meeting types and their clocks"
+  },
+  {
+   "id": "other",
+   "title": "Scientific advice and pre-submission interactions elsewhere"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Which FDA meeting type is used to unblock a stalled programme, such as a clinical hold?",
+   "options": [
+    "Type D",
+    "Type A",
+    "Type C",
+    "Type B"
+   ],
+   "answer": 1,
+   "explanation": "Type A meetings unblock stalled programmes; FDA responds within 14 days and meets within 30."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does the End-of-Phase 2 meeting usually settle?",
+   "options": [
+    "The starting dose for first-in-human",
+    "Manufacturing site inspection dates",
+    "Registrational design: dose, comparator, endpoints and sample size",
+    "The product label wording"
+   ],
+   "answer": 2,
+   "explanation": "Type B (End-of-Phase) meetings get a longer, structured timeline because they decide registrational design."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Under the August 2026 FDA guidance, how early is the briefing package due for a Type B (End-of-Phase) meeting?",
+   "options": [
+    "50 days before the meeting",
+    "10 days before the meeting",
+    "After the meeting",
+    "With the request"
+   ],
+   "answer": 0,
+   "explanation": "Package deadlines are early: 50 days before an EOP meeting, 30 before other Type B meetings, 47 before Type C."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "FDA can answer a meeting request with written responses only (WRO) instead of holding a meeting.",
+   "answer": true,
+   "explanation": "Every meeting type can be face to face, virtual, or written responses only."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Which meeting type covers early consultation on a new surrogate endpoint?",
+   "options": [
+    "Type C",
+    "Type B",
+    "Type A",
+    "INTERACT"
+   ],
+   "answer": 0,
+   "explanation": "For a Type C meeting on a new surrogate endpoint, the briefing package goes with the request."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "The module advises keeping meeting requests to 10 questions or fewer, each with the sponsor's proposed answer.",
+   "answer": true,
+   "explanation": "Specific questions with proposed answers make the meeting productive; a 20-day clarification window follows the minutes."
+  }
+ ]
+}

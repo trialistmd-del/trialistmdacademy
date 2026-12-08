@@ -1,0 +1,130 @@
+##### local-tolerance
+CHAPTER 1Healthy-volunteer dermal safety · Irritation · Sensitization · Photosafety
+ The local-tolerance package · What every topical must show
+ ICH S10 Photosafety evaluation of pharmaceuticals (2014); standard dermal safety study designs
+ IrritationCumulativerepeated occluded patchesSensitizationHRIPTinduction, rest, challengePhototoxicityUV after applicationPhotoallergyInduction + UV challengePopulationHealthy volunteersoften 30–200+
+ Trial schematic
+ Repeat insult patch test (HRIPT): three phases 
+ Fact sheet
+ | Cumulative irritation | Test product, vehicle and controls applied repeatedly under occlusion to small sites; daily scoring of erythema and other signs
+ | Sensitization (HRIPT) | Induction, rest and challenge phases to detect delayed-type contact allergy
+ | Phototoxicity | Product applied and irradiated (UVA ± visible light); compared with non-irradiated and vehicle sites
+ | Photoallergy | Induction with irradiation, rest, then irradiated challenge
+ | When required | Photosafety testing is guided by ICH S10 (light absorption 290–700 nm, distribution to skin, prior data)
+ Efficacy
+Typical study durations (approximate, by design) Illustrative durations of commonly used designs; individual protocols vary.
+ Safety
+These are design templates rather than a single published trial; actual protocols differ by sponsor and product.
+
+##### rux-must
+CHAPTER 2Maximal use PK trial · Open-label · Adolescents and adults
+ Ruxolitinib cream MUsT · Worst-case exposure in extensive AD
+ Bissonnette R, et al. Am J Clin Dermatol 2022;23:355–64 · NCT03920852 · doi:10.1007/s40257-022-00690-3 · PMID 35368221
+ Enrolled41median age 17BSA≥ 25%IGA ≥ 2Css, days 1–28104 nMSD 309Threshold281 nMIC50, JAK myelosuppressionTEAEs31.7%related 9.8%
+ Trial schematic
+ Ruxolitinib cream maximal use 
+ Fact sheet
+ | Design | Open-label, maximum-use Phase 1
+ | Conditions | Highest strength (1.5%), twice daily, large BSA
+ | PK | Mean Css 104 nM (SD 309) days 1–28; lower in extension; higher in a few with very high BSA
+ | Safety | TEAEs 31.7%; related 9.8%
+ | Efficacy | EASI-75 at day 56: 94.6%
+ Efficacy
+Ruxolitinib cream: exposure vs threshold (nM) 
+ Safety
+37 of 41 (90.2%) entered the extension and completed the study.
+
+##### tap-must
+CHAPTER 3Maximal use PK trial · Extensive psoriasis · Low exposure
+ Tapinarof cream MUsT · When most concentrations are undetectable
+ Jett JE, et al. Am J Clin Dermatol 2022;23:83–91 · NCT04042103 · doi:10.1007/s40257-021-00641-4 · PMID 34713415
+ Enrolled21PGA ≥ 3, BSA ≥ 20%Regimen1% once daily29 daysPKMostly below detectionPGA ≥ 1-grade73.7%14 patientsTreatment success21.1%4 patients
+ Trial schematic
+ Tapinarof maximal use 
+ Fact sheet
+ | Design | Multicentre, open-label maximal use
+ | Conditions | Phase 3 strength and frequency on extensive disease
+ | PK | Low plasma exposure; most concentrations below the limit of detection
+ | Safety | Folliculitis, headache, back pain, pruritus; none led to discontinuation
+ | Efficacy | PGA ≥ 1-grade 73.7%; ≥ 2-grade 31.6%; success 21.1% at day 29
+ Efficacy
+Tapinarof MUsT at day 29 
+ Safety
+Common AEs: folliculitis, headache, back pain and pruritus.
+
+##### vca
+CHAPTER 4Pharmacodynamic bioequivalence · Skin blanching · Generic corticosteroids
+ The vasoconstrictor assay · Bioequivalence measured by skin blanching
+ FDA. Topical Dermatologic Corticosteroids: In Vivo Bioequivalence. Final guidance, July 2026 (replaces June 1995)
+ EndpointSkin blanchingpharmacodynamicStudiesPilot + pivotalPilotDose-durationresponse curveUseANDAsall potency groupsFinal guidance13 Jul 2026
+ Trial schematic
+ Two-step vasoconstrictor approach 
+ Study design and timeline
+ FDA guidance on topical corticosteroid bioequivalence From the FDA announcement of 13 July 2026 and the Federal Register notice: the final guidance finalizes the October 2022 draft and replaces the June 1995 guidance.
+ Fact sheet
+ | Purpose | Show bioequivalence of generic topical corticosteroids without a clinical endpoint trial
+ | Pilot study | Dose-duration vasoconstrictor response study to characterize the response curve
+ | Pivotal study | Vasoconstrictor BE study comparing test and reference; guidance discusses estimating key parameters and sample size
+ | Scope | Topical dermatologic corticosteroids of all potency groups
+ | Regulatory history | June 1995 guidance → October 2022 draft → final guidance 13 July 2026
+ Efficacy
+Years between guidance versions 
+ Safety
+The final guidance includes a worked example for the pivotal study (as listed in its contents).
+
+##### psoaring
+CHAPTER 5Twin Phase 3 · Vehicle-controlled · 2:1 · Once-daily cream
+ PSOARING 1 and 2 · Tapinarof cream in psoriasis
+ Lebwohl MG, et al. N Engl J Med 2021;385:2219–29 · NCT03956355, NCT03983980 · doi:10.1056/NEJMoa2103629 · PMID 34879448
+ Enrolled510 + 515trials 1 + 2Allocation2:1tapinarof : vehiclePGA response, trial 135.4% vs 6.0%PGA response, trial 240.2% vs 6.3%Duration12 weeksBSA 3–20%
+ Trial schematic
+ PSOARING 1 = PSOARING 2 
+ Fact sheet
+ | Design | Two identical Phase 3 randomized trials; 2:1
+ | Primary | PGA response at week 12
+ | Secondary | PASI 75, PGA 0/1, BSA change, PASI 90; patient-reported itch and DLQI
+ | Result | 35.4% vs 6.0%; 40.2% vs 6.3% (p < 0.001)
+ | Safety | Folliculitis, nasopharyngitis, contact dermatitis, headache, URTI, pruritus
+ Efficacy
+PSOARING: PGA response at week 12 
+ Safety
+Local adverse events and headache; the authors call for longer trials against existing treatments.
+
+##### dermis
+CHAPTER 6Twin Phase 3 · Vehicle-controlled · 2:1 · Includes intertriginous areas and age ≥ 2
+ DERMIS-1 and DERMIS-2 · Roflumilast cream in psoriasis
+ Lebwohl MG, et al. JAMA 2022;328:1073–84 · NCT04211363, NCT04211389 · doi:10.1001/jama.2022.15632 · PMID 36125472
+ Randomized439 + 442trials 1 + 2IGA success, wk 842.4% vs 6.1%trial 1IGA success, wk 837.5% vs 6.9%trial 2Intertriginous IGA71.2% vs 13.8%trial 1Age≥ 2 yearsBSA 2–20%
+ Trial schematic
+ DERMIS-1 = DERMIS-2 
+ Study design and timeline
+ DERMIS-1 and DERMIS-2: run in parallel (calendar) Dates from the abstract (enrolment start to final follow-up). The bottom bar shows one patient’s 8-week treatment for scale.
+ Fact sheet
+ | Design | Two Phase 3, randomized, double-blind, controlled, multicentre trials; 2:1
+ | Primary | IGA success (clear/almost clear + ≥ 2-grade improvement) at week 8
+ | Result | 42.4% vs 6.1% (difference 39.6%); 37.5% vs 6.9% (28.9%); p < 0.001
+ | Secondary | Intertriginous IGA 71.2% vs 13.8% and 68.1% vs 18.5%; PASI-75 41.6% vs 7.6% and 39.0% vs 5.3%; itch success 67.5% vs 26.8% and 69.4% vs 35.6%
+ | Safety | TEAEs 25.2% vs 23.5% and 25.9% vs 18.4%; SAEs ≤ 0.7%
+ Efficacy
+DERMIS: IGA success at week 8 
+ Safety
+8 of 9 secondary end points significant in trial 1 and 9 of 9 in trial 2.
+
+##### true-ad
+CHAPTER 7Twin Phase 3 · Two strengths + vehicle · 2:2:1 · Twice daily
+ TRuE-AD1 and TRuE-AD2 · Ruxolitinib cream in atopic dermatitis
+ Papp K, et al. J Am Acad Dermatol 2021;85:863–72 · NCT03745638, NCT03745651 · doi:10.1016/j.jaad.2021.04.085 · PMID 33957195
+ Randomized631 + 618TRuE-AD1 + 2Allocation2:2:10.75%, 1.5%, vehicleIGA success, 1.5%53.8% · 51.3%vs 15.1% · 7.6%IGA success, 0.75%50.0% · 39.0%Itch onset1.5% vs vehicle
+ Trial schematic
+ TRuE-AD1 = TRuE-AD2 
+ Fact sheet
+ | Design | Two Phase 3, randomized, double-blind; 2:2:1
+ | Arms | 0.75% or 1.5% cream twice daily, or vehicle, for 8 weeks
+ | Result | IGA success 50.0%/39.0% (0.75%) and 53.8%/51.3% (1.5%) vs 15.1%/7.6% (p < 0.0001)
+ | Itch | Significant reduction within 12 hours of first 1.5% application
+ | Safety | Application-site reactions 
+ Efficacy
+TRuE-AD: IGA success at week 8 
+ Safety
+631 and 577 patients were analyzed for efficacy. Longer-term safety data were not yet available at publication.
+

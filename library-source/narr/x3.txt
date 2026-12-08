@@ -1,0 +1,118 @@
+##### terfenadine
+CHAPTER 1DDI with ECG · Healthy volunteers · Why ICH E14 exists
+ Terfenadine and ketoconazole · The interaction that taught regulators about QT
+ Honig PK, Wortham DC, Zamani K, et al. JAMA 1993;269:1513–8 · PMID 8445813
+ Volunteers64 men, 2 women, aged 24–35Terfenadine60 mgevery 12 h for 7 daysKetoconazole200 mgevery 12 h, addedCompleted course2 of 6others stopped early for ECG changesParent drugDetectablein all six after ketoconazole
+ Trial schematic
+ Terfenadine–ketoconazole: each person as own control 
+ Fact sheet
+ | Design | Prospective study with each participant as his or her own control; outpatient clinic plus inpatient telemetry
+ | Population | 6 healthy volunteers (4 men, 2 women, 24–35 years) taking no other medicines
+ | Intervention | Terfenadine 60 mg every 12 h for 7 days, then ketoconazole 200 mg every 12 h added
+ | Measures | Serum terfenadine and acid metabolite; corrected QT interval
+ | Result | Unmetabolized terfenadine detectable in all six after ketoconazole, with QTc prolongation; 4 of 6 had ketoconazole shortened because of repolarization abnormalities
+ Results
+Terfenadine–ketoconazole: participants by outcome Counts from the abstract. The abstract reports QTc prolongation without a mean value, so no QTc number is shown.
+ Safety
+No arrhythmia is reported, but the study had to stop the interacting drug early in most participants because of significant repolarization abnormalities: the safety finding was the result.
+
+##### moxifloxacin
+CHAPTER 2Positive control · Crossover · Healthy volunteers
+ Moxifloxacin 400 mg · How large is the positive control?
+ Bloomfield DM, Kost JT, Ghosh K, et al. Clin Pharmacol Ther 2008;84:475–80 · doi:10.1038/clpt.2008.33 · PMID 19238652
+ Participants20healthyDesign2-periodplacebo-controlled crossoverΔΔQTc7.5–12.5 msmean increase over timeC-QTc slope3.9 msper 1000 ng/mLECGsReplicate12-lead Holter, manual core-lab reading
+ Trial schematic
+ Moxifloxacin: two-period crossover 
+ Fact sheet
+ | Design | Randomized, placebo-controlled, two-period crossover
+ | Population | 20 healthy participants
+ | Treatments | Moxifloxacin 400 mg vs placebo
+ | ECG method | Replicate ECGs on a digital 12-lead Holter, extracted in a core laboratory and read manually by a cardiologist
+ | Questions | Size of the moxifloxacin effect; time-matched vs pre-dose baseline; concentration–QTc slope
+ | Result | Placebo- and baseline-corrected QTc rose 7.5–12.5 ms; slope 3.9 ms per 1000 ng/mL; similar effect with either baseline, slightly more variability with time-matched
+ Results
+Moxifloxacin 400 mg: size of the QTc effect The 10 ms bar is the ICH E14 regulatory threshold, shown for scale; it is not a result of this study.
+ Safety
+A single 400 mg dose of moxifloxacin is a standard therapeutic dose; the study was designed to measure ECG effects, not to look for adverse events.
+
+##### iqcsrc
+CHAPTER 3Concentration–QTc · SAD-like study · Six drugs
+ IQ-CSRC study · Can early-phase data replace the TQT study?
+ Darpo B, Benson C, Dota C, et al. Clin Pharmacol Ther 2015;97:326–35 · doi:10.1002/cpt.60 · PMID 25670536
+ Drugs65 QT-positive, 1 negativePer drug9participants (6 for placebo)Doses2per drugPositive slopes5 of 5positive drugs detectedNegative drugexcluded at 6× therapeutic dose
+ Trial schematic
+ IQ-CSRC: a small, SAD-like study design 
+ Fact sheet
+ | Sponsor | Consortium for Innovation and Quality in Pharmaceutical Development (IQ) and Cardiac Safety Research Consortium (CSRC), with FDA authors
+ | Design | Prospective, small study mimicking an early-phase SAD; two dose levels per drug
+ | Drugs | Positive: ondansetron, quinine, dolasetron, moxifloxacin, dofetilide (chosen to cause 10–12 ms and 15–20 ms QTcF prolongation). Negative: levocetirizine
+ | Sample | 9 participants per drug, 6 on placebo
+ | Analysis | Concentration vs ΔQTcF slope; predicted ΔΔQTcF with confidence interval
+ | Result | Significantly positive slopes for all five positive drugs; for levocetirizine an effect above 10 ms was excluded at 6-fold the therapeutic dose
+ Results
+ | | Drug | Expected | C-QTc result
+ | Ondansetron | Positive | Significant positive slope
+ | Quinine | Positive | Significant positive slope
+ | Dolasetron | Positive | Significant positive slope
+ | Moxifloxacin | Positive | Significant positive slope
+ | Dofetilide | Positive | Significant positive slope
+ | Levocetirizine | Negative | ΔΔQTcF > 10 ms excluded at 6× therapeutic dose
+For the lower doses of the positive drugs, an effect above 10 ms could not be excluded (the upper confidence bound exceeded 10 ms), which is the correct answer for a drug that does prolong QT.
+ Safety
+All drugs were marketed medicines given in a controlled setting; the abstract reports no safety concerns.
+
+##### citalopram
+CHAPTER 4Thorough QT · Crossover · Label change
+ Citalopram · A thorough QT study that capped the dose
+ FDA Drug Safety Communication, 24 August 2011; revised 28 March 2012 (fda.gov). Study data also in HSA Singapore safety update, 20 April 2012
+ Participants119healthy, non-depressed adults20 mg8.5 msmax mean ΔΔQTc (90% CI 6.2–10.8)60 mg18.5 msmax mean ΔΔQTc (90% CI 16.0–21.0)40 mg (estimated)12.6 ms90% CI 10.9–14.3New maximum40 mg/day20 mg/day if > 60 years
+ Trial schematic
+ Citalopram TQT: randomized crossover 
+ Fact sheet
+ | Design | Randomized, multicentre, double-blind, placebo-controlled, active-controlled crossover thorough QT study (unpublished; reviewed by FDA)
+ | Population | 119 healthy, non-depressed adults
+ | Arms | Citalopram 20 and 60 mg/day, moxifloxacin 400 mg, placebo
+ | Result | Maximum mean prolongation of individually corrected QTc vs placebo: 8.5 ms (20 mg) and 18.5 ms (60 mg); 12.6 ms estimated for 40 mg
+ | Regulatory action | August 2011: no longer use doses above 40 mg/day. March 2012: maximum 20 mg/day if older than 60 years, hepatic impairment, CYP2C19 poor metabolizer or taking cimetidine
+ Results
+Citalopram: maximum mean QTc prolongation vs placebo Values from FDA and HSA Singapore summaries of the unpublished study; the vertical line marks 10 ms. Even 20 mg had an upper bound above 10 ms.
+ Safety and regulatory action
+FDA also cited post-marketing reports of QT prolongation and torsades de pointes. Doses above 40 mg/day were judged to have too large an effect on the QT interval with no added benefit.
+
+##### ondansetron
+CHAPTER 5Dedicated QT study · IV dose · Label change
+ Ondansetron · A QT study that removed a dose
+ FDA Drug Safety Communications, 29 June 2012 and 4 December 2012; MHRA Drug Safety Update, 2012 (gov.uk)
+ 32 mg IV19.57 msmax mean QTc prolongation (upper 90% CI 21.49)8 mg IV5.84 msupper 90% CI 7.7616 mg IV9.1 mspredicted (upper 95% CI 11.2)PopulationHealthy adultsIV over 15 minutesAction32 mg removedmax single IV dose 16 mg
+ Trial schematic
+ Ondansetron QT study (as summarised by regulators) 
+ Fact sheet
+ | Population | Healthy adults
+ | Doses | Ondansetron 8 mg and 32 mg IV, each infused over 15 minutes
+ | Result | Maximum mean QTc prolongation 19.57 ms (upper 90% CI 21.49) at 32 mg and 5.84 ms (upper 90% CI 7.76) at 8 mg; 16 mg predicted 9.1 ms (upper 95% CI 11.2)
+ | FDA June 2012 | 32 mg single IV dose should be avoided; no single IV dose above 16 mg
+ | FDA December 2012 | 32 mg single IV dose removed from the label; 32 mg products voluntarily recalled
+ | Unchanged | Oral dosing and the lower IV dose for post-operative nausea
+ Results
+Ondansetron IV: maximum mean QTc prolongation Values from the UK MHRA Drug Safety Update; FDA issued the corresponding communications in June and December 2012.
+ Safety and regulatory action
+The risk is QT prolongation leading to torsades de pointes. Regulators advised correcting hypokalaemia and hypomagnesaemia before infusion and caution in congenital long QT syndrome, heart failure, bradyarrhythmias and with other QT-prolonging drugs.
+
+##### mab-qt
+CHAPTER 6Regulatory case · Monoclonal antibodies · No dedicated TQT
+ Monoclonal antibodies · When a thorough QT study is not needed
+ ICH E14 Questions & Answers (R2), 21 March 2014 (question on large targeted proteins and monoclonal antibodies); ICH E14/S7B Q&As, 21 February 2022
+ GuidanceICH E14 Q&A R221 March 2014MoleculesLarge proteins, mAbslow likelihood of direct ion-channel blockUsual approachNo TQTunless a specific signalStill neededECGsin early and later trialsLater updateE14/S7B Q&AFebruary 2022
+ Trial schematic
+ QT assessment for a monoclonal antibody 
+ Fact sheet
+ | Source | ICH E14 Q&A (R2), 21 March 2014, question on large targeted proteins and monoclonal antibodies
+ | Principle | Large proteins and monoclonal antibodies have a low likelihood of direct ion-channel interactions
+ | Consequence | A thorough QT study is not usually necessary unless the mechanism or nonclinical/clinical data suggest a risk
+ | What remains | ECG safety monitoring in clinical trials
+ | Later development | ICH E14/S7B Q&As (February 2022) integrated nonclinical (S7B) data into the clinical QT decision
+ What the guidance says
+This chapter describes a regulatory principle rather than one trial. The examples elsewhere in the library (evolocumab, dupilumab, secukinumab) followed this route: no dedicated TQT study is described in their Phase 1 reports used here.
+ Exceptions
+Exceptions arise when the antibody targets an ion channel or cardiac pathway, or when ECG changes appear in trials.
+

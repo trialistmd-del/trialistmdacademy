@@ -1,0 +1,10 @@
+node_modules
+.next
+.data
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+*.tgz
+_to_delete/
+__pycache__/

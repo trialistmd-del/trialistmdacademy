@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What has 'substantial evidence of effectiveness' traditionally meant in the US?",
+  "options": [
+   "Two adequate and well-controlled trials (or one plus confirmatory evidence)",
+   "One Phase 2 trial",
+   "Real-world data alone",
+   "Approval in another country"
+  ],
+  "answer": 0,
+  "explanation": "Replication is the traditional standard; SOLO 1/2 and crisaborole AD-301/302 are identical twin trials."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "If each of two independent trials has 90% power, what is the chance both succeed?",
+  "options": [
+   "81%",
+   "95%",
+   "64%",
+   "90%"
+  ],
+  "answer": 0,
+  "explanation": "0.9 × 0.9 = 0.81; at 80% power each, it falls to 64%."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Why did FIXTURE add etanercept alongside placebo?",
+  "options": [
+   "To position secukinumab against an existing standard of care",
+   "To test a combination",
+   "For safety only",
+   "To replace placebo"
+  ],
+  "answer": 0,
+  "explanation": "PASI 75 was 77.1% with secukinumab 300 mg versus 44.0% with etanercept and 4.9% with placebo."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "STEP 1's primary estimand measured weight loss:",
+  "options": [
+   "Regardless of treatment discontinuation or rescue interventions (treatment policy)",
+   "Only in the first 12 weeks",
+   "Only with lifestyle intervention removed",
+   "Only in patients who completed treatment"
+  ],
+  "answer": 0,
+  "explanation": "The estimand (ICH E9(R1)) states exactly what effect is estimated; semaglutide gave −14.9% vs −2.4%."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "PARADIGM-HF showed sacubitril/valsartan was superior to an active control (enalapril), and stopped early for overwhelming benefit.",
+  "answer": true,
+  "explanation": "Primary endpoint HR 0.80; CV death HR 0.80; all-cause death HR 0.84; median follow-up 27 months."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "In RE-LY, what did the two dabigatran doses show against warfarin?",
+  "options": [
+   "Both inferior",
+   "Neither tested",
+   "110 mg non-inferior (RR 0.91); 150 mg superior (RR 0.66) for stroke or systemic embolism",
+   "Both superior on bleeding and efficacy"
+  ],
+  "answer": 2,
+  "explanation": "Non-inferiority came first, then superiority was tested; major bleeding was lower with 110 mg."
+ }
+]

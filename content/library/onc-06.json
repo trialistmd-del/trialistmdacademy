@@ -1,0 +1,106 @@
+{
+ "id": "onc-06",
+ "title": "Phase II · Basket Trials",
+ "category": "oncology",
+ "series": "Oncology Design Library · Vol. 6",
+ "minutes": 25,
+ "summary": "One alteration, many cancers. Read through VE-BASKET, where histology changed everything; NCI-MATCH, which scaled baskets to a national platform; and larotrectinib, where histology did not matter and a tumour-agnostic approval followed.",
+ "page": "/library/oncology/vol-06.html",
+ "cover": "/library/covers/onc-06.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "One alteration, many tumour types"
+  },
+  {
+   "id": "infocus",
+   "title": "Basket trials: one drug, one biomarker, many tumour types"
+  },
+  {
+   "id": "ve-basket",
+   "title": "VE-BASKET · Vemurafenib in BRAF V600 non-melanoma cancers"
+  },
+  {
+   "id": "nci-match",
+   "title": "NCI-MATCH · Dozens of baskets under one screening protocol"
+  },
+  {
+   "id": "larotrectinib",
+   "title": "Larotrectinib in TRK fusion-positive cancers · A tumour-agnostic approval"
+  },
+  {
+   "id": "compare",
+   "title": "Three basket trials, three answers to \"does histology matter?\""
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What do patients in one basket trial have in common?",
+   "options": [
+    "The same tumour type",
+    "The same age group",
+    "The same molecular alteration, across different cancers",
+    "The same previous treatment"
+   ],
+   "answer": 2,
+   "explanation": "A basket trial tests one targeted drug in patients who share an alteration; each histology forms a basket."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What did VE-BASKET show about vemurafenib in BRAF V600 cancers?",
+   "options": [
+    "It did not work at all",
+    "It worked equally in every histology",
+    "It worked in NSCLC and histiocytic neoplasms but not colorectal cancer, even with cetuximab",
+    "It worked only in colorectal cancer"
+   ],
+   "answer": 2,
+   "explanation": "ORR was 42% in NSCLC and 43% in ECD/LCH but 0–4% in colorectal cancer: histology mattered."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What is the main risk of pooling all baskets into one analysis?",
+   "options": [
+    "Slower recruitment",
+    "Too few patients",
+    "Declaring a drug active in baskets where it does nothing",
+    "Too many statistical tests"
+   ],
+   "answer": 2,
+   "explanation": "Pooling is powerful when effects are similar but misleading when histology matters; Bayesian hierarchical models borrow strength in proportion to similarity."
+  },
+  {
+   "id": "q4",
+   "type": "tf",
+   "prompt": "In NCI-MATCH, most patients screened were assigned to a treatment subprotocol.",
+   "answer": false,
+   "explanation": "Of 5,954 screened, 37.6% had an actionable alteration and only 17.8% were assigned; 7 of 27 reported substudies were positive."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What regulatory outcome followed the pooled larotrectinib data in NTRK fusion-positive cancers?",
+   "options": [
+    "Approval only in thyroid cancer",
+    "Rejection for lack of a control arm",
+    "Approval only in children",
+    "A tumour-agnostic approval (FDA 2018)"
+   ],
+   "answer": 3,
+   "explanation": "ORR was 79% across many histologies with durable responses; histology largely did not matter for NTRK fusions."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "The larotrectinib evidence came from pooling three single-arm trials (adult Phase I, paediatric Phase I/II and a Phase II basket).",
+   "answer": true,
+   "explanation": "For an ultra-rare alteration, pooling trials gave enough patients, at the cost of heterogeneous eligibility."
+  }
+ ]
+}

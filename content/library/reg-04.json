@@ -1,0 +1,102 @@
+{
+ "id": "reg-04",
+ "title": "Eight Agencies Compared: FDA, EMA, MHRA, PMDA, NMPA, TGA, CDSCO and ANVISA",
+ "category": "regulatory",
+ "series": "Regulatory Approval Pathways · Module 4",
+ "minutes": 10,
+ "summary": "Standard and expedited review clocks, accelerated and conditional mechanisms, approximate fees, and reliance routes such as Project Orbis, the Access Consortium, the MHRA IRP, India’s Rule 101 and ANVISA’s reliance pathway.",
+ "page": "/library/regulatory/rap-04.html",
+ "cover": "/library/covers/reg-04.svg",
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Background and key concepts"
+  },
+  {
+   "id": "primer",
+   "title": "How long each regulator’s clock runs"
+  },
+  {
+   "id": "table",
+   "title": "Clocks, mechanisms, fees and reliance"
+  },
+  {
+   "id": "evidence",
+   "title": "What the data show"
+  },
+  {
+   "id": "takeaways",
+   "title": "Key takeaways"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In the EU, who grants a marketing authorisation after the CHMP scientific opinion?",
+   "options": [
+    "Each member state separately",
+    "The MHRA",
+    "The European Commission",
+    "The EMA"
+   ],
+   "answer": 2,
+   "explanation": "The Commission's authorisation is valid in every member state."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is 'reliance' in regulatory review?",
+   "options": [
+    "A regulator taking another regulator's assessment into account while keeping its own decision",
+    "Skipping all review",
+    "Industry self-certification",
+    "Copying another regulator's decision automatically"
+   ],
+   "answer": 0,
+   "explanation": "Examples include Project Orbis, the Access Consortium, the MHRA IRP, India's Rule 101 and ANVISA's IN 289/2024."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "Published review clocks are a good estimate of real approval times.",
+   "answer": false,
+   "explanation": "EMA's 210 active days became a 430-day median in 2024 once clock stops and the Commission decision were included."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What was FDA's median submission gap for new active substances in CIRS data?",
+   "options": [
+    "6 months",
+    "1 year",
+    "2 years",
+    "0 days: the US is usually first"
+   ],
+   "answer": 3,
+   "explanation": "At least half of new active substances are filed in the US first."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "Which arrangement divides the assessment of one application among several agencies (work-sharing)?",
+   "options": [
+    "SAKIGAKE",
+    "The Access Consortium (TGA, Health Canada, HSA, Swissmedic, MHRA)",
+    "Rule 101",
+    "PDUFA"
+   ],
+   "answer": 1,
+   "explanation": "Work-sharing splits the assessment; reliance takes another assessment into account."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "In CIRS data for 2020–2024, about 75% of FDA new active substance approvals used a facilitated pathway.",
+   "answer": true,
+   "explanation": "Facilitated pathways are now the majority route at FDA, and common at TGA (63%) and Health Canada (53%)."
+  }
+ ]
+}

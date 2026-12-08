@@ -1,0 +1,115 @@
+##### sprint
+CHAPTER 1Group-sequential · Stopped early for benefit · Strategy trial
+ SPRINT · Stopping when the boundary is crossed
+ SPRINT Research Group. N Engl J Med 2015;373:2103–16 · NCT01206062 · doi:10.1056/NEJMoa1511939 · PMID 26551272
+ Randomized9361high CV risk, no diabetesTargets< 120 vs < 140mm Hg systolicPrimary HR0.750.64–0.89Death HR0.730.60–0.90Stopped at3.26 ymedian, of planned 5
+ Trial schematic
+ SPRINT: two strategies, monitored at every DSMB meeting 
+ Study design and timeline
+ SPRINT: enrolment, intervention and the stop decision (calendar years) From the full text: interim analyses at each DSMB meeting with Lan–DeMets O’Brien–Fleming-type boundaries; the primary outcome exceeded the boundary at two consecutive looks. The last bar marks the planned average follow-up from the end of 2010 for scale only; individual follow-up depended on entry date.
+ Fact sheet
+ | Design | Open-label randomized strategy trial with blinded outcome adjudication; group-sequential monitoring
+ | Population | 9361 adults, SBP ≥ 130 mm Hg, increased CV risk, no diabetes
+ | Arms | Intensive (SBP < 120) vs standard (SBP < 140)
+ | Primary outcome | MI, other ACS, stroke, heart failure or CV death
+ | Planned size | 9250, 88.7% power for a 20% effect at 2.2%/year
+ | Result | 1.65% vs 2.19% per year; HR 0.75 (0.64–0.89); all-cause death HR 0.73 (0.60–0.90)
+ Efficacy
+SPRINT: intensive vs standard 
+ Safety
+Serious adverse events of hypotension, syncope, electrolyte abnormalities and acute kidney injury or failure were more frequent with intensive treatment; injurious falls were not.
+
+##### jupiter
+CHAPTER 2Event-driven · Stopped early for benefit · Biomarker-selected primary prevention
+ JUPITER · An early stop and the debate it started
+ Ridker PM, Danielson E, Fonseca FAH, et al. N Engl J Med 2008;359:2195–207 · NCT00239681 · doi:10.1056/NEJMoa0807646 · PMID 18997196
+ Randomized17,802LDL < 130 mg/dL, hsCRP ≥ 2DrugRosuvastatin 20 mgvs placeboPrimary HR0.560.46–0.69Stopped at1.9 ymedian (max 5.0)Events/100 PY0.77 vs 1.36rosuvastatin vs placebo
+ Trial schematic
+ JUPITER: two arms, stopped at an interim 
+ Fact sheet
+ | Design | Randomized, double-blind, placebo-controlled
+ | Population | 17,802 men and women, LDL < 130 mg/dL, hsCRP ≥ 2.0 mg/L
+ | Primary end point | MI, stroke, arterial revascularization, hospitalization for unstable angina, or CV death
+ | Result | 0.77 vs 1.36 per 100 person-years; HR 0.56 (0.46–0.69); death from any cause HR 0.80 (0.67–0.97)
+ | Effect on markers | LDL −50%, hsCRP −37%
+ Efficacy
+JUPITER: rosuvastatin vs placebo 
+ Safety
+No significant increase in myopathy or cancer; higher incidence of physician-reported diabetes with rosuvastatin.
+
+##### inhance
+CHAPTER 3Adaptive seamless Phase II/III · Dose selection at interim · Inhaled
+ INHANCE · Dose-finding and confirmation in one trial
+ Barnes PJ, Pocock SJ, Magnussen H, et al. Pulm Pharmacol Ther 2010;23:165–71 · doi:10.1016/j.pupt.2010.01.003 · PMID 20080201; Donohue JF, et al. Am J Respir Crit Care Med 2010;182:155–62 · NCT00463567 · doi:10.1164/rccm.200910-1500OC · PMID 20463178
+ Stage 1801patients evaluatedStage 1 arms7four indacaterol doses + 3 controlsDoses selected150 · 300 µg150 µg lowest effectiveRandomized (Donohue)1683four continuing armsTrough FEV₁, wk 12+180 mLboth doses vs placebo; tiotropium +140
+ Trial schematic
+ INHANCE: seamless design 
+ Study design and timeline
+ INHANCE: two stages in one trial (weeks) Barnes 2010: dose selection after 14 days of treatment; selected doses continued into a 26-week stage; non-selected doses and formoterol stopped. Donohue 2010 reports the 26-week results for 1683 patients in the four continuing arms (primary end point trough FEV₁ at week 12). Whether stage-1 patients in continuing arms count toward stage 2 is not stated in the abstracts.
+ Fact sheet
+ | Design | Two-stage adaptive seamless Phase IIb/III
+ | Selection rule | Dose must exceed clinical relevance thresholds (trough FEV₁ 140 mL; FEV₁ AUC₁₋₄ₕ 220 mL vs placebo) or beat the better of tiotropium/formoterol, plus all safety data
+ | Firewall | Independent statistician and DMC; sponsor, investigators and patients blinded to results
+ | Selection | 150 µg lowest effective dose; 150 and 300 µg continued
+ | Stage 2 result | Trough FEV₁ +180 mL with both doses, +140 mL tiotropium (all p < 0.001 vs placebo)
+ Efficacy
+INHANCE: trough FEV₁ vs placebo at week 12 Donohue 2010. Selection thresholds in stage 1: 140 mL (trough) and 220 mL (FEV₁ AUC₁₋₄ₕ).
+ Safety
+No safety signal with any indacaterol dose in stage 1. Over 26 weeks, adverse events, low potassium, high glucose and prolonged QTc were similar across arms.
+
+##### ecmo
+CHAPTER 4Response-adaptive randomization · Randomized play-the-winner · Neonatal
+ ECMO in neonates · When adaptive randomization goes to the extreme
+ Bartlett RH, Roloff DW, Cornell RG, et al. Pediatrics 1985;76:479–87 · PMID 3900904
+ Infants12birth weight > 2 kg, high mortality riskConventional1diedECMO11all survivedMethodPlay-the-winnerallocation follows outcomesICH1 of 11intracerebral haemorrhage
+ Trial schematic
+ Randomized play-the-winner: an urn that learns 
+ Fact sheet
+ | Design | Prospective randomized, randomized play-the-winner allocation
+ | Population | Newborns with respiratory failure, birth weight > 2 kg, objective high-mortality criteria
+ | Allocation | Chance of assignment influenced by outcome of each previous patient
+ | Result | Conventional 1 (died); ECMO 11 (all survived)
+ | Safety | Intracerebral haemorrhage in 1 of 11 survivors
+ Efficacy
+ECMO trial: allocation and survival 
+ Safety
+One of 11 survivors had an intracerebral haemorrhage.
+
+##### astin
+CHAPTER 5Bayesian adaptive dose-allocation · Futility stop · Stroke
+ ASTIN · Adaptive allocation as a design engine
+ Krams M, Lees KR, Hacke W, et al. Stroke 2003;34:2543–8 · doi:10.1161/01.STR.0000092527.33910.89 · PMID 14563972
+ Patients966treated within 6 hDoses15 + placebo10–120 mgFutility0.89posterior probabilityTarget+3 SSS pointsover placeboDecisionEarly stopfutility
+ Trial schematic
+ ASTIN: allocation updated in real time 
+ Fact sheet
+ | Drug | UK-279,276 (neutrophil inhibitory factor)
+ | Design | Bayesian sequential, adaptive allocation, double-blind
+ | Doses | 15 doses (10–120 mg) + placebo
+ | Endpoint | Change in Scandinavian Stroke Scale to day 90
+ | Result | No effect; posterior probability of futility 0.89; stopped early
+ Efficacy
+ASTIN population 
+ Safety
+Generally well tolerated, with no increase in infections.
+
+##### remap-il6
+CHAPTER 6Bayesian adaptive platform · Response-adaptive randomization · Critical care
+ REMAP-CAP IL-6 · Adaptive rules that end an arm, not the trial
+ REMAP-CAP Investigators. N Engl J Med 2021;384:1491–502 · NCT02735707 · doi:10.1056/NEJMoa2100433 · PMID 33631065
+ Domain randomized895by 19 Nov 2020, 113 sites, 6 countriesAnalysed353 · 48 · 402tocilizumab · sarilumab · controlOR, tocilizumab1.6495% CrI 1.25–2.14OR, sarilumab1.7695% CrI 1.17–2.9190-day survival HR1.61pooled, 1.25–2.08
+ Trial schematic
+ REMAP-CAP: domains, interventions and Bayesian rules 
+ Study design and timeline
+ REMAP-CAP Immune Modulation domain in 2020 (months) Dates from the full text. Sarilumab later met efficacy criteria at a subsequent interim analysis. Other interventions in the domain (anakinra, interferon β-1a) were randomized at some sites.
+ Fact sheet
+ | Design | International, multifactorial, adaptive platform; Bayesian; no maximum sample size
+ | Population | Adults with COVID-19 within 24 h of ICU organ support
+ | Primary outcome | Organ support-free days to day 21 (death = −1); OR > 1 favours intervention
+ | Decision rules | Efficacy P(OR > 1) > 99%; futility P(OR > 1.2) < 5%; superiority over all others > 99%; equivalence P(0.83 < OR < 1.2) > 90%
+ | Result | Median OSFD 10, 11 vs 0; posterior probability of superiority > 99.9% (tocilizumab) and 99.5% (sarilumab)
+ Efficacy
+REMAP-CAP: IL-6 receptor antagonists vs control 
+ Safety
+Secondary analyses supported efficacy. The trial is open-label to clinical staff; the steering committee is unaware of assignments and an independent DSMB monitors unblinded data.
+

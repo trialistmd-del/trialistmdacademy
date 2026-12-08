@@ -1,0 +1,146 @@
+##### savor-examine
+CHAPTER 1Placebo-controlled CVOT · Non-inferiority · DPP-4 inhibitors
+ SAVOR-TIMI 53 and EXAMINE · Neutral on MACE, with a heart-failure signal
+ Scirica BM, et al. N Engl J Med 2013;369:1317–26 · NCT01107886 · doi:10.1056/NEJMoa1307684 · PMID 23992601; White WB, et al. N Engl J Med 2013;369:1327–35 · NCT00968708 · doi:10.1056/NEJMoa1305889 · PMID 23992602
+ SAVOR randomized16,492median 2.1 ySAVOR MACE HR1.000.89–1.12SAVOR HF hosp.HR 1.273.5% vs 2.8%EXAMINE randomized5380recent ACS; median 18 moEXAMINE MACE HR0.96upper bound 1.16; margin 1.3
+ Trial schematic
+ Two DPP-4 inhibitor safety trials 
+ Fact sheet
+ | SAVOR design | Randomized, placebo-controlled; primary CV death, MI or ischaemic stroke
+ | SAVOR result | 7.3% vs 7.2%; HR 1.00 (0.89–1.12); NI p < 0.001; superiority p = 0.99
+ | SAVOR HF | Hospitalization for HF 3.5% vs 2.8%; HR 1.27 (1.07–1.51)
+ | EXAMINE design | Double-blind NI; margin 1.3; primary CV death, non-fatal MI or non-fatal stroke
+ | EXAMINE result | 11.3% vs 11.8%; HR 0.96; upper bound of one-sided repeated CI 1.16
+ Efficacy
+DPP-4 inhibitor CVOTs vs placebo 
+ Safety
+SAVOR: pancreatitis rates similar. EXAMINE: hypoglycaemia, cancer, pancreatitis and dialysis similar; HbA1c −0.36 points. The EXAMINE abstract reports only the upper bound of a one-sided repeated CI, so no lower limit is drawn.
+
+##### carolina
+CHAPTER 2Active-controlled CVOT · Non-inferiority · Long follow-up
+ CAROLINA · Linagliptin against a sulfonylurea
+ Rosenstock J, Kahn SE, Johansen OE, et al. JAMA 2019;322:1155–66 · NCT01243424 · doi:10.1001/jama.2019.13772 · PMID 31536101
+ Randomized6042607 sites, 43 countriesMACE11.8% vs 12.0%HR 0.98 (0.84–1.14)Margin1.395.47% CIHypoglycaemia10.6% vs 37.7%HR 0.23Follow-up6.3 yearsmedian
+ Trial schematic
+ CAROLINA 
+ Study design and timeline
+ CAROLINA: a long active-controlled trial (calendar years) Dates from the abstract.
+ Fact sheet
+ | Design | Randomized, double-blind, active-controlled, non-inferiority
+ | Population | Mean age 64.0; HbA1c 7.2%; diabetes 6.3 years; 42% macrovascular disease
+ | Primary | CV death, non-fatal MI or non-fatal stroke
+ | Result | 356/3023 vs 362/3010; HR 0.98 (95.47% CI 0.84–1.14); NI p < 0.001; superiority p = 0.76
+ | Safety | Hypoglycaemia 10.6% vs 37.7% (HR 0.23, 0.21–0.26); acute pancreatitis 0.5% vs 0.5%
+ Efficacy
+CAROLINA: linagliptin vs glimepiride 
+ Safety
+Adverse events 93.4% vs 94.9%.
+
+##### empa-reg
+CHAPTER 3Placebo-controlled CVOT · Superiority found · Pooled doses
+ EMPA-REG OUTCOME · A safety trial that showed benefit
+ Zinman B, Wanner C, Lachin JM, et al. N Engl J Med 2015;373:2117–28 · NCT01131676 · doi:10.1056/NEJMoa1504720 · PMID 26378978
+ Treated7020median 3.1 yMACE10.5% vs 12.1%HR 0.86 (0.74–0.99)CV death3.7% vs 5.9%38% RRRHF hospitalization2.7% vs 4.1%35% RRRAll-cause death5.7% vs 8.3%32% RRR
+ Trial schematic
+ EMPA-REG OUTCOME 
+ Fact sheet
+ | Design | Randomized, placebo-controlled; two doses pooled for the primary analysis
+ | Population | 7020 treated, T2D at high CV risk
+ | Primary | CV death, non-fatal MI or non-fatal stroke
+ | Result | 490/4687 vs 282/2333; HR 0.86 (95.02% CI 0.74–0.99); superiority p = 0.04
+ | Components | No difference in MI or stroke; CV death, HF hospitalization and all-cause death lower
+ Efficacy
+EMPA-REG OUTCOME: event rates 
+ Safety
+Increased genital infections with empagliflozin; no increase in other adverse events. Key secondary outcome (MACE + unstable angina) not significant (p = 0.08).
+
+##### leader
+CHAPTER 4Placebo-controlled CVOT · NI margin 1.3 · Superiority
+ LEADER · Liraglutide: non-inferior and superior
+ Marso SP, Daniels GH, Brown-Frandsen K, et al. N Engl J Med 2016;375:311–22 · NCT01179048 · doi:10.1056/NEJMoa1603827 · PMID 27295427
+ Randomized9340median 3.8 yMACE13.0% vs 14.9%HR 0.87 (0.78–0.97)CV deathHR 0.784.7% vs 6.0%All-cause deathHR 0.858.2% vs 9.6%Margin1.30upper 95% CI
+ Trial schematic
+ LEADER 
+ Fact sheet
+ | Design | Double-blind, placebo-controlled
+ | Primary hypothesis | Non-inferiority, margin 1.30 for the upper 95% CI
+ | Result | 608 (13.0%) vs 694 (14.9%); HR 0.87 (0.78–0.97); NI p < 0.001, superiority p = 0.01
+ | Mortality | CV death 219 vs 278 (HR 0.78, 0.66–0.93); all-cause 381 vs 447 (HR 0.85, 0.74–0.97)
+ | Other | Non-fatal MI, stroke and HF hospitalization non-significantly lower
+ Efficacy
+LEADER: liraglutide vs placebo 
+ Safety
+GI events were the most common cause of discontinuation; pancreatitis non-significantly lower with liraglutide.
+
+##### fourier
+CHAPTER 5Efficacy outcome trial · Placebo on statin · Two dosing regimens
+ FOURIER · From LDL reduction to fewer events
+ Sabatine MS, Giugliano RP, Keech AC, et al. N Engl J Med 2017;376:1713–22 · NCT01764633 · doi:10.1056/NEJMoa1615664 · PMID 28304224
+ Randomized27,564ASCVD on statin, LDL ≥ 70LDL−59%92 → 30 mg/dLPrimary9.8% vs 11.3%HR 0.85 (0.79–0.92)Key secondary5.9% vs 7.4%HR 0.80 (0.73–0.88)Follow-up2.2 yearsmedian
+ Trial schematic
+ FOURIER 
+ Fact sheet
+ | Design | Randomized, double-blind, placebo-controlled efficacy outcome trial
+ | Population | 27,564 with ASCVD on statin
+ | Primary | 5-point composite
+ | Key secondary | CV death, MI or stroke
+ | Result | 1344 vs 1563; HR 0.85 (0.79–0.92); key secondary HR 0.80 (0.73–0.88)
+ Efficacy
+FOURIER: evolocumab vs placebo 
+ Safety
+No significant difference in adverse events, including new-onset diabetes and neurocognitive events; injection-site reactions 2.1% vs 1.6%.
+
+##### precision
+CHAPTER 6Active-controlled safety · Three arms · Non-inferiority · Post-marketing
+ PRECISION · Celecoxib against two NSAIDs
+ Nissen SE, Yeomans ND, Solomon DH, et al. N Engl J Med 2016;375:2519–29 · NCT00346216 · doi:10.1056/NEJMoa1611593 · PMID 27959716
+ Randomized24,081OA or RA, increased CV riskvs naproxenHR 0.930.76–1.13vs ibuprofenHR 0.850.70–1.04Stopped drug68.8%27.4% stopped follow-upFollow-up34.1 monthsmean
+ Trial schematic
+ PRECISION 
+ Fact sheet
+ | Design | Randomized, active-controlled non-inferiority; GI and renal outcomes adjudicated
+ | NI criteria | HR ≤ 1.12 and upper 97.5% limit ≤ 1.33 (ITT) / ≤ 1.40 (on-treatment)
+ | Result (ITT) | 2.3%, 2.5%, 2.7%; NI p < 0.001 for both comparisons
+ | Result (on-treatment) | HR 0.90 vs naproxen; 0.81 vs ibuprofen
+ | Other | GI events lower vs both; renal events lower vs ibuprofen
+ Efficacy
+PRECISION: celecoxib vs comparators (ITT) 
+ Safety
+GI events significantly lower with celecoxib than naproxen (p = 0.01) or ibuprofen (p = 0.002); renal events lower vs ibuprofen (p = 0.004) but not naproxen (p = 0.19).
+
+##### cares
+CHAPTER 7Active-controlled safety · NI met · Mortality signal · Regulatory action
+ CARES · Non-inferior on MACE, worse on death
+ White WB, Saag KG, Becker MA, et al. N Engl J Med 2018;378:1200–10 · NCT01101035 · doi:10.1056/NEJMoa1710895 · PMID 29527974
+ Randomized6190gout + CVDMACEHR 1.03upper 98.5% one-sided 1.23All-cause deathHR 1.221.01–1.47CV deathHR 1.341.03–1.73Discontinued56.6%regimen; 45.0% follow-up
+ Trial schematic
+ CARES 
+ Fact sheet
+ | Design | Multicentre, double-blind, non-inferiority; margin 1.3
+ | Result | 10.8% vs 10.4%; HR 1.03; upper one-sided 98.5% limit 1.23; NI p = 0.002
+ | Mortality | All-cause HR 1.22 (1.01–1.47); CV death HR 1.34 (1.03–1.73)
+ | Follow-up | Median 32 months (max 85)
+ | Regulatory | FDA Drug Safety Communication, 21 Feb 2019: Boxed Warning for increased risk of death
+ Efficacy
+CARES: febuxostat vs allopurinol 
+ Safety
+Results were similar in on-treatment analyses. The MACE row shows the one-sided 98.5% upper limit only, as reported.
+
+##### traverse
+CHAPTER 8Placebo-controlled safety · NI margin 1.5 · Topical gel
+ TRAVERSE · Testosterone and MACE
+ Lincoff AM, Bhasin S, Flevaris P, et al. N Engl J Med 2023;389:107–17 · NCT03518034 · doi:10.1056/NEJMoa2215025 · PMID 37326322
+ Enrolled5246men 45–80, hypogonadismMACE7.0% vs 7.3%HR 0.96 (0.78–1.17)Margin1.5upper 95% CITreatment21.7 monthsmeanFollow-up33.0 monthsmean
+ Trial schematic
+ TRAVERSE 
+ Fact sheet
+ | Design | Multicentre, randomized, double-blind, placebo-controlled non-inferiority
+ | Margin | Upper 95% limit < 1.5 (patients receiving ≥ 1 dose)
+ | Result | 182 (7.0%) vs 190 (7.3%); HR 0.96 (0.78–1.17); NI p < 0.001
+ | Sensitivity | Censoring at various times after discontinuation gave similar results
+ | Safety | More AF, acute kidney injury and pulmonary embolism with testosterone
+ Efficacy
+TRAVERSE: testosterone vs placebo 
+ Safety
+Higher incidence of atrial fibrillation, acute kidney injury and pulmonary embolism in the testosterone group.
+

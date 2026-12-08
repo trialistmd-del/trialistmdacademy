@@ -1,0 +1,8 @@
+<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ri-t"><title id="ri-t">Illustration: a stack of dossier binders and a review stamp</title>
+<rect x="0" y="0" width="720" height="220" rx="24" fill="#CFE3E3"/>
+<g stroke="#493426" stroke-width="2">
+<rect x="90" y="40" width="70" height="150" rx="8" fill="#DDE5EA"/><rect x="170" y="40" width="70" height="150" rx="8" fill="#E4DEFA"/><rect x="250" y="40" width="70" height="150" rx="8" fill="#FBEBC0"/><rect x="330" y="40" width="70" height="150" rx="8" fill="#D7EEE0"/><rect x="410" y="40" width="70" height="150" rx="8" fill="#F9D9D4"/>
+<path d="M105 70h40M185 70h40M265 70h40M345 70h40M425 70h40" stroke-width="3"/>
+<circle cx="580" cy="110" r="60" fill="#FFF8F5"/><circle cx="580" cy="110" r="46" fill="none" stroke="#286D70" stroke-width="4"/>
+<path d="M556 110 l16 16 l30 -34" fill="none" stroke="#E97832" stroke-width="6" stroke-linecap="round"/>
+</g></svg>

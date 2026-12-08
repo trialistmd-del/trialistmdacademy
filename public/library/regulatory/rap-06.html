@@ -1,0 +1,388 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Module 6 · Project Optimus · Regulatory Approval Pathways</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.rapbars .bar{opacity:.95}
+.rapbars text{font-size:12px;fill:var(--muted)}
+.rapbars text.v{fill:var(--ink);font-family:var(--f-mono)}
+.rapbars text.l{fill:var(--ink)}
+.rapbars rect.s1{fill:var(--s1)} .rapbars rect.s2{fill:var(--s2)}
+.calc .note{grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0}
+.calc .chk{display:flex;flex-wrap:wrap;gap:6px 18px;grid-column:1/-1}
+.calc .chk label{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--ink);margin:0}
+.calc .chk input{width:auto}
+.calc .out .hi b{color:var(--accent)}
+.scroll + .col,.dt + .col,table + .col,div + .col{margin-top:16px}
+#intro .col p,#evidence .col p{max-width:74ch}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="reg-06"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Regulatory Approval Pathways</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="rap-06.html" aria-current=page>Module 6 · Project Optimus</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/reg-06.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag reg">Regulatory Approval Pathways · Module 6</span><span>15 min read</span><span>7 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 6 OF 10 · DOSE JUSTIFICATION</p>
+  <h1>Dose Justification and Project Optimus</h1>
+  <p class="lede">Why regulators now ask for randomised dose comparisons in oncology, told through ponatinib (approved at 45 mg, suspended, then re-dosed after the OPTIC trial) and sotorasib (a required post-approval comparison of 960 and 240 mg).</p>
+  <p class="disc">Educational reference only; not regulatory advice; verify against current agency guidance.</p>
+  <div class="legend" aria-label="Series colours used in this module"><span><i class="s1"></i>Optimised / lower dose</span><span><i class="s2"></i>Original / higher dose</span><span><i class="s3"></i>Approved</span></div>
+</div>
+<ul class="toc"><li><a href="#intro"><span class="n">INTRODUCTION</span><span class="t">Background</span><span class="d">History and key concepts</span></a></li><li><a href="#primer"><span class="n">PART ONE</span><span class="t">Primer</span><span class="d">Guidance and an exposure–hazard calculator</span></a></li><li><a href="#ponatinib"><span class="n">CASE 1</span><span class="t">Ponatinib</span><span class="d">Suspension, then OPTIC</span></a></li><li><a href="#soto-dose"><span class="n">CASE 2</span><span class="t">Sotorasib</span><span class="d">960 vs 240 mg</span></a></li><li><a href="#compare"><span class="n">PART THREE</span><span class="t">Checklist</span><span class="d">Dose justification</span></a></li><li><a href="#evidence"><span class="n">EVIDENCE</span><span class="t">Evidence base</span><span class="d">Published data and benchmarks</span></a></li><li><a href="#takeaways"><span class="n">SUMMARY</span><span class="t">Key takeaways</span><span class="d">What to remember</span></a></li></ul>
+<section id="intro" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>Background and key concepts</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>For half a century oncology dose-finding followed a simple rule inherited from cytotoxic chemotherapy: escalate the dose in small cohorts (classically the 3+3 design) until dose-limiting toxicity appears, call the highest tolerable dose the <b>maximum tolerated dose</b> (MTD), and take it forward. The rule made sense when more drug meant more tumour kill and toxicity set the only ceiling.</p><p>Targeted drugs and antibodies broke the rule. Their exposure–response curves often <b>plateau</b>: once the target is saturated, more drug adds toxicity but little extra efficacy. Patients on long-term oral therapy experience chronic low-grade toxicity that a 21-day DLT window never captures, leading to dose interruptions, reductions and discontinuations that can themselves reduce benefit. FDA reviewers repeatedly found approved doses being reduced in practice, and increasingly used post-marketing requirements to study lower doses after approval.</p><p>In 2021 FDA’s Oncology Center of Excellence launched <b>Project Optimus</b> to move that work before approval, and in August 2024 it issued final guidance. The guidance asks sponsors to identify a dose that maximises benefit and tolerability rather than the MTD, using randomised comparisons of at least two doses, exposure–response modelling, pharmacodynamic and biomarker data, longer-term tolerability and patient-reported outcomes. It changes early development design, the content of End-of-Phase 1 and End-of-Phase 2 meetings, and the size and cost of Phase 1–2 programmes.</p><p>This module traces the problem and the remedy through two drugs: ponatinib, approved at 45 mg, suspended for arterial events and re-dosed after a randomised dose trial; and sotorasib, approved at 960 mg with a required post-approval comparison against 240 mg.</p></div><h3>Key concepts</h3><table class="facts"><tr><th>MTD</th><td>Highest dose with acceptable dose-limiting toxicity in escalation</td></tr><tr><th>Optimal / recommended dose</th><td>The dose that best balances efficacy and tolerability over the intended treatment duration</td></tr><tr><th>Exposure–response (E–R)</th><td>Relationship between drug exposure (AUC, Cmin) and efficacy or toxicity</td></tr><tr><th>Randomised dose comparison</th><td>Patients randomised between two or more doses to compare activity and tolerability</td></tr><tr><th>Backfill / expansion cohorts</th><td>Additional patients treated at doses already cleared, to gather PK, PD and activity</td></tr><tr><th>Dose-related PMR</th><td>A post-marketing requirement to study an alternative dose or schedule</td></tr></table></section>
+<section id="primer" class="part">
+  <p class="eyebrow">Part one · Primer</p>
+  <h2>Why the maximum tolerated dose is no longer enough</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>For cytotoxic chemotherapy the maximum tolerated dose (MTD) made sense: more drug killed more tumour, and toxicity set the ceiling. Targeted agents and antibodies often saturate their target well below the MTD, so dosing at the MTD adds toxicity, dose reductions and discontinuations without adding benefit. FDA’s Oncology Center of Excellence started <b>Project Optimus</b> in 2021 to change this.</p><p>FDA’s final guidance on dosage optimisation for oncology drugs (8 August 2024, replacing the January 2023 draft) expects sponsors to compare more than one dose — ideally in a randomised comparison — before or during registrational trials, and to justify the chosen dose with exposure–response, safety, tolerability and patient-reported data. Dose questions should be raised at end-of-phase 1 or end-of-phase 2 meetings (see <a href="rap-03.html">Module 3</a>).</p></div><figure class="fig schemfig"><figcaption><span class="ft">From MTD to an optimised dose</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 410" role="img" aria-label="From MTD to an optimised dose"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="203.5" y="12" width="313.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">Dose escalation</text><text class="st" x="360.0" y="48.5">find the MTD or maximum administered dose</text><rect class="sb note" x="217.5" y="96" width="285.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">Backfill / expansion at several doses</text><text class="st" x="360.0" y="132.5">PK, PD, early activity</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb key" x="238.5" y="180" width="243.0" height="50" rx="8"/><text class="st b" x="360.0" y="200.5">Randomised dose comparison</text><text class="st" x="360.0" y="216.5">e.g. two doses, 40–100 patients</text><path class="sa" d="M360.0,146 L360.0,180" marker-end="url(#ah)"/><rect class="sb note" x="250.0" y="264" width="220.0" height="50" rx="8"/><text class="st b" x="360.0" y="284.5">Exposure–response modelling</text><text class="st" x="360.0" y="300.5">efficacy and toxicity</text><path class="sa" d="M360.0,230 L360.0,264" marker-end="url(#ah)"/><rect class="sb end" x="245.5" y="348" width="229.0" height="50" rx="8"/><text class="st b" x="360.0" y="368.5">Registrational dose</text><text class="st" x="360.0" y="384.5">justified, not just tolerated</text><path class="sa" d="M360.0,314 L360.0,348" marker-end="url(#ah)"/></svg></div></figure><h3>How much does a lower dose reduce risk?</h3><div class="col"><p>In the OPTIC exposure–safety model, each 15 mg increase in ponatinib dose raised the hazard of arterial occlusive events by a factor of 2.05 (95% CI 1.43–2.93). If the log-hazard is linear in dose, the relative hazard between two doses is 2.05<sup>(Δdose/15)</sup>. The calculator applies that relation to any dose pair and hazard ratio.</p></div>
+  <form class="calc tool" id="t6r" onsubmit="return false" aria-label="Exposure-scaled hazard">
+    <p class="cgroup">Exposure–safety relationship</p>
+    <div><label for="t6r-hr">Hazard ratio per dose step</label><input id="t6r-hr" type="number" min="0.1" step="0.01" value="2.05"></div>
+    <div><label for="t6r-st">Dose step (mg)</label><input id="t6r-st" type="number" min="0.1" step="0.1" value="15"></div>
+    <div><label for="t6r-hi">Higher dose (mg)</label><input id="t6r-hi" type="number" min="0" step="1" value="45"></div>
+    <div><label for="t6r-lo">Lower dose (mg)</label><input id="t6r-lo" type="number" min="0" step="1" value="15"></div>
+    <div class="out full" id="t6r-o" aria-live="polite"></div>
+    <p class="note">Default: ponatinib arterial occlusive events, OPTIC model (Hanley et al. 2023). Assumes log-linear dose–hazard; illustrative outside the studied range.</p>
+  </form></section>
+<div class="part" style="margin-top:56px"><p class="eyebrow">Part two · Doses revisited</p></div>
+
+<section class="chapter" id="ponatinib">
+  <div class="strip"><span class="chn">CASE 1</span><span class="tag">AA at 45 mg → arterial events → marketing suspended → randomised dose trial → response-based dosing</span></div>
+  <h2>Ponatinib (Iclusig) · dose revisited after approval</h2>
+  <p class="cite">OPTIC model: Hanley MJ, et al. Clin Pharmacol Ther 2023;114:413–22 · doi:<a href="https://doi.org/10.1002/cpt.2956">10.1002/cpt.2956</a> · PMID 37219378 · PACE vs OPTIC: Kantarjian HM, et al. Am J Hematol 2022;97:1419–26 · doi:<a href="https://doi.org/10.1002/ajh.26686">10.1002/ajh.26686</a> · PMID 36054756</p>
+  <div class="glance"><div><div class="k">US AA</div><div class="v">14 Dec 2012</div><div class="s">45 mg daily (PACE)</div></div><div><div class="k">Suspension</div><div class="v">31 Oct 2013</div><div class="s">resumed with REMS 20 Dec 2013</div></div><div><div class="k">OPTIC design</div><div class="v">45 / 30 / 15 mg</div><div class="s">reduce to 15 mg at ≤1% BCR::ABL1</div></div><div><div class="k">Serious AOE</div><div class="v">18% → 4%</div><div class="s">PACE vs OPTIC 45-mg cohort</div></div></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Ponatinib: the dose was the problem</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 446" role="img" aria-label="Ponatinib: the dose was the problem"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="235.0" y="12" width="250.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">PACE (single-arm Phase 2), 45 mg</text><text class="st" x="360.0" y="48.5">MCyR 54% in CP-CML</text><rect class="sb key" x="231.5" y="96" width="257.0" height="50" rx="8"/><text class="st b" x="360.0" y="116.5">AA 14 Dec 2012</text><text class="st" x="360.0" y="132.5">boxed warning: arterial occlusion</text><path class="sa" d="M360.0,62 L360.0,96" marker-end="url(#ah)"/><rect class="sb a2" x="200.0" y="180" width="320.0" height="34" rx="8"/><text class="st b" x="360.0" y="200.5">Higher arterial-event rates with follow-up</text><path class="sa" d="M360.0,146 L360.0,180" marker-end="url(#ah)"/><rect class="sb note" x="126.5" y="248" width="467.0" height="34" rx="8"/><text class="st b" x="360.0" y="268.5">Marketing suspended 31 Oct 2013 → resumed with REMS 20 Dec 2013</text><path class="sa" d="M360.0,214 L360.0,248" marker-end="url(#ah)"/><rect class="sb a3" x="242.0" y="316" width="236.0" height="50" rx="8"/><text class="st b" x="360.0" y="336.5">OPTIC (randomised dose trial)</text><text class="st" x="360.0" y="352.5">45 / 30 / 15 mg starting doses</text><path class="sa" d="M360.0,282 L360.0,316" marker-end="url(#ah)"/><rect class="sb end" x="140.5" y="400" width="439.0" height="34" rx="8"/><text class="st b" x="360.0" y="420.5">Label: 45 mg, reduce to 15 mg once BCR::ABL1 ≤1% (Dec 2020)</text><path class="sa" d="M360.0,366 L360.0,400" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Ponatinib: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 200" role="img" aria-label="Ponatinib: key dates"><line class="grid" x1="230.0" x2="230.0" y1="10" y2="170"/><text class="tick" x="230.0" y="186" text-anchor="middle">2012</text><line class="grid" x1="275.4" x2="275.4" y1="10" y2="170"/><text class="tick" x="275.4" y="186" text-anchor="middle">2013</text><line class="grid" x1="320.8" x2="320.8" y1="10" y2="170"/><text class="tick" x="320.8" y="186" text-anchor="middle">2014</text><line class="grid" x1="366.3" x2="366.3" y1="10" y2="170"/><text class="tick" x="366.3" y="186" text-anchor="middle">2015</text><line class="grid" x1="411.7" x2="411.7" y1="10" y2="170"/><text class="tick" x="411.7" y="186" text-anchor="middle">2016</text><line class="grid" x1="457.1" x2="457.1" y1="10" y2="170"/><text class="tick" x="457.1" y="186" text-anchor="middle">2017</text><line class="grid" x1="502.5" x2="502.5" y1="10" y2="170"/><text class="tick" x="502.5" y="186" text-anchor="middle">2018</text><line class="grid" x1="547.9" x2="547.9" y1="10" y2="170"/><text class="tick" x="547.9" y="186" text-anchor="middle">2019</text><line class="grid" x1="593.3" x2="593.3" y1="10" y2="170"/><text class="tick" x="593.3" y="186" text-anchor="middle">2020</text><line class="grid" x1="638.8" x2="638.8" y1="10" y2="170"/><text class="tick" x="638.8" y="186" text-anchor="middle">2021</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Accelerated approval</text><text class="rls" x="8" y="37">14 Dec 2012</text><g class="tipt" tabindex="0" data-tip="Accelerated approval: AA, 45 mg"><rect class="bar s3" x="269.1" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="281.1" y="31" text-anchor="start">AA, 45 mg</text><text class="rl" x="8" y="56">Marketing suspended</text><text class="rls" x="8" y="69">31 Oct 2013</text><g class="tipt" tabindex="0" data-tip="Marketing suspended: suspended"><rect class="bar s2" x="309.1" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="321.1" y="63" text-anchor="start">suspended</text><rect class="band" x="0" y="74" width="680" height="32"/><text class="rl" x="8" y="88">Marketing resumed</text><text class="rls" x="8" y="101">20 Dec 2013</text><g class="tipt" tabindex="0" data-tip="Marketing resumed: REMS"><rect class="bar s3" x="315.5" y="82" width="8" height="16" rx="2"/></g><text class="bv" x="327.5" y="95" text-anchor="start">REMS</text><text class="rl" x="8" y="120">Full approval</text><text class="rls" x="8" y="133">12 Dec 2016</text><g class="tipt" tabindex="0" data-tip="Full approval: full"><rect class="bar s3" x="450.8" y="114" width="8" height="16" rx="2"/></g><text class="bv" x="462.8" y="127" text-anchor="start">full</text><rect class="band" x="0" y="138" width="680" height="32"/><text class="rl" x="8" y="152">Label with response-based dosing</text><text class="rls" x="8" y="165">18 Dec 2020</text><g class="tipt" tabindex="0" data-tip="Label with response-based dosing: 45 → 15 mg"><rect class="bar s3" x="632.9" y="146" width="8" height="16" rx="2"/></g><text class="bv" x="630.9" y="159" text-anchor="end">45 → 15 mg</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Indication</th><td>CML and Ph+ ALL resistant or intolerant to prior TKIs, including T315I</td></tr><tr><th>Original dose</th><td>45 mg once daily</td></tr><tr><th>Dose trial</th><td>OPTIC (NCT02467270): randomised starting doses with response-based reduction</td></tr><tr><th>Current CP-CML label</th><td>45 mg, reduced to 15 mg on achieving ≤1% BCR::ABL1 (18 Dec 2020)</td></tr></table>
+  <h3>Phase 2 (PACE) and the safety problem</h3><div class="col"><p>PACE gave ponatinib 45 mg daily to patients resistant or intolerant to dasatinib or nilotinib, or with T315I. AA in December 2012 rested on a 54% major cytogenetic response rate in CP-CML, with a boxed warning for arterial occlusion (about 8% at the time). With longer follow-up the rate of arterial events rose, and FDA asked the sponsor to suspend marketing on 31 October 2013. Sales resumed on 20 December 2013 with a REMS, a narrower indication and a requirement to study dose.</p></div>
+  <h3>The randomised dose trial (OPTIC)</h3><div class="col"><p>OPTIC randomised patients with CP-CML (resistant to ≥2 TKIs or with T315I) to starting doses of 45, 30 or 15 mg, with reduction to 15 mg once BCR::ABL1 fell to ≤1%. Exposure–response modelling found higher exposure raised the chance of molecular response but also the hazard of arterial occlusive events (HR 2.05 per 15 mg). Simulated ≥MR2 at 12 months was 40.4%, 34% and 25.2% for the three starting doses.</p></div><figure class="fig"><figcaption><span class="ft">PACE (fixed 45 mg) vs OPTIC 45-mg cohort (response-based), 24 months</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 196" role="img" aria-label="PACE (fixed 45 mg) vs OPTIC 45-mg cohort (response-based), 24 months"><line class="grid" x1="200.0" x2="200.0" y1="10" y2="166"/><text class="tick" x="200.0" y="182" text-anchor="middle">0%</text><line class="grid" x1="336.7" x2="336.7" y1="10" y2="166"/><text class="tick" x="336.7" y="182" text-anchor="middle">25%</text><line class="grid" x1="473.3" x2="473.3" y1="10" y2="166"/><text class="tick" x="473.3" y="182" text-anchor="middle">50%</text><line class="grid" x1="610.0" x2="610.0" y1="10" y2="166"/><text class="tick" x="610.0" y="182" text-anchor="middle">75%</text><text class="rl" x="8" y="30">≤1% BCR::ABL1</text><g class="tipt" tabindex="0" data-tip="PACE (n = 257): 46%"><rect class="bar s2" x="200" y="42" width="251.5" height="18" rx="3"/></g><text class="tick" x="192" y="55" text-anchor="end">PACE (n = 257)</text><text class="bv" x="457.5" y="55">46%</text><g class="tipt" tabindex="0" data-tip="OPTIC (n = 93): 57%"><rect class="bar s1" x="200" y="64" width="311.6" height="18" rx="3"/></g><text class="tick" x="192" y="77" text-anchor="end">OPTIC (n = 93)</text><text class="bv" x="517.6" y="77">57%</text><text class="rl" x="8" y="104">Serious arterial occlusive events</text><g class="tipt" tabindex="0" data-tip="PACE: 18%"><rect class="bar s2" x="200" y="116" width="98.4" height="18" rx="3"/></g><text class="tick" x="192" y="129" text-anchor="end">PACE</text><text class="bv" x="304.4" y="129">18%</text><g class="tipt" tabindex="0" data-tip="OPTIC: 4%"><rect class="bar s1" x="200" y="138" width="21.9" height="18" rx="3"/></g><text class="tick" x="192" y="151" text-anchor="end">OPTIC</text><text class="bv" x="227.9" y="151">4%</text></svg></div><p class="fnote">Cross-trial comparison (Kantarjian et al. 2022); populations limited to patients with prior second-generation TKI.</p></figure>
+  <h3>Regulatory outcome</h3><div class="col"><p>FDA granted full approval on 12 December 2016, and the 18 December 2020 label adopted response-based dosing for CP-CML: start at 45 mg and reduce to 15 mg on reaching ≤1% BCR::ABL1.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>Approving at the MTD can store up trouble.</b> Toxicity emerged with longer exposure at 45 mg.</p><p><b>A randomised dose trial resolved it.</b> OPTIC is the template Project Optimus now asks for before approval.</p><p><b>Response-based de-escalation is a design option.</b> High dose to induce response, lower dose to maintain it.</p>
+<div class="callout caveat"><b>Caveat · Cross-trial comparison</b> PACE vs OPTIC rates are not from a randomised comparison; follow-up and populations differed.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>Hanley MJ, et al. Clin Pharmacol Ther 2023;114:413–22. doi:10.1002/cpt.2956</li><li>Kantarjian HM, et al. Am J Hematol 2022;97:1419–26. doi:10.1002/ajh.26686</li><li>FDA Drug Safety Communications on Iclusig (Oct–Dec 2013).</li></ol>
+</section>
+
+<section class="chapter" id="soto-dose">
+  <div class="strip"><span class="chn">CASE 2</span><span class="tag">AA at 960 mg → required randomised comparison with 240 mg → dose kept</span></div>
+  <h2>Sotorasib (Lumakras) · a post-marketing dose comparison</h2>
+  <p class="cite">CodeBreaK 100: Skoulidis F, et al. N Engl J Med 2021 · doi:<a href="https://doi.org/10.1056/NEJMoa2103695">10.1056/NEJMoa2103695</a> · PMID 34096690 · FDA ODAC materials and CRL coverage (2023–24)</p>
+  <div class="glance"><div><div class="k">AA dose</div><div class="v">960 mg daily</div><div class="s">28 May 2021</div></div><div><div class="k">PMR</div><div class="v">960 vs 240 mg</div><div class="s">randomised comparison</div></div><div><div class="k">Outcome</div><div class="v">PMR fulfilled</div><div class="s">960 mg remains</div></div><div><div class="k">ORR at approval</div><div class="v">36%</div><div class="s">BICR, n = 124</div></div></div>
+  <h3>The path in one picture</h3>
+  <figure class="fig schemfig"><figcaption><span class="ft">Sotorasib: dose question deferred to after approval</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 278" role="img" aria-label="Sotorasib: dose question deferred to after approval"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb a1" x="231.5" y="12" width="257.0" height="34" rx="8"/><text class="st b" x="360.0" y="32.5">Phase 1 escalation; 960 mg chosen</text><rect class="sb key" x="245.5" y="80" width="229.0" height="50" rx="8"/><text class="st b" x="360.0" y="100.5">AA 28 May 2021 at 960 mg</text><text class="st" x="360.0" y="116.5">PMR: randomised 960 vs 240 mg</text><path class="sa" d="M360.0,46 L360.0,80" marker-end="url(#ah)"/><rect class="sb a3" x="250.0" y="164" width="220.0" height="34" rx="8"/><text class="st b" x="360.0" y="184.5">Dose-comparison study</text><path class="sa" d="M360.0,130 L360.0,164" marker-end="url(#ah)"/><rect class="sb end" x="182.5" y="232" width="355.0" height="34" rx="8"/><text class="st b" x="360.0" y="252.5">FDA confirms dose PMR fulfilled; 960 mg remains</text><path class="sa" d="M360.0,198 L360.0,232" marker-end="url(#ah)"/></svg></div></figure>
+  <h3>Timeline</h3>
+  <figure class="fig"><figcaption><span class="ft">Sotorasib dose: key dates</span></figcaption><div class="scroll"><svg class="chart bars" viewBox="0 0 680 104" role="img" aria-label="Sotorasib dose: key dates"><line class="grid" x1="230.0" x2="230.0" y1="10" y2="74"/><text class="tick" x="230.0" y="90" text-anchor="middle">2021</text><line class="grid" x1="354.6" x2="354.6" y1="10" y2="74"/><text class="tick" x="354.6" y="90" text-anchor="middle">2022</text><line class="grid" x1="479.1" x2="479.1" y1="10" y2="74"/><text class="tick" x="479.1" y="90" text-anchor="middle">2023</text><line class="grid" x1="603.7" x2="603.7" y1="10" y2="74"/><text class="tick" x="603.7" y="90" text-anchor="middle">2024</text><rect class="band" x="0" y="10" width="680" height="32"/><text class="rl" x="8" y="24">Accelerated approval</text><text class="rls" x="8" y="37">28 May 2021</text><g class="tipt" tabindex="0" data-tip="Accelerated approval: AA"><rect class="bar s3" x="277.1" y="18" width="8" height="16" rx="2"/></g><text class="bv" x="289.1" y="31" text-anchor="start">AA</text><text class="rl" x="8" y="56">CRL coverage confirming dose PMR</text><text class="rls" x="8" y="69">Jan 2024</text><g class="tipt" tabindex="0" data-tip="CRL coverage confirming dose PMR: PMR fulfilled"><rect class="bar sn" x="599.7" y="50" width="8" height="16" rx="2"/></g><text class="bv" x="597.7" y="63" text-anchor="end">PMR fulfilled</text></svg></div></figure>
+  <h3>Fact sheet</h3>
+  <table class="facts"><tr><th>Approved dose</th><td>960 mg once daily</td></tr><tr><th>Post-marketing requirement</th><td>Randomised comparison of 960 mg and 240 mg</td></tr><tr><th>Result</th><td>FDA review confirmed the dose-comparison PMR; dose unchanged <span class="pill" style="background:var(--warn-soft);color:var(--warn)">240 mg arm figures not checked</span></td></tr></table>
+  <h3>The approval dose</h3><div class="col"><p>Sotorasib was approved on response data at 960 mg. Because a lower dose might work as well with less toxicity, FDA required a randomised comparison of 960 mg vs 240 mg after approval.</p></div>
+  <h3>The dose comparison</h3><div class="col"><p>FDA’s review in the 2023–24 confirmatory cycle confirmed the dose-comparison post-marketing requirement; 960 mg remained the labelled dose.</p></div>
+  <h3>Regulatory outcome</h3><div class="col"><p>The dose question was settled; the separate question of clinical benefit (CodeBreaK 200) is covered in <a href="rap-07.html#sotorasib">Module 7, Case 7</a>.</p></div>
+  <h3>What went right or wrong</h3>
+  <div class="col">
+<p><b>Deferring the dose question is possible but risky.</b> Under the 2024 guidance FDA prefers dose comparison before registration.</p><p><b>A lower dose does not always win.</b> Here the higher dose was retained.</p>
+<div class="callout caveat"><b>Caveat · Data detail</b> The efficacy and safety figures of the 240 mg arm were not checked for this page.</div></div>
+  
+  <h3>Key references</h3><ol class="refs"><li>Skoulidis F, et al. N Engl J Med 2021;384:2371–81. doi:10.1056/NEJMoa2103695</li><li>FDA. Optimizing the dosage of human prescription drugs and biological products for the treatment of oncologic diseases (Aug 2024).</li></ol>
+</section>
+<section id="compare" class="part">
+  <p class="eyebrow">Part three · Applying Optimus</p>
+  <h2>Dose-justification checklist</h2>
+  <div style="margin-top:16px"></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Question</th><th>Ponatinib</th><th>Sotorasib</th><th>Belantamab (Module 7)</th></tr></thead><tbody><tr><td>Doses compared before approval?</td><td>No (45 mg only)</td><td>No (960 mg)</td><td>Yes: 2.5 vs 3.4 mg/kg randomised in DREAMM-2</td></tr><tr><td>Post-approval dose work</td><td>OPTIC randomised</td><td>PMR 960 vs 240 mg</td><td>—</td></tr><tr><td>Result</td><td>Response-based reduction to 15 mg</td><td>Dose unchanged</td><td>Lower dose (2.5 mg/kg) chosen</td></tr></tbody></table></div><h3>What to bring to an end-of-phase meeting</h3><ol class="steplist"><li><b>Exposure–response for efficacy and toxicity.</b> Across all doses tested.</li><li><b>At least two doses with clinical data.</b> Ideally randomised.</li><li><b>Tolerability over time.</b> Dose reductions, interruptions and discontinuations.</li><li><b>Patient-reported outcomes.</b> Low-grade chronic toxicity matters.</li><li><b>A rationale for the registrational dose.</b> Not only “the MTD”.</li></ol></section>
+<section id="evidence" class="part">
+  <p class="eyebrow">Evidence base</p>
+  <h2>What the data show</h2>
+  <div style="margin-top:16px"></div><div class="col"><p>The evidence that dosing needed fixing is largely FDA’s own.</p></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Finding</th><th>Data</th><th>Source</th></tr></thead><tbody><tr><td>Use of dose-related PMRs</td><td>132 novel oncology drugs approved 2012–2022; 376 PMRs for 112 drugs; more than half of PMRs addressed dosing</td><td>Collins et al. (via RAPS, Dec 2023)</td></tr><tr><td>Targeted agents</td><td>Non-linear exposure–response: efficacy plateaus earlier while toxicity may keep rising</td><td>Ther Innov Regul Sci 2024, doi:10.1007/s43441-023-00606-1</td></tr><tr><td>Small molecules approved since Mar 2017</td><td>54 compounds; higher grade ≥3 AEs and dose modifications when label dose = MTD; dose-optimisation PMR for 7 (3 at MTD)</td><td>Cancer Chemother Pharmacol 2025, doi:10.1007/s00280-024-04721-0</td></tr><tr><td>Risk factors for a dose PMR</td><td>MTD as labelled dose; higher rate of adverse events leading to modification</td><td>PMC12439010 (logistic regression study)</td></tr><tr><td>Ponatinib exposure–safety</td><td>Arterial occlusive events HR 2.05 per 15 mg (1.43–2.93); thrombocytopenia HR 1.31</td><td>Hanley et al. Clin Pharmacol Ther 2023</td></tr><tr><td>Ponatinib: PACE vs OPTIC 45-mg cohort</td><td>≤1% BCR::ABL1 at 24 months 46% vs 57%; serious arterial events 18% vs 4%</td><td>Kantarjian et al. Am J Hematol 2022</td></tr></tbody></table></div><div class="col"><p>Read together, these data explain the guidance: when the labelled dose is the MTD, patients have more severe adverse events and more dose modifications, and FDA has had to ask for dose studies after approval in a large share of cases. Ponatinib shows that a lower maintenance dose can keep efficacy while cutting serious arterial events by roughly three-quarters.</p></div><p class="fnote"><b>Sources:</b> RAPS, Study: FDA using PMRs for oncology drugs more often to assess dose optimization (Dec 2023); Ther Innov Regul Sci 2024; Cancer Chemother Pharmacol 2025;95:17; PMC12439010; Hanley MJ, et al. 2023; Kantarjian HM, et al. 2022.</p></section>
+<section id="takeaways" class="part">
+  <p class="eyebrow">Summary</p>
+  <h2>Key takeaways</h2>
+  <div style="margin-top:16px"></div><div class="callout"><b>Key takeaways</b><ul style="margin:8px 0 0 18px;padding:0"><li style="margin:4px 0">For targeted drugs, the MTD is often above the dose needed for full efficacy; aim for the optimal dose.</li><li style="margin:4px 0">FDA now expects at least two doses compared — ideally randomised — before registration (final guidance, Aug 2024).</li><li style="margin:4px 0">More than half of dose-related PMRs show how often the question was left until after approval.</li><li style="margin:4px 0">Labelled dose = MTD is a risk factor for more severe toxicity and a dose PMR.</li><li style="margin:4px 0">Response-based dose reduction (ponatinib) is one design option that preserves efficacy and reduces toxicity.</li></ul></div></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial figures are taken from the cited publications (PubMed DOIs given); regulatory dates and timelines from agency pages and regulations. Items marked “to verify” were not confirmed against a primary source. Fees are approximate: consult the current schedule. Data checked 2 December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Regulatory Approval Pathways</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/reg-06/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="rap-05.html">← Module 5 · Regional requirements for global trials</a><a href="rap-07.html">Module 7 · Accelerated approval in oncology · case histories →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  (function(){ if(!$('t6r')) return;
+    function run(){ var hr=num('t6r-hr'), st=num('t6r-st'), hi=num('t6r-hi'), lo=num('t6r-lo'), o=$('t6r-o');
+      if(!(hr>0&&st>0&&hi>=lo&&lo>=0)){ o.innerHTML='<p>Enter a positive HR and step, and higher ≥ lower dose.</p>'; return; }
+      var r=Math.pow(hr,(hi-lo)/st);
+      o.innerHTML='<div><b>'+f(r,2)+'×</b><span>hazard at '+hi+' vs '+lo+' mg</span></div><div><b>'+pct(1-1/r,0)+'</b><span>hazard reduction by dosing at '+lo+' mg</span></div>';
+    }
+    bindTool('t6r', run);
+  })();
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

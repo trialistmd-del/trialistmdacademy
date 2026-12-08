@@ -1,0 +1,9 @@
+<svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dl-t dl-d"><title id="dl-t">Regulatory documents across a drug's life cycle</title><desc id="dl-d">Before trials: Investigator's Brochure, protocol, consent forms, IND or clinical trial application. During development: amendments, safety reports, clinical study reports. At submission: the CTD dossier. After approval: label, risk management, periodic safety reports.</desc>
+<g font-family="inherit" font-size="12" fill="#493426">
+<path d="M20 60 H700" stroke="#E97832" stroke-width="3"/>
+<circle cx="70" cy="60" r="9" fill="#7760D8"/><circle cx="260" cy="60" r="9" fill="#286D70"/><circle cx="460" cy="60" r="9" fill="#E97832"/><circle cx="640" cy="60" r="9" fill="#A8D6B9"/>
+<text x="30" y="35" font-weight="700">Before trials</text><text x="215" y="35" font-weight="700">During development</text><text x="420" y="35" font-weight="700">Submission</text><text x="595" y="35" font-weight="700">After approval</text>
+<text x="20" y="92">IB, protocol,</text><text x="20" y="108">consent form,</text><text x="20" y="124">IND / CTA</text>
+<text x="205" y="92">Amendments, safety</text><text x="205" y="108">reports, clinical</text><text x="205" y="124">study reports</text>
+<text x="410" y="92">CTD / eCTD dossier</text><text x="410" y="108">(NDA, BLA, MAA)</text>
+<text x="590" y="92">Label, RMP or REMS,</text><text x="590" y="108">periodic safety</text><text x="590" y="124">reports</text></g></svg>

@@ -1,0 +1,118 @@
+{
+ "id": "non-03",
+ "title": "Cardiac Safety: QT/QTc Assessment",
+ "category": "trial-design",
+ "series": "Non-oncology Design Library · Vol. 3",
+ "minutes": 40,
+ "summary": "Six cases that define how drugs are tested for QT prolongation: the interaction that started it, the positive control, the study that allowed concentration–QTc modelling, two label changes and the antibody exemption.",
+ "page": "/library/non-oncology/vol-03.html",
+ "cover": "/library/covers/non-03.svg",
+ "sections": [
+  {
+   "id": "primer",
+   "title": "Does the drug lengthen the QT interval?"
+  },
+  {
+   "id": "infocus",
+   "title": "QT assessment: thorough QT study vs concentration–QTc modelling"
+  },
+  {
+   "id": "terfenadine",
+   "title": "Terfenadine and ketoconazole · The interaction that taught regulators about QT"
+  },
+  {
+   "id": "moxifloxacin",
+   "title": "Moxifloxacin 400 mg · How large is the positive control?"
+  },
+  {
+   "id": "iqcsrc",
+   "title": "IQ-CSRC study · Can early-phase data replace the TQT study?"
+  },
+  {
+   "id": "citalopram",
+   "title": "Citalopram · A thorough QT study that capped the dose"
+  },
+  {
+   "id": "ondansetron",
+   "title": "Ondansetron · A QT study that removed a dose"
+  },
+  {
+   "id": "mab-qt",
+   "title": "Monoclonal antibodies · When a thorough QT study is not needed"
+  },
+  {
+   "id": "compare",
+   "title": "Six ways cardiac safety has been tested"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "When is a thorough QT study judged 'negative'?",
+   "options": [
+    "When QT shortens",
+    "When the mean ΔΔQTc is below 20 ms",
+    "When no arrhythmia occurs",
+    "When the upper bound of the one-sided 95% CI for ΔΔQTc is below 10 ms at every time point"
+   ],
+   "answer": 3,
+   "explanation": "ΔΔQTc is the placebo- and baseline-corrected change; the threshold of regulatory concern is around 5 ms, tested with a 10 ms bound."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What is moxifloxacin 400 mg used for in a thorough QT study?",
+   "options": [
+    "To treat infections in volunteers",
+    "As a positive control showing the study can detect a small QT effect (assay sensitivity)",
+    "To lower heart rate",
+    "As placebo"
+   ],
+   "answer": 1,
+   "explanation": "In a crossover study of 20 volunteers it raised ΔΔQTc by 7.5–12.5 ms."
+  },
+  {
+   "id": "q3",
+   "type": "tf",
+   "prompt": "Fridericia's correction (QT ÷ ∛RR) is usually preferred to Bazett's because Bazett over-corrects at fast heart rates.",
+   "answer": true,
+   "explanation": "QT shortens as heart rate rises, so it must be corrected for the RR interval."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What did the IQ-CSRC study enable?",
+   "options": [
+    "Removing ECGs from trials",
+    "Concentration–QTc modelling of early-phase (SAD/MAD-like) data in place of a dedicated TQT study",
+    "Banning moxifloxacin",
+    "QT studies only in patients"
+   ],
+   "answer": 1,
+   "explanation": "All 5 QT-positive drugs were detected with 9 participants per drug, leading to ICH E14 Q&A R3 (2015)."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "What regulatory action followed citalopram's thorough QT study?",
+   "options": [
+    "Withdrawal from market",
+    "A maximum dose of 40 mg/day (20 mg/day if over 60 years)",
+    "Removal of the 20 mg tablet",
+    "No change"
+   ],
+   "answer": 1,
+   "explanation": "Mean ΔΔQTc was 18.5 ms at 60 mg and an estimated 12.6 ms at 40 mg."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "Monoclonal antibodies usually need a dedicated thorough QT study under ICH E14.",
+   "answer": false,
+   "explanation": "ICH E14 Q&A R2 (2014) says large proteins have a low likelihood of direct ion-channel block, so a TQT is usually not needed; ECG monitoring remains."
+  }
+ ]
+}

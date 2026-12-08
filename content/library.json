@@ -1,0 +1,269 @@
+[
+ {
+  "id": "oncology",
+  "title": "Oncology Trial Designs",
+  "accent": "rose",
+  "kind": "Design Library",
+  "blurb": "13 volumes, 39 trials, from Phase 0 microdosing to Phase IV registries. Each volume has a design primer with a planning tool, three trial chapters with schematics, fact sheets and efficacy and safety charts, and a closing comparison.",
+  "index": "/library/oncology/index.html",
+  "unit": "Volume",
+  "items": [
+   {
+    "n": 1,
+    "title": "Phase 0 · Exploratory & Microdosing",
+    "covers": "Veliparib Phase 0 · Rucaparib PD trial · ⁸⁹Zr-trastuzumab PET",
+    "href": "/library/oncology/vol-01.html"
+   },
+   {
+    "n": 2,
+    "title": "Phase I · 3+3 Rule-Based Escalation",
+    "covers": "Docetaxel FIH · Vemurafenib BRIM · Trastuzumab deruxtecan FIH",
+    "href": "/library/oncology/vol-02.html"
+   },
+   {
+    "n": 3,
+    "title": "Phase I · Model-Based Escalation (BOIN/CRM)",
+    "covers": "NIVIX · Lapatinib + paclitaxel · HIPEC paclitaxel + cisplatin",
+    "href": "/library/oncology/vol-03.html"
+   },
+   {
+    "n": 4,
+    "title": "Phase I/II · Seamless Escalation-Expansion",
+    "covers": "KEYNOTE-001 · CA209-003 · AURA",
+    "href": "/library/oncology/vol-04.html"
+   },
+   {
+    "n": 5,
+    "title": "Phase II · Simon Two-Stage",
+    "covers": "Sunitinib pNET · Everolimus NET · ERIVANCE BCC",
+    "href": "/library/oncology/vol-05.html"
+   },
+   {
+    "n": 6,
+    "title": "Phase II · Basket Trials",
+    "covers": "Vemurafenib basket · NCI-MATCH · Larotrectinib TRK",
+    "href": "/library/oncology/vol-06.html"
+   },
+   {
+    "n": 7,
+    "title": "Phase II · Umbrella Trials",
+    "covers": "Lung-MAP · BATTLE · ALCHEMIST",
+    "href": "/library/oncology/vol-07.html"
+   },
+   {
+    "n": 8,
+    "title": "Phase II · Bayesian Adaptive Platforms",
+    "covers": "I-SPY2 · GBM AGILE · BATTLE-2",
+    "href": "/library/oncology/vol-08.html"
+   },
+   {
+    "n": 9,
+    "title": "Phase II/III · Seamless Adaptive Designs",
+    "covers": "FOCUS4 · National Lung Matrix · TAPUR",
+    "href": "/library/oncology/vol-09.html"
+   },
+   {
+    "n": 10,
+    "title": "Phase III · Classic Two-Arm RCTs",
+    "covers": "KEYNOTE-024 · PALOMA-2 · CheckMate 067",
+    "href": "/library/oncology/vol-10.html"
+   },
+   {
+    "n": 11,
+    "title": "Phase III · Multi-Arm Multi-Stage Platforms",
+    "covers": "STAMPEDE · PEACE-1 · ProBio",
+    "href": "/library/oncology/vol-11.html"
+   },
+   {
+    "n": 12,
+    "title": "Phase III · Non-Inferiority Designs",
+    "covers": "PERSEPHONE · IDEA · ACOSOG Z0011",
+    "href": "/library/oncology/vol-12.html"
+   },
+   {
+    "n": 13,
+    "title": "Phase IV · Pragmatic & Registry-Based",
+    "covers": "CIBMTR CAR-T registry · CheckMate 153 · Flatiron RWE",
+    "href": "/library/oncology/vol-13.html"
+   }
+  ]
+ },
+ {
+  "id": "non-oncology",
+  "title": "Non-oncology Trial Designs",
+  "accent": "lav",
+  "kind": "Design Library",
+  "blurb": "16 volumes from microdosing to approval, including monoclonal antibodies and topical products. Each volume has a design primer, a calculator, an in-focus topic and six to eight trial chapters told as full narratives.",
+  "index": "/library/non-oncology/index.html",
+  "unit": "Volume",
+  "items": [
+   {
+    "n": 1,
+    "title": "Phase 0 · Microdosing",
+    "covers": "CREAM · EUMAPP · Infant paracetamol · ⁸⁹Zr-trastuzumab · Raclopride PET · Veliparib",
+    "href": "/library/non-oncology/vol-01.html"
+   },
+   {
+    "n": 2,
+    "title": "First-in-human · SAD and MAD",
+    "covers": "TGN1412 · BIA 10-2474 · Evolocumab · Inclisiran · Nusinersen · Tirzepatide",
+    "href": "/library/non-oncology/vol-02.html"
+   },
+   {
+    "n": 3,
+    "title": "Cardiac safety · QT/QTc (ICH E14)",
+    "covers": "Terfenadine–ketoconazole · Moxifloxacin control · IQ-CSRC · Citalopram · Ondansetron · mAb waiver",
+    "href": "/library/non-oncology/vol-03.html"
+   },
+   {
+    "n": 4,
+    "title": "Impairment, DDI, food effect",
+    "covers": "Dabigatran renal and hepatic · Gemfibrozil–cerivastatin · Grapefruit–felodipine · Abiraterone · Tocilizumab–simvastatin",
+    "href": "/library/non-oncology/vol-04.html"
+   },
+   {
+    "n": 5,
+    "title": "Proof of concept · Phase IIa",
+    "covers": "Alirocumab · Dupilumab asthma and AD · Secukinumab · Ketamine · Aducanumab PRIME",
+    "href": "/library/non-oncology/vol-05.html"
+   },
+   {
+    "n": 6,
+    "title": "Dose-ranging · Phase IIb",
+    "covers": "Semaglutide · Tirzepatide · Dupilumab · DREAM · ASTIN · Tapinarof",
+    "href": "/library/non-oncology/vol-06.html"
+   },
+   {
+    "n": 7,
+    "title": "Adaptive designs",
+    "covers": "SPRINT · JUPITER · ASTIN · INHANCE · ECMO · REMAP-CAP",
+    "href": "/library/non-oncology/vol-07.html"
+   },
+   {
+    "n": 8,
+    "title": "Platform trials",
+    "covers": "RECOVERY · REMAP-CAP · Heparin multiplatform · PANORAMIC · PRINCIPLE · DIAN-TU",
+    "href": "/library/non-oncology/vol-08.html"
+   },
+   {
+    "n": 9,
+    "title": "Pivotal Phase 3",
+    "covers": "SOLO · ERASURE/FIXTURE · STEP 1 · PARADIGM-HF · CLARITY AD · Crisaborole · RE-LY",
+    "href": "/library/non-oncology/vol-09.html"
+   },
+   {
+    "n": 10,
+    "title": "Cardiovascular and safety-outcome trials",
+    "covers": "SAVOR · EXAMINE · CAROLINA · EMPA-REG · LEADER · FOURIER · PRECISION · CARES · TRAVERSE",
+    "href": "/library/non-oncology/vol-10.html"
+   },
+   {
+    "n": 11,
+    "title": "Phase 3b",
+    "covers": "CLEAR · SUSTAIN 7 · SURMOUNT-5 · LIBERTY AD OLE · SOLO-CONTINUE · JUNCTURE",
+    "href": "/library/non-oncology/vol-11.html"
+   },
+   {
+    "n": 12,
+    "title": "Rare diseases",
+    "covers": "ENDEAR · STR1VE · ATTR-ACT · APPROACH · Eteplirsen · Milasen",
+    "href": "/library/non-oncology/vol-12.html"
+   },
+   {
+    "n": 13,
+    "title": "Paediatrics",
+    "covers": "Liraglutide adolescents · Dupilumab 6–11 · Tofacitinib JIA · KIWI · ENDEAR · CrisADe CARE 1",
+    "href": "/library/non-oncology/vol-13.html"
+   },
+   {
+    "n": 14,
+    "title": "Approval pathways",
+    "covers": "Aducanumab · Lecanemab · Inclisiran · Eteplirsen · COVID-19 EUAs · NDCT Rule 101",
+    "href": "/library/non-oncology/vol-14.html"
+   },
+   {
+    "n": 15,
+    "title": "Post-marketing and pharmacovigilance",
+    "covers": "Rosiglitazone · APPROVe · SCOUT · Natalizumab · Calcineurin inhibitors · TASTE",
+    "href": "/library/non-oncology/vol-15.html"
+   },
+   {
+    "n": 16,
+    "title": "Topical drug development",
+    "covers": "Irritation · HRIPT · Phototoxicity · Maximal use · Vasoconstrictor · Vehicle-controlled Phase 3",
+    "href": "/library/non-oncology/vol-16.html"
+   }
+  ]
+ },
+ {
+  "id": "regulatory",
+  "title": "Regulatory Approval Pathways",
+  "accent": "teal",
+  "kind": "Regulatory series",
+  "blurb": "10 modules across eight regulators (FDA, EMA, MHRA, PMDA, NMPA, TGA, CDSCO, ANVISA): review clocks and meeting timelines with calculators, China and Japan requirements, dose justification and full accelerated-approval case histories.",
+  "index": "/library/regulatory/index.html",
+  "unit": "Module",
+  "items": [
+   {
+    "n": 1,
+    "title": "Approval standards and expedited programmes",
+    "covers": "Full, accelerated and conditional approval · BTD, fast track, priority, PRIME, SAKIGAKE · programme screen",
+    "href": "/library/regulatory/rap-01.html"
+   },
+   {
+    "n": 2,
+    "title": "Review clocks · submission to approval",
+    "covers": "PDUFA goal dates · priority, voucher, BTD, RTOR, Orbis, major amendment · calculator for 8 agencies",
+    "href": "/library/regulatory/rap-02.html"
+   },
+   {
+    "n": 3,
+    "title": "Sponsor meetings · FDA and other agencies",
+    "covers": "Type A, B, B-EOP, C, D, INTERACT · EMA, MHRA, PMDA, NMPA, CDSCO, TGA, ANVISA · date calculators",
+    "href": "/library/regulatory/rap-03.html"
+   },
+   {
+    "n": 4,
+    "title": "Eight agencies compared",
+    "covers": "Clocks, fees, accelerated mechanisms, reliance (Orbis, Access, IRP, Rule 101, AREE)",
+    "href": "/library/regulatory/rap-04.html"
+   },
+   {
+    "n": 5,
+    "title": "Regional requirements for global trials",
+    "covers": "China: Chinese PK, safety run-in, consistency cohort, HGR · Japan: Japanese Phase 1 before Phase 3 · India · Brazil · UK",
+    "href": "/library/regulatory/rap-05.html"
+   },
+   {
+    "n": 6,
+    "title": "Dose justification · Project Optimus",
+    "covers": "Ponatinib: suspension and OPTIC · Sotorasib 960 vs 240 mg",
+    "href": "/library/regulatory/rap-06.html"
+   },
+   {
+    "n": 7,
+    "title": "Accelerated approval case histories · oncology",
+    "covers": "Bevacizumab · Olaratumab · Belantamab · Melflufen · Umbralisib · Copanlisib · Sotorasib · Osimertinib",
+    "href": "/library/regulatory/rap-07.html"
+   },
+   {
+    "n": 8,
+    "title": "Accelerated approval case histories · outside oncology",
+    "covers": "Makena · Aducanumab · Voxelotor · Lecanemab",
+    "href": "/library/regulatory/rap-08.html"
+   },
+   {
+    "n": 9,
+    "title": "Oncology track · evidence by phase",
+    "covers": "Single-arm ORR, tissue-agnostic, RTOR, Orbis · exact binomial design calculator",
+    "href": "/library/regulatory/rap-09.html"
+   },
+   {
+    "n": 10,
+    "title": "Non-oncology track · evidence by phase",
+    "covers": "Replicate Phase 3, dupilumab, rare disease · two-trial calculator",
+    "href": "/library/regulatory/rap-10.html"
+   }
+  ]
+ }
+]

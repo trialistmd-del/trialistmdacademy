@@ -1,0 +1,68 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Which kind of expedited mechanism changes the type of evidence accepted at approval?",
+  "options": [
+   "Breakthrough therapy designation",
+   "Fast track",
+   "Priority review",
+   "Accelerated or conditional approval"
+  ],
+  "answer": 3,
+  "explanation": "Breakthrough and fast track change the process; priority review and vouchers change the clock; only accelerated or conditional approval changes the evidence (a surrogate now, clinical benefit later)."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "What kind of surrogate endpoint supports FDA accelerated approval?",
+  "options": [
+   "Any laboratory value",
+   "Patient preference",
+   "A surrogate 'reasonably likely' to predict clinical benefit",
+   "Only a fully validated surrogate"
+  ],
+  "answer": 2,
+  "explanation": "Validated surrogates support full approval; 'reasonably likely' surrogates support accelerated approval with confirmatory trials."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "Under FDORA (December 2022), FDA can require confirmatory trials to be under way before accelerated approval, and can withdraw approval through an expedited process.",
+  "answer": true,
+  "explanation": "FDORA strengthened FDA's control over confirmatory obligations."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How long is an EU conditional marketing authorisation valid before renewal?",
+  "options": [
+   "One year, renewed annually",
+   "Five years",
+   "Indefinitely",
+   "Six months"
+  ],
+  "answer": 0,
+  "explanation": "It can be varied, suspended or revoked; in their first decade, conditional authorisations took about four years to convert."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "What is the entry criterion common to every FDA expedited programme?",
+  "options": [
+   "Orphan status",
+   "A breakthrough designation",
+   "A serious condition",
+   "An oncology indication"
+  ],
+  "answer": 2,
+  "explanation": "A serious condition has substantial impact on day-to-day functioning or survival."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "About three-quarters of FDA novel approvals in 2025 used at least one expedited programme.",
+  "answer": true,
+  "explanation": "About 72% used at least one expedited programme and half carried orphan designation (CDER 2025 report)."
+ }
+]
