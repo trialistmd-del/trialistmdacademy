@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What question does an individual N-of-1 trial answer?",
+  "options": [
+   "Does the treatment work on average in the population?",
+   "What is the maximum tolerated dose?",
+   "Does this treatment help this particular patient?",
+   "Is the drug bioequivalent to a generic?"
+  ],
+  "answer": 2,
+  "explanation": "It is a multiple crossover within one person."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In StatinWISE, how did muscle symptom scores compare between statin and placebo periods?",
+  "options": [
+   "No difference: −0.11 (95% CI −0.36 to 0.14)",
+   "Much worse on statin",
+   "Much worse on placebo",
+   "The trial was stopped for harm"
+  ],
+  "answer": 0,
+  "explanation": "Symptoms were as common on placebo as on atorvastatin."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What practical result followed StatinWISE for participants?",
+  "options": [
+   "About two thirds of completers planned to restart long-term statins",
+   "Most stopped statins permanently",
+   "None changed treatment",
+   "All switched to a different statin"
+  ],
+  "answer": 0,
+  "explanation": "The individual results changed patient decisions."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "How should results from a series of N-of-1 trials be combined?",
+  "options": [
+   "With a hierarchical (mixed or Bayesian) model that estimates between-patient variation",
+   "By simple averaging of each patient's mean difference",
+   "They cannot be combined",
+   "By counting how many patients improved"
+  ],
+  "answer": 0,
+  "explanation": "The model gives both a population estimate and heterogeneity."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "An unblinded \"try it and see\" period counts as an N-of-1 trial.",
+  "answer": false,
+  "explanation": "N-of-1 trials need randomised order and, ideally, blinding to control placebo and nocebo effects."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Which requirement does an N-of-1 trial share with any crossover?",
+  "options": [
+   "At least 100 patients",
+   "A stable condition with a rapid, reversible treatment effect",
+   "A mortality endpoint",
+   "A biosimilar comparator"
+  ],
+  "answer": 1,
+  "explanation": "The same suitability rules as Module 4 apply."
+ }
+]

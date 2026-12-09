@@ -1,0 +1,116 @@
+{
+ "id": "mtd-04",
+ "title": "Crossover Designs: Each Patient as Their Own Control",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 4",
+ "minutes": 10,
+ "summary": "How AB/BA and Latin-square crossover trials work, when they are suitable, how carryover, period effects and washout are handled, how many fewer patients they need, and a three-period trial of gabapentin, nortriptyline and their combination.",
+ "page": "/library/designs/design-04.html",
+ "cover": "/library/covers/mtd-04.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "Each patient is their own control"
+  },
+  {
+   "id": "when",
+   "title": "When crossover works"
+  },
+  {
+   "id": "carry",
+   "title": "Carryover, period effects and washout"
+  },
+  {
+   "id": "calc",
+   "title": "How many fewer patients?"
+  },
+  {
+   "id": "gilron",
+   "title": "Nortriptyline, gabapentin and their combination"
+  },
+  {
+   "id": "variants",
+   "title": "Latin squares, replicate and multi-period designs"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is the main advantage of a crossover design?",
+   "options": [
+    "Each patient is their own control, so fewer patients are needed",
+    "It avoids the need for blinding",
+    "It works for any disease",
+    "It removes period effects"
+   ],
+   "answer": 0,
+   "explanation": "Between-patient variation drops out of the comparison."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A parallel trial needs 120 patients and the within-patient correlation is 0.6. Roughly how many patients does a 2×2 crossover need?",
+   "options": [
+    "24",
+    "60",
+    "96",
+    "120"
+   ],
+   "answer": 0,
+   "explanation": "n × (1 − ρ)/2 = 120 × 0.4 / 2 = 24."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Which condition is least suitable for a crossover trial?",
+   "options": [
+    "Chronic neuropathic pain",
+    "Bioequivalence in healthy volunteers",
+    "Stable hypertension",
+    "An acute infection that is cured by treatment"
+   ],
+   "answer": 3,
+   "explanation": "The condition must return to baseline between periods."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How should carryover be handled?",
+   "options": [
+    "Add a third period",
+    "Ignore it, because randomisation balances it",
+    "Prevent it with an adequate washout and end-of-period measurements",
+    "Test for it first and then analyse period 1 only"
+   ],
+   "answer": 2,
+   "explanation": "Grizzle's two-stage approach inflates type I error and is discredited."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "In the Gilron 2009 crossover trial, the combination of gabapentin and nortriptyline gave lower pain than either drug alone.",
+   "answer": true,
+   "explanation": "Mean pain was 2.3 on the combination vs 3.2 (gabapentin) and 2.9 (nortriptyline)."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "Why does drop-out hurt a crossover more than a parallel trial?",
+   "options": [
+    "It changes the allocation ratio",
+    "A patient who leaves after period 1 provides no within-patient comparison",
+    "Drop-outs must be replaced by new patients",
+    "It invalidates the washout"
+   ],
+   "answer": 1,
+   "explanation": "Completers carry the information in a crossover."
+  }
+ ]
+}

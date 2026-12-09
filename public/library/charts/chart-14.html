@@ -1,0 +1,338 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 14 · Interim boundaries, Bayesian and funnel plots · Reading Trial Charts</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="chr-14"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="chart-14.html" aria-current=page>Module 14 · Interim boundaries, Bayesian and funnel plots</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/chr-14.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag chr">Reading Trial Charts · Module 14</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 14 OF 14 · DESIGN AND FLOW</p>
+  <h1>Interim Boundaries, Bayesian Posteriors and Funnel Plots</h1>
+  <p class="lede">How to read group-sequential stopping boundaries at interim analyses, Bayesian prior-data-posterior plots and probabilities of benefit, and funnel plots that reveal small-study bias in meta-analyses.</p>
+  <p class="disc">Every chart in this module is drawn from simulated data, made for teaching. The reading rules apply to real trial figures.</p>
+</div>
+<ul class="toc"><li><a href="#gsd"><span class="n">01</span><span class="t">Interim analyses and boundaries</span><span class="d">Group-sequential designs</span></a></li><li><a href="#bayes"><span class="n">02</span><span class="t">Bayesian plots</span><span class="d">Prior, data and posterior</span></a></li><li><a href="#calc"><span class="n">03</span><span class="t">Calculator</span><span class="d">Probability of benefit from an HR and CI</span></a></li><li><a href="#funnel"><span class="n">04</span><span class="t">Funnel plots</span><span class="d">Small-study effects in meta-analysis</span></a></li><li><a href="#traps"><span class="n">05</span><span class="t">Traps and checklist</span><span class="d">Stopping early and other illusions</span></a></li></ul>
+<section id="gsd" class="part">
+  <p class="eyebrow">Monitoring</p>
+  <h2>Interim analyses and stopping boundaries</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>Large trials are analysed several times as events accrue, by an independent data monitoring committee. Looking repeatedly inflates the chance of a false positive, so each look uses a stricter threshold. The <b>group-sequential boundary plot</b> shows those thresholds against the <b>information fraction</b>, the share of planned events (or patients) observed so far.</p></div><figure class="fig"><figcaption><span class="ft">Three planned analyses with O&#x27;Brien-Fleming efficacy and non-binding futility boundaries</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 340" role="img" aria-label="Group-sequential design with three analyses"><line class="grid" x1="64" x2="656" y1="271.1" y2="271.1"/><text class="tick" x="56" y="275.1" text-anchor="end">-1</text><line class="grid" x1="64" x2="656" y1="229.2" y2="229.2"/><text class="tick" x="56" y="233.2" text-anchor="end">0</text><line class="grid" x1="64" x2="656" y1="187.4" y2="187.4"/><text class="tick" x="56" y="191.4" text-anchor="end">1</text><line class="grid" x1="64" x2="656" y1="145.5" y2="145.5"/><text class="tick" x="56" y="149.5" text-anchor="end">2</text><line class="grid" x1="64" x2="656" y1="103.7" y2="103.7"/><text class="tick" x="56" y="107.7" text-anchor="end">3</text><line class="grid" x1="64" x2="656" y1="61.8" y2="61.8"/><text class="tick" x="56" y="65.8" text-anchor="end">4</text><line class="grid" x1="64" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="56" y="24.0" text-anchor="end">5</text><line class="tickl" x1="64.0" x2="64.0" y1="292" y2="297"/><text class="tick" x="64.0" y="311" text-anchor="middle">0%</text><line class="tickl" x1="246.7" x2="246.7" y1="292" y2="297"/><text class="tick" x="246.7" y="311" text-anchor="middle">33%</text><line class="tickl" x1="429.4" x2="429.4" y1="292" y2="297"/><text class="tick" x="429.4" y="311" text-anchor="middle">67%</text><line class="tickl" x1="612.1" x2="612.1" y1="292" y2="297"/><text class="tick" x="612.1" y="311" text-anchor="middle">100%</text><line class="axis" x1="64" x2="656" y1="292" y2="292"/><line class="axis" x1="64" x2="64" y1="20" y2="292"/><text class="axt" x="360.0" y="328" text-anchor="middle">Information fraction (share of planned events observed)</text><text class="axt" transform="translate(14 156.0) rotate(-90)" text-anchor="middle">Z statistic (higher = drug better)</text><path d="M246.7,20.0 L246.7,84.0 L429.4,126.5 L612.1,145.4 L656.0,145.4 L656.0,20.0 Z" fill="var(--s1)" opacity=".12"/><path d="M246.7,292.0 L246.7,250.2 L429.4,204.1 L612.1,145.4 L612.1,292.0 Z" fill="var(--s2)" opacity=".12"/><path d="M246.7,84.0L429.4,126.5L612.1,145.4" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round" opacity="1"/><path d="M246.7,250.2L429.4,204.1L612.1,145.4" fill="none" stroke="var(--s2)" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round" opacity="1"/><circle cx="246.7" cy="84.0" r="4.5" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="257.7" y="99.9" text-anchor="start" style="fill:var(--s1)">3.47</text><circle cx="429.4" cy="126.5" r="4.5" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="440.4" y="142.4" text-anchor="start" style="fill:var(--s1)">2.45</text><circle cx="612.1" cy="145.4" r="4.5" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="623.1" y="161.3" text-anchor="start" style="fill:var(--s1)">2.00</text><path d="M64.0,229.2L246.7,161.4L429.4,115.8" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" opacity="1"/><rect x="241.7" y="156.4" width="10.0" height="10.0" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><rect x="424.4" y="110.8" width="10.0" height="10.0" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><text class="lbl b" x="255.9" y="36.7" text-anchor="start" style="fill:var(--s1)">Stop for efficacy</text><text class="lbl b" x="261.3" y="277.4" text-anchor="start" style="fill:var(--s2)">Stop for futility (non-binding)</text><g class="mk"><circle cx="219.3" cy="84.0" r="11"/><text x="219.3" y="88.0">1</text></g><g class="mk"><circle cx="456.8" cy="105.8" r="11"/><text x="456.8" y="109.8">2</text></g><g class="mk"><circle cx="573.8" cy="114.2" r="11"/><text x="573.8" y="118.2">3</text></g><g class="mk"><circle cx="402.0" cy="204.1" r="11"/><text x="402.0" y="208.1">4</text></g></svg></div><p class="fnote">Boundary values are the standard O'Brien-Fleming critical values for three equally spaced analyses at overall two-sided α = 0.05; the futility bounds and observed path are illustrative.</p></figure><ol class="keyed"><li><b class="k">1</b><b>A very high bar early.</b> At one-third of the information, Z must exceed 3.47 (two-sided p &lt; ~0.0005). O'Brien-Fleming boundaries spend almost no α early, so the final test stays close to the usual 1.96.</li><li><b class="k">2</b><b>The observed path.</b> The test statistic was 1.62 at the first look (continue) and 2.71 at the second, above the 2.45 boundary: the trial can stop for efficacy.</li><li><b class="k">3</b><b>The final boundary.</b> If the trial runs to the end, Z must exceed 2.00, slightly above 1.96, the small price paid for the interim looks.</li><li><b class="k">4</b><b>Futility.</b> Falling below the lower boundary suggests the trial is unlikely to succeed. "Non-binding" means the committee may continue anyway without inflating α.</li></ol><div class="col"><p>Lan-DeMets alpha-spending functions generalise these boundaries so that analyses can happen at unplanned information fractions. Trials stopped early for benefit tend to <b>overestimate</b> the effect, because they stop at a random high: read their HRs with that in mind.</p></div></section>
+<section id="bayes" class="part">
+  <p class="eyebrow">Bayesian reasoning</p>
+  <h2>Prior, data and posterior</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Updating a sceptical prior with a trial result</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 320" role="img" aria-label="Prior, data and posterior for a hazard ratio"><line class="tickl" x1="139.2" x2="139.2" y1="272" y2="277"/><text class="tick" x="139.2" y="291" text-anchor="middle">0.5</text><line class="tickl" x1="220.2" x2="220.2" y1="272" y2="277"/><text class="tick" x="220.2" y="291" text-anchor="middle">0.6</text><line class="tickl" x1="348.0" x2="348.0" y1="272" y2="277"/><text class="tick" x="348.0" y="291" text-anchor="middle">0.8</text><line class="tickl" x1="447.2" x2="447.2" y1="272" y2="277"/><text class="tick" x="447.2" y="291" text-anchor="middle">1</text><line class="tickl" x1="546.3" x2="546.3" y1="272" y2="277"/><text class="tick" x="546.3" y="291" text-anchor="middle">1.25</text><line class="tickl" x1="656.0" x2="656.0" y1="272" y2="277"/><text class="tick" x="656.0" y="291" text-anchor="middle">1.6</text><line class="axis" x1="40" x2="656" y1="272" y2="272"/><line class="axis" x1="40" x2="40" y1="20" y2="272"/><text class="axt" x="348.0" y="308" text-anchor="middle">Hazard ratio (log scale)</text><path d="M40.0,272.0L42.1,272.0L44.1,272.0L46.2,272.0L48.2,272.0L50.3,272.0L52.4,272.0L54.4,272.0L56.5,272.0L58.5,272.0L60.6,272.0L62.7,272.0L64.7,272.0L66.8,272.0L68.8,272.0L70.9,272.0L73.0,272.0L75.0,272.0L77.1,272.0L79.1,272.0L81.2,272.0L83.3,272.0L85.3,272.0L87.4,272.0L89.4,272.0L91.5,272.0L93.6,272.0L95.6,272.0L97.7,272.0L99.7,272.0L101.8,272.0L103.9,272.0L105.9,272.0L108.0,272.0L110.0,272.0L112.1,272.0L114.2,272.0L116.2,272.0L118.3,272.0L120.3,272.0L122.4,272.0L124.5,272.0L126.5,272.0L128.6,272.0L130.6,272.0L132.7,272.0L134.8,272.0L136.8,272.0L138.9,272.0L140.9,272.0L143.0,272.0L145.1,272.0L147.1,271.9L149.2,271.9L151.3,271.9L153.3,271.9L155.4,271.9L157.4,271.9L159.5,271.9L161.6,271.8L163.6,271.8L165.7,271.8L167.7,271.7L169.8,271.7L171.9,271.6L173.9,271.6L176.0,271.5L178.0,271.4L180.1,271.3L182.2,271.2L184.2,271.1L186.3,271.0L188.3,270.9L190.4,270.7L192.5,270.5L194.5,270.3L196.6,270.1L198.6,269.8L200.7,269.5L202.8,269.2L204.8,268.8L206.9,268.4L208.9,268.0L211.0,267.5L213.1,266.9L215.1,266.3L217.2,265.6L219.2,264.9L221.3,264.0L223.4,263.2L225.4,262.2L227.5,261.1L229.5,259.9L231.6,258.7L233.7,257.3L235.7,255.8L237.8,254.2L239.8,252.5L241.9,250.6L244.0,248.7L246.0,246.5L248.1,244.2L250.1,241.8L252.2,239.2L254.3,236.5L256.3,233.6L258.4,230.5L260.4,227.3L262.5,223.9L264.6,220.3L266.6,216.5L268.7,212.6L270.7,208.6L272.8,204.3L274.9,199.9L276.9,195.4L279.0,190.7L281.0,185.9L283.1,180.9L285.2,175.9L287.2,170.7L289.3,165.4L291.3,160.1L293.4,154.7L295.5,149.2L297.5,143.8L299.6,138.3L301.6,132.8L303.7,127.4L305.8,122.0L307.8,116.7L309.9,111.4L311.9,106.3L314.0,101.3L316.1,96.5L318.1,91.9L320.2,87.4L322.2,83.2L324.3,79.2L326.4,75.5L328.4,72.1L330.5,68.9L332.5,66.1L334.6,63.6L336.7,61.4L338.7,59.6L340.8,58.1L342.8,57.0L344.9,56.3L347.0,56.0L349.0,56.0L351.1,56.4L353.2,57.2L355.2,58.4L357.3,59.9L359.3,61.8L361.4,64.0L363.5,66.6L365.5,69.5L367.6,72.7L369.6,76.2L371.7,79.9L373.8,83.9L375.8,88.2L377.9,92.7L379.9,97.4L382.0,102.2L384.1,107.2L386.1,112.4L388.2,117.6L390.2,123.0L392.3,128.4L394.4,133.8L396.4,139.3L398.5,144.8L400.5,150.2L402.6,155.7L404.7,161.1L406.7,166.4L408.8,171.6L410.8,176.8L412.9,181.8L415.0,186.8L417.0,191.6L419.1,196.2L421.1,200.7L423.2,205.1L425.3,209.3L427.3,213.4L429.4,217.2L431.4,221.0L433.5,224.5L435.6,227.9L437.6,231.1L439.7,234.1L441.7,237.0L443.8,239.7L445.9,242.3L445.9,272.0L443.8,272.0L441.7,272.0L439.7,272.0L437.6,272.0L435.6,272.0L433.5,272.0L431.4,272.0L429.4,272.0L427.3,272.0L425.3,272.0L423.2,272.0L421.1,272.0L419.1,272.0L417.0,272.0L415.0,272.0L412.9,272.0L410.8,272.0L408.8,272.0L406.7,272.0L404.7,272.0L402.6,272.0L400.5,272.0L398.5,272.0L396.4,272.0L394.4,272.0L392.3,272.0L390.2,272.0L388.2,272.0L386.1,272.0L384.1,272.0L382.0,272.0L379.9,272.0L377.9,272.0L375.8,272.0L373.8,272.0L371.7,272.0L369.6,272.0L367.6,272.0L365.5,272.0L363.5,272.0L361.4,272.0L359.3,272.0L357.3,272.0L355.2,272.0L353.2,272.0L351.1,272.0L349.0,272.0L347.0,272.0L344.9,272.0L342.8,272.0L340.8,272.0L338.7,272.0L336.7,272.0L334.6,272.0L332.5,272.0L330.5,272.0L328.4,272.0L326.4,272.0L324.3,272.0L322.2,272.0L320.2,272.0L318.1,272.0L316.1,272.0L314.0,272.0L311.9,272.0L309.9,272.0L307.8,272.0L305.8,272.0L303.7,272.0L301.6,272.0L299.6,272.0L297.5,272.0L295.5,272.0L293.4,272.0L291.3,272.0L289.3,272.0L287.2,272.0L285.2,272.0L283.1,272.0L281.0,272.0L279.0,272.0L276.9,272.0L274.9,272.0L272.8,272.0L270.7,272.0L268.7,272.0L266.6,272.0L264.6,272.0L262.5,272.0L260.4,272.0L258.4,272.0L256.3,272.0L254.3,272.0L252.2,272.0L250.1,272.0L248.1,272.0L246.0,272.0L244.0,272.0L241.9,272.0L239.8,272.0L237.8,272.0L235.7,272.0L233.7,272.0L231.6,272.0L229.5,272.0L227.5,272.0L225.4,272.0L223.4,272.0L221.3,272.0L219.2,272.0L217.2,272.0L215.1,272.0L213.1,272.0L211.0,272.0L208.9,272.0L206.9,272.0L204.8,272.0L202.8,272.0L200.7,272.0L198.6,272.0L196.6,272.0L194.5,272.0L192.5,272.0L190.4,272.0L188.3,272.0L186.3,272.0L184.2,272.0L182.2,272.0L180.1,272.0L178.0,272.0L176.0,272.0L173.9,272.0L171.9,272.0L169.8,272.0L167.7,272.0L165.7,272.0L163.6,272.0L161.6,272.0L159.5,272.0L157.4,272.0L155.4,272.0L153.3,272.0L151.3,272.0L149.2,272.0L147.1,272.0L145.1,272.0L143.0,272.0L140.9,272.0L138.9,272.0L136.8,272.0L134.8,272.0L132.7,272.0L130.6,272.0L128.6,272.0L126.5,272.0L124.5,272.0L122.4,272.0L120.3,272.0L118.3,272.0L116.2,272.0L114.2,272.0L112.1,272.0L110.0,272.0L108.0,272.0L105.9,272.0L103.9,272.0L101.8,272.0L99.7,272.0L97.7,272.0L95.6,272.0L93.6,272.0L91.5,272.0L89.4,272.0L87.4,272.0L85.3,272.0L83.3,272.0L81.2,272.0L79.1,272.0L77.1,272.0L75.0,272.0L73.0,272.0L70.9,272.0L68.8,272.0L66.8,272.0L64.7,272.0L62.7,272.0L60.6,272.0L58.5,272.0L56.5,272.0L54.4,272.0L52.4,272.0L50.3,272.0L48.2,272.0L46.2,272.0L44.1,272.0L42.1,272.0L40.0,272.0Z" fill="var(--s1)" opacity="0.25" stroke="none"/><path d="M40.0,269.8L42.1,269.7L44.1,269.6L46.2,269.5L48.2,269.5L50.3,269.4L52.4,269.3L54.4,269.2L56.5,269.1L58.5,269.0L60.6,268.9L62.7,268.8L64.7,268.7L66.8,268.6L68.8,268.5L70.9,268.3L73.0,268.2L75.0,268.1L77.1,268.0L79.1,267.8L81.2,267.7L83.3,267.6L85.3,267.4L87.4,267.3L89.4,267.1L91.5,267.0L93.6,266.8L95.6,266.7L97.7,266.5L99.7,266.4L101.8,266.2L103.9,266.0L105.9,265.8L108.0,265.7L110.0,265.5L112.1,265.3L114.2,265.1L116.2,264.9L118.3,264.7L120.3,264.5L122.4,264.3L124.5,264.1L126.5,263.8L128.6,263.6L130.6,263.4L132.7,263.1L134.8,262.9L136.8,262.7L138.9,262.4L140.9,262.2L143.0,261.9L145.1,261.6L147.1,261.4L149.2,261.1L151.3,260.8L153.3,260.5L155.4,260.2L157.4,259.9L159.5,259.6L161.6,259.3L163.6,259.0L165.7,258.7L167.7,258.4L169.8,258.1L171.9,257.7L173.9,257.4L176.0,257.0L178.0,256.7L180.1,256.3L182.2,256.0L184.2,255.6L186.3,255.3L188.3,254.9L190.4,254.5L192.5,254.1L194.5,253.7L196.6,253.3L198.6,252.9L200.7,252.5L202.8,252.1L204.8,251.7L206.9,251.3L208.9,250.8L211.0,250.4L213.1,250.0L215.1,249.5L217.2,249.1L219.2,248.6L221.3,248.2L223.4,247.7L225.4,247.2L227.5,246.8L229.5,246.3L231.6,245.8L233.7,245.3L235.7,244.9L237.8,244.4L239.8,243.9L241.9,243.4L244.0,242.9L246.0,242.4L248.1,241.9L250.1,241.3L252.2,240.8L254.3,240.3L256.3,239.8L258.4,239.3L260.4,238.7L262.5,238.2L264.6,237.7L266.6,237.1L268.7,236.6L270.7,236.1L272.8,235.5L274.9,235.0L276.9,234.4L279.0,233.9L281.0,233.3L283.1,232.8L285.2,232.2L287.2,231.7L289.3,231.1L291.3,230.6L293.4,230.0L295.5,229.5L297.5,228.9L299.6,228.4L301.6,227.9L303.7,227.3L305.8,226.8L307.8,226.2L309.9,225.7L311.9,225.1L314.0,224.6L316.1,224.1L318.1,223.5L320.2,223.0L322.2,222.5L324.3,221.9L326.4,221.4L328.4,220.9L330.5,220.4L332.5,219.9L334.6,219.4L336.7,218.9L338.7,218.4L340.8,217.9L342.8,217.4L344.9,216.9L347.0,216.4L349.0,216.0L351.1,215.5L353.2,215.0L355.2,214.6L357.3,214.1L359.3,213.7L361.4,213.3L363.5,212.8L365.5,212.4L367.6,212.0L369.6,211.6L371.7,211.2L373.8,210.8L375.8,210.4L377.9,210.1L379.9,209.7L382.0,209.4L384.1,209.0L386.1,208.7L388.2,208.4L390.2,208.0L392.3,207.7L394.4,207.4L396.4,207.2L398.5,206.9L400.5,206.6L402.6,206.4L404.7,206.1L406.7,205.9L408.8,205.7L410.8,205.4L412.9,205.2L415.0,205.1L417.0,204.9L419.1,204.7L421.1,204.6L423.2,204.4L425.3,204.3L427.3,204.2L429.4,204.1L431.4,204.0L433.5,203.9L435.6,203.8L437.6,203.7L439.7,203.7L441.7,203.7L443.8,203.6L445.9,203.6L447.9,203.6L450.0,203.6L452.0,203.6L454.1,203.7L456.2,203.7L458.2,203.8L460.3,203.9L462.3,203.9L464.4,204.0L466.5,204.1L468.5,204.3L470.6,204.4L472.6,204.5L474.7,204.7L476.8,204.8L478.8,205.0L480.9,205.2L482.9,205.4L485.0,205.6L487.1,205.8L489.1,206.1L491.2,206.3L493.2,206.5L495.3,206.8L497.4,207.1L499.4,207.4L501.5,207.7L503.5,208.0L505.6,208.3L507.7,208.6L509.7,208.9L511.8,209.3L513.8,209.6L515.9,210.0L518.0,210.3L520.0,210.7L522.1,211.1L524.1,211.5L526.2,211.9L528.3,212.3L530.3,212.7L532.4,213.1L534.4,213.6L536.5,214.0L538.6,214.5L540.6,214.9L542.7,215.4L544.7,215.8L546.8,216.3L548.9,216.8L550.9,217.3L553.0,217.7L555.1,218.2L557.1,218.7L559.2,219.2L561.2,219.7L563.3,220.3L565.4,220.8L567.4,221.3L569.5,221.8L571.5,222.3L573.6,222.9L575.7,223.4L577.7,223.9L579.8,224.5L581.8,225.0L583.9,225.5L586.0,226.1L588.0,226.6L590.1,227.2L592.1,227.7L594.2,228.3L596.3,228.8L598.3,229.4L600.4,229.9L602.4,230.5L604.5,231.0L606.6,231.6L608.6,232.1L610.7,232.7L612.7,233.2L614.8,233.7L616.9,234.3L618.9,234.8L621.0,235.4L623.0,235.9L625.1,236.5L627.2,237.0L629.2,237.5L631.3,238.1L633.3,238.6L635.4,239.1L637.5,239.7L639.5,240.2L641.6,240.7L643.6,241.2L645.7,241.7L647.8,242.2L649.8,242.7L651.9,243.2L653.9,243.7L656.0,244.2" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" opacity="1"/><path d="M40.0,272.0L42.1,272.0L44.1,272.0L46.2,272.0L48.2,272.0L50.3,272.0L52.4,272.0L54.4,272.0L56.5,272.0L58.5,272.0L60.6,272.0L62.7,272.0L64.7,272.0L66.8,272.0L68.8,272.0L70.9,272.0L73.0,272.0L75.0,272.0L77.1,272.0L79.1,272.0L81.2,272.0L83.3,272.0L85.3,272.0L87.4,272.0L89.4,272.0L91.5,272.0L93.6,272.0L95.6,272.0L97.7,272.0L99.7,272.0L101.8,272.0L103.9,272.0L105.9,272.0L108.0,272.0L110.0,272.0L112.1,272.0L114.2,272.0L116.2,272.0L118.3,272.0L120.3,272.0L122.4,272.0L124.5,272.0L126.5,271.9L128.6,271.9L130.6,271.9L132.7,271.9L134.8,271.9L136.8,271.9L138.9,271.9L140.9,271.8L143.0,271.8L145.1,271.8L147.1,271.7L149.2,271.7L151.3,271.7L153.3,271.6L155.4,271.5L157.4,271.5L159.5,271.4L161.6,271.3L163.6,271.2L165.7,271.1L167.7,271.0L169.8,270.8L171.9,270.7L173.9,270.5L176.0,270.3L178.0,270.1L180.1,269.8L182.2,269.6L184.2,269.3L186.3,268.9L188.3,268.6L190.4,268.2L192.5,267.7L194.5,267.2L196.6,266.7L198.6,266.1L200.7,265.4L202.8,264.7L204.8,263.9L206.9,263.1L208.9,262.1L211.0,261.1L213.1,260.0L215.1,258.9L217.2,257.6L219.2,256.2L221.3,254.7L223.4,253.2L225.4,251.5L227.5,249.7L229.5,247.7L231.6,245.7L233.7,243.5L235.7,241.2L237.8,238.7L239.8,236.2L241.9,233.4L244.0,230.6L246.0,227.5L248.1,224.4L250.1,221.1L252.2,217.6L254.3,214.1L256.3,210.3L258.4,206.5L260.4,202.5L262.5,198.3L264.6,194.1L266.6,189.7L268.7,185.3L270.7,180.7L272.8,176.1L274.9,171.3L276.9,166.5L279.0,161.7L281.0,156.8L283.1,151.9L285.2,146.9L287.2,142.0L289.3,137.1L291.3,132.2L293.4,127.4L295.5,122.6L297.5,118.0L299.6,113.4L301.6,109.0L303.7,104.7L305.8,100.5L307.8,96.5L309.9,92.8L311.9,89.2L314.0,85.8L316.1,82.7L318.1,79.8L320.2,77.2L322.2,74.9L324.3,72.9L326.4,71.1L328.4,69.7L330.5,68.5L332.5,67.7L334.6,67.2L336.7,67.1L338.7,67.2L340.8,67.7L342.8,68.5L344.9,69.6L347.0,71.0L349.0,72.7L351.1,74.7L353.2,77.0L355.2,79.6L357.3,82.5L359.3,85.6L361.4,88.9L363.5,92.5L365.5,96.2L367.6,100.2L369.6,104.3L371.7,108.6L373.8,113.1L375.8,117.6L377.9,122.3L379.9,127.0L382.0,131.8L384.1,136.7L386.1,141.6L388.2,146.6L390.2,151.5L392.3,156.4L394.4,161.3L396.4,166.2L398.5,171.0L400.5,175.7L402.6,180.4L404.7,184.9L406.7,189.4L408.8,193.8L410.8,198.0L412.9,202.2L415.0,206.2L417.0,210.0L419.1,213.8L421.1,217.4L423.2,220.8L425.3,224.1L427.3,227.3L429.4,230.3L431.4,233.2L433.5,235.9L435.6,238.5L437.6,241.0L439.7,243.3L441.7,245.5L443.8,247.6L445.9,249.5L447.9,251.3L450.0,253.0L452.0,254.6L454.1,256.1L456.2,257.5L458.2,258.8L460.3,259.9L462.3,261.0L464.4,262.0L466.5,263.0L468.5,263.8L470.6,264.6L472.6,265.4L474.7,266.0L476.8,266.6L478.8,267.2L480.9,267.7L482.9,268.1L485.0,268.5L487.1,268.9L489.1,269.2L491.2,269.6L493.2,269.8L495.3,270.1L497.4,270.3L499.4,270.5L501.5,270.7L503.5,270.8L505.6,271.0L507.7,271.1L509.7,271.2L511.8,271.3L513.8,271.4L515.9,271.5L518.0,271.5L520.0,271.6L522.1,271.7L524.1,271.7L526.2,271.7L528.3,271.8L530.3,271.8L532.4,271.8L534.4,271.9L536.5,271.9L538.6,271.9L540.6,271.9L542.7,271.9L544.7,271.9L546.8,271.9L548.9,272.0L550.9,272.0L553.0,272.0L555.1,272.0L557.1,272.0L559.2,272.0L561.2,272.0L563.3,272.0L565.4,272.0L567.4,272.0L569.5,272.0L571.5,272.0L573.6,272.0L575.7,272.0L577.7,272.0L579.8,272.0L581.8,272.0L583.9,272.0L586.0,272.0L588.0,272.0L590.1,272.0L592.1,272.0L594.2,272.0L596.3,272.0L598.3,272.0L600.4,272.0L602.4,272.0L604.5,272.0L606.6,272.0L608.6,272.0L610.7,272.0L612.7,272.0L614.8,272.0L616.9,272.0L618.9,272.0L621.0,272.0L623.0,272.0L625.1,272.0L627.2,272.0L629.2,272.0L631.3,272.0L633.3,272.0L635.4,272.0L637.5,272.0L639.5,272.0L641.6,272.0L643.6,272.0L645.7,272.0L647.8,272.0L649.8,272.0L651.9,272.0L653.9,272.0L656.0,272.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" opacity="1"/><path d="M40.0,272.0L42.1,272.0L44.1,272.0L46.2,272.0L48.2,272.0L50.3,272.0L52.4,272.0L54.4,272.0L56.5,272.0L58.5,272.0L60.6,272.0L62.7,272.0L64.7,272.0L66.8,272.0L68.8,272.0L70.9,272.0L73.0,272.0L75.0,272.0L77.1,272.0L79.1,272.0L81.2,272.0L83.3,272.0L85.3,272.0L87.4,272.0L89.4,272.0L91.5,272.0L93.6,272.0L95.6,272.0L97.7,272.0L99.7,272.0L101.8,272.0L103.9,272.0L105.9,272.0L108.0,272.0L110.0,272.0L112.1,272.0L114.2,272.0L116.2,272.0L118.3,272.0L120.3,272.0L122.4,272.0L124.5,272.0L126.5,272.0L128.6,272.0L130.6,272.0L132.7,272.0L134.8,272.0L136.8,272.0L138.9,272.0L140.9,272.0L143.0,272.0L145.1,272.0L147.1,271.9L149.2,271.9L151.3,271.9L153.3,271.9L155.4,271.9L157.4,271.9L159.5,271.9L161.6,271.8L163.6,271.8L165.7,271.8L167.7,271.7L169.8,271.7L171.9,271.6L173.9,271.6L176.0,271.5L178.0,271.4L180.1,271.3L182.2,271.2L184.2,271.1L186.3,271.0L188.3,270.9L190.4,270.7L192.5,270.5L194.5,270.3L196.6,270.1L198.6,269.8L200.7,269.5L202.8,269.2L204.8,268.8L206.9,268.4L208.9,268.0L211.0,267.5L213.1,266.9L215.1,266.3L217.2,265.6L219.2,264.9L221.3,264.0L223.4,263.2L225.4,262.2L227.5,261.1L229.5,259.9L231.6,258.7L233.7,257.3L235.7,255.8L237.8,254.2L239.8,252.5L241.9,250.6L244.0,248.7L246.0,246.5L248.1,244.2L250.1,241.8L252.2,239.2L254.3,236.5L256.3,233.6L258.4,230.5L260.4,227.3L262.5,223.9L264.6,220.3L266.6,216.5L268.7,212.6L270.7,208.6L272.8,204.3L274.9,199.9L276.9,195.4L279.0,190.7L281.0,185.9L283.1,180.9L285.2,175.9L287.2,170.7L289.3,165.4L291.3,160.1L293.4,154.7L295.5,149.2L297.5,143.8L299.6,138.3L301.6,132.8L303.7,127.4L305.8,122.0L307.8,116.7L309.9,111.4L311.9,106.3L314.0,101.3L316.1,96.5L318.1,91.9L320.2,87.4L322.2,83.2L324.3,79.2L326.4,75.5L328.4,72.1L330.5,68.9L332.5,66.1L334.6,63.6L336.7,61.4L338.7,59.6L340.8,58.1L342.8,57.0L344.9,56.3L347.0,56.0L349.0,56.0L351.1,56.4L353.2,57.2L355.2,58.4L357.3,59.9L359.3,61.8L361.4,64.0L363.5,66.6L365.5,69.5L367.6,72.7L369.6,76.2L371.7,79.9L373.8,83.9L375.8,88.2L377.9,92.7L379.9,97.4L382.0,102.2L384.1,107.2L386.1,112.4L388.2,117.6L390.2,123.0L392.3,128.4L394.4,133.8L396.4,139.3L398.5,144.8L400.5,150.2L402.6,155.7L404.7,161.1L406.7,166.4L408.8,171.6L410.8,176.8L412.9,181.8L415.0,186.8L417.0,191.6L419.1,196.2L421.1,200.7L423.2,205.1L425.3,209.3L427.3,213.4L429.4,217.2L431.4,221.0L433.5,224.5L435.6,227.9L437.6,231.1L439.7,234.1L441.7,237.0L443.8,239.7L445.9,242.3L447.9,244.7L450.0,246.9L452.0,249.0L454.1,251.0L456.2,252.8L458.2,254.5L460.3,256.1L462.3,257.6L464.4,258.9L466.5,260.2L468.5,261.3L470.6,262.4L472.6,263.3L474.7,264.2L476.8,265.0L478.8,265.7L480.9,266.4L482.9,267.0L485.0,267.6L487.1,268.0L489.1,268.5L491.2,268.9L493.2,269.2L495.3,269.6L497.4,269.9L499.4,270.1L501.5,270.3L503.5,270.5L505.6,270.7L507.7,270.9L509.7,271.0L511.8,271.2L513.8,271.3L515.9,271.4L518.0,271.4L520.0,271.5L522.1,271.6L524.1,271.6L526.2,271.7L528.3,271.7L530.3,271.8L532.4,271.8L534.4,271.8L536.5,271.9L538.6,271.9L540.6,271.9L542.7,271.9L544.7,271.9L546.8,271.9L548.9,271.9L550.9,272.0L553.0,272.0L555.1,272.0L557.1,272.0L559.2,272.0L561.2,272.0L563.3,272.0L565.4,272.0L567.4,272.0L569.5,272.0L571.5,272.0L573.6,272.0L575.7,272.0L577.7,272.0L579.8,272.0L581.8,272.0L583.9,272.0L586.0,272.0L588.0,272.0L590.1,272.0L592.1,272.0L594.2,272.0L596.3,272.0L598.3,272.0L600.4,272.0L602.4,272.0L604.5,272.0L606.6,272.0L608.6,272.0L610.7,272.0L612.7,272.0L614.8,272.0L616.9,272.0L618.9,272.0L621.0,272.0L623.0,272.0L625.1,272.0L627.2,272.0L629.2,272.0L631.3,272.0L633.3,272.0L635.4,272.0L637.5,272.0L639.5,272.0L641.6,272.0L643.6,272.0L645.7,272.0L647.8,272.0L649.8,272.0L651.9,272.0L653.9,272.0L656.0,272.0" fill="none" stroke="var(--s1)" stroke-width="2.6" stroke-linejoin="round" opacity="1"/><line class="ref" x1="447.2" x2="447.2" y1="20.0" y2="272.0"/><line class="guide" x1="348.0" x2="348.0" y1="20.0" y2="272.0"/><text class="lbl s" x="353.0" y="34.0">HR 0.8</text><line x1="473.0456467801577" x2="495.0456467801577" y1="34" y2="34" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="5 4"/><text class="lbl" x="503.0456467801577" y="38">Sceptical prior</text><line x1="473.0456467801577" x2="495.0456467801577" y1="52" y2="52" stroke="var(--s2)" stroke-width="2.5"/><text class="lbl" x="503.0456467801577" y="56">Trial: HR 0.78 (0.62–0.98)</text><line x1="473.0456467801577" x2="495.0456467801577" y1="70" y2="70" stroke="var(--s1)" stroke-width="2.5"/><text class="lbl" x="503.0456467801577" y="74">Posterior</text><text class="lbl b" x="139.2" y="110.0" text-anchor="middle">P(HR &lt; 1) = 98%</text><text class="lbl" x="139.2" y="128.0" text-anchor="middle">P(HR &lt; 0.8) = 50%</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p>A Bayesian analysis combines a <b>prior</b> distribution (what was believed before the trial) with the <b>likelihood</b> from the trial data to give a <b>posterior</b> distribution. The plot reads directly as probabilities: the shaded area left of HR = 1 is the probability that the drug is beneficial, 98% here, and the probability of an HR below 0.8 is 50%.</p><p>Note how the sceptical prior, centred on no effect, pulls the estimate toward 1 (posterior median HR ≈ 0.80 versus the trial's 0.78). Always check the prior: an optimistic prior can manufacture confidence, a sceptical one tests whether the data are strong enough to persuade a doubter. Bayesian plots appear in adaptive platform trials (I-SPY 2, REMAP-CAP), rare-disease programmes and re-analyses of published trials.</p></div></section>
+<section id="calc" class="part">
+  <p class="eyebrow">Tool</p>
+  <h2>Probability of benefit from a reported HR</h2>
+  <div style="margin-top:14px"></div><div class="calc" id="bayescalc"><div><label for="by-hr">Hazard ratio</label><input id="by-hr" type="number" value="0.78" step="0.01"></div><div><label for="by-lo">Lower 95% CI</label><input id="by-lo" type="number" value="0.62" step="0.01"></div><div><label for="by-hi">Upper 95% CI</label><input id="by-hi" type="number" value="0.98" step="0.01"></div><div><label for="by-th">Clinically important HR</label><input id="by-th" type="number" value="0.8" step="0.05"></div><div class="out" id="by-out" aria-live="polite"></div><p class="note" style="grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0">Uses a flat (non-informative) prior on log HR, so the posterior equals the normal approximation to the trial data. A sceptical prior would give lower probabilities.</p></div></section>
+<section id="funnel" class="part">
+  <p class="eyebrow">Meta-analysis</p>
+  <h2>Funnel plots and small-study effects</h2>
+  <div style="margin-top:14px"></div><div class="twocol"><svg class="chart" viewBox="0 0 330 280" role="img" aria-label="Funnel plot, symmetric"><line class="grid" x1="46" x2="318" y1="30.0" y2="30.0"/><text class="tick" x="38" y="34.0" text-anchor="end">0</text><line class="grid" x1="46" x2="318" y1="92.8" y2="92.8"/><text class="tick" x="38" y="96.8" text-anchor="end">0.2</text><line class="grid" x1="46" x2="318" y1="155.5" y2="155.5"/><text class="tick" x="38" y="159.5" text-anchor="end">0.4</text><line class="grid" x1="46" x2="318" y1="218.3" y2="218.3"/><text class="tick" x="38" y="222.3" text-anchor="end">0.6</text><line class="tickl" x1="56.5" x2="56.5" y1="234" y2="239"/><text class="tick" x="56.5" y="253" text-anchor="middle">-1.5</text><line class="tickl" x1="108.8" x2="108.8" y1="234" y2="239"/><text class="tick" x="108.8" y="253" text-anchor="middle">-1</text><line class="tickl" x1="161.1" x2="161.1" y1="234" y2="239"/><text class="tick" x="161.1" y="253" text-anchor="middle">-0.5</text><line class="tickl" x1="213.4" x2="213.4" y1="234" y2="239"/><text class="tick" x="213.4" y="253" text-anchor="middle">0</text><line class="tickl" x1="265.7" x2="265.7" y1="234" y2="239"/><text class="tick" x="265.7" y="253" text-anchor="middle">0.5</text><line class="axis" x1="46" x2="318" y1="234" y2="234"/><line class="axis" x1="46" x2="46" y1="30" y2="234"/><text class="axt" x="182.0" y="270" text-anchor="middle">log odds ratio (left = benefit)</text><path d="M176.8,30.0 L43.5,234.0 L310.0,234.0 Z" fill="var(--s3)" opacity=".08" stroke="var(--s3)" stroke-dasharray="4 3"/><line class="guide" x1="176.8" x2="176.8" y1="30.0" y2="234.0"/><line class="ref" x1="213.4" x2="213.4" y1="30.0" y2="234.0"/><circle cx="230.4" cy="184.1" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="116.0" cy="186.1" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="178.3" cy="166.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="178.5" cy="213.8" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="195.5" cy="94.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="204.9" cy="169.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="234.8" cy="209.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="176.3" cy="114.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="179.7" cy="62.0" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="189.2" cy="138.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="169.6" cy="97.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="181.3" cy="94.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="198.4" cy="117.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="164.9" cy="110.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="138.4" cy="131.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="160.7" cy="64.1" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="163.5" cy="109.8" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="196.2" cy="144.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="227.7" cy="137.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="214.8" cy="64.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="162.1" cy="55.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="187.7" cy="102.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="124.4" cy="170.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="169.8" cy="112.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="183.3" cy="54.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="160.7" cy="149.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="125.4" cy="195.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="162.0" cy="197.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="198.1" cy="111.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="174.6" cy="58.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="194.3" cy="116.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="208.5" cy="168.8" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="216.2" cy="138.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="147.6" cy="99.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="164.5" cy="58.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="166.3" cy="94.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="111.0" cy="188.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="127.2" cy="175.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="183.3" cy="58.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="187.7" cy="152.0" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="46.0" y="16.0" text-anchor="start">Symmetric: no sign of small-study bias</text></svg><svg class="chart" viewBox="0 0 330 280" role="img" aria-label="Funnel plot, asymmetric"><line class="grid" x1="46" x2="318" y1="30.0" y2="30.0"/><text class="tick" x="38" y="34.0" text-anchor="end">0</text><line class="grid" x1="46" x2="318" y1="92.8" y2="92.8"/><text class="tick" x="38" y="96.8" text-anchor="end">0.2</text><line class="grid" x1="46" x2="318" y1="155.5" y2="155.5"/><text class="tick" x="38" y="159.5" text-anchor="end">0.4</text><line class="grid" x1="46" x2="318" y1="218.3" y2="218.3"/><text class="tick" x="38" y="222.3" text-anchor="end">0.6</text><line class="tickl" x1="56.5" x2="56.5" y1="234" y2="239"/><text class="tick" x="56.5" y="253" text-anchor="middle">-1.5</text><line class="tickl" x1="108.8" x2="108.8" y1="234" y2="239"/><text class="tick" x="108.8" y="253" text-anchor="middle">-1</text><line class="tickl" x1="161.1" x2="161.1" y1="234" y2="239"/><text class="tick" x="161.1" y="253" text-anchor="middle">-0.5</text><line class="tickl" x1="213.4" x2="213.4" y1="234" y2="239"/><text class="tick" x="213.4" y="253" text-anchor="middle">0</text><line class="tickl" x1="265.7" x2="265.7" y1="234" y2="239"/><text class="tick" x="265.7" y="253" text-anchor="middle">0.5</text><line class="axis" x1="46" x2="318" y1="234" y2="234"/><line class="axis" x1="46" x2="46" y1="30" y2="234"/><text class="axt" x="182.0" y="270" text-anchor="middle">log odds ratio (left = benefit)</text><path d="M176.8,30.0 L43.5,234.0 L310.0,234.0 Z" fill="var(--s3)" opacity=".08" stroke="var(--s3)" stroke-dasharray="4 3"/><line class="guide" x1="176.8" x2="176.8" y1="30.0" y2="234.0"/><line class="ref" x1="213.4" x2="213.4" y1="30.0" y2="234.0"/><circle cx="116.0" cy="186.1" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="195.5" cy="94.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="176.3" cy="114.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="179.7" cy="62.0" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="169.6" cy="97.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="181.3" cy="94.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="198.4" cy="117.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="164.9" cy="110.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="138.4" cy="131.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="160.7" cy="64.1" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="163.5" cy="109.8" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="214.8" cy="64.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="162.1" cy="55.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="187.7" cy="102.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="124.4" cy="170.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="169.8" cy="112.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="183.3" cy="54.2" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="160.7" cy="149.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="125.4" cy="195.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="162.0" cy="197.9" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="198.1" cy="111.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="174.6" cy="58.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="194.3" cy="116.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="147.6" cy="99.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="164.5" cy="58.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="166.3" cy="94.3" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="111.0" cy="188.4" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="127.2" cy="175.6" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><circle cx="183.3" cy="58.5" r="3.6" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="46.0" y="16.0" text-anchor="start">Asymmetric: small unfavourable studies missing</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. Each dot is a study; precise studies sit at the top (small standard error).</p><div class="col"><p>A funnel plot places each study's effect estimate against its precision (standard error, plotted with the smallest at the top). Without bias, small studies scatter widely and large ones cluster near the true effect, forming a symmetric inverted funnel. A missing corner, usually small studies with unfavourable results, suggests <b>publication bias</b> or other small-study effects. Egger's regression test quantifies asymmetry, but with fewer than about 10 studies funnel plots are unreliable.</p></div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading an early-stopped trial's effect size as the true effect: early stopping for benefit tends to exaggerate it.</li><li style="margin-bottom:6px">Treating a crossed futility bound as proof of no effect.</li><li style="margin-bottom:6px">Bayesian probabilities quoted without the prior used.</li><li style="margin-bottom:6px">Over-reading funnel asymmetry, which can also come from genuine differences between small and large studies, not only from publication bias.</li></ul></div><ul class="chk"><li>How many interim analyses were planned, and what boundaries (O'Brien-Fleming, Pocock, alpha-spending)?</li><li>Was the trial stopped early, and at what information fraction?</li><li>For Bayesian results: what prior, what decision threshold, and was it pre-specified?</li><li>For meta-analyses: how many studies, and was small-study bias assessed?</li></ul><h3>Key references</h3><ol class="refs"><li>O'Brien PC, Fleming TR. A multiple testing procedure for clinical trials. <i>Biometrics</i> 1979;35:549–556.</li><li>Lan KKG, DeMets DL. Discrete sequential boundaries for clinical trials. <i>Biometrika</i> 1983;70:659–663.</li><li>Bassler D, et al. Stopping randomized trials early for benefit and estimation of treatment effects: systematic review and meta-regression analysis. <i>JAMA</i> 2010;303:1180–1187.</li><li>Spiegelhalter DJ, Abrams KR, Myles JP. <i>Bayesian Approaches to Clinical Trials and Health-Care Evaluation</i>. Wiley; 2004.</li><li>Egger M, Davey Smith G, Schneider M, Minder C. Bias in meta-analysis detected by a simple, graphical test. <i>BMJ</i> 1997;315:629–634.</li><li>Sterne JAC, et al. Recommendations for examining and interpreting funnel plot asymmetry in meta-analyses of randomised controlled trials. <i>BMJ</i> 2011;343:d4002.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Charts use simulated data generated for this module; definitions and thresholds follow the cited guidelines and methods papers. Checked December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Reading Trial Charts</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/chr-14/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="chart-13.html">← Module 13 · Continuous outcomes over time</a><span></span></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  bindTool('bayescalc', function(){
+    var hr=num('by-hr'), lo=num('by-lo'), hi=num('by-hi'), th=num('by-th');
+    if(!(hr>0&&lo>0&&hi>lo&&th>0)){ $('by-out').innerHTML=''; return; }
+    var m=Math.log(hr), se=(Math.log(hi)-Math.log(lo))/3.92;
+    var p1=Phi((0-m)/se), pt=Phi((Math.log(th)-m)/se);
+    $('by-out').innerHTML='<div class="hi"><b>'+(100*p1).toFixed(1)+'%</b><span>P(HR &lt; 1)</span></div><div><b>'+(100*pt).toFixed(1)+'%</b><span>P(HR &lt; '+th+')</span></div><div><b>'+se.toFixed(3)+'</b><span>SE of log HR</span></div>';
+  });
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

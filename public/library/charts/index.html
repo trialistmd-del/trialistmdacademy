@@ -1,0 +1,234 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reading Trial Charts · TrialistMD</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div><div class="wrap"><header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html" aria-current=page>All modules</a></nav></header><div class="vhero"><p class="volno">A SERIES IN 14 MODULES · SURVIVAL · ONCOLOGY RESPONSE · DOSE, PK AND SAFETY · DESIGN AND FLOW</p><h1>Reading Trial Charts: How to Read the Figures in Trial Papers</h1><p class="lede">Kaplan-Meier curves, forest plots, waterfall, swimmer and spider plots, concentration-time and exposure-response curves, safety graphics, CONSORT diagrams, interim boundaries and Bayesian plots. Each module has an annotated example, a step-by-step reading guide, worked numbers, common traps and a quiz.</p><p class="disc">All figures use simulated data made for teaching; definitions follow the cited guidelines.</p></div><div class="callout"><b>How each module works.</b> Numbered black markers on the main figure match a numbered reading guide underneath. Then come worked examples with real arithmetic, the traps that catch experienced readers, and a checklist of questions to ask of any published version of the chart.</div><div class="shelf"><p class="phase">Foundations</p><a class="vol" href="chart-01.html"><span class="vn">1</span><span><span class="vt" style="display:block">Before you read any chart</span><span class="vc" style="display:block">Analysis sets · linear vs log axes · SD, SE and 95% CI · truncated axes · relative vs absolute risk</span></span><span class="badge live">Module</span></a><p class="phase">Survival and time-to-event</p><a class="vol" href="chart-02.html"><span class="vn">2</span><span><span class="vt" style="display:block">Kaplan-Meier curves</span><span class="vc" style="display:block">Steps and censoring ticks · median and its CI · number at risk · follow-up · the unreliable tail</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-03.html"><span class="vn">3</span><span><span class="vt" style="display:block">Hazard ratios, crossing curves and RMST</span><span class="vc" style="display:block">Log-rank and HR · proportional hazards · delayed separation and crossing curves · RMST and milestones</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-04.html"><span class="vn">4</span><span><span class="vt" style="display:block">Forest plots</span><span class="vc" style="display:block">Subgroup forest plots · interaction tests · box size and weight · meta-analysis diamonds</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-05.html"><span class="vn">5</span><span><span class="vt" style="display:block">Cumulative incidence and competing risks</span><span class="vc" style="display:block">1 − KM versus cumulative incidence · competing risks · cumulative event curves</span></span><span class="badge live">Module</span></a><p class="phase">Oncology response</p><a class="vol" href="chart-06.html"><span class="vn">6</span><span><span class="vt" style="display:block">Waterfall plots</span><span class="vc" style="display:block">Best % change · RECIST 1.1 lines at −30% and +20% · colour by best response · what a waterfall hides</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-07.html"><span class="vn">7</span><span><span class="vt" style="display:block">Swimmer plots</span><span class="vc" style="display:block">One lane per patient · response onset and duration · ongoing arrows · reasons for stopping</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-08.html"><span class="vn">8</span><span><span class="vt" style="display:block">Spider plots and duration of response</span><span class="vc" style="display:block">Tumour size over time per patient · pseudoprogression · duration of response among responders</span></span><span class="badge live">Module</span></a><p class="phase">Dose, PK and safety</p><a class="vol" href="chart-09.html"><span class="vn">9</span><span><span class="vt" style="display:block">Concentration-time and dose-response curves</span><span class="vc" style="display:block">Linear and semi-log concentration-time · Cmax, Tmax, AUC, half-life · dose proportionality · Emax curves</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-10.html"><span class="vn">10</span><span><span class="vt" style="display:block">Exposure-response plots</span><span class="vc" style="display:block">Exposure quartiles · logistic E-R curves · therapeutic window · confounding by clearance</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-11.html"><span class="vn">11</span><span><span class="vt" style="display:block">Safety graphics</span><span class="vc" style="display:block">AE dot plot with risk differences · butterfly bars · grade heat maps · eDISH and Hy&#x27;s law</span></span><span class="badge live">Module</span></a><p class="phase">Design and flow</p><a class="vol" href="chart-12.html"><span class="vn">12</span><span><span class="vt" style="display:block">The CONSORT flow diagram</span><span class="vc" style="display:block">Enrolment, allocation, follow-up, analysis · CONSORT 2025 · reading drop-out and imbalance</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-13.html"><span class="vn">13</span><span><span class="vt" style="display:block">Continuous outcomes over time</span><span class="vc" style="display:block">Mean change with CIs · spaghetti plots · cumulative distribution (responder) curves</span></span><span class="badge live">Module</span></a><a class="vol" href="chart-14.html"><span class="vn">14</span><span><span class="vt" style="display:block">Interim boundaries, Bayesian and funnel plots</span><span class="vc" style="display:block">Group-sequential efficacy and futility boundaries · Bayesian posteriors · funnel plots</span></span><span class="badge live">Module</span></a></div><p class="fnote" style="margin-top:32px">Educational reference for trialistmd.com. Checked December 2026.</p></div><script src="/library/academy.js" defer></script></body></html>

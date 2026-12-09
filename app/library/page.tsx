@@ -17,8 +17,8 @@ export default function LibraryPage() {
     <div className="wrap">
       <section className="block" aria-labelledby="lib-h">
         <p className="kicker">Reference library</p>
-        <h1 id="lib-h">Trial designs and regulatory pathways, explained through real trials</h1>
-        <p className="lede">Three full reference series with interactive calculators, trial schematics, fact sheets and charts. Free to read; no sign-in needed. The three short course modules, with quizzes and the certificate, are under <a href="/modules">Modules</a>.</p>
+        <h1 id="lib-h">Trial designs, regulatory pathways and trial charts, explained</h1>
+        <p className="lede">Five full reference series with interactive calculators, trial schematics, real-trial fact sheets and annotated charts. Free to read; no sign-in needed. The three short course modules, with quizzes and the certificate, are under <a href="/modules">Modules</a>.</p>
         <p className="disclaimer" role="note"><strong>Educational content; not regulatory or clinical advice.</strong> Figures were checked against primary publications and regulator pages in December 2026; check current guidance before acting on them.</p>
         <nav aria-label="Series" className="row" style={{ marginTop: 8 }}>
           {libs.map(l => <a key={l.id} className="btn quiet" href={`#${l.id}`}>{l.title}</a>)}

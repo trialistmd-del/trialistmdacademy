@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What problem does the delayed-start design address?",
+  "options": [
+   "Testing two drugs at once",
+   "Reducing the number of patients on placebo",
+   "Measuring bioequivalence",
+   "Separating symptomatic benefit from slowing of the underlying disease"
+  ],
+  "answer": 3,
+  "explanation": "Both kinds of drug beat placebo in a standard trial."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Why does a purely symptomatic drug fail the delayed-start test?",
+  "options": [
+   "The delayed-start group catches up once it receives the drug",
+   "It never beats placebo in phase 1",
+   "Its effect is too large",
+   "It causes more drop-outs"
+  ],
+  "answer": 0,
+  "explanation": "A persistent gap suggests disease modification."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Which result did rasagiline 1 mg achieve in ADAGIO?",
+  "options": [
+   "Only the phase 1 slope",
+   "All three hierarchical endpoints, including week-72 UPDRS change 2.82 vs 4.52",
+   "None of the endpoints",
+   "Superiority for 2 mg but not 1 mg"
+  ],
+  "answer": 1,
+  "explanation": "The 1 mg dose met all three; 2 mg did not."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Why was ADAGIO not accepted as proof of disease modification?",
+  "options": [
+   "It lacked a placebo phase",
+   "The 2 mg dose failed and the 1.7-point difference was of uncertain clinical importance",
+   "The trial was not randomised",
+   "It used healthy volunteers"
+  ],
+  "answer": 1,
+  "explanation": "Inconsistent dose findings weakened the conclusion."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "Open-label extensions in which placebo patients later start drug are as reliable as a planned double-blind delayed-start phase.",
+  "answer": false,
+  "explanation": "Open-label extensions lose blinding and randomised comparability."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "What does the slope non-inferiority test in phase 2 check?",
+  "options": [
+   "That the delayed group improved faster",
+   "That the two groups worsen in parallel, so the gap is stable rather than closing",
+   "That phase 1 was long enough",
+   "That the drug is safe"
+  ],
+  "answer": 1,
+  "explanation": "A closing gap would suggest only a lag in symptomatic effect."
+ }
+]

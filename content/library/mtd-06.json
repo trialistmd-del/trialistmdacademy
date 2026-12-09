@@ -1,0 +1,129 @@
+{
+ "id": "mtd-06",
+ "title": "Bioequivalence and Replicate Designs: How Generics Are Approved",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 6",
+ "minutes": 10,
+ "summary": "The 2×2 crossover bioequivalence study, the 80–125% rule and the 90% confidence interval, two one-sided tests, and the replicate designs and scaled limits used for highly variable and narrow-therapeutic-index drugs.",
+ "page": "/library/designs/design-06.html",
+ "cover": "/library/covers/mtd-06.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "What bioequivalence means"
+  },
+  {
+   "id": "design",
+   "title": "The standard 2×2 crossover BE study"
+  },
+  {
+   "id": "rule",
+   "title": "The 80–125% rule and the 90% confidence interval"
+  },
+  {
+   "id": "calc",
+   "title": "Does this study pass?"
+  },
+  {
+   "id": "hvd",
+   "title": "Highly variable drugs, replicate designs and narrow-therapeutic-index drugs"
+  },
+  {
+   "id": "tacro",
+   "title": "Generic tacrolimus in kidney and liver transplant recipients"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is the standard bioequivalence criterion?",
+   "options": [
+    "The point estimate within 90–110%",
+    "The 90% CI of the test/reference geometric mean ratio for AUC and Cmax within 80.00–125.00%",
+    "The 95% CI of the difference within ±20%",
+    "p > 0.05 for the difference"
+   ],
+   "answer": 1,
+   "explanation": "Average bioequivalence uses the 90% CI on the log scale."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why is the limit 125% rather than 120%?",
+   "options": [
+    "It is a historical typing error",
+    "Generics may be up to 25% stronger",
+    "To allow for food effects",
+    "The limits are symmetric on the log scale: 1/0.8 = 1.25"
+   ],
+   "answer": 3,
+   "explanation": "Log-transformed data give multiplicative limits."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A 90% CI corresponds to which testing procedure?",
+   "options": [
+    "A superiority test at 5%",
+    "Two one-sided tests (TOST), each at 5%",
+    "One two-sided test at 10%",
+    "A chi-squared test"
+   ],
+   "answer": 1,
+   "explanation": "Each one-sided test rejects one direction of non-equivalence."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "When can EMA widen the Cmax limits up to 69.84–143.19%?",
+   "options": [
+    "For highly variable drugs with reference within-subject CV ≥50%, shown in a replicate design",
+    "For any drug with a long half-life",
+    "Whenever the study fails",
+    "For narrow-therapeutic-index drugs"
+   ],
+   "answer": 0,
+   "explanation": "ABEL scales limits to CVwR, capped at 50%, with a point-estimate constraint."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "A narrow-therapeutic-index drug such as warfarin may need tighter limits (EMA 90.00–111.11% for AUC).",
+   "answer": true,
+   "explanation": "Small exposure differences matter clinically for NTI drugs."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What did the FDA-funded tacrolimus replicate BE study in transplant recipients show?",
+   "options": [
+    "Innovator and two generics, and the two generics with each other, met FDA BE criteria in patients",
+    "Generic tacrolimus caused more acute rejections",
+    "Healthy-volunteer BE did not apply to patients",
+    "Only the kidney cohort met the criteria"
+   ],
+   "answer": 0,
+   "explanation": "All comparisons met FDA average and scaled BE; EMA NTI limits were narrowly missed for one comparison."
+  },
+  {
+   "id": "q7",
+   "type": "mcq",
+   "prompt": "Why are BE studies usually done in healthy volunteers?",
+   "options": [
+    "Patients cannot take generics",
+    "The question is about the formulation, and healthy volunteers reduce variability",
+    "Regulators forbid patient studies",
+    "Healthy volunteers metabolise drugs faster"
+   ],
+   "answer": 1,
+   "explanation": "Exceptions include cytotoxic drugs, studied in patients."
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What are LS means in a mean-change plot?",
+  "options": [
+   "Raw averages of observed patients",
+   "Last observations carried forward",
+   "Medians",
+   "Model-based estimates (e.g. from MMRM), adjusted for covariates and missing-data assumptions"
+  ],
+  "answer": 3,
+  "explanation": "The caption should say which is plotted."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "What does a spaghetti plot reveal that a mean line hides?",
+  "options": [
+   "The p-value",
+   "How widely individual patients' trajectories vary and cross",
+   "The treatment effect",
+   "The MCID"
+  ],
+  "answer": 1,
+  "explanation": "Some placebo patients improve more than the average drug patient."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "In a cumulative distribution (responder) plot, the vertical gap between arms at a threshold shows what?",
+  "options": [
+   "The mean difference",
+   "The difference in the proportion of patients reaching that level of change",
+   "The hazard ratio",
+   "The number of drop-outs"
+  ],
+  "answer": 1,
+  "explanation": "eCDF plots show every responder threshold at once."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Why do completer-only means often look better than other analyses?",
+  "options": [
+   "They include imputed values",
+   "Patients doing well are more likely to stay",
+   "They use more data",
+   "Completers are randomised again"
+  ],
+  "answer": 1,
+  "explanation": "Completers are a selected group."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "Which guideline introduced estimands and intercurrent events into trial analysis?",
+  "options": [
+   "RECIST 1.1",
+   "CONSORT 2010",
+   "ICH E9(R1)",
+   "ICH E6(R3)"
+  ],
+  "answer": 2,
+  "explanation": "ICH E9(R1), 2019."
+ },
+ {
+  "id": "q6",
+  "type": "tf",
+  "prompt": "A statistically significant mean difference is always clinically important.",
+  "answer": false,
+  "explanation": "Compare with the minimal clinically important difference."
+ }
+]

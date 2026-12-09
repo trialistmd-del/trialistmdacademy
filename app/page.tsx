@@ -71,8 +71,8 @@ export default async function Home() {
       <section className="block" aria-labelledby="course-h">
         <div className="wrap">
           <p className="kicker">Courses</p>
-          <h2 id="course-h">Four courses, {totalModules} modules</h2>
-          <p className="lede">Start with the short foundations course, then go deep with the three reference series. Every module has a quiz; every course has its own certificate.</p>
+          <h2 id="course-h">{['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'][courses.length - 1] ?? courses.length} courses, {totalModules} modules</h2>
+          <p className="lede">Start with the short foundations course, then go deep with the reference series. Every module has a quiz; every course has its own certificate.</p>
           <div className="grid two">
             {courses.map(c => (
               <a key={c.course.id} className={`card a-${c.course.accent}`} href={`/modules#${c.course.id}`} style={{ textDecoration: 'none' }}>

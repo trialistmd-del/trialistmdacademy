@@ -1,0 +1,112 @@
+{
+ "id": "mtd-03",
+ "title": "Factorial Designs: Two Questions in One Trial",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 3",
+ "minutes": 10,
+ "summary": "How a 2×2 factorial trial answers two questions with one sample, why interaction is the key assumption, and what ISIS-2, HOPE-3, the Physicians' Health Study and VITAL show about additive, mixed and null factors.",
+ "page": "/library/designs/design-03.html",
+ "cover": "/library/covers/mtd-03.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "Two questions for the price of one"
+  },
+  {
+   "id": "inter",
+   "title": "Interaction: the assumption that makes it work"
+  },
+  {
+   "id": "isis2",
+   "title": "ISIS-2: streptokinase and aspirin in suspected myocardial infarction"
+  },
+  {
+   "id": "hope3",
+   "title": "HOPE-3: one factor works, the other does not"
+  },
+  {
+   "id": "more",
+   "title": "Primary-prevention factorials: PHS and VITAL"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a 2×2 factorial trial of drugs A and B, how is the effect of A estimated?",
+   "options": [
+    "It cannot be estimated without a separate trial",
+    "By comparing all patients given A with all not given A (the margins)",
+    "By comparing A only with neither",
+    "By comparing A + B with B only"
+   ],
+   "answer": 1,
+   "explanation": "Each patient contributes to both comparisons, which is why factorial trials are efficient."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What assumption makes the \"two trials for the price of one\" efficiency valid?",
+   "options": [
+    "Equal numbers in every cell",
+    "Both drugs work",
+    "No important interaction between A and B",
+    "The drugs have the same side effects"
+   ],
+   "answer": 2,
+   "explanation": "If the effect of A depends on B, the margin estimates are averages that may mislead."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In ISIS-2, what was 5-week vascular mortality with both streptokinase and aspirin compared with neither?",
+   "options": [
+    "8.0% vs 13.2%",
+    "10.7% vs 10.7%",
+    "9.2% vs 12.0%",
+    "9.4% vs 11.8%"
+   ],
+   "answer": 0,
+   "explanation": "Combining the two drugs gave the largest reduction, consistent with additive effects."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "In HOPE-3, which factor reduced major cardiovascular events?",
+   "options": [
+    "Neither",
+    "Both equally",
+    "Blood-pressure lowering, not rosuvastatin",
+    "Rosuvastatin, not blood-pressure lowering overall"
+   ],
+   "answer": 3,
+   "explanation": "The factorial design gave a clear answer for each question separately."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "A factorial trial powered for main effects is usually well powered to detect an interaction.",
+   "answer": false,
+   "explanation": "Detecting an interaction needs roughly four times as many patients as a main effect of the same size."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "Why did VITAL test vitamin D and omega-3 together in one factorial trial?",
+   "options": [
+    "Because separate trials were forbidden",
+    "Because they are always given together",
+    "To test their interaction as the primary aim",
+    "To answer two prevention questions in one large population at little extra cost"
+   ],
+   "answer": 3,
+   "explanation": "Prevention trials are large and long, so factorial designs are attractive."
+  }
+ ]
+}

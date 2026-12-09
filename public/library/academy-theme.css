@@ -34,7 +34,7 @@ h1,h2,h3{color:var(--ink)}
 .ac-cover img{display:block; width:100%; height:auto; border-radius:20px}
 .ac-meta{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:14px; color:var(--muted); margin:0 0 10px}
 .ac-tag{font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:999px; color:#493426}
-.ac-tag.onc{background:#F9D9D4} .ac-tag.non{background:#E4DEFA} .ac-tag.reg{background:#CFE3E3}
+.ac-tag.onc{background:#F9D9D4} .ac-tag.non{background:#E4DEFA} .ac-tag.reg{background:#CFE3E3} .ac-tag.chr{background:#FBEBC0} .ac-tag.mtd{background:#D7EEE0}
 .ac-progress{display:none; align-items:center; gap:10px; font-size:14px; font-weight:600}
 .ac-progress.on{display:flex}
 .ac-track{width:140px; height:8px; border-radius:999px; background:#F1E3DA; overflow:hidden}

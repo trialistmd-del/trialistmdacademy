@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Two hazard ratios, 0.5 and 2.0, are drawn on a forest plot. Why should the axis be logarithmic?",
+  "options": [
+   "To make small effects look larger",
+   "Because confidence intervals are always symmetric on a linear axis",
+   "Because hazard ratios cannot be below 1",
+   "So that a halving and a doubling sit the same distance from 1"
+  ],
+  "answer": 3,
+  "explanation": "Ratios are multiplicative; on a log axis 0.5 and 2 are equally far from 1, and their CIs become symmetric."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Which error bar shrinks as the sample size grows?",
+  "options": [
+   "The standard error",
+   "The interquartile range",
+   "The range",
+   "The standard deviation"
+  ],
+  "answer": 0,
+  "explanation": "SE = SD/√n, so it falls with larger samples; the SD describes patient-to-patient spread and does not."
+ },
+ {
+  "id": "q3",
+  "type": "tf",
+  "prompt": "If the 95% confidence intervals of two group means overlap, the difference between the groups cannot be statistically significant.",
+  "answer": false,
+  "explanation": "Intervals can overlap by up to about a quarter of their length while p is still below 0.05. Test the CI of the difference."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "A risk falls from 2% to 1%. What is the number needed to treat?",
+  "options": [
+   "100",
+   "50",
+   "2",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "Absolute risk reduction = 1 percentage point = 0.01; NNT = 1/0.01 = 100."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "A bar chart of response rates starts its y-axis at 60%. What is the problem?",
+  "options": [
+   "Nothing, as long as the bars are labelled",
+   "Response rates should be shown as lines",
+   "Bar length no longer represents the value, so differences look exaggerated",
+   "Bar charts must use a log axis"
+  ],
+  "answer": 2,
+  "explanation": "Bars encode values by length, so their axis should start at zero."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "In a mean-change plot, why read the \"n analysed\" row under each visit?",
+  "options": [
+   "It gives the number of adverse events",
+   "It is needed to convert SD to SE only",
+   "It shows the statistical power at each visit",
+   "Later means may describe a smaller, selected group of patients"
+  ],
+  "answer": 3,
+  "explanation": "Drop-out shrinks the denominator; later means describe the patients who remained."
+ }
+]

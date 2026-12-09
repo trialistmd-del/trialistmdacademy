@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "In a swimmer plot, what does an arrow at the end of a lane mean?",
+  "options": [
+   "The patient died",
+   "The patient is still on treatment at data cut-off: the duration is censored",
+   "The patient progressed",
+   "The dose was increased"
+  ],
+  "answer": 1,
+  "explanation": "Arrows mean the story is not finished."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Why can you not read a median duration of response directly from the lanes?",
+  "options": [
+   "Many lanes are ongoing (censored), so a Kaplan-Meier estimate is needed",
+   "Lanes start at different dates",
+   "Lanes are not to scale",
+   "Only non-responders are shown"
+  ],
+  "answer": 0,
+  "explanation": "Censoring must be handled with KM methods."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What does a swimmer plot add that a waterfall plot lacks?",
+  "options": [
+   "Randomised comparison",
+   "A p-value",
+   "Depth of tumour shrinkage",
+   "Timing and duration of benefit, and reasons treatment stopped"
+  ],
+  "answer": 3,
+  "explanation": "Waterfall = depth; swimmer = timing and duration."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "Time to response in a swimmer plot depends partly on the scan schedule.",
+  "answer": true,
+  "explanation": "Responses are only detected at scheduled scans."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "A swimmer plot shows only responders. What is the risk?",
+  "options": [
+   "It cannot show dose reductions",
+   "It overstates toxicity",
+   "It hides how many patients progressed quickly",
+   "It must use a log axis"
+  ],
+  "answer": 2,
+  "explanation": "Always check how many treated patients are shown."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Benefit continuing after a dose reduction (open circle) is a hint toward what?",
+  "options": [
+   "Pseudoprogression",
+   "That the drug is ineffective",
+   "That a lower dose may retain efficacy",
+   "That the patient should be excluded"
+  ],
+  "answer": 2,
+  "explanation": "Relevant to dose optimisation (Project Optimus)."
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Why do O'Brien-Fleming boundaries set a very high bar at early interim analyses?",
+  "options": [
+   "To spend little alpha early so the final test stays close to the usual threshold",
+   "To make early stopping impossible",
+   "Because early data are always biased",
+   "Because they are Bayesian"
+  ],
+  "answer": 0,
+  "explanation": "Early boundary Z ≈ 3.47 with three looks; final ≈ 2.00."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "A trial stops early for benefit. What should you expect about its effect estimate?",
+  "options": [
+   "It underestimates harm only",
+   "It is unbiased",
+   "It tends to overestimate the true effect",
+   "It cannot be reported"
+  ],
+  "answer": 2,
+  "explanation": "Stopping at a random high exaggerates the effect."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What does \"non-binding\" futility mean?",
+  "options": [
+   "It applies only to safety",
+   "The trial must stop",
+   "The monitoring committee may continue despite crossing it without inflating type I error",
+   "Futility is tested after the final analysis"
+  ],
+  "answer": 2,
+  "explanation": "Non-binding bounds are advisory."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "In a Bayesian plot, what does the area of the posterior left of HR = 1 represent?",
+  "options": [
+   "The probability that the drug is beneficial",
+   "The prior probability",
+   "The power",
+   "The p-value"
+  ],
+  "answer": 0,
+  "explanation": "Posteriors read directly as probabilities."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "A sceptical prior centred on no effect pulls the posterior estimate toward HR = 1.",
+  "answer": true,
+  "explanation": "It tests whether the data could persuade a doubter."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "What does an asymmetric funnel plot with missing small unfavourable studies suggest?",
+  "options": [
+   "Possible publication bias or other small-study effects",
+   "High statistical power",
+   "Proof of fraud",
+   "Perfect homogeneity"
+  ],
+  "answer": 0,
+  "explanation": "Asymmetry can also have other causes; with fewer than ~10 studies funnel plots are unreliable."
+ }
+]

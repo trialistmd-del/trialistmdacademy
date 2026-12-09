@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What does an exposure-response plot use on the x-axis instead of assigned dose?",
+  "options": [
+   "Response rate",
+   "Time since randomisation",
+   "Each patient's measured or predicted exposure (AUC, Cmin, Cmax)",
+   "Body weight only"
+  ],
+  "answer": 2,
+  "explanation": "Natural variation in exposure is used to study effects."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Efficacy plateaus while toxicity keeps rising with exposure. What does this suggest?",
+  "options": [
+   "The drug is inactive",
+   "Exposure is irrelevant",
+   "A lower dose may keep most of the benefit with less toxicity",
+   "The highest dose is always best"
+  ],
+  "answer": 2,
+  "explanation": "This is the therapeutic-window reasoning behind dose optimisation."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "All patients received the same antibody dose, yet survival is best in the highest-exposure quartile. What is a likely explanation?",
+  "options": [
+   "Measurement error only",
+   "Confounding: sicker patients clear the drug faster and have worse prognosis",
+   "Proof that higher doses improve survival",
+   "Randomisation failure"
+  ],
+  "answer": 1,
+  "explanation": "Clearance tracks disease burden (e.g. pembrolizumab, Turner 2018)."
+ },
+ {
+  "id": "q4",
+  "type": "tf",
+  "prompt": "Survival curves split by exposure quartile are a randomised comparison.",
+  "answer": false,
+  "explanation": "Patients \"choose\" exposure through their biology."
+ },
+ {
+  "id": "q5",
+  "type": "mcq",
+  "prompt": "Which approach helps reduce confounding in exposure-response analyses?",
+  "options": [
+   "Ignoring covariates",
+   "Using early or baseline exposure and adjusting for prognostic factors",
+   "Plotting on a linear scale",
+   "Using steady-state exposure only"
+  ],
+  "answer": 1,
+  "explanation": "Also compare with randomised dose arms."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Why show quartile points with the model curve?",
+  "options": [
+   "To show the p-value",
+   "To indicate dose levels",
+   "To replace the model",
+   "To check that the model fits the observed data"
+  ],
+  "answer": 3,
+  "explanation": "The model should pass through the observed rates."
+ }
+]

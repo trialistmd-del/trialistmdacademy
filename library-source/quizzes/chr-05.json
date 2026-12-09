@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Relapse can be pre-empted by death from other causes. What happens if deaths are censored and 1 − KM is plotted?",
+  "options": [
+   "The relapse risk is underestimated",
+   "Nothing changes",
+   "The relapse risk is overestimated",
+   "The curve becomes a hazard ratio"
+  ],
+  "answer": 2,
+  "explanation": "Censoring assumes those patients could still relapse, inflating the estimate."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "Which estimator gives the actual proportion of patients who relapse when death competes?",
+  "options": [
+   "The Aalen-Johansen cumulative incidence function",
+   "Kaplan-Meier",
+   "Reverse Kaplan-Meier",
+   "Log-rank"
+  ],
+  "answer": 0,
+  "explanation": "The cumulative incidence function accounts for competing events."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "In a stacked cumulative incidence plot, what must be true at every time point?",
+  "options": [
+   "The bands for each state add up to 100%",
+   "Relapse is always the largest band",
+   "The y-axis is logarithmic",
+   "Bands never change size"
+  ],
+  "answer": 0,
+  "explanation": "Each patient is in exactly one state."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Which hazard ratio relates directly to the cumulative incidence curve?",
+  "options": [
+   "The Fine-Gray subdistribution hazard ratio",
+   "The cause-specific hazard ratio",
+   "The log-rank statistic",
+   "The odds ratio"
+  ],
+  "answer": 0,
+  "explanation": "Subdistribution HRs map to cumulative incidence; cause-specific HRs to event rates among those still at risk."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "In a large cardiovascular outcomes trial, cutting the y-axis to 0–14% is acceptable as long as you read the absolute differences.",
+  "answer": true,
+  "explanation": "Event rates are low, so the axis is cut legitimately, but the visual gap overstates absolute differences."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "A composite endpoint (CV death, MI or stroke) improves. What should you check next?",
+  "options": [
+   "The y-axis colour",
+   "Which components drive the result",
+   "Only the overall p-value",
+   "Whether the curve starts at 100%"
+  ],
+  "answer": 1,
+  "explanation": "A composite is only as convincing as its most important component."
+ }
+]

@@ -1,0 +1,116 @@
+{
+ "id": "chr-09",
+ "title": "Concentration-Time and Dose-Response Curves",
+ "category": "chart-reading",
+ "series": "Reading Trial Charts · Module 9",
+ "minutes": 10,
+ "summary": "How to read pharmacokinetic curves on linear and semi-log axes, what Cmax, Tmax, AUC and half-life mean, how drugs accumulate to steady state, how dose proportionality is judged, and how Emax dose-response curves are built.",
+ "page": "/library/charts/chart-09.html",
+ "cover": "/library/covers/chr-09.svg",
+ "sections": [
+  {
+   "id": "ct",
+   "title": "Concentration-time curves"
+  },
+  {
+   "id": "params",
+   "title": "Reading PK parameters and their summaries"
+  },
+  {
+   "id": "ss",
+   "title": "Repeated dosing: accumulation and steady state"
+  },
+  {
+   "id": "prop",
+   "title": "Dose proportionality"
+  },
+  {
+   "id": "emax",
+   "title": "Dose-response curves and the Emax model"
+  },
+  {
+   "id": "calc",
+   "title": "Half-life and accumulation from two concentrations"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "On a semi-log concentration-time plot, a straight terminal line indicates what?",
+   "options": [
+    "Enterohepatic recycling",
+    "Saturated absorption",
+    "First-order (exponential) elimination",
+    "Zero-order elimination"
+   ],
+   "answer": 2,
+   "explanation": "The slope is −λz; half-life = ln2/λz."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which summary is usually used for Cmax and AUC?",
+   "options": [
+    "Geometric mean with CV%",
+    "Arithmetic mean only",
+    "Maximum value",
+    "Mode"
+   ],
+   "answer": 0,
+   "explanation": "PK parameters are right-skewed."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Why is Tmax usually reported as median and range?",
+   "options": [
+    "It is the same in all subjects",
+    "It equals the half-life",
+    "It can only take the scheduled sampling times",
+    "It is normally distributed"
+   ],
+   "answer": 2,
+   "explanation": "Tmax is a discrete sampled time."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Roughly how long does a drug take to reach steady state with repeated dosing?",
+   "options": [
+    "One dosing interval",
+    "4–5 half-lives, regardless of dose",
+    "It depends only on the dose",
+    "Two Tmax values"
+   ],
+   "answer": 1,
+   "explanation": "Steady state depends on half-life."
+  },
+  {
+   "id": "q5",
+   "type": "mcq",
+   "prompt": "In a power-model dose-proportionality plot, exact proportionality corresponds to what slope on log-log axes?",
+   "options": [
+    "0.5",
+    "1",
+    "2",
+    "0"
+   ],
+   "answer": 1,
+   "explanation": "AUC = α·dose^β with β = 1."
+  },
+  {
+   "id": "q6",
+   "type": "tf",
+   "prompt": "On an Emax dose-response curve, doses well above the ED50 usually add little extra effect.",
+   "answer": true,
+   "explanation": "The curve plateaus; extra dose mainly adds toxicity."
+  }
+ ]
+}

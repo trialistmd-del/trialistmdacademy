@@ -1,0 +1,330 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 2 · Kaplan-Meier curves · Reading Trial Charts</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="chr-02"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="chart-02.html" aria-current=page>Module 2 · Kaplan-Meier curves</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/chr-02.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag chr">Reading Trial Charts · Module 2</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 2 OF 14 · SURVIVAL AND TIME-TO-EVENT</p>
+  <h1>Kaplan-Meier Curves: Steps, Censoring, Medians and the Number at Risk</h1>
+  <p class="lede">How the curve is built, how to read medians and landmark rates with their uncertainty, how to judge follow-up and maturity, and why the right-hand tail is the least trustworthy part of the plot.</p>
+  <p class="disc">Every chart in this module is drawn from simulated data, made for teaching. The reading rules apply to real trial figures.</p>
+</div>
+<ul class="toc"><li><a href="#idea"><span class="n">01</span><span class="t">What the curve estimates</span><span class="d">Survival probability over time</span></a></li><li><a href="#read"><span class="n">02</span><span class="t">Read it step by step</span><span class="d">An annotated example</span></a></li><li><a href="#numbers"><span class="n">03</span><span class="t">Getting numbers off the curve</span><span class="d">Medians, landmarks and their CIs</span></a></li><li><a href="#followup"><span class="n">04</span><span class="t">Follow-up and maturity</span><span class="d">Reverse KM, events, the tail</span></a></li><li><a href="#traps"><span class="n">05</span><span class="t">Traps and checklist</span><span class="d">What experienced readers miss</span></a></li></ul>
+<section id="idea" class="part">
+  <p class="eyebrow">Concept</p>
+  <h2>What a Kaplan-Meier curve estimates</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A Kaplan-Meier (KM) curve estimates the probability of remaining <b>event-free</b> (alive, or alive without progression) at each point in time. It handles the central problem of trial data: patients are followed for different lengths of time, and many have not had the event when the data are cut. Those patients are <b>censored</b>: we know they were event-free up to their last contact, and nothing after.</p><p>The curve only moves when an event happens. At each event time it drops by the fraction of patients still <b>at risk</b> who had the event. Censored patients leave the risk set without causing a drop. So late drops are larger, because the same single event is divided by fewer patients.</p></div><div class="qa"><p style="font-weight:600;margin-top:2px">The arithmetic of one step</p><p>Suppose 80 patients are still at risk at month 10 and 2 progress at that time. The curve is multiplied by (1 − 2/80) = 0.975. If it stood at 60%, it falls to 58.5%.</p><p>With only 8 patients at risk, the same 2 events multiply the curve by 0.75: from 60% to 45%. This is why the right-hand end of a KM curve jumps in big, unreliable steps.</p></div></section>
+<section id="read" class="part">
+  <p class="eyebrow">Annotated example</p>
+  <h2>Read it step by step</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Progression-free survival, drug versus control (160 patients per arm)</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 456" role="img" aria-label="Annotated Kaplan-Meier plot of progression-free survival"><line class="grid" x1="70" x2="656" y1="354.0" y2="354.0"/><text class="tick" x="62" y="358.0" text-anchor="end">0%</text><line class="grid" x1="70" x2="656" y1="287.2" y2="287.2"/><text class="tick" x="62" y="291.2" text-anchor="end">20%</text><line class="grid" x1="70" x2="656" y1="220.4" y2="220.4"/><text class="tick" x="62" y="224.4" text-anchor="end">40%</text><line class="grid" x1="70" x2="656" y1="153.6" y2="153.6"/><text class="tick" x="62" y="157.6" text-anchor="end">60%</text><line class="grid" x1="70" x2="656" y1="86.8" y2="86.8"/><text class="tick" x="62" y="90.8" text-anchor="end">80%</text><line class="grid" x1="70" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="62" y="24.0" text-anchor="end">100%</text><line class="tickl" x1="70.0" x2="70.0" y1="354" y2="359"/><text class="tick" x="70.0" y="373" text-anchor="middle">0</text><line class="tickl" x1="165.0" x2="165.0" y1="354" y2="359"/><text class="tick" x="165.0" y="373" text-anchor="middle">6</text><line class="tickl" x1="260.1" x2="260.1" y1="354" y2="359"/><text class="tick" x="260.1" y="373" text-anchor="middle">12</text><line class="tickl" x1="355.1" x2="355.1" y1="354" y2="359"/><text class="tick" x="355.1" y="373" text-anchor="middle">18</text><line class="tickl" x1="450.1" x2="450.1" y1="354" y2="359"/><text class="tick" x="450.1" y="373" text-anchor="middle">24</text><line class="tickl" x1="545.1" x2="545.1" y1="354" y2="359"/><text class="tick" x="545.1" y="373" text-anchor="middle">30</text><line class="tickl" x1="640.2" x2="640.2" y1="354" y2="359"/><text class="tick" x="640.2" y="373" text-anchor="middle">36</text><line class="axis" x1="70" x2="656" y1="354" y2="354"/><line class="axis" x1="70" x2="70" y1="20" y2="354"/><text class="axt" x="363.0" y="390" text-anchor="middle">Months since randomisation</text><text class="axt" transform="translate(14 187.0) rotate(-90)" text-anchor="middle">Progression-free survival</text><path d="M70.0,20.0H70.3V22.1H71.1V24.2H71.4V26.3H76.2V28.4H76.8V30.5H80.5V32.6H93.0V34.8H93.3V36.9H95.7V39.1H97.4V43.4H103.1V45.5H104.8V47.7H107.7V49.8H110.7V52.0H113.4V54.2H115.1V56.3H116.1V58.5H116.6V60.6H117.0V62.8H117.4V64.9H118.8V67.1H119.6V69.3H123.8V71.4H124.5V73.6H125.0V75.8H125.1V78.0H133.4V80.2H136.4V82.5H137.6V84.7H138.3V86.9H138.4V89.1H140.6V91.3H142.1V93.5H146.7V95.8H150.9V98.0H153.6V100.3H154.7V102.6H155.2V104.9H164.9V107.1H165.0V111.7H165.8V114.0H167.2V116.3H167.6V118.6H168.5V120.9H169.0V123.1H177.7V125.5H179.4V127.9H182.9V130.2H188.6V132.6H192.4V135.0H202.9V137.4H209.2V139.7H210.2V142.1H214.0V144.5H214.8V146.9H218.6V149.3H219.2V151.6H226.6V154.0H233.8V156.5H234.1V161.3H234.4V163.7H238.4V166.1H239.3V168.5H239.5V170.9H239.6V173.3H240.1V175.7H240.7V178.1H255.6V180.6H256.7V183.0H259.1V185.5H260.8V187.9H262.6V190.4H272.7V192.8H278.0V195.2H283.2V197.7H285.7V200.1H286.3V202.6H290.9V205.0H303.1V207.5H306.3V210.0H313.0V212.5H316.1V215.0H320.4V219.9H321.7V222.4H327.0V224.9H332.4V227.4H332.7V229.9H344.6V232.4H346.1V234.8H362.5V237.4H370.4V239.9H371.7V242.5H380.7V245.2H386.0V248.1H388.5V251.0H392.9V254.0H398.3V256.9H399.4V259.9H401.8V262.9H414.8V266.0H417.0V269.2H418.3V272.3H447.6V275.7H459.9V279.1H471.0V282.9H474.3V286.6H481.9V290.6H488.0V295.1H504.3V300.0H531.2V305.4H549.3V312.4H606.4V312.4" fill="none" stroke="var(--s1)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><line class="cens" x1="72.4" x2="72.4" y1="22.3" y2="30.3" stroke="var(--s1)"/><line class="cens" x1="72.4" x2="72.4" y1="22.3" y2="30.3" stroke="var(--s1)"/><line class="cens" x1="77.8" x2="77.8" y1="26.5" y2="34.5" stroke="var(--s1)"/><line class="cens" x1="86.2" x2="86.2" y1="28.6" y2="36.6" stroke="var(--s1)"/><line class="cens" x1="93.4" x2="93.4" y1="32.9" y2="40.9" stroke="var(--s1)"/><line class="cens" x1="120.4" x2="120.4" y1="65.3" y2="73.3" stroke="var(--s1)"/><line class="cens" x1="124.2" x2="124.2" y1="67.4" y2="75.4" stroke="var(--s1)"/><line class="cens" x1="124.8" x2="124.8" y1="69.6" y2="77.6" stroke="var(--s1)"/><line class="cens" x1="139.4" x2="139.4" y1="85.1" y2="93.1" stroke="var(--s1)"/><line class="cens" x1="150.0" x2="150.0" y1="91.8" y2="99.8" stroke="var(--s1)"/><line class="cens" x1="151.1" x2="151.1" y1="94.0" y2="102.0" stroke="var(--s1)"/><line class="cens" x1="152.8" x2="152.8" y1="94.0" y2="102.0" stroke="var(--s1)"/><line class="cens" x1="169.6" x2="169.6" y1="119.1" y2="127.1" stroke="var(--s1)"/><line class="cens" x1="172.2" x2="172.2" y1="119.1" y2="127.1" stroke="var(--s1)"/><line class="cens" x1="172.5" x2="172.5" y1="119.1" y2="127.1" stroke="var(--s1)"/><line class="cens" x1="186.7" x2="186.7" y1="126.2" y2="134.2" stroke="var(--s1)"/><line class="cens" x1="226.3" x2="226.3" y1="147.6" y2="155.6" stroke="var(--s1)"/><line class="cens" x1="243.7" x2="243.7" y1="174.1" y2="182.1" stroke="var(--s1)"/><line class="cens" x1="290.0" x2="290.0" y1="198.6" y2="206.6" stroke="var(--s1)"/><line class="cens" x1="357.8" x2="357.8" y1="230.8" y2="238.8" stroke="var(--s1)"/><line class="cens" x1="371.6" x2="371.6" y1="235.9" y2="243.9" stroke="var(--s1)"/><line class="cens" x1="372.2" x2="372.2" y1="238.5" y2="246.5" stroke="var(--s1)"/><line class="cens" x1="378.5" x2="378.5" y1="238.5" y2="246.5" stroke="var(--s1)"/><line class="cens" x1="380.7" x2="380.7" y1="241.2" y2="249.2" stroke="var(--s1)"/><line class="cens" x1="381.1" x2="381.1" y1="241.2" y2="249.2" stroke="var(--s1)"/><line class="cens" x1="387.1" x2="387.1" y1="244.1" y2="252.1" stroke="var(--s1)"/><line class="cens" x1="400.7" x2="400.7" y1="255.9" y2="263.9" stroke="var(--s1)"/><line class="cens" x1="411.3" x2="411.3" y1="258.9" y2="266.9" stroke="var(--s1)"/><line class="cens" x1="421.9" x2="421.9" y1="268.3" y2="276.3" stroke="var(--s1)"/><line class="cens" x1="437.3" x2="437.3" y1="268.3" y2="276.3" stroke="var(--s1)"/><line class="cens" x1="459.9" x2="459.9" y1="275.1" y2="283.1" stroke="var(--s1)"/><line class="cens" x1="464.7" x2="464.7" y1="275.1" y2="283.1" stroke="var(--s1)"/><line class="cens" x1="480.0" x2="480.0" y1="282.6" y2="290.6" stroke="var(--s1)"/><line class="cens" x1="481.9" x2="481.9" y1="286.6" y2="294.6" stroke="var(--s1)"/><line class="cens" x1="482.1" x2="482.1" y1="286.6" y2="294.6" stroke="var(--s1)"/><line class="cens" x1="502.4" x2="502.4" y1="291.1" y2="299.1" stroke="var(--s1)"/><line class="cens" x1="528.3" x2="528.3" y1="296.0" y2="304.0" stroke="var(--s1)"/><line class="cens" x1="544.7" x2="544.7" y1="301.4" y2="309.4" stroke="var(--s1)"/><line class="cens" x1="546.4" x2="546.4" y1="301.4" y2="309.4" stroke="var(--s1)"/><line class="cens" x1="557.0" x2="557.0" y1="308.4" y2="316.4" stroke="var(--s1)"/><line class="cens" x1="557.6" x2="557.6" y1="308.4" y2="316.4" stroke="var(--s1)"/><line class="cens" x1="579.3" x2="579.3" y1="308.4" y2="316.4" stroke="var(--s1)"/><line class="cens" x1="580.3" x2="580.3" y1="308.4" y2="316.4" stroke="var(--s1)"/><line class="cens" x1="592.5" x2="592.5" y1="308.4" y2="316.4" stroke="var(--s1)"/><line class="cens" x1="606.4" x2="606.4" y1="308.4" y2="316.4" stroke="var(--s1)"/><path d="M70.0,20.0H71.3V22.1H72.2V26.3H72.9V28.3H73.6V30.4H77.3V32.5H78.7V34.6H78.9V36.7H79.0V38.8H80.1V40.9H82.0V43.0H83.8V45.0H84.1V47.1H86.6V49.2H86.9V51.3H87.1V53.4H87.6V55.5H88.4V57.6H89.6V59.7H91.1V61.9H91.5V64.0H92.6V66.1H92.8V68.2H95.3V72.4H95.7V74.5H96.8V76.6H97.7V78.7H98.2V80.8H99.5V82.9H102.8V85.0H103.4V87.1H106.4V89.2H106.9V91.3H107.4V93.4H108.0V95.5H111.0V97.6H111.8V99.7H113.6V101.8H120.2V106.0H120.5V108.1H125.0V110.3H125.1V112.4H128.3V114.6H133.2V116.7H133.4V118.9H133.7V121.0H134.8V123.2H135.7V125.4H137.5V127.6H138.6V132.0H138.7V134.2H141.3V136.4H143.5V138.6H146.3V140.7H149.2V142.9H150.8V145.1H151.7V147.3H153.1V149.5H154.3V151.7H156.6V153.9H157.9V156.1H158.9V158.3H162.0V160.6H163.1V162.8H166.6V165.0H170.6V167.3H170.7V169.5H170.9V171.8H172.9V174.0H173.6V176.3H174.2V178.5H178.2V180.8H179.9V183.0H180.1V187.5H180.4V189.8H183.2V192.0H187.2V194.3H191.6V196.5H192.3V198.8H194.2V201.0H198.9V203.3H200.5V205.5H203.4V207.8H203.5V210.0H211.0V212.3H211.9V214.5H212.5V216.8H215.1V221.3H218.4V223.5H218.6V225.8H223.9V228.0H226.3V230.3H228.1V232.5H229.0V234.8H233.6V237.1H235.3V239.4H246.4V241.8H253.4V244.1H253.7V246.5H255.1V248.8H259.1V251.1H262.0V253.5H262.1V258.1H276.4V260.6H283.3V263.1H286.2V265.5H289.7V268.0H292.4V270.4H294.1V272.9H295.2V275.4H301.7V277.8H307.7V280.3H311.7V282.7H316.9V285.2H322.1V287.6H330.7V290.1H334.0V292.6H346.8V295.0H350.6V299.9H351.4V302.4H356.3V304.8H364.1V307.4H378.8V310.2H397.8V312.9H401.6V315.7H422.2V318.8H453.1V322.0H456.6V325.2H468.0V328.4H640.2V328.4" fill="none" stroke="var(--s2)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><line class="cens" x1="85.0" x2="85.0" y1="43.1" y2="51.1" stroke="var(--s2)"/><line class="cens" x1="116.4" x2="116.4" y1="97.8" y2="105.8" stroke="var(--s2)"/><line class="cens" x1="121.6" x2="121.6" y1="104.1" y2="112.1" stroke="var(--s2)"/><line class="cens" x1="125.9" x2="125.9" y1="108.4" y2="116.4" stroke="var(--s2)"/><line class="cens" x1="135.1" x2="135.1" y1="119.2" y2="127.2" stroke="var(--s2)"/><line class="cens" x1="138.1" x2="138.1" y1="123.6" y2="131.6" stroke="var(--s2)"/><line class="cens" x1="159.5" x2="159.5" y1="154.3" y2="162.3" stroke="var(--s2)"/><line class="cens" x1="164.9" x2="164.9" y1="158.8" y2="166.8" stroke="var(--s2)"/><line class="cens" x1="232.8" x2="232.8" y1="230.8" y2="238.8" stroke="var(--s2)"/><line class="cens" x1="233.0" x2="233.0" y1="230.8" y2="238.8" stroke="var(--s2)"/><line class="cens" x1="262.1" x2="262.1" y1="254.1" y2="262.1" stroke="var(--s2)"/><line class="cens" x1="262.4" x2="262.4" y1="254.1" y2="262.1" stroke="var(--s2)"/><line class="cens" x1="359.0" x2="359.0" y1="300.8" y2="308.8" stroke="var(--s2)"/><line class="cens" x1="376.0" x2="376.0" y1="303.4" y2="311.4" stroke="var(--s2)"/><line class="cens" x1="404.2" x2="404.2" y1="311.7" y2="319.7" stroke="var(--s2)"/><line class="cens" x1="407.5" x2="407.5" y1="311.7" y2="319.7" stroke="var(--s2)"/><line class="cens" x1="480.0" x2="480.0" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="485.9" x2="485.9" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="495.9" x2="495.9" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="501.6" x2="501.6" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="512.0" x2="512.0" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="538.0" x2="538.0" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="551.0" x2="551.0" y1="324.4" y2="332.4" stroke="var(--s2)"/><line class="cens" x1="640.2" x2="640.2" y1="324.4" y2="332.4" stroke="var(--s2)"/><text class="lbl b" x="8" y="416">Number at risk</text><text class="lbl" x="8" y="434" style="fill:var(--s1);font-weight:600">Drug</text><text class="tick" x="70.0" y="434" text-anchor="middle">160</text><text class="tick" x="165.0" y="434" text-anchor="middle">108</text><text class="tick" x="260.1" y="434" text-anchor="middle">69</text><text class="tick" x="355.1" y="434" text-anchor="middle">48</text><text class="tick" x="450.1" y="434" text-anchor="middle">23</text><text class="tick" x="545.1" y="434" text-anchor="middle">8</text><text class="tick" x="640.2" y="434" text-anchor="middle">0</text><text class="lbl" x="8" y="452" style="fill:var(--s2);font-weight:600">Control</text><text class="tick" x="70.0" y="452" text-anchor="middle">160</text><text class="tick" x="165.0" y="452" text-anchor="middle">85</text><text class="tick" x="260.1" y="452" text-anchor="middle">44</text><text class="tick" x="355.1" y="452" text-anchor="middle">21</text><text class="tick" x="450.1" y="452" text-anchor="middle">11</text><text class="tick" x="545.1" y="452" text-anchor="middle">2</text><text class="tick" x="640.2" y="452" text-anchor="middle">1</text><line class="guide" x1="70" x2="656" y1="187.0" y2="187.0"/><line class="guide" x1="260.8" x2="260.8" y1="187.0" y2="354.0" style="stroke:var(--s1)"/><line class="guide" x1="180.1" x2="180.1" y1="187.0" y2="354.0" style="stroke:var(--s2)"/><line x1="260.1" x2="260.1" y1="185.5" y2="251.1" stroke="var(--ink)" stroke-width="2"/><line x1="536" x2="558" y1="36" y2="36" stroke="var(--s1)" stroke-width="2.5"/><text class="lbl" x="566" y="40">Drug</text><line x1="536" x2="558" y1="54" y2="54" stroke="var(--s2)" stroke-width="2.5"/><text class="lbl" x="566" y="58">Control</text><g class="mk"><circle cx="84.3" cy="33.4" r="11"/><text x="84.3" y="37.4">1</text></g><g class="mk"><circle cx="101.5" cy="117.6" r="11"/><text x="101.5" y="121.6">2</text></g><g class="mk"><circle cx="357.8" cy="208.1" r="11"/><text x="357.8" y="212.1">3</text></g><g class="mk"><circle cx="157.9" cy="167.0" r="11"/><text x="157.9" y="171.0">4</text></g><g class="mk"><circle cx="272.7" cy="218.3" r="11"/><text x="272.7" y="222.3">5</text></g><g class="mk"><circle cx="600.6" cy="282.3" r="11"/><text x="600.6" y="286.3">6</text></g><g class="mk"><circle cx="670.2" cy="416.0" r="11"/><text x="670.2" y="420.0">7</text></g></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><ol class="keyed"><li><b class="k">1</b><b>Every curve starts at 100%.</b> At randomisation everyone is event-free. The y-axis should run from 0 to 100% so drops are seen in proportion.</li><li><b class="k">2</b><b>Each vertical drop is one or more events.</b> The height of a drop depends on how many patients were at risk at that moment.</li><li><b class="k">3</b><b>Tick marks are censored patients.</b> Small vertical ticks show patients whose follow-up ended event-free. Clusters of ticks often reflect the data cut-off, not drop-out.</li><li><b class="k">4</b><b>Median: where the curve crosses 50%.</b> Read across from 50% and down to the x-axis. Here: drug 12.1 months, control 7.0 months.</li><li><b class="k">5</b><b>Landmark: the vertical gap at a fixed time.</b> At 12 months, 50% of the drug arm and 31% of the control arm are progression-free: a 20-point absolute difference.</li><li><b class="k">6</b><b>The tail.</b> Few patients remain, so each event moves the curve a lot and the estimate is imprecise. A flat tail is not proof of cure.</li><li><b class="k">7</b><b>The number-at-risk table.</b> Patients still followed and event-free at each time. Always read it with the curve: it tells you where the curve is worth reading.</li></ol></section>
+<section id="numbers" class="part">
+  <p class="eyebrow">Extracting numbers</p>
+  <h2>Getting numbers off the curve</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Uncertainty around the drug-arm curve</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 330" role="img" aria-label="Drug arm with pointwise 95% confidence band"><line class="grid" x1="70" x2="656" y1="282.0" y2="282.0"/><text class="tick" x="62" y="286.0" text-anchor="end">0%</text><line class="grid" x1="70" x2="656" y1="229.6" y2="229.6"/><text class="tick" x="62" y="233.6" text-anchor="end">20%</text><line class="grid" x1="70" x2="656" y1="177.2" y2="177.2"/><text class="tick" x="62" y="181.2" text-anchor="end">40%</text><line class="grid" x1="70" x2="656" y1="124.8" y2="124.8"/><text class="tick" x="62" y="128.8" text-anchor="end">60%</text><line class="grid" x1="70" x2="656" y1="72.4" y2="72.4"/><text class="tick" x="62" y="76.4" text-anchor="end">80%</text><line class="grid" x1="70" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="62" y="24.0" text-anchor="end">100%</text><line class="tickl" x1="70.0" x2="70.0" y1="282" y2="287"/><text class="tick" x="70.0" y="301" text-anchor="middle">0</text><line class="tickl" x1="165.0" x2="165.0" y1="282" y2="287"/><text class="tick" x="165.0" y="301" text-anchor="middle">6</text><line class="tickl" x1="260.1" x2="260.1" y1="282" y2="287"/><text class="tick" x="260.1" y="301" text-anchor="middle">12</text><line class="tickl" x1="355.1" x2="355.1" y1="282" y2="287"/><text class="tick" x="355.1" y="301" text-anchor="middle">18</text><line class="tickl" x1="450.1" x2="450.1" y1="282" y2="287"/><text class="tick" x="450.1" y="301" text-anchor="middle">24</text><line class="tickl" x1="545.1" x2="545.1" y1="282" y2="287"/><text class="tick" x="545.1" y="301" text-anchor="middle">30</text><line class="tickl" x1="640.2" x2="640.2" y1="282" y2="287"/><text class="tick" x="640.2" y="301" text-anchor="middle">36</text><line class="axis" x1="70" x2="656" y1="282" y2="282"/><line class="axis" x1="70" x2="70" y1="20" y2="282"/><text class="axt" x="363.0" y="318" text-anchor="middle">Months since randomisation</text><text class="axt" transform="translate(14 151.0) rotate(-90)" text-anchor="middle">Progression-free survival</text><path d="M70.0,20.0L70.3,20.0L70.3,20.2L71.1,20.2L71.1,20.8L71.4,20.8L71.4,21.6L76.2,21.6L76.2,22.5L76.8,22.5L76.8,23.5L80.5,23.5L80.5,24.5L93.0,24.5L93.0,25.6L93.3,25.6L93.3,26.7L95.7,26.7L95.7,27.9L97.4,27.9L97.4,30.3L103.1,30.3L103.1,31.6L104.8,31.6L104.8,32.8L107.7,32.8L107.7,34.1L110.7,34.1L110.7,35.4L113.4,35.4L113.4,36.8L115.1,36.8L115.1,38.1L116.1,38.1L116.1,39.4L116.6,39.4L116.6,40.8L117.0,40.8L117.0,42.2L117.4,42.2L117.4,43.5L118.8,43.5L118.8,44.9L119.6,44.9L119.6,46.3L123.8,46.3L123.8,47.8L124.5,47.8L124.5,49.2L125.0,49.2L125.0,50.7L125.1,50.7L125.1,52.1L133.4,52.1L133.4,53.6L136.4,53.6L136.4,55.1L137.6,55.1L137.6,56.6L138.3,56.6L138.3,58.1L138.4,58.1L138.4,59.6L140.6,59.6L140.6,61.1L142.1,61.1L142.1,62.6L146.7,62.6L146.7,64.1L150.9,64.1L150.9,65.7L153.6,65.7L153.6,67.3L154.7,67.3L154.7,68.8L155.2,68.8L155.2,70.4L164.9,70.4L164.9,72.0L165.0,72.0L165.0,75.2L165.8,75.2L165.8,76.8L167.2,76.8L167.2,78.5L167.6,78.5L167.6,80.1L168.5,80.1L168.5,81.7L169.0,81.7L169.0,83.3L177.7,83.3L177.7,85.0L179.4,85.0L179.4,86.7L182.9,86.7L182.9,88.4L188.6,88.4L188.6,90.1L192.4,90.1L192.4,91.8L202.9,91.8L202.9,93.6L209.2,93.6L209.2,95.3L210.2,95.3L210.2,97.0L214.0,97.0L214.0,98.8L214.8,98.8L214.8,100.5L218.6,100.5L218.6,102.2L219.2,102.2L219.2,104.0L226.6,104.0L226.6,105.8L233.8,105.8L233.8,107.5L234.1,107.5L234.1,111.1L234.4,111.1L234.4,112.9L238.4,112.9L238.4,114.7L239.3,114.7L239.3,116.5L239.5,116.5L239.5,118.3L239.6,118.3L239.6,120.1L240.1,120.1L240.1,121.9L240.7,121.9L240.7,123.8L255.6,123.8L255.6,125.6L256.7,125.6L256.7,127.5L259.1,127.5L259.1,129.3L260.8,129.3L260.8,131.2L262.6,131.2L262.6,133.1L272.7,133.1L272.7,134.9L278.0,134.9L278.0,136.8L283.2,136.8L283.2,138.7L285.7,138.7L285.7,140.6L286.3,140.6L286.3,142.5L290.9,142.5L290.9,144.4L303.1,144.4L303.1,146.3L306.3,146.3L306.3,148.2L313.0,148.2L313.0,150.2L316.1,150.2L316.1,152.1L320.4,152.1L320.4,156.0L321.7,156.0L321.7,158.0L327.0,158.0L327.0,159.9L332.4,159.9L332.4,161.9L332.7,161.9L332.7,163.9L344.6,163.9L344.6,165.8L346.1,165.8L346.1,167.8L362.5,167.8L362.5,169.8L370.4,169.8L370.4,171.9L371.7,171.9L371.7,173.9L380.7,173.9L380.7,176.1L386.0,176.1L386.0,178.4L388.5,178.4L388.5,180.7L392.9,180.7L392.9,183.0L398.3,183.0L398.3,185.4L399.4,185.4L399.4,187.7L401.8,187.7L401.8,190.2L414.8,190.2L414.8,192.7L417.0,192.7L417.0,195.2L418.3,195.2L418.3,197.7L447.6,197.7L447.6,200.4L459.9,200.4L459.9,203.2L471.0,203.2L471.0,206.1L474.3,206.1L474.3,209.1L481.9,209.1L481.9,212.2L488.0,212.2L488.0,215.7L504.3,215.7L504.3,219.4L531.2,219.4L531.2,223.4L549.3,223.4L549.3,228.1L640.2,228.1L640.2,228.1L640.2,265.1L640.2,265.1L549.3,265.1L549.3,260.1L531.2,260.1L531.2,256.2L504.3,256.2L504.3,252.7L488.0,252.7L488.0,249.5L481.9,249.5L481.9,246.6L474.3,246.6L474.3,244.0L471.0,244.0L471.0,241.3L459.9,241.3L459.9,238.9L447.6,238.9L447.6,236.4L418.3,236.4L418.3,234.2L417.0,234.2L417.0,231.9L414.8,231.9L414.8,229.6L401.8,229.6L401.8,227.4L399.4,227.4L399.4,225.3L398.3,225.3L398.3,223.1L392.9,223.1L392.9,221.0L388.5,221.0L388.5,218.8L386.0,218.8L386.0,216.7L380.7,216.7L380.7,214.7L371.7,214.7L371.7,212.8L370.4,212.8L370.4,210.9L362.5,210.9L362.5,209.1L346.1,209.1L346.1,207.3L344.6,207.3L344.6,205.4L332.7,205.4L332.7,203.6L332.4,203.6L332.4,201.8L327.0,201.8L327.0,199.9L321.7,199.9L321.7,198.1L320.4,198.1L320.4,194.3L316.1,194.3L316.1,192.5L313.0,192.5L313.0,190.6L306.3,190.6L306.3,188.7L303.1,188.7L303.1,186.8L290.9,186.8L290.9,185.0L286.3,185.0L286.3,183.1L285.7,183.1L285.7,181.2L283.2,181.2L283.2,179.4L278.0,179.4L278.0,177.5L272.7,177.5L272.7,175.6L262.6,175.6L262.6,173.7L260.8,173.7L260.8,171.8L259.1,171.8L259.1,169.9L256.7,169.9L256.7,168.0L255.6,168.0L255.6,166.1L240.7,166.1L240.7,164.3L240.1,164.3L240.1,162.4L239.6,162.4L239.6,160.5L239.5,160.5L239.5,158.6L239.3,158.6L239.3,156.7L238.4,156.7L238.4,154.8L234.4,154.8L234.4,152.9L234.1,152.9L234.1,149.0L233.8,149.0L233.8,147.1L226.6,147.1L226.6,145.2L219.2,145.2L219.2,143.3L218.6,143.3L218.6,141.3L214.8,141.3L214.8,139.4L214.0,139.4L214.0,137.5L210.2,137.5L210.2,135.6L209.2,135.6L209.2,133.6L202.9,133.6L202.9,131.7L192.4,131.7L192.4,129.7L188.6,129.7L188.6,127.8L182.9,127.8L182.9,125.8L179.4,125.8L179.4,123.9L177.7,123.9L177.7,122.0L169.0,122.0L169.0,120.1L168.5,120.1L168.5,118.2L167.6,118.2L167.6,116.3L167.2,116.3L167.2,114.4L165.8,114.4L165.8,112.5L165.0,112.5L165.0,108.6L164.9,108.6L164.9,106.7L155.2,106.7L155.2,104.8L154.7,104.8L154.7,102.8L153.6,102.8L153.6,100.9L150.9,100.9L150.9,99.0L146.7,99.0L146.7,97.1L142.1,97.1L142.1,95.2L140.6,95.2L140.6,93.3L138.4,93.3L138.4,91.4L138.3,91.4L138.3,89.5L137.6,89.5L137.6,87.6L136.4,87.6L136.4,85.6L133.4,85.6L133.4,83.7L125.1,83.7L125.1,81.8L125.0,81.8L125.0,79.8L124.5,79.8L124.5,77.9L123.8,77.9L123.8,76.0L119.6,76.0L119.6,74.0L118.8,74.0L118.8,72.1L117.4,72.1L117.4,70.2L117.0,70.2L117.0,68.2L116.6,68.2L116.6,66.3L116.1,66.3L116.1,64.3L115.1,64.3L115.1,62.3L113.4,62.3L113.4,60.3L110.7,60.3L110.7,58.3L107.7,58.3L107.7,56.3L104.8,56.3L104.8,54.2L103.1,54.2L103.1,52.2L97.4,52.2L97.4,48.0L95.7,48.0L95.7,45.9L93.3,45.9L93.3,43.7L93.0,43.7L93.0,41.5L80.5,41.5L80.5,39.3L76.8,39.3L76.8,37.1L76.2,37.1L76.2,34.9L71.4,34.9L71.4,32.9L71.1,32.9L71.1,31.4L70.3,31.4L70.3,20.0L70.0,20.0Z" fill="var(--s1)" opacity="0.2" stroke="none"/><path d="M70.0,20.0H70.3V21.6H71.1V23.3H71.4V24.9H76.2V26.6H76.8V28.2H80.5V29.9H93.0V31.6H93.3V33.3H95.7V35.0H97.4V38.3H103.1V40.0H104.8V41.7H107.7V43.4H110.7V45.1H113.4V46.8H115.1V48.5H116.1V50.2H116.6V51.9H117.0V53.6H117.4V55.3H118.8V57.0H119.6V58.6H123.8V60.3H124.5V62.1H125.0V63.8H125.1V65.5H133.4V67.3H136.4V69.0H137.6V70.7H138.3V72.5H138.4V74.2H140.6V75.9H142.1V77.7H146.7V79.4H150.9V81.2H153.6V83.0H154.7V84.8H155.2V86.6H164.9V88.4H165.0V91.9H165.8V93.7H167.2V95.5H167.6V97.3H168.5V99.1H169.0V100.9H177.7V102.8H179.4V104.6H182.9V106.5H188.6V108.3H192.4V110.2H202.9V112.1H209.2V113.9H210.2V115.8H214.0V117.7H214.8V119.5H218.6V121.4H219.2V123.3H226.6V125.2H233.8V127.0H234.1V130.8H234.4V132.7H238.4V134.6H239.3V136.5H239.5V138.4H239.6V140.3H240.1V142.2H240.7V144.0H255.6V146.0H256.7V147.9H259.1V149.8H260.8V151.7H262.6V153.6H272.7V155.5H278.0V157.5H283.2V159.4H285.7V161.3H286.3V163.2H290.9V165.2H303.1V167.1H306.3V169.1H313.0V171.0H316.1V172.9H320.4V176.8H321.7V178.8H327.0V180.7H332.4V182.7H332.7V184.6H344.6V186.6H346.1V188.5H362.5V190.5H370.4V192.5H371.7V194.5H380.7V196.7H386.0V198.9H388.5V201.2H392.9V203.5H398.3V205.8H399.4V208.1H401.8V210.5H414.8V213.0H417.0V215.5H418.3V217.9H447.6V220.6H459.9V223.3H471.0V226.2H474.3V229.1H481.9V232.2H488.0V235.8H504.3V239.6H531.2V243.9H549.3V249.3H640.2V249.3" fill="none" stroke="var(--s1)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><text class="lbl" x="386.8" y="77.6" text-anchor="start">The band widens as fewer patients remain at risk</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p><b>Median and its confidence interval.</b> The median is the first time the curve reaches 50% or below. Its 95% CI is read where the lower and upper confidence limits cross 50%: here about 10.4 to 15.5 months for the drug arm. If the curve never reaches 50%, the median is "not reached" (NR); that means fewer than half had the event, not that the drug cures.</p><p><b>Landmark (milestone) rates</b> are the curve height at a pre-chosen time, such as 12-month PFS or 2-year OS. They are easy to explain to patients but describe one moment only, and were ideally chosen in advance.</p><p><b>Events, not patients, carry the information.</b> This simulated trial had 115 events in the drug arm and 136 in the control arm. A trial with 300 patients and 40 events is far less mature than its size suggests.</p></div><div class="callout"><b>A median is one point on the curve.</b> Two curves can share the same median and differ greatly elsewhere, or have very different medians with little difference in mean survival time. Look at the whole shape.</div></section>
+<section id="followup" class="part">
+  <p class="eyebrow">Maturity</p>
+  <h2>Follow-up, maturity and the tail</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">How long were patients followed?</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Reverse Kaplan-Meier: censoring treated as the event"><line class="grid" x1="70" x2="656" y1="252.0" y2="252.0"/><text class="tick" x="62" y="256.0" text-anchor="end">0%</text><line class="grid" x1="70" x2="656" y1="205.6" y2="205.6"/><text class="tick" x="62" y="209.6" text-anchor="end">20%</text><line class="grid" x1="70" x2="656" y1="159.2" y2="159.2"/><text class="tick" x="62" y="163.2" text-anchor="end">40%</text><line class="grid" x1="70" x2="656" y1="112.8" y2="112.8"/><text class="tick" x="62" y="116.8" text-anchor="end">60%</text><line class="grid" x1="70" x2="656" y1="66.4" y2="66.4"/><text class="tick" x="62" y="70.4" text-anchor="end">80%</text><line class="grid" x1="70" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="62" y="24.0" text-anchor="end">100%</text><line class="tickl" x1="70.0" x2="70.0" y1="252" y2="257"/><text class="tick" x="70.0" y="271" text-anchor="middle">0</text><line class="tickl" x1="165.0" x2="165.0" y1="252" y2="257"/><text class="tick" x="165.0" y="271" text-anchor="middle">6</text><line class="tickl" x1="260.1" x2="260.1" y1="252" y2="257"/><text class="tick" x="260.1" y="271" text-anchor="middle">12</text><line class="tickl" x1="355.1" x2="355.1" y1="252" y2="257"/><text class="tick" x="355.1" y="271" text-anchor="middle">18</text><line class="tickl" x1="450.1" x2="450.1" y1="252" y2="257"/><text class="tick" x="450.1" y="271" text-anchor="middle">24</text><line class="tickl" x1="545.1" x2="545.1" y1="252" y2="257"/><text class="tick" x="545.1" y="271" text-anchor="middle">30</text><line class="tickl" x1="640.2" x2="640.2" y1="252" y2="257"/><text class="tick" x="640.2" y="271" text-anchor="middle">36</text><line class="axis" x1="70" x2="656" y1="252" y2="252"/><line class="axis" x1="70" x2="70" y1="20" y2="252"/><text class="axt" x="363.0" y="288" text-anchor="middle">Months since randomisation</text><text class="axt" transform="translate(14 136.0) rotate(-90)" text-anchor="middle">Still being followed</text><path d="M70.0,20.0H72.4V21.5H77.8V22.2H85.0V23.0H86.2V23.8H93.4V24.6H116.4V25.5H120.4V26.4H121.6V27.3H124.2V28.2H124.8V29.1H125.9V30.1H135.1V31.0H138.1V32.0H139.4V33.0H150.0V34.0H151.1V35.1H152.8V36.1H159.5V37.2H164.9V38.3H169.6V39.5H172.2V40.6H172.5V41.8H186.7V43.1H226.3V44.6H232.8V46.1H233.0V47.6H243.7V49.3H262.1V51.1H262.4V53.0H290.0V55.0H357.8V57.9H359.0V60.8H371.6V63.8H372.2V66.9H376.0V70.0H378.5V73.1H380.7V76.2H381.1V79.4H387.1V82.7H400.7V86.3H404.2V90.1H407.5V93.8H411.3V97.6H421.9V101.7H437.3V105.8H459.9V110.4H464.7V115.1H480.0V125.6H481.9V130.9H482.1V136.4H485.9V141.9H495.9V147.7H501.6V153.5H502.4V159.3H512.0V165.5H528.3V171.7H538.0V178.4H544.7V185.1H546.4V191.7H551.0V199.3H557.0V206.8H557.6V214.3H579.3V221.9H580.3V229.4H592.5V236.9H606.4V244.5H640.2V252.0H640.2V252.0" fill="none" stroke="var(--s3)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><line class="guide" x1="70" x2="656" y1="136.0" y2="136.0"/><line class="guide" x1="482.1" x2="482.1" y1="136.0" y2="252.0"/><text class="lbl b" x="469.4" y="126.7" text-anchor="end">median follow-up ≈ 26.0 months</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p><b>Median follow-up</b> is best estimated by the <b>reverse Kaplan-Meier</b> method: flip the roles, so being censored is the "event" and having the outcome counts as censoring. The curve shows how many patients are still under observation. Here the median follow-up is about 26.0 months. Simply taking the median time on study understates it, because patients who had events early stop contributing.</p><p><b>Maturity.</b> Survival data are mature when enough events have occurred for medians and the hazard ratio to be stable. Ask how many events were seen against how many the trial planned. Interim overall survival analyses with few deaths often change later.</p><p><b>Where to stop reading.</b> Many statisticians curtail the plotted curve when fewer than about 10–20% of patients, or a few dozen, remain at risk. If the curve runs to the edge with 3 patients at risk, discount the last stretch.</p></div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading a flat tail as a plateau or "cure" when only a handful remain at risk.</li><li style="margin-bottom:6px">Comparing medians across trials with different populations, assessment schedules and follow-up.</li><li style="margin-bottom:6px">Calling a difference in medians the treatment effect: the hazard ratio or the difference in restricted mean survival summarises the whole curve.</li><li style="margin-bottom:6px">Ignoring heavy censoring early on, which can mean informative drop-out (sicker patients leaving), breaking the KM assumption that censoring is unrelated to prognosis.</li><li style="margin-bottom:6px">A y-axis that starts at 40% or 50%, which exaggerates the gap between curves.</li><li style="margin-bottom:6px">Assuming PFS events were assessed equally often in both arms: different scan schedules shift progression dates.</li></ul></div><h3 style="margin-top:28px">Questions to ask of any published KM plot</h3><ul class="chk"><li>Is there a number-at-risk table, and how many remain at the right-hand end?</li><li>How many events, and what was the median follow-up (reverse KM)?</li><li>Are the median and landmark rates given with confidence intervals?</li><li>Was the endpoint assessed blinded, by independent central review?</li><li>Is the analysis intention-to-treat, and were censoring rules (new therapy, missed scans) pre-specified?</li><li>Do the curves separate early, late, or cross? (See Module 3.)</li></ul><h3>Key references</h3><ol class="refs"><li>Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. <i>J Am Stat Assoc</i> 1958;53:457–481.</li><li>Pocock SJ, Clayton TC, Altman DG. Survival plots of time-to-event outcomes in clinical trials: good practice and pitfalls. <i>Lancet</i> 2002;359:1686–1689.</li><li>Schemper M, Smith TL. A note on quantifying follow-up in studies of failure time. <i>Control Clin Trials</i> 1996;17:343–346.</li><li>Morris TP, et al. Proposals on Kaplan-Meier plots in medical research and a survey of stakeholder views: KMunicate. <i>BMJ Open</i> 2019;9:e030215.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Charts use simulated data generated for this module; definitions and thresholds follow the cited guidelines and methods papers. Checked December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Reading Trial Charts</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/chr-02/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="chart-01.html">← Module 1 · Before you read any chart</a><a href="chart-03.html">Module 3 · Hazard ratios, crossing curves and RMST →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

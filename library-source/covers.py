@@ -4,7 +4,7 @@ Used by build_library.py; writes ../public/library/covers/<id>.svg."""
 import math
 
 CHOC, IVORY, ORANGE, TEAL, LAV, GOLD, SAGE, GREY, ROSE = '#493426', '#FFF8F5', '#E97832', '#286D70', '#7760D8', '#F3D17C', '#A8D6B9', '#8299A6', '#F4B5AD'
-BG = {'onc': '#F9D9D4', 'non': '#E4DEFA', 'reg': '#CFE3E3'}
+BG = {'onc': '#F9D9D4', 'non': '#E4DEFA', 'reg': '#CFE3E3', 'chr': '#FBEBC0', 'mtd': '#D7ECDD'}
 
 
 def panel(x, y, w, h, fill=IVORY, r=14):
@@ -314,6 +314,207 @@ def m_twotrials(s):
     return m_pivotal(s) + f'<circle cx="360" cy="110" r="20" fill="{GOLD}"/><path d="M350 110 l8 8 l14 -16" fill="none" stroke="{CHOC}" stroke-width="4"/>'
 
 
+# ---------------------------------------------------------------- Reading Trial Charts (chr-01 … chr-14)
+def _axes(x, y, w, h):
+    return f'<path d="M{x} {y} V{y + h} H{x + w}" fill="none" stroke="{CHOC}" stroke-width="3"/>'
+
+
+def c_anatomy(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 50, 230, 120)
+    out += ''.join(f'<path d="M{150 + i * 45} {150 - i * 18} v{-20 - i * 4} m-8 0 h16 m-16 {40 + i * 8} h16" stroke="{TEAL}" stroke-width="3"/><circle cx="{150 + i * 45}" cy="{150 - i * 18 - 10 - i * 2}" r="6" fill="{ORANGE}"/>' for i in range(4))
+    out += _axes(400, 50, 220, 120) + ''.join(f'<rect x="{420 + i * 50}" y="{170 - h}" width="30" height="{h}" rx="4" fill="{c}"/>' for i, (h, c) in enumerate(((60, SAGE), (95, GOLD), (110, LAV), (80, ROSE))))
+    return out
+
+
+def c_km(s):
+    return panel(60, 30, 600, 160) + km(110, 52, 500, 118, 1.0) + ''.join(f'<path d="M{x} {y - 6} v12" stroke="{TEAL}" stroke-width="3"/>' for x, y in ((300, 115), (420, 104), (520, 104)))
+
+
+def c_crossing(s):
+    out = panel(60, 30, 600, 160) + _axes(100, 46, 280, 128)
+    out += f'<path d="M100 50 C150 120 200 130 380 140" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M100 50 C170 80 230 120 380 165" stroke="{ORANGE}" stroke-width="4" fill="none"/>'
+    out += f'<path d="M100 50 C150 120 200 130 300 135 L300 154 C230 120 170 80 100 50 Z" fill="{LAV}" opacity=".6"/>'
+    return out + panel(420, 50, 200, 120, fill=GOLD) + f'<text x="520" y="122" text-anchor="middle" font-size="40" font-weight="700" fill="{CHOC}" font-family="Georgia,serif">HR</text>'
+
+
+def c_forest(s):
+    return panel(60, 30, 600, 160) + forest(200, 50, [(40, 80, 130, TEAL), (60, 95, 150, TEAL), (20, 70, 120, TEAL), (70, 110, 170, TEAL)]) + f'<path d="M288 178 l12 -10 l12 10 l-12 10 z" fill="{ORANGE}"/>'
+
+
+def c_cif(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 500, 128)
+    out += f'<path d="M110 174 C200 130 300 100 610 90 L610 174 Z" fill="{TEAL}" opacity=".8"/><path d="M110 174 C200 130 300 100 610 90 L610 60 C380 62 220 90 110 174 Z" fill="{ORANGE}" opacity=".65"/>'
+    return out
+
+
+def c_waterfall(s):
+    out = panel(60, 30, 600, 160) + f'<path d="M90 100 H630" stroke="{CHOC}" stroke-width="3"/>'
+    vals = [70, 55, 44, 30, 18, 8, -4, -12, -22, -35, -42, -50, -58, -66, -74, -80, -88]
+    for i, v in enumerate(vals):
+        c = ORANGE if v > 15 else (LAV if v > -30 else (SAGE if v > -80 else TEAL))
+        h = abs(v) * 0.85
+        out += f'<rect x="{100 + i * 31}" y="{100 - h if v > 0 else 100}" width="22" height="{h:.0f}" rx="3" fill="{c}"/>'
+    return out + f'<path d="M90 125 H630" stroke="{CHOC}" stroke-dasharray="6 5"/>'
+
+
+def c_swimmer(s):
+    out = panel(60, 30, 600, 160)
+    for i, (w, c) in enumerate(((480, SAGE), (420, TEAL), (330, SAGE), (260, LAV), (190, LAV), (110, ORANGE))):
+        y = 46 + i * 23
+        out += f'<rect x="100" y="{y}" width="{w}" height="16" rx="8" fill="{c}"/>'
+        if i < 3:
+            out += f'<path d="M{100 + w + 6} {y + 8} h20 m-8 -7 l8 7 l-8 7" stroke="{CHOC}" stroke-width="3" fill="none"/>'
+        out += f'<path d="M150 {y + 14} l7 -12 l7 12 z" fill="{CHOC}"/>' if i < 4 else ''
+    return out
+
+
+def c_spider(s):
+    out = panel(60, 30, 600, 160) + f'<path d="M100 90 H620" stroke="{CHOC}" stroke-width="2"/>'
+    for pts, c in (((40, 30, 20), ORANGE), ((-30, -60, -70, -75), TEAL), ((-20, -40, -20, 10), SAGE), ((-5, 5, -10, -8), LAV), ((25, 5, -40, -60), CHOC)):
+        d = f'M100 90 ' + ' '.join(f'L{100 + (k + 1) * 120} {90 - v}' for k, v in enumerate(pts))
+        out += f'<path d="{d}" stroke="{c}" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+    return out
+
+
+def c_pk(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 500, 128)
+    pts = ' '.join(f'L{110 + t * 10:.0f} {174 - 125 * (math.exp(-0.06 * t) - math.exp(-0.6 * t)) * 1.3:.0f}' for t in range(1, 50))
+    out += f'<path d="M110 174 {pts}" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M110 174 {pts} L600 174 Z" fill="{SAGE}" opacity=".5"/>'
+    return out + f'<circle cx="160" cy="76" r="9" fill="{ORANGE}"/>'
+
+
+def c_er(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 500, 128)
+    eff = ' '.join(f'L{110 + i * 5} {174 - 120 / (1 + math.exp(-(i - 30) / 12)):.0f}' for i in range(1, 101))
+    tox = ' '.join(f'L{110 + i * 5} {174 - 120 / (1 + math.exp(-(i - 80) / 9)):.0f}' for i in range(1, 101))
+    return out + f'<rect x="260" y="46" width="180" height="128" fill="{GOLD}" opacity=".5"/><path d="M110 170 {eff}" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M110 174 {tox}" stroke="{ORANGE}" stroke-width="4" fill="none"/>'
+
+
+def c_safety(s):
+    out = panel(60, 30, 600, 160)
+    for i in range(5):
+        y = 52 + i * 26
+        out += f'<path d="M110 {y} H330" stroke="{GREY}" stroke-dasharray="3 5"/><circle cx="{150 + i * 20}" cy="{y}" r="7" fill="{ORANGE}"/><path d="M{200 + i * 22} {y + 6} l7 -12 l7 12 z" fill="{TEAL}"/>'
+    out += panel(380, 46, 240, 128, fill=IVORY) + f'<path d="M470 46 V174 M380 120 H620" stroke="{CHOC}" stroke-dasharray="6 5"/><rect x="470" y="46" width="150" height="74" fill="{ROSE}" opacity=".6"/>'
+    return out + dots(420, 140, 6, TEAL, cols=3, step=14, r=4) + f'<circle cx="560" cy="80" r="7" fill="{ORANGE}"/>'
+
+
+def c_consort(s):
+    out = panel(60, 30, 600, 160)
+    out += f'<rect x="290" y="42" width="140" height="28" rx="8" fill="{GOLD}"/><path d="M360 70 V92 M220 92 H500 M220 92 V108 M500 92 V108" stroke="{CHOC}" stroke-width="3" fill="none"/>'
+    out += f'<rect x="150" y="108" width="140" height="28" rx="8" fill="{SAGE}"/><rect x="430" y="108" width="140" height="28" rx="8" fill="{ROSE}"/>'
+    out += f'<path d="M220 136 V152 M500 136 V152" stroke="{CHOC}" stroke-width="3"/><rect x="150" y="152" width="140" height="26" rx="8" fill="{TEAL}"/><rect x="430" y="152" width="140" height="26" rx="8" fill="{ORANGE}"/>'
+    return out
+
+
+def c_continuous(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 230, 128)
+    out += f'<path d="M110 60 L170 90 L230 115 L300 140" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M110 60 L170 70 L230 80 L300 88" stroke="{ORANGE}" stroke-width="4" fill="none"/>'
+    out += _axes(390, 46, 230, 128)
+    a = ' '.join(f'L{390 + i * 2.3:.0f} {174 - 128 / (1 + math.exp(-(i - 40) / 8)):.0f}' for i in range(1, 101))
+    b = ' '.join(f'L{390 + i * 2.3:.0f} {174 - 128 / (1 + math.exp(-(i - 62) / 8)):.0f}' for i in range(1, 101))
+    return out + f'<path d="M390 174 {a}" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M390 174 {b}" stroke="{ORANGE}" stroke-width="4" fill="none"/>'
+
+
+def c_interim(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 260, 128)
+    out += f'<path d="M190 60 L270 92 L350 104" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M190 160 L270 130 L350 104" stroke="{ORANGE}" stroke-width="4" stroke-dasharray="7 5" fill="none"/>'
+    out += f'<path d="M110 150 L190 130 L270 96" stroke="{CHOC}" stroke-width="3" fill="none"/><rect x="263" y="89" width="14" height="14" fill="{CHOC}"/>'
+    out += f'<path d="M420 174 L520 50 L620 174" fill="{LAV}" opacity=".35"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="6" fill="{TEAL}"/>' for x, y in ((515, 66), (500, 90), (530, 96), (470, 130), (560, 128), (450, 160), (585, 158), (520, 120)))
+    return out
+
+
+# ---------------------------------------------------------------- More Trial Designs (mtd-01 … mtd-12)
+def d_random(s):
+    out = panel(60, 30, 600, 160)
+    cols = [TEAL, ORANGE, ORANGE, TEAL, TEAL, ORANGE, TEAL, ORANGE]
+    out += ''.join(f'<rect x="{100 + i * 66}" y="70" width="52" height="52" rx="10" fill="{c}"/>' for i, c in enumerate(cols))
+    out += ''.join(f'<path d="M{96 + i * 264} 140 h256" stroke="{CHOC}" stroke-width="3"/>' for i in range(2))
+    return out + f'<text x="228" y="172" text-anchor="middle" font-size="18" fill="{CHOC}" font-family="Georgia,serif">block 1</text><text x="492" y="172" text-anchor="middle" font-size="18" fill="{CHOC}" font-family="Georgia,serif">block 2</text>'
+
+
+def d_pref(s):
+    out = panel(60, 30, 600, 160) + person(140, 120, 1.4, GOLD)
+    out += arrow(180, 110, 300, 70, TEAL) + arrow(180, 120, 300, 160, ORANGE)
+    out += panel(310, 45, 140, 50, fill=SAGE) + panel(310, 135, 140, 50, fill=ROSE)
+    return out + f'<text x="380" y="77" text-anchor="middle" font-size="18" fill="{CHOC}" font-family="Georgia,serif">random</text><text x="380" y="167" text-anchor="middle" font-size="18" fill="{CHOC}" font-family="Georgia,serif">chosen</text>' + dots(500, 60, 9, LAV) + dots(500, 140, 6, GOLD)
+
+
+def d_factorial(s):
+    out = panel(60, 30, 600, 160)
+    cells = ((IVORY, 200, 45), (ROSE, 350, 45), (SAGE, 200, 115), (LAV, 350, 115))
+    out += ''.join(f'<rect x="{x}" y="{y}" width="140" height="60" rx="10" fill="{c}" stroke="{CHOC}" stroke-width="2"/>' for c, x, y in cells)
+    return out + pill(270, 145, TEAL) + pill(420, 75, ORANGE) + pill(400, 145, TEAL, ORANGE)
+
+
+def d_crossover(s):
+    out = panel(60, 30, 600, 160)
+    for r, (a, b) in enumerate(((TEAL, ORANGE), (ORANGE, TEAL))):
+        y = 55 + r * 70
+        out += f'<rect x="110" y="{y}" width="200" height="45" rx="10" fill="{a}"/><rect x="330" y="{y}" width="60" height="45" rx="10" fill="{IVORY}" stroke="{CHOC}" stroke-dasharray="6 5"/><rect x="410" y="{y}" width="200" height="45" rx="10" fill="{b}"/>'
+    return out
+
+
+def d_nof1(s):
+    out = panel(60, 30, 600, 160) + person(110, 125, 1.4, GOLD)
+    seq = [TEAL, LAV, LAV, TEAL, TEAL, LAV, LAV, TEAL, TEAL, LAV]
+    return out + ''.join(f'<rect x="{160 + i * 46}" y="85" width="38" height="50" rx="8" fill="{c}"/>' for i, c in enumerate(seq))
+
+
+def d_be(s):
+    out = panel(60, 30, 600, 160) + _axes(100, 46, 300, 128)
+    out += f'<path d="M100 170 C130 60 160 55 200 90 S300 160 400 168" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M100 170 C135 70 165 62 205 95 S300 160 400 166" stroke="{ORANGE}" stroke-width="4" fill="none" stroke-dasharray="8 6"/>'
+    out += f'<rect x="460" y="70" width="170" height="80" rx="10" fill="{SAGE}"/><path d="M480 110 h130" stroke="{CHOC}" stroke-width="3"/><path d="M500 98 v24 M590 98 v24" stroke="{CHOC}" stroke-width="3"/>'
+    return out + f'<rect x="535" y="103" width="14" height="14" fill="{TEAL}"/>'
+
+
+def d_biosim(s):
+    out = panel(60, 30, 600, 160)
+    tiers = ((330, 150, ORANGE), (270, 110, LAV), (210, 70, SAGE))
+    out += ''.join(f'<rect x="{360 - w / 2}" y="{y}" width="{w}" height="32" rx="8" fill="{c}"/>' for w, y, c in [(160, 50, ORANGE), (260, 90, LAV), (360, 130, TEAL)])
+    return out
+
+
+def d_switch(s):
+    out = panel(60, 30, 600, 160)
+    seq = [TEAL, ORANGE, TEAL, ORANGE]
+    out += ''.join(f'<rect x="{110 + i * 130}" y="80" width="100" height="50" rx="12" fill="{c}"/>' for i, c in enumerate(seq))
+    return out + ''.join(arrow(212 + i * 130, 105, 238 + i * 130, 105, CHOC, 3) for i in range(3))
+
+
+def d_mams(s):
+    out = panel(60, 30, 600, 160) + f'<rect x="90" y="85" width="90" height="40" rx="10" fill="{GOLD}"/>'
+    ys = (45, 75, 105, 135, 165)
+    for i, y in enumerate(ys):
+        drop = i in (1, 3)
+        out += f'<path d="M180 105 L260 {y}" stroke="{CHOC}" stroke-width="2" fill="none"/>'
+        out += f'<rect x="260" y="{y - 11}" width="{120 if drop else 330}" height="22" rx="11" fill="{GREY if drop else (TEAL if i else ORANGE)}"/>'
+        if drop:
+            out += f'<path d="M392 {y - 9} l18 18 m0 -18 l-18 18" stroke="{ORANGE}" stroke-width="4"/>'
+    return out
+
+
+def d_withdrawal(s):
+    out = panel(60, 30, 600, 160) + f'<rect x="90" y="80" width="200" height="50" rx="12" fill="{TEAL}"/>'
+    out += arrow(295, 100, 380, 60, TEAL) + arrow(295, 110, 380, 150, ORANGE)
+    return out + f'<rect x="390" y="40" width="220" height="40" rx="10" fill="{TEAL}"/><rect x="390" y="130" width="220" height="40" rx="10" fill="{IVORY}" stroke="{ORANGE}" stroke-width="3"/>' + pill(500, 150, GREY)
+
+
+def d_delayed(s):
+    out = panel(60, 30, 600, 160) + _axes(110, 46, 500, 128)
+    out += f'<path d="M110 60 L360 110 L610 140" stroke="{TEAL}" stroke-width="4" fill="none"/><path d="M110 60 L360 140 L610 170" stroke="{ORANGE}" stroke-width="4" fill="none" stroke-dasharray="9 6"/>'
+    return out + f'<path d="M360 46 V174" stroke="{CHOC}" stroke-width="2" stroke-dasharray="5 5"/><path d="M600 140 v30" stroke="{LAV}" stroke-width="6"/>'
+
+
+def d_cluster(s):
+    out = panel(60, 30, 600, 160)
+    for i in range(5):
+        for j in range(6):
+            on = j > i
+            out += f'<rect x="{140 + j * 76}" y="{44 + i * 29}" width="68" height="23" rx="6" fill="{TEAL if on else IVORY}" stroke="{CHOC}" stroke-width="1.5"/>'
+    return out + ''.join(f'<circle cx="100" cy="{56 + i * 29}" r="9" fill="{c}"/>' for i, c in enumerate((GOLD, ROSE, LAV, SAGE, ORANGE)))
+
+
 MOTIF = {
     'onc-01': m_microdose, 'onc-02': m_escalation, 'onc-03': m_model, 'onc-04': m_expansion, 'onc-05': m_simon, 'onc-06': m_basket,
     'onc-07': m_umbrella, 'onc-08': m_platform, 'onc-09': m_seamless, 'onc-10': m_rct, 'onc-11': m_mams, 'onc-12': m_ni, 'onc-13': m_registry,
@@ -322,6 +523,10 @@ MOTIF = {
     'non-15': m_pv, 'non-16': m_topical,
     'reg-01': m_scales, 'reg-02': m_clock, 'reg-03': m_meetings, 'reg-04': m_agencies, 'reg-05': m_regional, 'reg-06': m_dose,
     'reg-07': lambda s: m_aa(s, ROSE), 'reg-08': lambda s: m_aa(s, LAV), 'reg-09': m_ladder, 'reg-10': m_twotrials,
+    'chr-01': c_anatomy, 'chr-02': c_km, 'chr-03': c_crossing, 'chr-04': c_forest, 'chr-05': c_cif, 'chr-06': c_waterfall, 'chr-07': c_swimmer,
+    'chr-08': c_spider, 'chr-09': c_pk, 'chr-10': c_er, 'chr-11': c_safety, 'chr-12': c_consort, 'chr-13': c_continuous, 'chr-14': c_interim,
+    'mtd-01': d_random, 'mtd-02': d_pref, 'mtd-03': d_factorial, 'mtd-04': d_crossover, 'mtd-05': d_nof1, 'mtd-06': d_be,
+    'mtd-07': d_biosim, 'mtd-08': d_switch, 'mtd-09': d_mams, 'mtd-10': d_withdrawal, 'mtd-11': d_delayed, 'mtd-12': d_cluster,
 }
 
 

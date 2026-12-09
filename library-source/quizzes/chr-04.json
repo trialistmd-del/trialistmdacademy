@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "In a subgroup forest plot, what is the right test of whether the drug works differently in men and women?",
+  "options": [
+   "The test for interaction between sex and treatment",
+   "Whether each subgroup's p-value is below 0.05",
+   "Whether the female CI crosses 1",
+   "The overall log-rank test"
+  ],
+  "answer": 0,
+  "explanation": "Compare the effects, not the subgroup p-values."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "A small subgroup has an HR of 0.45 with a CI from 0.28 to 0.71, while the overall HR is 0.69. How should you read it?",
+  "options": [
+   "Consistent with the overall effect; the wide CI reflects few patients",
+   "Proof the drug works best in that subgroup",
+   "Evidence of harm",
+   "Evidence that randomisation failed"
+  ],
+  "answer": 0,
+  "explanation": "Extreme estimates in small subgroups are expected by chance."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What does the size of the square in a forest plot usually show?",
+  "options": [
+   "The size of the effect",
+   "The number of sites",
+   "The p-value",
+   "The weight or amount of information (events, inverse variance)"
+  ],
+  "answer": 3,
+  "explanation": "Bigger boxes carry more information."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "In a meta-analysis forest plot, what does the diamond represent?",
+  "options": [
+   "The median of the trial estimates",
+   "The prediction interval only",
+   "The pooled estimate (centre) and its confidence interval (width)",
+   "The largest trial"
+  ],
+  "answer": 2,
+  "explanation": "The diamond summarises the pooled result."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "With 20 independent subgroup factors tested at p < 0.05 and no true differences, about one \"significant\" interaction is expected by chance.",
+  "answer": true,
+  "explanation": "20 × 0.05 = 1."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "What does a high I² in a meta-analysis indicate?",
+  "options": [
+   "Publication bias is proven",
+   "Much of the variation between trials is beyond chance (heterogeneity)",
+   "The pooled effect is large",
+   "The trials are all very precise"
+  ],
+  "answer": 1,
+  "explanation": "High I² means a single pooled number may hide real differences."
+ }
+]

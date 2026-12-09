@@ -1,0 +1,358 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 6 · Bioequivalence and replicate designs · More Trial Designs</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+
+.trial{border:1px solid var(--rule);border-radius:14px;padding:6px 18px 14px;margin:22px 0;background:var(--surface)}
+.trial h3{margin:12px 0 4px}
+.trial .cite{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.trial .facts{margin-top:10px}
+.lesson{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="mtd-06"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>More Trial Designs</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="design-06.html" aria-current=page>Module 6 · Bioequivalence and replicate designs</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/mtd-06.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag mtd">More Trial Designs · Module 6</span><span>10 min read</span><span>7 sections</span><span>7-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 6 OF 12 · GENERICS AND BIOSIMILARS</p>
+  <h1>Bioequivalence and Replicate Designs: How Generics Are Approved</h1>
+  <p class="lede">The 2×2 crossover bioequivalence study, the 80–125% rule and the 90% confidence interval, two one-sided tests, and the replicate designs and scaled limits used for highly variable and narrow-therapeutic-index drugs.</p>
+</div>
+<ul class="toc"><li><a href="#what"><span class="n">01</span><span class="t">What bioequivalence means</span><span class="d">Same exposure, so same effect</span></a></li><li><a href="#design"><span class="n">02</span><span class="t">The standard 2×2 BE study</span><span class="d">Healthy volunteers, crossover</span></a></li><li><a href="#rule"><span class="n">03</span><span class="t">The 80–125% rule</span><span class="d">Average bioequivalence and the 90% CI</span></a></li><li><a href="#calc"><span class="n">04</span><span class="t">Calculator</span><span class="d">Does this study pass?</span></a></li><li><a href="#hvd"><span class="n">05</span><span class="t">Highly variable and NTI drugs</span><span class="d">Replicate designs and scaled limits</span></a></li><li><a href="#tacro"><span class="n">06</span><span class="t">Real trial: generic tacrolimus</span><span class="d">A replicate BE study in transplant patients</span></a></li><li><a href="#traps"><span class="n">07</span><span class="t">Traps and checklist</span><span class="d">Common misreadings</span></a></li></ul>
+<section id="what" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>What bioequivalence means</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>Generic medicines are approved without repeating efficacy trials. Instead, the generic (test, T) must show the same <b>rate and extent of absorption</b> as the reference product (R): the same Cmax and AUC within tight limits. If plasma exposure is the same, the clinical effect is assumed to be the same. Bioequivalence (BE) studies also support new formulations, manufacturing site changes and fixed-dose combinations of brand drugs.</p></div></section>
+<section id="design" class="part">
+  <p class="eyebrow">Design</p>
+  <h2>The standard 2×2 crossover BE study</h2>
+  <div style="margin-top:14px"></div><figure class="fig schemfig"><figcaption><span class="ft">Standard single-dose bioequivalence study</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 720 326" role="img" aria-label="Standard single-dose bioequivalence study"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><rect class="sb key" x="154.5" y="12" width="411.0" height="50" rx="8"/><text class="st b" x="360.0" y="32.5">Healthy volunteers</text><text class="st" x="360.0" y="48.5">typically 24–48, fasting (and fed if the label says so)</text><rect class="sb a1" x="97.5" y="96" width="299.0" height="50" rx="8"/><text class="st b" x="247.0" y="116.5">Sequence TR</text><text class="st" x="247.0" y="132.5">test in period 1, reference in period 2</text><rect class="sb a2" x="414.5" y="96" width="208.0" height="50" rx="8"/><text class="st b" x="518.5" y="116.5">Sequence RT</text><text class="st" x="518.5" y="132.5">reference first, then test</text><path class="sa" d="M298.4,62 L247.0,96" marker-end="url(#ah)"/><path class="sa" d="M421.6,62 L518.5,96" marker-end="url(#ah)"/><rect class="sb end" x="238.5" y="180" width="243.0" height="50" rx="8"/><text class="st b" x="360.0" y="200.5">Intensive PK sampling</text><text class="st" x="360.0" y="216.5">Cmax, AUC0–t, AUC0–∞ per period</text><path class="sa" d="M247.0,146 L247.0,163.0"/><path class="sa" d="M518.5,146 L518.5,163.0"/><path class="sa" d="M247.0,163.0 L518.5,163.0"/><path class="sa" d="M360.0,163.0 L360.0,180" marker-end="url(#ah)"/><text class="st s" x="526.5" y="167.0" style="text-anchor:start">washout ≥5 half-lives</text><rect class="sb key" x="154.5" y="264" width="411.0" height="50" rx="8"/><text class="st b" x="360.0" y="284.5">Average bioequivalence</text><text class="st" x="360.0" y="300.5">90% CI of T/R geometric mean ratio within 80.00–125.00%</text><path class="sa" d="M360.0,230 L360.0,264" marker-end="url(#ah)"/></svg></div></figure><div class="col"><p>Healthy volunteers are used because they reduce variability and the question is about the formulation, not the disease. Exceptions: cytotoxic drugs are studied in patients, sometimes at steady state, and long half-life drugs may use a parallel design.</p></div></section>
+<section id="rule" class="part">
+  <p class="eyebrow">Decision rule</p>
+  <h2>The 80–125% rule and the 90% confidence interval</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>PK parameters are log-transformed, and the mean difference on the log scale is back-transformed to a <b>geometric mean ratio</b> (GMR). Bioequivalence is concluded when the <b>90%</b> confidence interval of the GMR lies entirely within <b>80.00–125.00%</b>. A 90% CI corresponds to two one-sided tests (TOST) each at 5%: one rejects "T is more than 20% lower", the other "T is more than 25% higher". The limits are symmetric on the log scale, which is why they are 80% and 125% (1/0.8), not 80% and 120%.</p></div><figure class="fig"><figcaption><span class="ft">Four illustrative BE results against the acceptance limits</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 700 250" role="img" aria-label="Bioequivalence decisions from 90% confidence intervals"><line class="tickl" x1="94.0" x2="94.0" y1="202" y2="207"/><text class="tick" x="94.0" y="221" text-anchor="middle">70%</text><line class="tickl" x1="174.1" x2="174.1" y1="202" y2="207"/><text class="tick" x="174.1" y="221" text-anchor="middle">80%</text><line class="tickl" x1="244.8" x2="244.8" y1="202" y2="207"/><text class="tick" x="244.8" y="221" text-anchor="middle">90%</text><line class="tickl" x1="308.1" x2="308.1" y1="202" y2="207"/><text class="tick" x="308.1" y="221" text-anchor="middle">100%</text><line class="tickl" x1="371.2" x2="371.2" y1="202" y2="207"/><text class="tick" x="371.2" y="221" text-anchor="middle">111%</text><line class="tickl" x1="442.0" x2="442.0" y1="202" y2="207"/><text class="tick" x="442.0" y="221" text-anchor="middle">125%</text><line class="tickl" x1="510.0" x2="510.0" y1="202" y2="207"/><text class="tick" x="510.0" y="221" text-anchor="middle">140%</text><line class="axis" x1="94" x2="510" y1="202" y2="202"/><line class="axis" x1="94" x2="94" y1="20" y2="202"/><text class="axt" x="302.0" y="238" text-anchor="middle">Geometric mean ratio, test/reference (log scale)</text><rect x="174.1" y="20.0" width="267.8" height="182.0" rx="0" fill="var(--s1)" opacity="0.08" stroke="none"/><rect x="244.8" y="20.0" width="126.5" height="182.0" rx="0" fill="var(--s3)" opacity="0.1" stroke="none"/><line class="thr" x1="174.1" x2="174.1" y1="20.0" y2="202.0"/><line class="thr" x1="442.0" x2="442.0" y1="20.0" y2="202.0"/><line class="ref" x1="308.1" x2="308.1" y1="20.0" y2="202.0"/><line x1="251.5" x2="331.6" y1="42.8" y2="42.8" stroke="var(--s1)" stroke-width="3"/><rect x="284.8" y="37.8" width="10.0" height="10.0" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="46.8" text-anchor="start">Product 1</text><text class="lbl s" x="520.0" y="46.8" text-anchor="start">Pass: CI inside</text><line x1="319.9" x2="432.3" y1="88.2" y2="88.2" stroke="var(--s1)" stroke-width="3"/><rect x="371.1" y="83.2" width="10.0" height="10.0" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="92.2" text-anchor="start">Product 2</text><text class="lbl s" x="520.0" y="92.2" text-anchor="start">Pass: GMR 112%, CI inside</text><line x1="158.9" x2="397.1" y1="133.8" y2="133.8" stroke="var(--s2)" stroke-width="3"/><rect x="272.3" y="128.8" width="10.0" height="10.0" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="137.8" text-anchor="start">Product 3</text><text class="lbl s" x="520.0" y="137.8" text-anchor="start">Fail: lower limit &lt;80%</text><line x1="217.5" x2="397.1" y1="179.2" y2="179.2" stroke="var(--s2)" stroke-width="3"/><rect x="303.1" y="174.2" width="10.0" height="10.0" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="183.2" text-anchor="start">Product 4</text><text class="lbl s" x="520.0" y="183.2" text-anchor="start">Fails NTI limits 90–111%</text></svg></div><p class="fnote">Illustrative results, not real products. Shaded: 80–125% (wide band) and 90.00–111.11% (narrow band).</p></figure><div class="callout"><b>Bioequivalence is not "no significant difference".</b> A p-value above 0.05 for T versus R proves nothing; a small, noisy study would "pass" that test. BE is an equivalence test: the burden is on the interval, which must fit inside the limits.</div></section>
+<section id="calc" class="part">
+  <p class="eyebrow">Tool</p>
+  <h2>Does this study pass?</h2>
+  <div style="margin-top:14px"></div><div class="calc" id="becalc"><div><label for="be-g">Observed GMR, test/reference (%)</label><input id="be-g" type="number" value="95" step="0.5"></div><div><label for="be-cv">Within-subject CV (%)</label><input id="be-cv" type="number" value="25" step="1"></div><div><label for="be-n">Total subjects in a 2×2 crossover</label><input id="be-n" type="number" value="24" step="2"></div><div class="out" id="be-out" aria-live="polite"></div><p class="note" style="grid-column:1/-1;font-size:.86rem;color:var(--muted);margin:0">90% CI = exp(ln GMR ± t(0.95, n−2) × √(2σ²w/n)) with σ²w = ln(1 + CV²). Balanced 2×2 crossover, no dropouts.</p></div></section>
+<section id="hvd" class="part">
+  <p class="eyebrow">Special cases</p>
+  <h2>Highly variable drugs, replicate designs and narrow-therapeutic-index drugs</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A drug is <b>highly variable</b> when the within-subject CV of the reference product (CVwR) exceeds 30%. Then even two identical products can fail 80–125% unless very large studies are done. Regulators allow a <b>replicate design</b>, in which the reference is given twice to each subject (full replicate TRTR/RTRT, or partial replicate TRR/RTR/RRT), so its own variability can be measured, and the limits are then scaled to it.</p></div><div class="scroll"><table class="dt cmp"><thead><tr><th>Situation</th><th>EMA</th><th>FDA</th></tr></thead><tbody><tr><td>Standard drugs</td><td>90% CI of GMR within 80.00–125.00% for AUC and Cmax</td><td>Same</td></tr><tr><td>Highly variable (CVwR &gt;30%)</td><td>Average BE with expanding limits (ABEL), for Cmax only, widening with CVwR and capped at 69.84–143.19% when CVwR ≥50%; GMR point estimate must lie within 80–125%</td><td>Reference-scaled average BE (RSABE) for AUC and Cmax, with a point-estimate constraint of 80–125%</td></tr><tr><td>Narrow therapeutic index</td><td>Tightened to 90.00–111.11% for AUC (and Cmax where important)</td><td>Scaled criterion plus a requirement that test and reference within-subject variability be comparable (e.g. warfarin, levothyroxine)</td></tr></tbody></table></div><div class="callout"><b>Check the version.</b> ICH M13A (2024) harmonises standard immediate-release BE study design; ICH M13B and M13C address additional strengths and highly variable and narrow-therapeutic-index drugs. Regional details still differ.</div></section>
+<section id="tacro" class="part">
+  <p class="eyebrow">Real trial</p>
+  <h2>Generic tacrolimus in kidney and liver transplant recipients</h2>
+  <div style="margin-top:14px"></div><div class="trial"><h3>Alloway et al., PLoS Med 2017</h3><p style="margin:0;color:var(--muted)">Prospective, replicate-dosing, partially blinded, randomised, 3-treatment, 6-period crossover BE study · FDA-funded · University of Cincinnati · 2013–2014</p><table class="facts"><tr><th>Why it was done</th><td>Transplant societies doubted that BE shown in healthy volunteers holds for a narrow-therapeutic-index immunosuppressant in patients, or between two generics</td></tr><tr><th>Participants</th><td>71 stable transplant recipients: kidney 35, liver 36</td></tr><tr><th>Products</th><td>Innovator tacrolimus 1 mg vs the two approved generics most different from it in healthy-volunteer data ("Generic Hi" and "Generic Lo"); each product given twice</td></tr><tr><th>Within-subject variability</th><td>AUC 12.11–15.81%; Cmax 17.96–24.72%, similar for all products</td></tr><tr><th>Result</th><td>All comparisons met FDA average BE (80.00–125.00%) and the stricter scaled criterion (calculated limits 84.65–118.13% for AUC). EMA NTI limits were met except innovator vs Generic Lo, upper 90% CI 111.30% (kidney) and 112.12% (liver), just above 111.11%</td></tr><tr><th>Clinical</th><td>No acute rejections; no differences in renal or liver function or adverse events</td></tr></table><div class="lesson"><b>Design lesson.</b> Replicating each product in every patient measured within-subject variability directly, so scaled NTI limits could be applied. It also tested generic-to-generic switching, which standard BE studies never do.</div><p class="cite">Alloway RR, et al. <i>PLoS Med</i> 2017;14:e1002428. <a href="https://doi.org/10.1371/journal.pmed.1002428">doi:10.1371/journal.pmed.1002428</a></p></div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading "90% CI" as a lower standard than 95%: TOST at 5% per side is the regulatory convention for equivalence.</li><li style="margin-bottom:6px">Expecting a BE study to show equal clinical efficacy: it shows equal exposure.</li><li style="margin-bottom:6px">Applying widened limits without a replicate design that estimates CVwR.</li><li style="margin-bottom:6px">Excluding outliers after unblinding to make a study pass.</li></ul></div><ul class="chk"><li>Fasting, fed, or both? Single dose or steady state?</li><li>Which analytes: parent, metabolites?</li><li>Within-subject CV, and was a replicate design needed?</li><li>GMR and 90% CI for AUC and Cmax, against which limits?</li><li>Washout adequate for the half-life?</li></ul><h3>Key references</h3><ol class="refs"><li>EMA. Guideline on the investigation of bioequivalence. CPMP/EWP/QWP/1401/98 Rev. 1, 2010.</li><li>ICH M13A. Bioequivalence for immediate-release solid oral dosage forms. 2024.</li><li>US FDA. Statistical approaches to establishing bioequivalence. Guidance for industry, 2022 (revision 1).</li><li>Schuirmann DJ. A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. <i>J Pharmacokinet Biopharm</i> 1987;15:657–680.</li><li>Tothfalusi L, Endrenyi L, Garcia Arieta A. Evaluation of bioequivalence for highly variable drugs with scaled average bioequivalence. <i>Clin Pharmacokinet</i> 2009;48:725–743.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial results are quoted from the cited primary publications (abstracts checked December 2026); illustrative diagrams and simulated examples are labelled as such.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>7 questions · pass mark 70% · counts toward the <strong>More Trial Designs</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/mtd-06/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="design-05.html">← Module 5 · N-of-1 trials</a><a href="design-07.html">Module 7 · Biosimilar development programmes →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+  function tq(p,df){ // Student t quantile via bisection on the regularised incomplete beta, adequate for df>=2
+    function betacf(a,b,x){var m,aa,c=1,d=1-(a+b)*x/(a+1),h;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;h=d;for(m=1;m<=200;m++){var m2=2*m;aa=m*(b-m)*x/((a-1+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+1+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break;}return h;}
+    function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
+    function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+    function cdf(t){var x=df/(df+t*t),p=0.5*ibeta(df/2,0.5,x);return t>0?1-p:p;}
+    var lo=0,hi=20;for(var i=0;i<80;i++){var mid=(lo+hi)/2;if(cdf(mid)<p)lo=mid;else hi=mid;}return (lo+hi)/2;
+  }
+  bindTool('becalc', function(){
+    var g=num('be-g')/100, cv=num('be-cv')/100, n=num('be-n');
+    if(!(g>0&&cv>0&&n>=4)){ $('be-out').innerHTML=''; return; }
+    var s2=Math.log(1+cv*cv), se=Math.sqrt(2*s2/n), df=n-2, q=tq(0.95,df);
+    var lo=Math.exp(Math.log(g)-q*se), hi=Math.exp(Math.log(g)+q*se), pass=(lo>=0.8&&hi<=1.25);
+    $('be-out').innerHTML='<div class="hi"><b>'+(100*lo).toFixed(2)+'–'+(100*hi).toFixed(2)+'%</b><span>90% CI of the geometric mean ratio</span></div><div><b>'+(pass?'Passes':'Fails')+'</b><span>Standard 80.00–125.00% limits</span></div><div><b>'+q.toFixed(3)+'</b><span>t quantile (df '+df+')</span></div>';
+  });
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

@@ -31,6 +31,22 @@
       "accent": "teal",
       "certificateTitle": "Regulatory Approval Pathways: Eight Regulators, Real Drugs",
       "description": "Ten modules on approval standards, review clocks, meetings, regional rules, dose justification and accelerated-approval case histories."
+    },
+    {
+      "id": "reading-trial-charts",
+      "title": "Reading Trial Charts",
+      "short": "Trial charts",
+      "accent": "gold",
+      "certificateTitle": "Reading Trial Charts: Survival, Response, PK, Safety and Design Graphics",
+      "description": "Fourteen modules on reading the figures in trial papers: Kaplan-Meier and forest plots, waterfall, swimmer and spider plots, PK and exposure-response curves, safety graphics, CONSORT diagrams and interim boundaries."
+    },
+    {
+      "id": "more-trial-designs",
+      "title": "More Trial Designs",
+      "short": "More designs",
+      "accent": "sage",
+      "certificateTitle": "More Trial Designs: Randomisation, Crossover, Bioequivalence, Biosimilar, Adaptive and Cluster Designs",
+      "description": "Twelve modules on designs beyond the standard parallel trial: randomisation and stratification, preference, factorial, crossover and N-of-1 trials, bioequivalence, biosimilars and switching, drop-the-arm, randomised withdrawal, delayed-start, cluster and stepped-wedge trials, each with real trial results."
     }
   ],
   "categories": [
@@ -317,6 +333,162 @@
       "file": "library/reg-10.json",
       "course": "regulatory-approval-pathways",
       "kind": "library"
+    },
+    {
+      "id": "chr-01",
+      "file": "library/chr-01.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-02",
+      "file": "library/chr-02.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-03",
+      "file": "library/chr-03.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-04",
+      "file": "library/chr-04.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-05",
+      "file": "library/chr-05.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-06",
+      "file": "library/chr-06.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-07",
+      "file": "library/chr-07.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-08",
+      "file": "library/chr-08.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-09",
+      "file": "library/chr-09.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-10",
+      "file": "library/chr-10.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-11",
+      "file": "library/chr-11.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-12",
+      "file": "library/chr-12.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-13",
+      "file": "library/chr-13.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "chr-14",
+      "file": "library/chr-14.json",
+      "course": "reading-trial-charts",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-01",
+      "file": "library/mtd-01.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-02",
+      "file": "library/mtd-02.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-03",
+      "file": "library/mtd-03.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-04",
+      "file": "library/mtd-04.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-05",
+      "file": "library/mtd-05.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-06",
+      "file": "library/mtd-06.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-07",
+      "file": "library/mtd-07.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-08",
+      "file": "library/mtd-08.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-09",
+      "file": "library/mtd-09.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-10",
+      "file": "library/mtd-10.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-11",
+      "file": "library/mtd-11.json",
+      "course": "more-trial-designs",
+      "kind": "library"
+    },
+    {
+      "id": "mtd-12",
+      "file": "library/mtd-12.json",
+      "course": "more-trial-designs",
+      "kind": "library"
     }
   ],
   "tools": [
@@ -337,18 +509,6 @@
       "category": "biostatistics",
       "kind": "module",
       "blurb": "Hypothesis tests, confidence intervals, multiplicity and estimands, explained with trial examples."
-    },
-    {
-      "title": "Reading trial charts",
-      "category": "chart-reading",
-      "kind": "module",
-      "blurb": "Kaplan–Meier curves, forest plots, dose–response and PK profiles: what each one can and cannot tell you."
-    },
-    {
-      "title": "More trial designs",
-      "category": "trial-design",
-      "kind": "module",
-      "blurb": "Biosimilar comparability, crossover, cluster and N-of-1 designs."
     }
   ]
 }

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What does the right-hand panel of an AE dot plot (Amit 2008) usually show?",
+  "options": [
+   "Number of deaths",
+   "Time to onset",
+   "Grade ≥3 events only",
+   "The risk difference (or relative risk) between arms with a 95% CI"
+  ],
+  "answer": 3,
+  "explanation": "Left panel: incidence; right panel: difference with uncertainty."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In a butterfly chart, dark bars inside pale bars typically show what?",
+  "options": [
+   "Serious events inside deaths",
+   "Placebo inside drug",
+   "Discontinuations",
+   "Grade ≥3 events within any-grade events"
+  ],
+  "answer": 3,
+  "explanation": "Severity matters as much as frequency."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "On an eDISH plot, which quadrant contains potential Hy's law cases?",
+  "options": [
+   "Upper right: ALT > 3 × ULN and bilirubin > 2 × ULN",
+   "Lower right",
+   "Lower left",
+   "Upper left"
+  ],
+  "answer": 0,
+  "explanation": "Hepatocellular injury with jaundice."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "What is Temple's corollary on an eDISH plot?",
+  "options": [
+   "Normal liver tests",
+   "Transaminase elevations without jaundice (lower right quadrant)",
+   "Bilirubin rise alone",
+   "A confirmed Hy's law case"
+  ],
+  "answer": 1,
+  "explanation": "An excess on drug suggests liver-injury potential."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "Patients on a drug for three times longer than placebo can report more AEs simply because of longer exposure.",
+  "answer": true,
+  "explanation": "Exposure-adjusted incidence rates correct for this."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Why are many unadjusted p-values for individual AEs not confirmatory?",
+  "options": [
+   "AEs are always pre-specified endpoints",
+   "With many comparisons, some differences appear by chance and rare real harms can look non-significant",
+   "Safety data cannot be analysed",
+   "P-values are not allowed for safety"
+  ],
+  "answer": 1,
+  "explanation": "Safety graphics show signals; they do not settle them."
+ }
+]

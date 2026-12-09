@@ -1,0 +1,108 @@
+{
+ "id": "chr-02",
+ "title": "Kaplan-Meier Curves: Steps, Censoring, Medians and the Number at Risk",
+ "category": "chart-reading",
+ "series": "Reading Trial Charts · Module 2",
+ "minutes": 10,
+ "summary": "How the curve is built, how to read medians and landmark rates with their uncertainty, how to judge follow-up and maturity, and why the right-hand tail is the least trustworthy part of the plot.",
+ "page": "/library/charts/chart-02.html",
+ "cover": "/library/covers/chr-02.svg",
+ "sections": [
+  {
+   "id": "idea",
+   "title": "What a Kaplan-Meier curve estimates"
+  },
+  {
+   "id": "read",
+   "title": "Read it step by step"
+  },
+  {
+   "id": "numbers",
+   "title": "Getting numbers off the curve"
+  },
+  {
+   "id": "followup",
+   "title": "Follow-up, maturity and the tail"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does a small vertical tick on a Kaplan-Meier curve represent?",
+   "options": [
+    "A protocol deviation",
+    "A patient who had the event",
+    "A censored patient: follow-up ended without the event",
+    "A scheduled scan"
+   ],
+   "answer": 2,
+   "explanation": "Ticks mark censoring; drops mark events."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why are drops at the right-hand end of a KM curve often larger?",
+   "options": [
+    "The curve is smoothed at the tail",
+    "Events become more severe later",
+    "The same event is divided by fewer patients still at risk",
+    "Censored patients are counted as events"
+   ],
+   "answer": 2,
+   "explanation": "Each step multiplies the curve by (1 − events/number at risk)."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "How is the median read from a KM curve?",
+   "options": [
+    "The first time the curve reaches 50% or below",
+    "The midpoint of the x-axis",
+    "The time when half the patients have been censored",
+    "The average follow-up time"
+   ],
+   "answer": 0,
+   "explanation": "Read across from 50% to the curve and down to the time axis."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Which method best estimates median follow-up?",
+   "options": [
+    "Median time to the event",
+    "Reverse Kaplan-Meier, treating censoring as the event",
+    "Mean time on treatment",
+    "Time from first patient in to data cut-off"
+   ],
+   "answer": 1,
+   "explanation": "Reverse KM avoids understating follow-up because early events stop contributing."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "A median that is \"not reached\" means the drug cures most patients.",
+   "answer": false,
+   "explanation": "It means fewer than half have had the event so far; follow-up may simply be short."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What does the number-at-risk table tell you?",
+   "options": [
+    "The number of patients who responded",
+    "How many events occurred in each interval",
+    "How many patients are still followed and event-free at each time, and so how reliable that part of the curve is",
+    "The number of patients randomised to each arm only"
+   ],
+   "answer": 2,
+   "explanation": "Few patients at risk means an imprecise, jumpy estimate."
+  }
+ ]
+}

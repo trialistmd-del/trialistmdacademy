@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What does each line of a spider plot represent?",
+  "options": [
+   "One lesion's diameter",
+   "One patient's percentage change in tumour size at each scan over time",
+   "One trial arm's mean",
+   "One dose level"
+  ],
+  "answer": 1,
+  "explanation": "All lines start at zero."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "On immunotherapy, a tumour grows 28% at the first scan then shrinks deeply. What is this called?",
+  "options": [
+   "Pseudoprogression",
+   "Stable disease",
+   "Acquired resistance",
+   "Hyperprogression"
+  ],
+  "answer": 0,
+  "explanation": "Uncommon apparent growth before response."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Under iRECIST, first progression is labelled iUPD. When is it confirmed (iCPD)?",
+  "options": [
+   "After 6 months",
+   "If the next scan 4–8 weeks later shows further progression",
+   "Only by biopsy",
+   "Immediately"
+  ],
+  "answer": 1,
+  "explanation": "Confirmation allows for pseudoprogression in clinically stable patients."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "From when to when is duration of response measured?",
+  "options": [
+   "From first dose to last dose",
+   "From randomisation to progression",
+   "From response to the data cut-off only",
+   "From first documented response to progression or death"
+  ],
+  "answer": 3,
+  "explanation": "DoR is measured among responders."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "Comparing duration of response between two arms is a fully randomised comparison.",
+  "answer": false,
+  "explanation": "DoR is measured only in responders, a group selected by outcome."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "A spider-plot line falls to −60% and later rises. Progression is judged against what?",
+  "options": [
+   "Zero",
+   "The −30% line",
+   "The cohort mean",
+   "That patient's own nadir (lowest point)"
+  ],
+  "answer": 3,
+  "explanation": "RECIST PD is relative to the smallest sum on study."
+ }
+]

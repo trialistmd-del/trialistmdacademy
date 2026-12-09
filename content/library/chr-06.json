@@ -1,0 +1,112 @@
+{
+ "id": "chr-06",
+ "title": "Waterfall Plots: Depth of Response, Patient by Patient",
+ "category": "chart-reading",
+ "series": "Reading Trial Charts · Module 6",
+ "minutes": 10,
+ "summary": "How to read a waterfall plot, where its reference lines come from in RECIST 1.1, why a bar below −30% is not automatically a response, the nadir rule for progression, and what the plot leaves out.",
+ "page": "/library/charts/chart-06.html",
+ "cover": "/library/covers/chr-06.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "What a waterfall plot shows"
+  },
+  {
+   "id": "read",
+   "title": "Read it step by step"
+  },
+  {
+   "id": "recist",
+   "title": "RECIST 1.1 in one page"
+  },
+  {
+   "id": "nadir",
+   "title": "The nadir trap"
+  },
+  {
+   "id": "calc",
+   "title": "Classify a target-lesion change"
+  },
+  {
+   "id": "traps",
+   "title": "What a waterfall hides: traps and checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What does each bar of a waterfall plot usually show?",
+   "options": [
+    "Time on treatment",
+    "One patient's best percentage change from baseline in the sum of target lesions",
+    "The response rate in each cohort",
+    "Change at the final scan only"
+   ],
+   "answer": 1,
+   "explanation": "Bars are sorted from largest increase to largest decrease."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Under RECIST 1.1, what defines a partial response in target lesions?",
+   "options": [
+    "Any shrinkage",
+    "At least a 50% decrease versus nadir",
+    "At least a 20% decrease versus baseline",
+    "At least a 30% decrease in the sum of diameters versus baseline"
+   ],
+   "answer": 3,
+   "explanation": "PR is ≥30% decrease from baseline, with no new lesions or non-target progression."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Under RECIST 1.1, progression in target lesions is measured against what?",
+   "options": [
+    "The previous scan only, with any increase",
+    "The smallest sum on study (nadir), with ≥20% and ≥5 mm increase",
+    "The baseline sum, with ≥30% increase",
+    "The largest sum on study"
+   ],
+   "answer": 1,
+   "explanation": "PD is ≥20% above nadir and at least 5 mm absolute."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "A bar at −22% is coloured \"progressive disease\". How is that possible?",
+   "options": [
+    "A new lesion or unequivocal non-target progression appeared",
+    "It is a plotting error",
+    "The patient was not evaluable",
+    "Shrinkage below −20% counts as progression"
+   ],
+   "answer": 0,
+   "explanation": "The colour is the overall response, which includes new and non-target lesions."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "Counting bars below −30% gives the objective response rate.",
+   "answer": false,
+   "explanation": "Response also needs confirmation (often), no new lesions and no non-target progression."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "Which information does a waterfall plot not show?",
+   "options": [
+    "How long each response lasted",
+    "The depth of shrinkage",
+    "Which patients grew",
+    "Best response category by colour"
+   ],
+   "answer": 0,
+   "explanation": "Pair it with a swimmer plot or a duration-of-response analysis."
+  }
+ ]
+}

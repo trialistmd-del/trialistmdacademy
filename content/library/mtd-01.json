@@ -1,0 +1,116 @@
+{
+ "id": "mtd-01",
+ "title": "Randomisation Methods: Blocks, Strata, Minimisation and Allocation Ratios",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 1",
+ "minutes": 10,
+ "summary": "How the random sequence is generated and concealed, when to use permuted blocks, stratification or minimisation, what a 2:1 ratio costs, and why multi-arm trials enlarge their control arm, with TB-PRACTECAL and MAMS-TB as worked examples.",
+ "page": "/library/designs/design-01.html",
+ "cover": "/library/covers/mtd-01.svg",
+ "sections": [
+  {
+   "id": "why",
+   "title": "Why and how we randomise"
+  },
+  {
+   "id": "methods",
+   "title": "Simple, permuted-block and stratified randomisation"
+  },
+  {
+   "id": "mini",
+   "title": "Minimisation: balancing several factors at once"
+  },
+  {
+   "id": "unequal",
+   "title": "Unequal allocation: 2:1 and the multi-arm √k rule"
+  },
+  {
+   "id": "calc",
+   "title": "What does unequal allocation cost?"
+  },
+  {
+   "id": "trials",
+   "title": "Randomisation in practice"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why are block sizes varied (for example 4 and 6) in an open-label trial?",
+   "options": [
+    "To allow unequal allocation",
+    "Because regulators forbid fixed blocks in blinded trials",
+    "To increase statistical power",
+    "So staff cannot predict the last allocations in a block"
+   ],
+   "answer": 3,
+   "explanation": "With a fixed, known block size the final allocation in each block can be deduced."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "What does minimisation do for each new patient?",
+   "options": [
+    "Assigns the arm that most reduces imbalance across the chosen factors, usually with a random element",
+    "Assigns the arm with the fewest adverse events",
+    "Randomises within each stratum using fixed blocks",
+    "Assigns patients alternately"
+   ],
+   "answer": 0,
+   "explanation": "Minimisation balances many factors at once; a weighted coin keeps it unpredictable."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "A trial uses 2:1 allocation. Relative to 1:1, about how many more patients does it need for the same power?",
+   "options": [
+    "About 12.5% more",
+    "Twice as many",
+    "The same number",
+    "About 50% more"
+   ],
+   "answer": 0,
+   "explanation": "Efficiency is 4k/(1+k)² = 8/9 = 89%, so about 1/0.89 ≈ 1.125 times as many patients."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "In a trial with four experimental arms sharing one control, roughly how large should the control arm be relative to each experimental arm?",
+   "options": [
+    "Half as large",
+    "Four times as large",
+    "About twice as large (√4)",
+    "The same size"
+   ],
+   "answer": 2,
+   "explanation": "The √k rule: the control gets √k patients per patient in each experimental arm."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "Allocation by date of birth or hospital number counts as randomisation if it produces balanced groups.",
+   "answer": false,
+   "explanation": "It is quasi-random and predictable, so allocation cannot be concealed."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "Why should stratification factors be included in the analysis?",
+   "options": [
+    "They replace the primary endpoint",
+    "Regulators require p-values for baseline balance",
+    "Otherwise the trial is not randomised",
+    "Ignoring them gives standard errors that are too large and loses power"
+   ],
+   "answer": 3,
+   "explanation": "The analysis should reflect the randomisation design."
+  }
+ ]
+}

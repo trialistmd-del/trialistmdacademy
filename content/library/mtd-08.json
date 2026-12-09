@@ -1,0 +1,112 @@
+{
+ "id": "mtd-08",
+ "title": "Switching and Interchangeability Studies",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 8",
+ "minutes": 10,
+ "summary": "How single-switch and multiple-switch studies are designed, what NOR-SWITCH, VOLTAIRE-X and EGALITY showed, and how US, EU and other regulators now treat biosimilar switching and interchangeability.",
+ "page": "/library/designs/design-08.html",
+ "cover": "/library/covers/mtd-08.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "Switching and interchangeability: two different questions"
+  },
+  {
+   "id": "designs",
+   "title": "Switching study designs"
+  },
+  {
+   "id": "norswitch",
+   "title": "NOR-SWITCH: one switch across six diseases"
+  },
+  {
+   "id": "voltaire",
+   "title": "VOLTAIRE-X and EGALITY: multiple switches"
+  },
+  {
+   "id": "reg",
+   "title": "Interchangeable status today"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What did NOR-SWITCH test?",
+   "options": [
+    "Whether one switch from originator infliximab to CT-P13 was non-inferior to staying on the originator",
+    "Switching between two different TNF inhibitors",
+    "Multiple alternating switches with PK endpoints",
+    "Whether CT-P13 was superior to infliximab"
+   ],
+   "answer": 0,
+   "explanation": "A single non-medical switch across six diseases."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "NOR-SWITCH disease worsening was 26% vs 30% with a 15-point margin. What does the 95% CI (−12.7 to 3.9) mean?",
+   "options": [
+    "CT-P13 was inferior",
+    "Non-inferiority was shown, though up to 12.7 points more worsening is compatible with the data",
+    "Superiority of CT-P13",
+    "The products are identical"
+   ],
+   "answer": 1,
+   "explanation": "Non-inferior is not the same as identical."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Why do multiple-switch interchangeability studies use PK as the primary endpoint?",
+   "options": [
+    "PK studies are cheaper only",
+    "Efficacy cannot be measured in psoriasis",
+    "Regulators forbid efficacy endpoints",
+    "Exposure is the most sensitive signal of immunogenicity-driven differences"
+   ],
+   "answer": 3,
+   "explanation": "VOLTAIRE-X measured AUCτ and Cmax after the last switch."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What did VOLTAIRE-X find after three switches?",
+   "options": [
+    "Exposure fell by 30%",
+    "The trial was stopped for safety",
+    "More anti-drug antibodies with switching",
+    "AUCτ ratio 105.2% and Cmax ratio 101.1%, both within 80–125%"
+   ],
+   "answer": 3,
+   "explanation": "It supported the first interchangeable adalimumab biosimilar in the US."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "In open-label switching, patients who know they were switched may report more symptoms (a nocebo effect).",
+   "answer": true,
+   "explanation": "Blinded designs avoid this."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What is the EU position on interchangeability since 2022?",
+   "options": [
+    "Only the prescriber can decide, by EU law",
+    "A switching study is mandatory for every product",
+    "EMA and HMA consider EU-approved biosimilars interchangeable; pharmacy substitution is a national decision",
+    "Biosimilars may never be substituted"
+   ],
+   "answer": 2,
+   "explanation": "Interchangeability at prescriber level is accepted EU-wide."
+  }
+ ]
+}

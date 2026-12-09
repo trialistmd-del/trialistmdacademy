@@ -265,5 +265,183 @@
     "href": "/library/regulatory/rap-10.html"
    }
   ]
+ },
+ {
+  "id": "charts",
+  "title": "Reading Trial Charts",
+  "accent": "gold",
+  "kind": "Chart guide",
+  "blurb": "14 modules on reading the figures in trial papers. Each has an annotated example drawn from simulated data, a numbered reading guide, worked numbers, common traps, a checklist and a quiz. Calculators for hazard ratios, RECIST changes, half-life and Bayesian probability of benefit.",
+  "index": "/library/charts/index.html",
+  "unit": "Module",
+  "items": [
+   {
+    "n": 1,
+    "title": "Before you read any chart",
+    "covers": "Analysis sets · linear vs log axes · SD, SE and 95% CI · truncated axes · relative vs absolute risk",
+    "href": "/library/charts/chart-01.html"
+   },
+   {
+    "n": 2,
+    "title": "Kaplan-Meier curves",
+    "covers": "Steps and censoring ticks · median and its CI · number at risk · follow-up · the unreliable tail",
+    "href": "/library/charts/chart-02.html"
+   },
+   {
+    "n": 3,
+    "title": "Hazard ratios, crossing curves and RMST",
+    "covers": "Log-rank and HR · proportional hazards · delayed separation and crossing curves · RMST and milestones",
+    "href": "/library/charts/chart-03.html"
+   },
+   {
+    "n": 4,
+    "title": "Forest plots",
+    "covers": "Subgroup forest plots · interaction tests · box size and weight · meta-analysis diamonds",
+    "href": "/library/charts/chart-04.html"
+   },
+   {
+    "n": 5,
+    "title": "Cumulative incidence and competing risks",
+    "covers": "1 − KM versus cumulative incidence · competing risks · cumulative event curves",
+    "href": "/library/charts/chart-05.html"
+   },
+   {
+    "n": 6,
+    "title": "Waterfall plots",
+    "covers": "Best % change · RECIST 1.1 lines at −30% and +20% · colour by best response · what a waterfall hides",
+    "href": "/library/charts/chart-06.html"
+   },
+   {
+    "n": 7,
+    "title": "Swimmer plots",
+    "covers": "One lane per patient · response onset and duration · ongoing arrows · reasons for stopping",
+    "href": "/library/charts/chart-07.html"
+   },
+   {
+    "n": 8,
+    "title": "Spider plots and duration of response",
+    "covers": "Tumour size over time per patient · pseudoprogression · duration of response among responders",
+    "href": "/library/charts/chart-08.html"
+   },
+   {
+    "n": 9,
+    "title": "Concentration-time and dose-response curves",
+    "covers": "Linear and semi-log concentration-time · Cmax, Tmax, AUC, half-life · dose proportionality · Emax curves",
+    "href": "/library/charts/chart-09.html"
+   },
+   {
+    "n": 10,
+    "title": "Exposure-response plots",
+    "covers": "Exposure quartiles · logistic E-R curves · therapeutic window · confounding by clearance",
+    "href": "/library/charts/chart-10.html"
+   },
+   {
+    "n": 11,
+    "title": "Safety graphics",
+    "covers": "AE dot plot with risk differences · butterfly bars · grade heat maps · eDISH and Hy's law",
+    "href": "/library/charts/chart-11.html"
+   },
+   {
+    "n": 12,
+    "title": "The CONSORT flow diagram",
+    "covers": "Enrolment, allocation, follow-up, analysis · CONSORT 2025 · reading drop-out and imbalance",
+    "href": "/library/charts/chart-12.html"
+   },
+   {
+    "n": 13,
+    "title": "Continuous outcomes over time",
+    "covers": "Mean change with CIs · spaghetti plots · cumulative distribution (responder) curves",
+    "href": "/library/charts/chart-13.html"
+   },
+   {
+    "n": 14,
+    "title": "Interim boundaries, Bayesian and funnel plots",
+    "covers": "Group-sequential efficacy and futility boundaries · Bayesian posteriors · funnel plots",
+    "href": "/library/charts/chart-14.html"
+   }
+  ]
+ },
+ {
+  "id": "designs",
+  "title": "More Trial Designs",
+  "accent": "sage",
+  "kind": "Design guide",
+  "blurb": "12 modules on designs beyond the standard parallel trial, each introduced in plain language and then read through real trials and their published results: ISIS-2, HOPE-3, StatinWISE, PLANETRA, NOR-SWITCH, RECOVERY, ADAGIO and more. Calculators for allocation ratios, crossover sample size, bioequivalence confidence intervals and the cluster design effect.",
+  "index": "/library/designs/index.html",
+  "unit": "Module",
+  "items": [
+   {
+    "n": 1,
+    "title": "Randomisation methods",
+    "covers": "Simple, block and stratified randomisation · minimisation · unequal allocation and the √k rule · TB-PRACTECAL, MAMS-TB",
+    "href": "/library/designs/design-01.html"
+   },
+   {
+    "n": 2,
+    "title": "Patient-preference and Zelen designs",
+    "covers": "Comprehensive cohort and preference designs · Zelen randomised consent · SPORT",
+    "href": "/library/designs/design-02.html"
+   },
+   {
+    "n": 3,
+    "title": "Factorial designs",
+    "covers": "Two drugs in one trial · interaction · ISIS-2, HOPE-3, Physicians' Health Study, VITAL",
+    "href": "/library/designs/design-03.html"
+   },
+   {
+    "n": 4,
+    "title": "Crossover designs",
+    "covers": "AB/BA design · carryover, period effects and washout · sample-size calculator · gabapentin plus nortriptyline",
+    "href": "/library/designs/design-04.html"
+   },
+   {
+    "n": 5,
+    "title": "N-of-1 trials",
+    "covers": "Multiple crossovers in one patient · series of N-of-1 trials · StatinWISE",
+    "href": "/library/designs/design-05.html"
+   },
+   {
+    "n": 6,
+    "title": "Bioequivalence and replicate designs",
+    "covers": "2×2 BE studies · 80–125% and the 90% CI · TOST calculator · replicate designs, ABEL, RSABE and NTI drugs",
+    "href": "/library/designs/design-06.html"
+   },
+   {
+    "n": 7,
+    "title": "Biosimilar development programmes",
+    "covers": "Totality of evidence · comparative PK and efficacy studies · PLANETRA, HERITAGE · FDA 2025 draft guidance",
+    "href": "/library/designs/design-07.html"
+   },
+   {
+    "n": 8,
+    "title": "Switching and interchangeability studies",
+    "covers": "Single and multiple switches · interchangeability · NOR-SWITCH, VOLTAIRE-X, EGALITY",
+    "href": "/library/designs/design-08.html"
+   },
+   {
+    "n": 9,
+    "title": "Drop-the-arm and multi-arm multi-stage designs",
+    "covers": "Shared control · interim arm dropping · seamless phase 2/3 · MAMS-TB, TB-PRACTECAL, RECOVERY",
+    "href": "/library/designs/design-09.html"
+   },
+   {
+    "n": 10,
+    "title": "Randomised withdrawal and enrichment",
+    "covers": "Randomised discontinuation · enriched enrolment randomised withdrawal · sorafenib RDT, FREEDOM",
+    "href": "/library/designs/design-10.html"
+   },
+   {
+    "n": 11,
+    "title": "Delayed-start designs",
+    "covers": "Separating symptomatic and disease-modifying effects · three hierarchical tests · ADAGIO",
+    "href": "/library/designs/design-11.html"
+   },
+   {
+    "n": 12,
+    "title": "Cluster and stepped-wedge trials",
+    "covers": "Cluster randomisation · ICC and the design effect calculator · Nepal chlorhexidine · stepped-wedge rollouts",
+    "href": "/library/designs/design-12.html"
+   }
+  ]
  }
 ]

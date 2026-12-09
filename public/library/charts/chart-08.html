@@ -1,0 +1,330 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 8 · Spider plots and duration of response · Reading Trial Charts</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="chr-08"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="chart-08.html" aria-current=page>Module 8 · Spider plots and duration of response</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/chr-08.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag chr">Reading Trial Charts · Module 8</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 8 OF 14 · ONCOLOGY RESPONSE</p>
+  <h1>Spider Plots and Duration of Response</h1>
+  <p class="lede">How to read a spider plot of tumour size over time, how pseudoprogression and iRECIST change the picture, and how duration of response is estimated, with the selection bias built into it.</p>
+  <p class="disc">Every chart in this module is drawn from simulated data, made for teaching. The reading rules apply to real trial figures.</p>
+</div>
+<ul class="toc"><li><a href="#what"><span class="n">01</span><span class="t">What a spider plot shows</span><span class="d">Every scan, every patient</span></a></li><li><a href="#read"><span class="n">02</span><span class="t">Read it step by step</span><span class="d">An annotated example</span></a></li><li><a href="#pseudo"><span class="n">03</span><span class="t">Pseudoprogression and iRECIST</span><span class="d">When growth is not failure</span></a></li><li><a href="#dor"><span class="n">04</span><span class="t">Duration of response</span><span class="d">A KM curve among responders</span></a></li><li><a href="#traps"><span class="n">05</span><span class="t">Traps and checklist</span><span class="d">Biases unique to responders</span></a></li></ul>
+<section id="what" class="part">
+  <p class="eyebrow">Concept</p>
+  <h2>What a spider plot shows</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A spider plot draws one line per patient: <b>percentage change from baseline</b> in tumour size at every scan, against time. All lines start at zero, and the fan of lines, some diving and some climbing, gives the chart its name.</p><p>It combines the depth of a waterfall with the timing of a swimmer plot, and shows the <b>shape</b> of response: rapid deep shrinkage, slow steady shrinkage, early growth then shrinkage, or a response that is later lost.</p></div></section>
+<section id="read" class="part">
+  <p class="eyebrow">Annotated example</p>
+  <h2>Read it step by step</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Percentage change in target lesions at each scan (25 patients)</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 360" role="img" aria-label="Annotated spider plot of tumour size over time"><line class="grid" x1="64" x2="656" y1="312.0" y2="312.0"/><text class="tick" x="56" y="316.0" text-anchor="end">-100%</text><line class="grid" x1="64" x2="656" y1="279.6" y2="279.6"/><text class="tick" x="56" y="283.6" text-anchor="end">-80%</text><line class="grid" x1="64" x2="656" y1="247.1" y2="247.1"/><text class="tick" x="56" y="251.1" text-anchor="end">-60%</text><line class="grid" x1="64" x2="656" y1="214.7" y2="214.7"/><text class="tick" x="56" y="218.7" text-anchor="end">-40%</text><line class="grid" x1="64" x2="656" y1="182.2" y2="182.2"/><text class="tick" x="56" y="186.2" text-anchor="end">-20%</text><line class="grid" x1="64" x2="656" y1="149.8" y2="149.8"/><text class="tick" x="56" y="153.8" text-anchor="end">0</text><line class="grid" x1="64" x2="656" y1="117.3" y2="117.3"/><text class="tick" x="56" y="121.3" text-anchor="end">+20%</text><line class="grid" x1="64" x2="656" y1="84.9" y2="84.9"/><text class="tick" x="56" y="88.9" text-anchor="end">+40%</text><line class="grid" x1="64" x2="656" y1="52.4" y2="52.4"/><text class="tick" x="56" y="56.4" text-anchor="end">+60%</text><line class="grid" x1="64" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="56" y="24.0" text-anchor="end">+80%</text><line class="tickl" x1="64.0" x2="64.0" y1="312" y2="317"/><text class="tick" x="64.0" y="331" text-anchor="middle">0</text><line class="tickl" x1="158.7" x2="158.7" y1="312" y2="317"/><text class="tick" x="158.7" y="331" text-anchor="middle">8</text><line class="tickl" x1="253.4" x2="253.4" y1="312" y2="317"/><text class="tick" x="253.4" y="331" text-anchor="middle">16</text><line class="tickl" x1="348.2" x2="348.2" y1="312" y2="317"/><text class="tick" x="348.2" y="331" text-anchor="middle">24</text><line class="tickl" x1="442.9" x2="442.9" y1="312" y2="317"/><text class="tick" x="442.9" y="331" text-anchor="middle">32</text><line class="tickl" x1="537.6" x2="537.6" y1="312" y2="317"/><text class="tick" x="537.6" y="331" text-anchor="middle">40</text><line class="tickl" x1="632.3" x2="632.3" y1="312" y2="317"/><text class="tick" x="632.3" y="331" text-anchor="middle">48</text><line class="axis" x1="64" x2="656" y1="312" y2="312"/><line class="axis" x1="64" x2="64" y1="20" y2="312"/><text class="axt" x="360.0" y="348" text-anchor="middle">Weeks since first dose</text><text class="axt" transform="translate(14 166.0) rotate(-90)" text-anchor="middle">% change from baseline, target lesions</text><line class="thr" x1="64" x2="656" y1="117.3" y2="117.3"/><text class="lbl s" x="652.0" y="112.3" text-anchor="end">+20%</text><line class="thr" x1="64" x2="656" y1="198.4" y2="198.4"/><text class="lbl s" x="652.0" y="212.4" text-anchor="end">−30%</text><line class="ref" x1="64" x2="656" y1="149.8" y2="149.8"/><path d="M64.0,149.8L158.7,167.3L253.4,146.7" fill="none" stroke="var(--s3)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="146.7" r="2.6" fill="var(--s3)" stroke="var(--s3)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,184.0L253.4,219.9L348.2,219.9L442.9,176.1" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="442.9" cy="176.1" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,88.9L253.4,63.5" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="63.5" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,106.5L253.4,61.4" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="61.4" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,219.4L253.4,277.8L348.2,272.6L442.9,278.3L537.6,242.2" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="537.6" cy="242.2" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,176.7L253.4,152.0" fill="none" stroke="var(--s3)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="152.0" r="2.6" fill="var(--s3)" stroke="var(--s3)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,188.7L253.4,216.1L348.2,165.8" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="348.2" cy="165.8" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,85.9L253.4,63.2" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="63.2" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,83.3" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="158.7" cy="83.3" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,214.7L253.4,261.4L348.2,262.8L442.9,275.0L537.6,271.6L632.3,270.5" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="632.3" cy="270.5" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,78.4L253.4,42.7" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="42.7" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,162.9L253.4,172.0L348.2,180.9L442.9,160.8L537.6,190.0" fill="none" stroke="var(--s3)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="537.6" cy="190.0" r="2.6" fill="var(--s3)" stroke="var(--s3)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,202.8L253.4,270.1L348.2,216.3" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="348.2" cy="216.3" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,97.4" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="158.7" cy="97.4" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,110.8L253.4,67.7" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="67.7" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,98.4" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="158.7" cy="98.4" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,83.9" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="158.7" cy="83.9" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,182.5L253.4,142.0L348.2,169.1L442.9,183.2L537.6,166.0" fill="none" stroke="var(--s3)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="537.6" cy="166.0" r="2.6" fill="var(--s3)" stroke="var(--s3)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,104.8" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="158.7" cy="104.8" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,184.2L253.4,233.2L348.2,179.8" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="348.2" cy="179.8" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,79.4L253.4,53.9" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="53.9" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,167.3L253.4,175.9L348.2,133.4" fill="none" stroke="var(--s3)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="348.2" cy="133.4" r="2.6" fill="var(--s3)" stroke="var(--s3)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,92.8L253.4,74.8" fill="none" stroke="var(--s2)" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="253.4" cy="74.8" r="2.6" fill="var(--s2)" stroke="var(--s2)" stroke-width="1.5"/><path d="M64.0,149.8L158.7,186.9L253.4,210.9L348.2,165.0" fill="none" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.7" stroke-linejoin="round" opacity="0.85"/><circle cx="348.2" cy="165.0" r="2.6" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="1.5"/><path d="M64.0,149.8L158.7,104.4L253.4,140.0L348.2,201.7L442.9,227.6L537.6,234.1" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linejoin="round" opacity="1"/><circle cx="537.6" cy="234.1" r="2.6" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><line x1="78" x2="100" y1="250.35555555555555" y2="250.35555555555555" stroke="color-mix(in srgb,var(--s1) 55%,var(--surface))" stroke-width="2.5"/><text class="lbl" x="108" y="254.35555555555555">Responder (CR/PR)</text><line x1="78" x2="100" y1="268.35555555555555" y2="268.35555555555555" stroke="var(--s3)" stroke-width="2.5"/><text class="lbl" x="108" y="272.35555555555555">Stable disease</text><line x1="78" x2="100" y1="286.35555555555555" y2="286.35555555555555" stroke="var(--s2)" stroke-width="2.5"/><text class="lbl" x="108" y="290.35555555555555">Progressive disease</text><line x1="78" x2="100" y1="304.35555555555555" y2="304.35555555555555" stroke="var(--ink)" stroke-width="2.5"/><text class="lbl" x="108" y="308.35555555555555">Pseudoprogression case</text><g class="mk"><circle cx="165.8" cy="84.9" r="11"/><text x="165.8" y="88.9">1</text></g><g class="mk"><circle cx="271.2" cy="276.3" r="11"/><text x="271.2" y="280.3">2</text></g><g class="mk"><circle cx="377.8" cy="153.0" r="11"/><text x="377.8" y="157.0">3</text></g><g class="mk"><circle cx="212.0" cy="109.2" r="11"/><text x="212.0" y="113.2">4</text></g></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><ol class="keyed"><li><b class="k">1</b><b>Lines that climb straight away.</b> Primary progression: growth above +20% at the first scan, with treatment stopping soon after. Lines end where scanning stopped.</li><li><b class="k">2</b><b>Deep, sustained dives.</b> Responders who cross −30% within one or two scans and stay there. The lowest point of each line is that patient's waterfall bar.</li><li><b class="k">3</b><b>A line that turns back up.</b> Acquired resistance: progression after an initial response. The +20% rule is measured from that line's own lowest point, not from zero.</li><li><b class="k">4</b><b>The bold line.</b> Grows 28% at week 8, then shrinks deeply. Under standard RECIST 1.1 this patient would already be "progressive disease"; see pseudoprogression below.</li></ol></section>
+<section id="pseudo" class="part">
+  <p class="eyebrow">Immunotherapy</p>
+  <h2>Pseudoprogression and iRECIST</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>With immune checkpoint inhibitors, tumours occasionally appear to grow, or new lesions appear, before shrinking. This <b>pseudoprogression</b> reflects immune-cell infiltration or delayed effect. It is uncommon (reported in a small minority of patients, varying by tumour type), but it changes how charts are read.</p><p><b>iRECIST</b> (Seymour 2017) labels first progression as <b>unconfirmed (iUPD)</b>. If the patient is clinically stable, treatment may continue, and progression is <b>confirmed (iCPD)</b> only if the next scan, 4–8 weeks later, shows further growth. A spider plot is the clearest way to see these patients, and papers should state whether "treatment beyond progression" was allowed.</p></div><div class="callout caveat"><b>Caution.</b> Hoping for pseudoprogression is not a reason to ignore true progression. Most patients whose tumours grow on immunotherapy are truly progressing.</div></section>
+<section id="dor" class="part">
+  <p class="eyebrow">Durability</p>
+  <h2>Duration of response: a KM curve among responders</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Duration of response in the responders of a single-arm cohort</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 366" role="img" aria-label="Duration of response, Kaplan-Meier"><line class="grid" x1="104" x2="656" y1="282.0" y2="282.0"/><text class="tick" x="96" y="286.0" text-anchor="end">0%</text><line class="grid" x1="104" x2="656" y1="229.6" y2="229.6"/><text class="tick" x="96" y="233.6" text-anchor="end">20%</text><line class="grid" x1="104" x2="656" y1="177.2" y2="177.2"/><text class="tick" x="96" y="181.2" text-anchor="end">40%</text><line class="grid" x1="104" x2="656" y1="124.8" y2="124.8"/><text class="tick" x="96" y="128.8" text-anchor="end">60%</text><line class="grid" x1="104" x2="656" y1="72.4" y2="72.4"/><text class="tick" x="96" y="76.4" text-anchor="end">80%</text><line class="grid" x1="104" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="96" y="24.0" text-anchor="end">100%</text><line class="tickl" x1="104.0" x2="104.0" y1="282" y2="287"/><text class="tick" x="104.0" y="301" text-anchor="middle">0</text><line class="tickl" x1="214.4" x2="214.4" y1="282" y2="287"/><text class="tick" x="214.4" y="301" text-anchor="middle">6</text><line class="tickl" x1="324.8" x2="324.8" y1="282" y2="287"/><text class="tick" x="324.8" y="301" text-anchor="middle">12</text><line class="tickl" x1="435.2" x2="435.2" y1="282" y2="287"/><text class="tick" x="435.2" y="301" text-anchor="middle">18</text><line class="tickl" x1="545.6" x2="545.6" y1="282" y2="287"/><text class="tick" x="545.6" y="301" text-anchor="middle">24</text><line class="tickl" x1="656.0" x2="656.0" y1="282" y2="287"/><text class="tick" x="656.0" y="301" text-anchor="middle">30</text><line class="axis" x1="104" x2="656" y1="282" y2="282"/><line class="axis" x1="104" x2="104" y1="20" y2="282"/><text class="axt" x="380.0" y="318" text-anchor="middle">Months since first documented response</text><text class="axt" transform="translate(14 151.0) rotate(-90)" text-anchor="middle">Still in response</text><path d="M104.0,20.0H116.1V27.7H116.5V35.4H129.9V43.1H132.2V50.8H134.2V58.5H162.3V66.2H182.2V73.9H269.0V81.9H286.3V90.3H290.4V98.6H296.3V107.0H311.9V115.3H333.6V124.1H344.7V133.4H348.7V143.3H397.1V153.9H405.6V164.6H410.7V175.3H412.9V185.9H445.3V198.0H458.9V210.0H478.6V222.0H589.2V222.0" fill="none" stroke="var(--s1)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><line class="cens" x1="203.5" x2="203.5" y1="69.9" y2="77.9" stroke="var(--s1)"/><line class="cens" x1="270.7" x2="270.7" y1="77.9" y2="85.9" stroke="var(--s1)"/><line class="cens" x1="333.4" x2="333.4" y1="111.3" y2="119.3" stroke="var(--s1)"/><line class="cens" x1="339.3" x2="339.3" y1="120.1" y2="128.1" stroke="var(--s1)"/><line class="cens" x1="346.1" x2="346.1" y1="129.4" y2="137.4" stroke="var(--s1)"/><line class="cens" x1="349.8" x2="349.8" y1="139.3" y2="147.3" stroke="var(--s1)"/><line class="cens" x1="424.9" x2="424.9" y1="181.9" y2="189.9" stroke="var(--s1)"/><line class="cens" x1="504.2" x2="504.2" y1="218.0" y2="226.0" stroke="var(--s1)"/><line class="cens" x1="522.4" x2="522.4" y1="218.0" y2="226.0" stroke="var(--s1)"/><line class="cens" x1="543.8" x2="543.8" y1="218.0" y2="226.0" stroke="var(--s1)"/><line class="cens" x1="547.4" x2="547.4" y1="218.0" y2="226.0" stroke="var(--s1)"/><line class="cens" x1="589.2" x2="589.2" y1="218.0" y2="226.0" stroke="var(--s1)"/><text class="lbl b" x="8" y="344">Number at risk</text><text class="lbl" x="8" y="362" style="fill:var(--s1);font-weight:600">Responders</text><text class="tick" x="104.0" y="362" text-anchor="middle">34</text><text class="tick" x="214.4" y="362" text-anchor="middle">26</text><text class="tick" x="324.8" y="362" text-anchor="middle">20</text><text class="tick" x="435.2" y="362" text-anchor="middle">8</text><text class="tick" x="545.6" y="362" text-anchor="middle">2</text><text class="tick" x="656.0" y="362" text-anchor="middle">0</text><line class="guide" x1="104" x2="656" y1="151.0" y2="151.0"/><line class="guide" x1="397.1" x2="397.1" y1="151.0" y2="282.0"/><text class="lbl b" x="408.2" y="140.5" text-anchor="start">median DoR 15.9 months</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p><b>Duration of response (DoR)</b> runs from the first documented response to progression or death, and is estimated with a Kaplan-Meier curve because many responses are still ongoing. In this simulated cohort, 34 responders had 22 progression events; median DoR is 15.9 months and 64% were still in response at 12 months.</p><p>DoR is a key supporting endpoint for accelerated approval based on response rate: a high ORR with short responses is far less convincing than a moderate ORR with durable ones.</p></div><div class="callout caveat"><b>DoR is not a randomised comparison.</b> It is measured only in patients who responded, a group selected by the outcome itself. Comparing DoR between two arms of a trial compares different kinds of patients, so treat any such comparison as descriptive.</div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading the spaghetti visually: a few dramatic lines dominate the eye. Count patients in each pattern.</li><li style="margin-bottom:6px">Lines that stop early: was the patient progressing, dying, or simply not scanned?</li><li style="margin-bottom:6px">Computing a "median DoR" from responders who have not progressed yet without KM methods.</li><li style="margin-bottom:6px">Comparing DoR between arms, or across trials with different response rates.</li><li style="margin-bottom:6px">Assuming any early growth on immunotherapy is pseudoprogression.</li></ul></div><ul class="chk"><li>How many patients are plotted, and how many were treated?</li><li>Is the y-axis change from baseline, and are thresholds drawn?</li><li>Was iRECIST or treatment beyond progression used?</li><li>Is DoR estimated by KM, with the number of events and censored responses?</li><li>Who assessed response: investigators or blinded central review?</li></ul><h3>Key references</h3><ol class="refs"><li>Seymour L, et al. iRECIST: guidelines for response criteria for use in trials testing immunotherapeutics. <i>Lancet Oncol</i> 2017;18:e143–e152.</li><li>Eisenhauer EA, et al. New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1). <i>Eur J Cancer</i> 2009;45:228–247.</li><li>Wolchok JD, et al. Guidelines for the evaluation of immune therapy activity in solid tumors: immune-related response criteria. <i>Clin Cancer Res</i> 2009;15:7412–7420.</li><li>US FDA. Clinical trial endpoints for the approval of cancer drugs and biologics: guidance for industry. December 2018.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Charts use simulated data generated for this module; definitions and thresholds follow the cited guidelines and methods papers. Checked December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Reading Trial Charts</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/chr-08/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="chart-07.html">← Module 7 · Swimmer plots</a><a href="chart-09.html">Module 9 · Concentration-time and dose-response curves →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

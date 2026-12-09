@@ -1,0 +1,108 @@
+{
+ "id": "mtd-02",
+ "title": "Patient-Preference and Zelen Designs: Randomising When Patients Have Strong Views",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 2",
+ "minutes": 10,
+ "summary": "How comprehensive-cohort, two-stage and fully randomised preference designs work, what Zelen randomised-consent designs trade away, and what the SPORT trial of surgery for disc herniation shows about crossover and confounding.",
+ "page": "/library/designs/design-02.html",
+ "cover": "/library/covers/mtd-02.svg",
+ "sections": [
+  {
+   "id": "why",
+   "title": "When patients have strong preferences"
+  },
+  {
+   "id": "designs",
+   "title": "Three patient-preference designs"
+  },
+  {
+   "id": "zelen",
+   "title": "Zelen randomised consent designs"
+  },
+  {
+   "id": "sport",
+   "title": "SPORT: a randomised trial and a preference cohort, side by side"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a comprehensive cohort design, what happens to patients with a strong treatment preference?",
+   "options": [
+    "They are randomised anyway",
+    "They are excluded from the study",
+    "They receive their chosen treatment and are followed with the same schedule",
+    "They are analysed with the randomised patients"
+   ],
+   "answer": 2,
+   "explanation": "The preference cohort runs alongside the randomised trial."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Why can the preference-cohort difference in SPORT not be read as a treatment effect?",
+   "options": [
+    "The trial had no control group",
+    "The cohort was too small",
+    "Patients chose their treatment, so the comparison mixes treatment with patient selection",
+    "Outcomes were measured differently"
+   ],
+   "answer": 2,
+   "explanation": "Observational comparisons are subject to confounding."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In SPORT's randomised trial, what weakened the intention-to-treat comparison?",
+   "options": [
+    "Heavy crossover between surgery and non-operative care",
+    "An unequal allocation ratio",
+    "Too short follow-up",
+    "Unblinded outcome assessors only"
+   ],
+   "answer": 0,
+   "explanation": "About half of those assigned surgery had it within 3 months and 30% of those assigned non-operative care crossed to surgery."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What is distinctive about a Zelen (randomised consent) design?",
+   "options": [
+    "Consent is never sought",
+    "Patients are randomised before consent, and only those allocated to the new treatment are asked to consent to it",
+    "Patients choose their own arm",
+    "Randomisation happens after the outcome is known"
+   ],
+   "answer": 1,
+   "explanation": "It reduces disappointment bias but raises ethical concerns about consent."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "Per-protocol analyses of a trial with heavy crossover remove the selection bias introduced by crossover.",
+   "answer": false,
+   "explanation": "They re-introduce selection bias, because who crosses over is not random."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "When is a preference design most useful?",
+   "options": [
+    "When blinding is easy",
+    "When the drug is a generic",
+    "When many eligible patients refuse randomisation because they want a particular treatment",
+    "When outcomes are measured by laboratory tests only"
+   ],
+   "answer": 2,
+   "explanation": "It lets researchers study the patients who would not be randomised, and check generalisability."
+  }
+ ]
+}

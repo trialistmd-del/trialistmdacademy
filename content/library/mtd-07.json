@@ -1,0 +1,112 @@
+{
+ "id": "mtd-07",
+ "title": "Biosimilar Development Programmes: Totality of Evidence",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 7",
+ "minutes": 10,
+ "summary": "Why biosimilars need more than bioequivalence, the stepwise totality-of-evidence approach from analytics to clinical equivalence, how comparative efficacy trials are designed and read, and the 2025 FDA proposal to drop most of them.",
+ "page": "/library/designs/design-07.html",
+ "cover": "/library/covers/mtd-07.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "A biosimilar is not a generic"
+  },
+  {
+   "id": "pyramid",
+   "title": "The totality-of-evidence pyramid"
+  },
+  {
+   "id": "ces",
+   "title": "Comparative efficacy studies: equivalence, not superiority"
+  },
+  {
+   "id": "trials",
+   "title": "PLANETRA and HERITAGE"
+  },
+  {
+   "id": "now",
+   "title": "Where regulation is heading"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why is bioequivalence alone not enough for a biosimilar?",
+   "options": [
+    "A protein made in living cells cannot be identical to the originator, so similarity in structure and function must be shown",
+    "Regulators require two phase 3 trials",
+    "Biosimilars are given intravenously",
+    "Biosimilars have no reference product"
+   ],
+   "answer": 0,
+   "explanation": "The standard is \"highly similar, with no clinically meaningful differences\"."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "Which step is the foundation of the totality-of-evidence approach?",
+   "options": [
+    "Animal toxicology",
+    "Post-marketing pharmacovigilance",
+    "The comparative efficacy study",
+    "Comparative analytical assessment"
+   ],
+   "answer": 3,
+   "explanation": "Analytics are the most sensitive way to detect differences."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What was PLANETRA's ACR20 result at week 30?",
+   "options": [
+    "45% vs 60%, outside the margin",
+    "CT-P13 was superior to infliximab",
+    "60.9% vs 58.6%; 95% CI of the difference −6% to 10%, within ±15%",
+    "The trial was stopped early"
+   ],
+   "answer": 2,
+   "explanation": "Equivalence was shown, supporting extrapolation to other indications."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "Why did HERITAGE use overall response rate rather than overall survival?",
+   "options": [
+    "Regulators forbid survival endpoints",
+    "Survival data were not collected",
+    "ORR is more sensitive to small differences and is less affected by later treatments",
+    "ORR needs more patients"
+   ],
+   "answer": 2,
+   "explanation": "Sensitive endpoints are chosen to detect differences."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "FDA's October 2025 draft guidance proposed that comparative efficacy studies may generally not be needed for therapeutic proteins with adequate analytical and PK data.",
+   "answer": true,
+   "explanation": "It reflects experience that such studies rarely reveal differences missed by analytics."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "A biosimilar shows a numerically higher response rate than the reference. How should this be read?",
+   "options": [
+    "As a trial failure",
+    "Within the equivalence margin it supports similarity; it is not evidence of superiority",
+    "As proof the biosimilar is better",
+    "As evidence of higher immunogenicity"
+   ],
+   "answer": 1,
+   "explanation": "Equivalence trials are not designed to show superiority."
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 13 · Continuous outcomes over time · Reading Trial Charts</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="chr-13"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="chart-13.html" aria-current=page>Module 13 · Continuous outcomes over time</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/chr-13.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag chr">Reading Trial Charts · Module 13</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 13 OF 14 · DESIGN AND FLOW</p>
+  <h1>Continuous Outcomes Over Time: Means, Spaghetti and Cumulative Distribution Plots</h1>
+  <p class="lede">How to read mean-change plots, individual-trajectory (spaghetti) plots and cumulative distribution (responder) curves, and why the way missing data and intercurrent events are handled changes the lines you see.</p>
+  <p class="disc">Every chart in this module is drawn from simulated data, made for teaching. The reading rules apply to real trial figures.</p>
+</div>
+<ul class="toc"><li><a href="#means"><span class="n">01</span><span class="t">Mean change over time</span><span class="d">Lines, error bars and LS means</span></a></li><li><a href="#spag"><span class="n">02</span><span class="t">Spaghetti plots</span><span class="d">Individual patients behind the mean</span></a></li><li><a href="#cdf"><span class="n">03</span><span class="t">Cumulative distribution curves</span><span class="d">Every responder threshold at once</span></a></li><li><a href="#estimand"><span class="n">04</span><span class="t">Drop-out and estimands</span><span class="d">Why the lines depend on the method</span></a></li><li><a href="#traps"><span class="n">05</span><span class="t">Traps and checklist</span><span class="d">Means hide distributions</span></a></li></ul>
+<section id="means" class="part">
+  <p class="eyebrow">Concept</p>
+  <h2>Mean change over time</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>Trials with continuous outcomes (blood pressure, HbA1c, pain scores, lung function, depression scales) usually plot the <b>mean change from baseline</b> at each visit, by arm. Module 1 showed the basic anatomy. Two details matter most here.</p><p><b>Observed means or model estimates?</b> Many trials plot least-squares (LS) means from a mixed model for repeated measures (MMRM), adjusted for baseline and stratification factors. These are model-based estimates under assumptions about missing data, not raw averages. The caption should say which.</p><p><b>The treatment effect is the gap.</b> The difference between arms at the primary time point, with its 95% CI, is usually what the trial tested. Its clinical meaning depends on the minimal clinically important difference (MCID) for that scale.</p></div></section>
+<section id="spag" class="part">
+  <p class="eyebrow">Individual data</p>
+  <h2>Spaghetti plots: the patients behind the mean</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Change from baseline: individual lines and observed means</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 340" role="img" aria-label="Individual trajectories (spaghetti) with means"><line class="grid" x1="64" x2="656" y1="284.4" y2="284.4"/><text class="tick" x="56" y="288.4" text-anchor="end">-25</text><line class="grid" x1="64" x2="656" y1="246.7" y2="246.7"/><text class="tick" x="56" y="250.7" text-anchor="end">-20</text><line class="grid" x1="64" x2="656" y1="208.9" y2="208.9"/><text class="tick" x="56" y="212.9" text-anchor="end">-15</text><line class="grid" x1="64" x2="656" y1="171.1" y2="171.1"/><text class="tick" x="56" y="175.1" text-anchor="end">-10</text><line class="grid" x1="64" x2="656" y1="133.3" y2="133.3"/><text class="tick" x="56" y="137.3" text-anchor="end">-5</text><line class="grid" x1="64" x2="656" y1="95.6" y2="95.6"/><text class="tick" x="56" y="99.6" text-anchor="end">0</text><line class="grid" x1="64" x2="656" y1="57.8" y2="57.8"/><text class="tick" x="56" y="61.8" text-anchor="end">5</text><line class="grid" x1="64" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="56" y="24.0" text-anchor="end">10</text><line class="tickl" x1="86.8" x2="86.8" y1="292" y2="297"/><text class="tick" x="86.8" y="311" text-anchor="middle">0</text><line class="tickl" x1="132.3" x2="132.3" y1="292" y2="297"/><text class="tick" x="132.3" y="311" text-anchor="middle">2</text><line class="tickl" x1="177.8" x2="177.8" y1="292" y2="297"/><text class="tick" x="177.8" y="311" text-anchor="middle">4</text><line class="tickl" x1="268.9" x2="268.9" y1="292" y2="297"/><text class="tick" x="268.9" y="311" text-anchor="middle">8</text><line class="tickl" x1="360.0" x2="360.0" y1="292" y2="297"/><text class="tick" x="360.0" y="311" text-anchor="middle">12</text><line class="tickl" x1="451.1" x2="451.1" y1="292" y2="297"/><text class="tick" x="451.1" y="311" text-anchor="middle">16</text><line class="tickl" x1="633.2" x2="633.2" y1="292" y2="297"/><text class="tick" x="633.2" y="311" text-anchor="middle">24</text><line class="axis" x1="64" x2="656" y1="292" y2="292"/><line class="axis" x1="64" x2="64" y1="20" y2="292"/><text class="axt" x="360.0" y="328" text-anchor="middle">Weeks since randomisation</text><text class="axt" transform="translate(14 156.0) rotate(-90)" text-anchor="middle">Change from baseline (points)</text><line class="ref" x1="64" x2="656" y1="95.6" y2="95.6"/><path d="M86.8,95.6L132.3,113.1L177.8,148.3L268.9,97.7L360.0,156.2L451.1,141.6L633.2,122.7" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,119.0L177.8,126.6L268.9,160.1L360.0,169.0L451.1,180.5L633.2,175.2" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,78.0" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,174.4L177.8,147.5L268.9,182.4L360.0,189.4L451.1,198.7L633.2,222.8" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,83.1L177.8,82.3L268.9,127.6L360.0,118.4L451.1,142.7L633.2,134.4" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,73.7L177.8,100.2L268.9,106.6L360.0,163.5L451.1,152.5L633.2,191.7" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,125.3L177.8,155.7L268.9,133.1L360.0,119.3L451.1,175.9L633.2,203.7" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,87.7L177.8,116.7L268.9,130.3L360.0,112.0L451.1,143.4L633.2,142.4" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,93.3L177.8,111.3L268.9,92.8L360.0,116.7L451.1,150.8L633.2,136.2" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,98.2L177.8,148.4L268.9,169.9L360.0,156.2" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,151.5L177.8,105.8L268.9,171.5L360.0,187.2L451.1,134.5L633.2,199.1" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,137.8L177.8,130.1L268.9,124.6L360.0,150.5L451.1,154.7L633.2,190.0" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,69.8L177.8,70.4L268.9,105.6L360.0,112.2L451.1,100.8L633.2,132.5" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,108.0L177.8,125.7L268.9,168.9L360.0,166.0L451.1,173.1L633.2,162.4" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,144.5L177.8,138.8L268.9,153.0L360.0,172.9L451.1,208.7L633.2,182.9" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,91.5" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,109.1L177.8,100.4L268.9,124.4L360.0,138.1L451.1,166.8L633.2,138.2" fill="none" stroke="var(--s1)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,103.5L177.8,110.3L268.9,126.7L360.0,137.7L451.1,147.3L633.2,161.9" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linejoin="round" opacity="1"/><path d="M86.8,95.6" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,76.1L177.8,64.1L268.9,50.2L360.0,127.9L451.1,116.5L633.2,138.4" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,95.2L177.8,73.4L268.9,97.5L360.0,133.7L451.1,140.2L633.2,115.9" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,126.9L177.8,69.7" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,91.9L177.8,92.4L268.9,116.9L360.0,125.4L451.1,96.2L633.2,145.9" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,116.6L177.8,108.5L268.9,120.0L360.0,130.1L451.1,127.9L633.2,132.3" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,73.4L177.8,107.6L268.9,67.4" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,115.9L177.8,113.1L268.9,92.0L360.0,132.2L451.1,129.2L633.2,140.5" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,70.9L177.8,92.5L268.9,83.8L360.0,88.6L451.1,73.1L633.2,45.8" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,105.0L177.8,96.2" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,69.0L177.8,86.7L268.9,109.4L360.0,109.5L451.1,94.6L633.2,128.3" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,100.4L177.8,83.4L268.9,78.7L360.0,86.7L451.1,96.8L633.2,93.2" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,101.3L177.8,129.9L268.9,107.4L360.0,106.8L451.1,145.6L633.2,117.6" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,116.3L177.8,115.3L268.9,109.9L360.0,116.2L451.1,87.2L633.2,148.1" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,82.6L177.8,146.1L268.9,131.8L360.0,114.2L451.1,163.9" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,117.2L177.8,148.8L268.9,127.1L360.0,129.4L451.1,129.2L633.2,159.0" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,68.4L177.8,68.5L268.9,86.3L360.0,70.7L451.1,117.7L633.2,94.7" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,95.7L177.8,88.6L268.9,113.8L360.0,109.4" fill="none" stroke="var(--s2)" stroke-width="1" stroke-linejoin="round" opacity="0.35"/><path d="M86.8,95.6L132.3,98.6L177.8,103.2L268.9,109.6L360.0,115.4L451.1,122.1L633.2,129.2" fill="none" stroke="var(--s2)" stroke-width="3" stroke-linejoin="round" opacity="1"/><line x1="78" x2="100" y1="254.22222222222223" y2="254.22222222222223" stroke="var(--s1)" stroke-width="2.5"/><text class="lbl" x="108" y="258.22222222222223">Drug: 18 sample patients and observed mean</text><line x1="78" x2="100" y1="272.22222222222223" y2="272.22222222222223" stroke="var(--s2)" stroke-width="2.5"/><text class="lbl" x="108" y="276.22222222222223">Placebo: 18 sample patients and observed mean</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p>Thin lines are individual patients; the thick line is the mean of those still being followed. Individual paths cross widely: some placebo patients improve more than the average drug patient. A smooth mean conceals this variability, and patients whose lines stop early (drop-outs) take their information with them.</p></div></section>
+<section id="cdf" class="part">
+  <p class="eyebrow">Responders</p>
+  <h2>Cumulative distribution curves: every threshold at once</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Proportion of patients reaching each level of improvement at week 24</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 340" role="img" aria-label="Cumulative distribution of change (responder curves)"><line class="grid" x1="64" x2="656" y1="292.0" y2="292.0"/><text class="tick" x="56" y="296.0" text-anchor="end">0%</text><line class="grid" x1="64" x2="656" y1="237.6" y2="237.6"/><text class="tick" x="56" y="241.6" text-anchor="end">20%</text><line class="grid" x1="64" x2="656" y1="183.2" y2="183.2"/><text class="tick" x="56" y="187.2" text-anchor="end">40%</text><line class="grid" x1="64" x2="656" y1="128.8" y2="128.8"/><text class="tick" x="56" y="132.8" text-anchor="end">60%</text><line class="grid" x1="64" x2="656" y1="74.4" y2="74.4"/><text class="tick" x="56" y="78.4" text-anchor="end">80%</text><line class="grid" x1="64" x2="656" y1="20.0" y2="20.0"/><text class="tick" x="56" y="24.0" text-anchor="end">100%</text><line class="tickl" x1="64.0" x2="64.0" y1="292" y2="297"/><text class="tick" x="64.0" y="311" text-anchor="middle">-30</text><line class="tickl" x1="134.5" x2="134.5" y1="292" y2="297"/><text class="tick" x="134.5" y="311" text-anchor="middle">-25</text><line class="tickl" x1="205.0" x2="205.0" y1="292" y2="297"/><text class="tick" x="205.0" y="311" text-anchor="middle">-20</text><line class="tickl" x1="275.4" x2="275.4" y1="292" y2="297"/><text class="tick" x="275.4" y="311" text-anchor="middle">-15</text><line class="tickl" x1="345.9" x2="345.9" y1="292" y2="297"/><text class="tick" x="345.9" y="311" text-anchor="middle">-10</text><line class="tickl" x1="416.4" x2="416.4" y1="292" y2="297"/><text class="tick" x="416.4" y="311" text-anchor="middle">-5</text><line class="tickl" x1="486.9" x2="486.9" y1="292" y2="297"/><text class="tick" x="486.9" y="311" text-anchor="middle">0</text><line class="tickl" x1="557.3" x2="557.3" y1="292" y2="297"/><text class="tick" x="557.3" y="311" text-anchor="middle">5</text><line class="tickl" x1="627.8" x2="627.8" y1="292" y2="297"/><text class="tick" x="627.8" y="311" text-anchor="middle">10</text><line class="axis" x1="64" x2="656" y1="292" y2="292"/><line class="axis" x1="64" x2="64" y1="20" y2="292"/><text class="axt" x="360.0" y="328" text-anchor="middle">Change from baseline at week 24 (points); left = more improvement</text><text class="axt" transform="translate(14 156.0) rotate(-90)" text-anchor="middle">Cumulative % of patients</text><line class="thr" x1="345.9" x2="345.9" y1="20.0" y2="292.0"/><text class="lbl s" x="338.9" y="33.6" text-anchor="end">responder threshold: −10 points</text><path d="M64.0,292.0H236.5V289.5H237.1V287.0H244.3V284.4H249.6V281.9H258.5V279.4H259.7V276.9H264.2V274.4H272.9V271.9H282.3V269.3H284.2V266.8H285.1V264.3H286.7V261.8H293.7V259.3H295.1V256.7H299.3V254.2H300.6V251.7H306.1V249.2H307.5V246.7H310.0V244.1H310.6V241.6H311.5V239.1H316.4V236.6H316.4V234.1H321.1V231.6H323.8V229.0H324.0V226.5H324.3V224.0H325.0V221.5H325.5V219.0H326.8V216.4H327.3V213.9H327.6V211.4H329.8V208.9H330.7V206.4H333.2V203.9H338.3V201.3H338.3V198.8H341.1V196.3H341.4V193.8H342.2V191.3H345.4V188.7H345.7V186.2H347.2V183.7H347.8V181.2H348.7V178.7H350.3V176.1H350.7V173.6H354.2V171.1H355.0V168.6H358.5V166.1H361.7V163.6H362.2V161.0H362.2V158.5H363.7V156.0H363.8V153.5H365.7V151.0H366.0V148.4H370.0V145.9H371.1V143.4H372.3V140.9H373.0V138.4H373.8V135.9H375.6V133.3H375.9V130.8H379.2V128.3H381.1V125.8H381.9V123.3H382.1V120.7H383.9V118.2H384.2V115.7H384.9V113.2H386.6V110.7H388.3V108.1H389.3V105.6H390.8V103.1H391.4V100.6H393.4V98.1H394.8V95.6H398.2V93.0H399.5V90.5H400.4V88.0H400.5V85.5H405.3V83.0H407.3V80.4H408.9V77.9H409.6V75.4H411.0V72.9H414.3V70.4H417.3V67.9H418.0V65.3H420.9V62.8H423.0V60.3H424.0V57.8H425.5V55.3H430.7V52.7H432.8V50.2H436.2V47.7H444.0V45.2H448.1V42.7H448.5V40.1H454.9V37.6H460.3V35.1H464.9V32.6H467.6V30.1H469.3V27.6H475.5V25.0H483.9V22.5H496.7V20.0H656.0V20.0" fill="none" stroke="var(--s1)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><path d="M64.0,292.0H325.9V288.3H335.2V284.5H349.5V280.8H353.5V277.1H353.9V273.4H357.2V269.6H357.4V265.9H359.0V262.2H360.5V258.5H367.0V254.7H368.5V251.0H370.9V247.3H376.0V243.6H377.5V239.8H379.1V236.1H382.3V232.4H382.8V228.7H384.3V224.9H385.5V221.2H388.8V217.5H388.9V213.8H390.9V210.0H392.9V206.3H398.9V202.6H400.5V198.8H402.6V195.1H403.0V191.4H405.7V187.7H406.4V183.9H407.0V180.2H408.0V176.5H413.8V172.8H418.1V169.0H418.3V165.3H418.6V161.6H418.6V157.9H420.4V154.1H422.8V150.4H424.1V146.7H424.7V143.0H424.9V139.2H425.8V135.5H425.9V131.8H426.6V128.1H427.8V124.3H428.1V120.6H429.0V116.9H430.2V113.2H435.2V109.4H438.0V105.7H445.7V102.0H446.6V98.2H448.7V94.5H449.0V90.8H455.2V87.1H459.4V83.3H460.5V79.6H461.3V75.9H465.9V72.2H474.5V68.4H475.1V64.7H477.5V61.0H488.5V57.3H488.5V53.5H489.1V49.8H490.4V46.1H491.2V42.4H491.3V38.6H503.1V34.9H526.8V31.2H528.9V27.5H572.4V23.7H579.8V20.0H656.0V20.0" fill="none" stroke="var(--s2)" stroke-width="2.25" stroke-linejoin="round" opacity="1"/><line x1="345.9" x2="345.9" y1="186.2" y2="284.5" stroke="var(--ink)" stroke-width="2.5"/><line x1="78" x2="100" y1="79.84" y2="79.84" stroke="var(--s1)" stroke-width="2.5"/><text class="lbl" x="108" y="83.84">Drug: 39% improve by ≥10 points</text><line x1="78" x2="100" y1="97.84" y2="97.84" stroke="var(--s2)" stroke-width="2.5"/><text class="lbl" x="108" y="101.84">Placebo: 3% improve by ≥10 points</text><g class="mk"><circle cx="176.8" cy="232.2" r="11"/><text x="176.8" y="236.2">1</text></g><g class="mk"><circle cx="369.9" cy="235.4" r="11"/><text x="369.9" y="239.4">2</text></g><g class="mk"><circle cx="557.3" cy="69.0" r="11"/><text x="557.3" y="73.0">3</text></g></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><ol class="keyed"><li><b class="k">1</b><b>The y-axis is cumulative.</b> For any change on the x-axis, the curve gives the percentage of patients who improved at least that much (here, moving left means more improvement).</li><li><b class="k">2</b><b>Read the gap at a threshold.</b> At a responder threshold of −10 points, 39% on drug versus 3% on placebo: the vertical distance between the curves.</li><li><b class="k">3</b><b>The whole curve is shifted.</b> A drug that helps most patients a little shifts the whole curve; a drug that helps a subgroup a lot changes only part of it. The shape tells you which.</li></ol><div class="col"><p>FDA patient-focused drug development guidance encourages these empirical cumulative distribution function (eCDF) plots for clinical outcome assessments because they avoid choosing a single responder cut-off after the fact. If the curves cross, the benefit is not consistent across levels of change.</p></div></section>
+<section id="estimand" class="part">
+  <p class="eyebrow">Missing data</p>
+  <h2>Drop-out and estimands: why the lines depend on the method</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Drug-arm means under three missing-data approaches</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 300" role="img" aria-label="Same arm, three ways of handling drop-out"><line class="grid" x1="64" x2="656" y1="252.0" y2="252.0"/><text class="tick" x="56" y="256.0" text-anchor="end">-12</text><line class="grid" x1="64" x2="656" y1="216.3" y2="216.3"/><text class="tick" x="56" y="220.3" text-anchor="end">-10</text><line class="grid" x1="64" x2="656" y1="180.6" y2="180.6"/><text class="tick" x="56" y="184.6" text-anchor="end">-8</text><line class="grid" x1="64" x2="656" y1="144.9" y2="144.9"/><text class="tick" x="56" y="148.9" text-anchor="end">-6</text><line class="grid" x1="64" x2="656" y1="109.2" y2="109.2"/><text class="tick" x="56" y="113.2" text-anchor="end">-4</text><line class="grid" x1="64" x2="656" y1="73.5" y2="73.5"/><text class="tick" x="56" y="77.5" text-anchor="end">-2</text><line class="grid" x1="64" x2="656" y1="37.8" y2="37.8"/><text class="tick" x="56" y="41.8" text-anchor="end">0</text><line class="tickl" x1="86.8" x2="86.8" y1="252" y2="257"/><text class="tick" x="86.8" y="271" text-anchor="middle">0</text><line class="tickl" x1="132.3" x2="132.3" y1="252" y2="257"/><text class="tick" x="132.3" y="271" text-anchor="middle">2</text><line class="tickl" x1="177.8" x2="177.8" y1="252" y2="257"/><text class="tick" x="177.8" y="271" text-anchor="middle">4</text><line class="tickl" x1="268.9" x2="268.9" y1="252" y2="257"/><text class="tick" x="268.9" y="271" text-anchor="middle">8</text><line class="tickl" x1="360.0" x2="360.0" y1="252" y2="257"/><text class="tick" x="360.0" y="271" text-anchor="middle">12</text><line class="tickl" x1="451.1" x2="451.1" y1="252" y2="257"/><text class="tick" x="451.1" y="271" text-anchor="middle">16</text><line class="tickl" x1="633.2" x2="633.2" y1="252" y2="257"/><text class="tick" x="633.2" y="271" text-anchor="middle">24</text><line class="axis" x1="64" x2="656" y1="252" y2="252"/><line class="axis" x1="64" x2="64" y1="20" y2="252"/><text class="axt" x="360.0" y="288" text-anchor="middle">Weeks since randomisation</text><text class="axt" transform="translate(14 136.0) rotate(-90)" text-anchor="middle">Mean change, drug arm (points)</text><line class="ref" x1="64" x2="656" y1="37.8" y2="37.8"/><path d="M86.8,37.8L132.3,56.0L177.8,71.0L268.9,107.9L360.0,135.3L451.1,160.5L633.2,194.5" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-linejoin="round" opacity="1"/><path d="M86.8,37.8L132.3,56.7L177.8,72.7L268.9,111.4L360.0,137.4L451.1,160.0L633.2,194.5" fill="none" stroke="var(--s3)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round" opacity="1"/><path d="M86.8,37.8L132.3,55.7L177.8,69.9L268.9,105.0L360.0,127.7L451.1,146.8L633.2,173.0" fill="none" stroke="var(--s2)" stroke-width="2.2" stroke-dasharray="2 3" stroke-linejoin="round" opacity="1"/><line x1="78" x2="100" y1="189.53846153846155" y2="189.53846153846155" stroke="var(--s1)" stroke-width="2.5"/><text class="lbl" x="108" y="193.53846153846155">Completers only</text><line x1="78" x2="100" y1="207.53846153846155" y2="207.53846153846155" stroke="var(--s3)" stroke-width="2.2" stroke-dasharray="5 4"/><text class="lbl" x="108" y="211.53846153846155">All observed data at each visit</text><line x1="78" x2="100" y1="225.53846153846155" y2="225.53846153846155" stroke="var(--s2)" stroke-width="2.2" stroke-dasharray="5 4"/><text class="lbl" x="108" y="229.53846153846155">Last observation carried forward (LOCF)</text></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><div class="col"><p>In this simulation 32 drug and 67 placebo patients stopped before week 24. The mean at week 24 is -8.8 points among completers but -7.6 with last observation carried forward. Completers are a selected group (those doing well stay); LOCF freezes patients at their last value, which is rarely realistic.</p><p>ICH E9(R1) asks trials to define an <b>estimand</b>: the precise treatment effect of interest, including how <b>intercurrent events</b> (stopping treatment, rescue medication, death) are handled. A "treatment policy" estimand uses outcomes whatever happened; a "hypothetical" estimand asks what would have happened without the intercurrent event. Each needs a different analysis, and the plotted means should match the stated estimand.</p></div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading LS means as raw averages, or raw means as adjusted estimates.</li><li style="margin-bottom:6px">Ignoring a y-axis where "down is better".</li><li style="margin-bottom:6px">Comparing mean changes without a MCID: a statistically clear 1.5-point gain may not matter to patients.</li><li style="margin-bottom:6px">Responder analyses with a threshold chosen after seeing the data.</li><li style="margin-bottom:6px">Plots of completers only, without saying so.</li></ul></div><ul class="chk"><li>Observed means or model-based LS means, and with what error bars?</li><li>How many patients contribute at each visit?</li><li>What is the estimand, and how are intercurrent events and missing data handled?</li><li>Is there a cumulative distribution or responder analysis, with a pre-specified threshold?</li><li>What is the MCID, and does the CI for the difference include it?</li></ul><h3>Key references</h3><ol class="refs"><li>ICH E9(R1). Addendum on estimands and sensitivity analysis in clinical trials to the guideline on statistical principles for clinical trials. 2019.</li><li>Mallinckrodt CH, et al. Recommendations for the primary analysis of continuous endpoints in longitudinal clinical trials. <i>Drug Inf J</i> 2008;42:303–319.</li><li>US FDA. Patient-focused drug development: incorporating clinical outcome assessments into endpoints for regulatory decision-making. Guidance series, 2023.</li><li>National Research Council. <i>The Prevention and Treatment of Missing Data in Clinical Trials</i>. National Academies Press; 2010.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Charts use simulated data generated for this module; definitions and thresholds follow the cited guidelines and methods papers. Checked December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Reading Trial Charts</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/chr-13/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="chart-12.html">← Module 12 · The CONSORT flow diagram</a><a href="chart-14.html">Module 14 · Interim boundaries, Bayesian and funnel plots →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

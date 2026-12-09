@@ -1,0 +1,108 @@
+{
+ "id": "chr-12",
+ "title": "The CONSORT Flow Diagram: Following Every Patient",
+ "category": "chart-reading",
+ "series": "Reading Trial Charts · Module 12",
+ "minutes": 10,
+ "summary": "How to read a CONSORT participant-flow diagram stage by stage, which red flags to look for (imbalance, differential drop-out, shrinking analysis sets), and what changed in the CONSORT 2025 statement.",
+ "page": "/library/charts/chart-12.html",
+ "cover": "/library/covers/chr-12.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "Why the flow diagram matters"
+  },
+  {
+   "id": "read",
+   "title": "Read it box by box"
+  },
+  {
+   "id": "flags",
+   "title": "Red flags in a flow diagram"
+  },
+  {
+   "id": "consort25",
+   "title": "CONSORT 2025: what changed"
+  },
+  {
+   "id": "traps",
+   "title": "A checklist for any flow diagram"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "What is the anchor number in a CONSORT flow diagram from which every later box should reconcile?",
+   "options": [
+    "The number of sites",
+    "The number randomised in each arm",
+    "The number analysed per protocol",
+    "The number screened"
+   ],
+   "answer": 1,
+   "explanation": "ITT keeps every randomised patient in the assigned arm."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "22 patients stopped for adverse events on drug versus 6 on placebo. What concern does this raise?",
+   "options": [
+    "Patients remaining later differ between arms, and side effects may unblind",
+    "Randomisation was not done",
+    "The trial must be stopped",
+    "Nothing, discontinuations are irrelevant"
+   ],
+   "answer": 0,
+   "explanation": "Differential drop-out biases completer analyses."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "Three patients randomised to the drug never received a dose. Where do they belong?",
+   "options": [
+    "Excluded from all analyses",
+    "In the ITT analysis, but not in the safety set",
+    "In the placebo arm",
+    "In the per-protocol set"
+   ],
+   "answer": 1,
+   "explanation": "ITT includes them; safety sets usually require at least one dose."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "How many items does the CONSORT 2025 checklist contain?",
+   "options": [
+    "37",
+    "25",
+    "22",
+    "30"
+   ],
+   "answer": 3,
+   "explanation": "CONSORT 2025: 30 items plus the participant flow diagram."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "A per-protocol set that removes many more patients from one arm than the other is still a randomised comparison.",
+   "answer": false,
+   "explanation": "Post-randomisation exclusions can break the balance randomisation created."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "A large gap between patients screened and randomised mainly tells you about what?",
+   "options": [
+    "The treatment effect",
+    "Statistical power",
+    "Blinding",
+    "How selected, and possibly unrepresentative, the trial population is"
+   ],
+   "answer": 3,
+   "explanation": "Exclusion criteria define who the results apply to."
+  }
+ ]
+}

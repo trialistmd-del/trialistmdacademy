@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "A trial reports HR 0.68 for progression. Which reading is correct?",
+  "options": [
+   "The drug works in 68% of patients",
+   "At any time, patients still progression-free on the drug have about 32% lower risk of progressing",
+   "32% fewer patients progressed",
+   "Patients live 32% longer"
+  ],
+  "answer": 1,
+  "explanation": "The HR is a ratio of instantaneous event rates, assumed constant over time."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "KM curves overlap for 4 months, then separate. What does this imply for a single hazard ratio?",
+  "options": [
+   "The HR must be above 1",
+   "The HR is unaffected",
+   "Hazards are not proportional; the HR averages periods of no effect and large effect and depends on follow-up",
+   "The log-rank test gains power"
+  ],
+  "answer": 2,
+  "explanation": "Delayed separation breaks the proportional-hazards assumption."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What is the restricted mean survival time (RMST)?",
+  "options": [
+   "The area under the survival curve up to a chosen time τ: mean event-free time within that window",
+   "The hazard ratio restricted to τ",
+   "The median survival in months",
+   "The survival rate at τ"
+  ],
+  "answer": 0,
+  "explanation": "RMST gives an absolute, interpretable effect that is valid under non-proportional hazards."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Under proportional hazards, control survival at 12 months is 40% and HR = 0.5. What is drug survival at 12 months?",
+  "options": [
+   "50%",
+   "20%",
+   "80%",
+   "About 63% (0.40 raised to the power 0.5)"
+  ],
+  "answer": 3,
+  "explanation": "S_drug(t) = S_control(t)^HR = 0.40^0.5 ≈ 0.63."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "On a log(−log S) versus log time plot, parallel lines for the two arms are consistent with proportional hazards.",
+  "answer": true,
+  "explanation": "Converging or crossing lines suggest non-proportional hazards."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Why can an overall survival HR be diluted toward 1?",
+  "options": [
+   "Reporting the median",
+   "Using a log axis",
+   "Too many censored patients",
+   "Control patients crossing over to the drug after progression"
+  ],
+  "answer": 3,
+  "explanation": "Crossover gives control patients the drug later, shrinking the survival difference."
+ }
+]

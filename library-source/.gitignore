@@ -3,3 +3,5 @@ out_no/
 rap2/
 __pycache__/
 *.pyc
+charts_out/
+designs_out/

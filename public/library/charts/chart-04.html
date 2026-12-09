@@ -1,0 +1,330 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 4 · Forest plots · Reading Trial Charts</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="chr-04"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>Reading Trial Charts</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="chart-04.html" aria-current=page>Module 4 · Forest plots</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/chr-04.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag chr">Reading Trial Charts · Module 4</span><span>10 min read</span><span>5 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 4 OF 14 · SURVIVAL AND TIME-TO-EVENT</p>
+  <h1>Forest Plots: Subgroups, Interaction and Meta-analysis</h1>
+  <p class="lede">How to read a subgroup forest plot from a single trial and a pooled forest plot from a meta-analysis: point estimates, confidence intervals, box size, interaction tests, the summary diamond and heterogeneity.</p>
+  <p class="disc">Every chart in this module is drawn from simulated data, made for teaching. The reading rules apply to real trial figures.</p>
+</div>
+<ul class="toc"><li><a href="#what"><span class="n">01</span><span class="t">What a forest plot shows</span><span class="d">One row per estimate</span></a></li><li><a href="#sub"><span class="n">02</span><span class="t">Subgroup forest plots</span><span class="d">An annotated example</span></a></li><li><a href="#inter"><span class="n">03</span><span class="t">Interaction, not significance</span><span class="d">The right question for subgroups</span></a></li><li><a href="#meta"><span class="n">04</span><span class="t">Meta-analysis forest plots</span><span class="d">Weights, the diamond and I²</span></a></li><li><a href="#traps"><span class="n">05</span><span class="t">Traps and checklist</span><span class="d">Before you believe a subgroup</span></a></li></ul>
+<section id="what" class="part">
+  <p class="eyebrow">Concept</p>
+  <h2>What a forest plot shows</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A forest plot lists several estimates of the same kind of effect, one per row, each as a <b>point estimate</b> (a square) with a <b>horizontal confidence interval</b>. A vertical line marks no effect: 1 for ratios (HR, OR, RR), 0 for differences. Ratios are plotted on a log axis, so 0.5 and 2 sit equally far from 1.</p><p>Two kinds appear in trial papers. A <b>subgroup forest plot</b> splits one trial's patients by baseline characteristics. A <b>meta-analysis forest plot</b> lists separate trials and pools them into a summary diamond. They look alike but answer different questions.</p></div></section>
+<section id="sub" class="part">
+  <p class="eyebrow">Annotated example</p>
+  <h2>Subgroup forest plot from one trial</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Progression-free survival by baseline subgroup (900 patients)</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 540" role="img" aria-label="Subgroup forest plot"><text class="axt" x="8" y="18">Subgroup</text><text class="axt" x="190" y="18" text-anchor="middle">Patients</text><text class="axt" x="252" y="18" text-anchor="middle">Events</text><text class="axt" x="252" y="32" text-anchor="middle">drug/ctrl</text><text class="axt" x="410.0" y="18" text-anchor="middle">Hazard ratio (95% CI)</text><text class="axt" x="672" y="18" text-anchor="end">p interaction</text><line class="grid" x1="300.0" x2="300.0" y1="44" y2="484"/><text class="tick" x="300.0" y="500" text-anchor="middle">0.25</text><line class="grid" x1="373.3" x2="373.3" y1="44" y2="484"/><text class="tick" x="373.3" y="500" text-anchor="middle">0.5</text><line class="ref" x1="446.7" x2="446.7" y1="44" y2="484"/><text class="tick" x="446.7" y="500" text-anchor="middle">1</text><line class="grid" x1="520.0" x2="520.0" y1="44" y2="484"/><text class="tick" x="520.0" y="500" text-anchor="middle">2</text><text class="tick" x="438.7" y="518" text-anchor="end">← Favours drug</text><text class="tick" x="454.7" y="518">Favours control →</text><rect class="band" x="0" y="52" width="680" height="24"/><text class="lbl" x="8" y="68.0" style="font-weight:700">All patients</text><text class="rv" x="190" y="68.0" text-anchor="middle">900</text><text class="rv" x="252" y="68.0" text-anchor="middle">297/362</text><g class="tipt" tabindex="0" data-tip="All patients: HR 0.69 (0.59–0.80)"><path d="M390.7,64.0 L407.0,56.0 L423.3,64.0 L407.0,72.0 Z" fill="var(--ink)"/></g><line class="guide" x1="407.0" x2="407.0" y1="72.0" y2="484"/><text class="rv" x="528" y="68.0" style="font-size:11.5px">0.69 (0.59–0.80)</text><text class="rl" x="8" y="92.0">Age</text><text class="rv" x="672" y="92.0" text-anchor="end">0.87</text><rect class="band" x="0" y="100" width="680" height="24"/><text class="lbl" x="22" y="116.0" style="">&lt;65 years</text><text class="rv" x="190" y="116.0" text-anchor="middle">531</text><text class="rv" x="252" y="116.0" text-anchor="middle">167/212</text><g class="tipt" tabindex="0" data-tip="&lt;65 years: HR 0.69 (0.57–0.85)"><line x1="386.4" x2="429.5" y1="112.0" y2="112.0" stroke="var(--s1)" stroke-width="2"/><rect x="398.0" y="102.0" width="20.0" height="20.0" fill="var(--s1)"/></g><text class="rv" x="528" y="116.0" style="font-size:11.5px">0.69 (0.57–0.85)</text><text class="lbl" x="22" y="140.0" style="">≥65 years</text><text class="rv" x="190" y="140.0" text-anchor="middle">369</text><text class="rv" x="252" y="140.0" text-anchor="middle">130/150</text><g class="tipt" tabindex="0" data-tip="≥65 years: HR 0.68 (0.53–0.86)"><line x1="380.2" x2="430.1" y1="136.0" y2="136.0" stroke="var(--s1)" stroke-width="2"/><rect x="396.1" y="127.0" width="18.0" height="18.0" fill="var(--s1)"/></g><text class="rv" x="528" y="140.0" style="font-size:11.5px">0.68 (0.53–0.86)</text><rect class="band" x="0" y="148" width="680" height="24"/><text class="rl" x="8" y="164.0">Sex</text><text class="rv" x="672" y="164.0" text-anchor="end">0.07</text><text class="lbl" x="22" y="188.0" style="">Male</text><text class="rv" x="190" y="188.0" text-anchor="middle">493</text><text class="rv" x="252" y="188.0" text-anchor="middle">175/190</text><g class="tipt" tabindex="0" data-tip="Male: HR 0.78 (0.64–0.96)"><line x1="399.0" x2="442.5" y1="184.0" y2="184.0" stroke="var(--s1)" stroke-width="2"/><rect x="410.9" y="174.1" width="19.7" height="19.7" fill="var(--s1)"/></g><text class="rv" x="528" y="188.0" style="font-size:11.5px">0.78 (0.64–0.96)</text><rect class="band" x="0" y="196" width="680" height="24"/><text class="lbl" x="22" y="212.0" style="">Female</text><text class="rv" x="190" y="212.0" text-anchor="middle">407</text><text class="rv" x="252" y="212.0" text-anchor="middle">122/172</text><g class="tipt" tabindex="0" data-tip="Female: HR 0.58 (0.46–0.74)"><line x1="365.2" x2="414.5" y1="208.0" y2="208.0" stroke="var(--s1)" stroke-width="2"/><rect x="380.7" y="198.8" width="18.3" height="18.3" fill="var(--s1)"/></g><text class="rv" x="528" y="212.0" style="font-size:11.5px">0.58 (0.46–0.74)</text><text class="rl" x="8" y="236.0">ECOG performance status</text><text class="rv" x="672" y="236.0" text-anchor="end">0.53</text><rect class="band" x="0" y="244" width="680" height="24"/><text class="lbl" x="22" y="260.0" style="">0</text><text class="rv" x="190" y="260.0" text-anchor="middle">476</text><text class="rv" x="252" y="260.0" text-anchor="middle">146/179</text><g class="tipt" tabindex="0" data-tip="0: HR 0.72 (0.58–0.89)"><line x1="388.2" x2="434.6" y1="256.0" y2="256.0" stroke="var(--s1)" stroke-width="2"/><rect x="401.9" y="246.5" width="19.0" height="19.0" fill="var(--s1)"/></g><text class="rv" x="528" y="260.0" style="font-size:11.5px">0.72 (0.58–0.89)</text><text class="lbl" x="22" y="284.0" style="">1</text><text class="rv" x="190" y="284.0" text-anchor="middle">424</text><text class="rv" x="252" y="284.0" text-anchor="middle">151/183</text><g class="tipt" tabindex="0" data-tip="1: HR 0.65 (0.52–0.81)"><line x1="378.2" x2="423.9" y1="280.0" y2="280.0" stroke="var(--s1)" stroke-width="2"/><rect x="391.5" y="270.4" width="19.1" height="19.1" fill="var(--s1)"/></g><text class="rv" x="528" y="284.0" style="font-size:11.5px">0.65 (0.52–0.81)</text><rect class="band" x="0" y="292" width="680" height="24"/><text class="rl" x="8" y="308.0">Region</text><text class="rv" x="672" y="308.0" text-anchor="end">0.08</text><text class="lbl" x="22" y="332.0" style="">Asia</text><text class="rv" x="190" y="332.0" text-anchor="middle">315</text><text class="rv" x="252" y="332.0" text-anchor="middle">115/117</text><g class="tipt" tabindex="0" data-tip="Asia: HR 0.86 (0.66–1.11)"><line x1="403.4" x2="457.9" y1="328.0" y2="328.0" stroke="var(--s1)" stroke-width="2"/><rect x="422.2" y="319.5" width="17.0" height="17.0" fill="var(--s1)"/></g><text class="rv" x="528" y="332.0" style="font-size:11.5px">0.86 (0.66–1.11)</text><rect class="band" x="0" y="340" width="680" height="24"/><text class="lbl" x="22" y="356.0" style="">Europe</text><text class="rv" x="190" y="356.0" text-anchor="middle">295</text><text class="rv" x="252" y="356.0" text-anchor="middle">94/127</text><g class="tipt" tabindex="0" data-tip="Europe: HR 0.69 (0.53–0.90)"><line x1="378.8" x2="435.4" y1="352.0" y2="352.0" stroke="var(--s1)" stroke-width="2"/><rect x="398.8" y="343.7" width="16.7" height="16.7" fill="var(--s1)"/></g><text class="rv" x="528" y="356.0" style="font-size:11.5px">0.69 (0.53–0.90)</text><text class="lbl" x="22" y="380.0" style="">North America</text><text class="rv" x="190" y="380.0" text-anchor="middle">188</text><text class="rv" x="252" y="380.0" text-anchor="middle">57/75</text><g class="tipt" tabindex="0" data-tip="North America: HR 0.59 (0.42–0.84)"><line x1="354.9" x2="428.2" y1="376.0" y2="376.0" stroke="var(--s1)" stroke-width="2"/><rect x="384.4" y="368.9" width="14.3" height="14.3" fill="var(--s1)"/></g><text class="rv" x="528" y="380.0" style="font-size:11.5px">0.59 (0.42–0.84)</text><rect class="band" x="0" y="388" width="680" height="24"/><text class="lbl" x="22" y="404.0" style="">Rest of world</text><text class="rv" x="190" y="404.0" text-anchor="middle">102</text><text class="rv" x="252" y="404.0" text-anchor="middle">31/43</text><g class="tipt" tabindex="0" data-tip="Rest of world: HR 0.45 (0.28–0.71)"><line x1="311.9" x2="411.0" y1="400.0" y2="400.0" stroke="var(--s1)" stroke-width="2"/><rect x="355.4" y="393.9" width="12.2" height="12.2" fill="var(--s1)"/></g><text class="rv" x="528" y="404.0" style="font-size:11.5px">0.45 (0.28–0.71)</text><text class="rl" x="8" y="428.0">Biomarker status</text><text class="rv" x="672" y="428.0" text-anchor="end">0.04</text><rect class="band" x="0" y="436" width="680" height="24"/><text class="lbl" x="22" y="452.0" style="">Positive</text><text class="rv" x="190" y="452.0" text-anchor="middle">531</text><text class="rv" x="252" y="452.0" text-anchor="middle">162/205</text><g class="tipt" tabindex="0" data-tip="Positive: HR 0.60 (0.49–0.74)"><line x1="371.5" x2="415.2" y1="448.0" y2="448.0" stroke="var(--s1)" stroke-width="2"/><rect x="383.5" y="438.1" width="19.8" height="19.8" fill="var(--s1)"/></g><text class="rv" x="528" y="452.0" style="font-size:11.5px">0.60 (0.49–0.74)</text><text class="lbl" x="22" y="476.0" style="">Negative</text><text class="rv" x="190" y="476.0" text-anchor="middle">369</text><text class="rv" x="252" y="476.0" text-anchor="middle">135/157</text><g class="tipt" tabindex="0" data-tip="Negative: HR 0.84 (0.66–1.05)"><line x1="403.2" x2="452.1" y1="472.0" y2="472.0" stroke="var(--s1)" stroke-width="2"/><rect x="418.5" y="462.9" width="18.3" height="18.3" fill="var(--s1)"/></g><text class="rv" x="528" y="476.0" style="font-size:11.5px">0.84 (0.66–1.05)</text><g class="mk"><circle cx="150" cy="64.0" r="11"/><text x="150" y="68.0">1</text></g><g class="mk"><circle cx="462.66666666666663" cy="40" r="11"/><text x="462.66666666666663" y="44">2</text></g><g class="mk"><circle cx="610" cy="424.0" r="11"/><text x="610" y="428.0">3</text></g><g class="mk"><circle cx="152" cy="400.0" r="11"/><text x="152" y="404.0">4</text></g><g class="mk"><circle cx="358.6225230944782" cy="448.0" r="11"/><text x="358.6225230944782" y="452.0">5</text></g></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. HRs from Cox models fitted within each subgroup; interaction p-values from comparing log HRs between subgroups (Cochran Q for region).</p></figure><ol class="keyed"><li><b class="k">1</b><b>The overall result comes first.</b> All patients: HR 0.69 (0.59–0.80), drawn as a diamond with a dotted vertical guide. Every subgroup should be judged against this line, not against 1.</li><li><b class="k">2</b><b>The line of no effect.</b> Left of 1 favours the drug. Check the labels: some papers put "favours control" on the left.</li><li><b class="k">3</b><b>The interaction p-value.</b> Tests whether the effect differs between levels of the factor. Biomarker: positive HR 0.60, negative HR 0.84, interaction p = 0.040. This simulated trial was built with a real difference here.</li><li><b class="k">4</b><b>Small subgroups have wide intervals.</b> "Rest of world" has 102 patients: HR 0.45 with a CI from 0.28 to 0.71. Its interval crossing 1 is expected from its size, not evidence that the drug fails there.</li><li><b class="k">5</b><b>Box size reflects information.</b> Larger squares mean more events. The eye is drawn to extreme small boxes; the big boxes near the overall line carry the weight.</li></ol></section>
+<section id="inter" class="part">
+  <p class="eyebrow">The key idea</p>
+  <h2>Interaction, not within-subgroup significance</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>The commonest error is to compare p-values: "significant in men, not significant in women, so it only works in men". A subgroup with fewer patients will often have a CI crossing 1 by chance. The correct question is whether the <b>effects differ</b> between subgroups: the test for interaction (heterogeneity).</p><p>Interaction tests have low power, so even real differences are often missed, and with many subgroups some will show apparent differences by chance. If 20 independent subgroup factors are tested at p&lt;0.05, about one is expected to be "significant" even when the drug works equally in everyone.</p></div><div class="qa"><p style="font-weight:600;margin-top:2px">The ISIS-2 star signs</p><p>In the ISIS-2 trial of aspirin after myocardial infarction (Lancet 1988), the authors deliberately showed that patients born under Gemini or Libra appeared not to benefit, while everyone else did. The point: an apparent subgroup effect without biological rationale is usually chance.</p></div><h3 style="margin-top:28px">When a subgroup finding is more credible</h3><ul class="chk"><li>It was pre-specified, with a stated direction, and few subgroups were tested.</li><li>The interaction test is convincing, not just within-subgroup p-values.</li><li>There is a strong biological reason (a biomarker the drug targets).</li><li>It is consistent across related outcomes and replicated in other trials.</li><li>The factor was measured at baseline, not after randomisation.</li></ul></section>
+<section id="meta" class="part">
+  <p class="eyebrow">Pooling trials</p>
+  <h2>Meta-analysis forest plots</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Six simulated trials of the same drug, pooled</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 292" role="img" aria-label="Meta-analysis forest plot"><text class="axt" x="8" y="18">Study</text><text class="axt" x="170" y="18" text-anchor="middle">Drug</text><text class="axt" x="235" y="18" text-anchor="middle">Control</text><text class="axt" x="290" y="18" text-anchor="middle">Weight</text><text class="axt" x="435.0" y="18" text-anchor="middle">Odds ratio (95% CI)</text><line class="grid" x1="386.5" x2="386.5" y1="30" y2="232"/><text class="tick" x="386.5" y="248" text-anchor="middle">0.5</text><line class="ref" x1="463.3" x2="463.3" y1="30" y2="232"/><text class="tick" x="463.3" y="248" text-anchor="middle">1</text><line class="grid" x1="540.0" x2="540.0" y1="30" y2="232"/><text class="tick" x="540.0" y="248" text-anchor="middle">2</text><text class="tick" x="455.3" y="266" text-anchor="end">← Fewer events on drug</text><text class="tick" x="471.3" y="266">More events on drug →</text><text class="lbl" x="8" y="54.0">Study A (2009)</text><text class="rv" x="170" y="54.0" text-anchor="middle">19/110</text><text class="rv" x="235" y="54.0" text-anchor="middle">23/110</text><text class="rv" x="290" y="54.0" text-anchor="middle">8%</text><line x1="363.7" x2="511.6" y1="50.0" y2="50.0" stroke="var(--s1)" stroke-width="2"/><rect x="430.9" y="43.2" width="13.6" height="13.6" fill="var(--s1)"/><text class="rv" x="550" y="54.0" style="font-size:11.5px">0.79 (0.41–1.55)</text><text class="lbl" x="8" y="82.0">Study B (2011)</text><text class="rv" x="170" y="82.0" text-anchor="middle">42/240</text><text class="rv" x="235" y="82.0" text-anchor="middle">53/240</text><text class="rv" x="290" y="82.0" text-anchor="middle">17%</text><line x1="381.7" x2="481.2" y1="78.0" y2="78.0" stroke="var(--s1)" stroke-width="2"/><rect x="422.8" y="69.4" width="17.3" height="17.3" fill="var(--s1)"/><text class="rv" x="550" y="82.0" style="font-size:11.5px">0.75 (0.48–1.18)</text><text class="lbl" x="8" y="110.0">Study C (2013)</text><text class="rv" x="170" y="110.0" text-anchor="middle">14/75</text><text class="rv" x="235" y="110.0" text-anchor="middle">23/75</text><text class="rv" x="290" y="110.0" text-anchor="middle">6%</text><line x1="330.0" x2="475.4" y1="106.0" y2="106.0" stroke="var(--s1)" stroke-width="2"/><rect x="385.9" y="99.6" width="12.8" height="12.8" fill="var(--s1)"/><text class="rv" x="550" y="110.0" style="font-size:11.5px">0.53 (0.25–1.12)</text><text class="lbl" x="8" y="138.0">Study D (2016)</text><text class="rv" x="170" y="138.0" text-anchor="middle">95/450</text><text class="rv" x="235" y="138.0" text-anchor="middle">99/450</text><text class="rv" x="290" y="138.0" text-anchor="middle">34%</text><line x1="422.4" x2="492.6" y1="134.0" y2="134.0" stroke="var(--s1)" stroke-width="2"/><rect x="446.5" y="123.0" width="22.0" height="22.0" fill="var(--s1)"/><text class="rv" x="550" y="138.0" style="font-size:11.5px">0.95 (0.69–1.30)</text><text class="lbl" x="8" y="166.0">Study E (2019)</text><text class="rv" x="170" y="166.0" text-anchor="middle">30/150</text><text class="rv" x="235" y="166.0" text-anchor="middle">31/150</text><text class="rv" x="290" y="166.0" text-anchor="middle">11%</text><line x1="397.0" x2="520.6" y1="162.0" y2="162.0" stroke="var(--s1)" stroke-width="2"/><rect x="451.2" y="154.5" width="15.1" height="15.1" fill="var(--s1)"/><text class="rv" x="550" y="166.0" style="font-size:11.5px">0.96 (0.55–1.68)</text><text class="lbl" x="8" y="194.0">Study F (2022)</text><text class="rv" x="170" y="194.0" text-anchor="middle">72/325</text><text class="rv" x="235" y="194.0" text-anchor="middle">62/325</text><text class="rv" x="290" y="194.0" text-anchor="middle">24%</text><line x1="442.0" x2="526.0" y1="190.0" y2="190.0" stroke="var(--s1)" stroke-width="2"/><rect x="474.3" y="180.3" width="19.4" height="19.4" fill="var(--s1)"/><text class="rv" x="550" y="194.0" style="font-size:11.5px">1.21 (0.82–1.76)</text><text class="lbl b" x="8" y="222.0">Pooled (fixed effect)</text><text class="lbl s" x="8" y="236.0">I² = 2%</text><path d="M433.5,218.0 L454.0,210.0 L474.6,218.0 L454.0,226.0 Z" fill="var(--s2)"/><text class="rv" x="550" y="222.0" style="font-size:11.5px;font-weight:700">0.92 (0.76–1.11)</text><g class="mk"><circle cx="422.3" cy="92.0" r="11"/><text x="422.3" y="96.0">1</text></g><g class="mk"><circle cx="318.0" cy="106.0" r="11"/><text x="318.0" y="110.0">2</text></g><g class="mk"><circle cx="413.5" cy="218.0" r="11"/><text x="413.5" y="222.0">3</text></g><g class="mk"><circle cx="120.0" cy="232.0" r="11"/><text x="120.0" y="236.0">4</text></g></svg></div><p class="fnote">Simulated data, drawn for teaching. The numbers come from a random-number generator with a fixed seed, not from any real trial. </p></figure><ol class="keyed"><li><b class="k">1</b><b>Each row is a separate trial.</b> Raw counts (events/patients) in each arm are often shown; check them against the original papers.</li><li><b class="k">2</b><b>Weight.</b> With inverse-variance weighting, larger, more precise trials get more weight and a bigger square.</li><li><b class="k">3</b><b>The diamond is the pooled estimate.</b> Its centre is the summary OR (0.92), its width the 95% CI (0.76–1.11).</li><li><b class="k">4</b><b>Heterogeneity, I².</b> The share of variation between trials beyond chance. Here I² = 2%. Roughly, 25%, 50% and 75% are often called low, moderate and high. High I² means "one number" may hide real differences, and a random-effects model or an explanation is needed.</li></ol></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Comparing subgroup p-values instead of testing interaction.</li><li style="margin-bottom:6px">Taking a post hoc subgroup as a new indication without replication.</li><li style="margin-bottom:6px">Forgetting that subgroup HRs are less precise: some will cross 1 by chance alone.</li><li style="margin-bottom:6px">Subgroups defined by post-randomisation events (responders, patients who completed treatment) are not randomised comparisons.</li><li style="margin-bottom:6px">Misreading the axis direction, or missing that it is linear rather than log.</li><li style="margin-bottom:6px">In meta-analyses: pooling trials with different populations, doses or endpoints, or ignoring a high I².</li></ul></div><h3>Key references</h3><ol class="refs"><li>Wang R, Lagakos SW, Ware JH, Hunter DJ, Drazen JM. Statistics in medicine: reporting of subgroup analyses in clinical trials. <i>N Engl J Med</i> 2007;357:2189–2194.</li><li>ISIS-2 Collaborative Group. Randomised trial of intravenous streptokinase, oral aspirin, both, or neither among 17,187 cases of suspected acute myocardial infarction: ISIS-2. <i>Lancet</i> 1988;2:349–360.</li><li>Schandelmaier S, et al. Development of the Instrument to assess the Credibility of Effect Modification Analyses (ICEMAN) in randomized controlled trials and meta-analyses. <i>CMAJ</i> 2020;192:E901–E906.</li><li>Higgins JPT, Thompson SG, Deeks JJ, Altman DG. Measuring inconsistency in meta-analyses. <i>BMJ</i> 2003;327:557–560.</li><li>Lewis S, Clarke M. Forest plots: trying to see the wood and the trees. <i>BMJ</i> 2001;322:1479–1480.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Charts use simulated data generated for this module; definitions and thresholds follow the cited guidelines and methods papers. Checked December 2026.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>Reading Trial Charts</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/chr-04/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="chart-03.html">← Module 3 · Hazard ratios, crossing curves and RMST</a><a href="chart-05.html">Module 5 · Cumulative incidence and competing risks →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

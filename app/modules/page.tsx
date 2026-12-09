@@ -12,6 +12,8 @@ const SERIES_INDEX: Record<string, string> = {
   'oncology-design-library': '/library/oncology/index.html',
   'non-oncology-design-library': '/library/non-oncology/index.html',
   'regulatory-approval-pathways': '/library/regulatory/index.html',
+  'reading-trial-charts': '/library/charts/index.html',
+  'more-trial-designs': '/library/designs/index.html',
 };
 
 export default async function ModulesPage() {

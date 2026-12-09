@@ -155,7 +155,7 @@ The **Library** pages (`/library`) are static HTML in `public/library/`, built f
 
 ## Courses and certificates
 
-`content/manifest.json` lists four courses. Each module belongs to one course (`"course"`), and passing
+`content/manifest.json` lists six courses. Each module belongs to one course (`"course"`), and passing
 every quiz in a course issues that course's certificate (PDF, emailed, verifiable at `/verify`).
 
 | Course | Modules | Source |
@@ -164,6 +164,8 @@ every quiz in a course issues that course's certificate (PDF, emailed, verifiabl
 | Oncology Trial Designs | 13 library volumes | `library-source/` → `content/library/onc-*.json` |
 | Non-oncology Trial Designs | 16 library volumes | `library-source/` → `content/library/non-*.json` |
 | Regulatory Approval Pathways | 10 library modules | `library-source/` → `content/library/reg-*.json` |
+| Reading Trial Charts | 14 library modules | `library-source/charts/` → `content/library/chr-*.json` |
+| More Trial Designs | 12 library modules | `library-source/designs/` → `content/library/mtd-*.json` |
 
 Library modules are static pages in `public/library/` restyled in the Academy design; `/modules/<id>`
 redirects to them, and their quizzes use the same quiz and certificate engine as the lessons.

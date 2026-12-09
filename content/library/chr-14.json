@@ -1,0 +1,108 @@
+{
+ "id": "chr-14",
+ "title": "Interim Boundaries, Bayesian Posteriors and Funnel Plots",
+ "category": "chart-reading",
+ "series": "Reading Trial Charts · Module 14",
+ "minutes": 10,
+ "summary": "How to read group-sequential stopping boundaries at interim analyses, Bayesian prior-data-posterior plots and probabilities of benefit, and funnel plots that reveal small-study bias in meta-analyses.",
+ "page": "/library/charts/chart-14.html",
+ "cover": "/library/covers/chr-14.svg",
+ "sections": [
+  {
+   "id": "gsd",
+   "title": "Interim analyses and stopping boundaries"
+  },
+  {
+   "id": "bayes",
+   "title": "Prior, data and posterior"
+  },
+  {
+   "id": "calc",
+   "title": "Probability of benefit from a reported HR"
+  },
+  {
+   "id": "funnel",
+   "title": "Funnel plots and small-study effects"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "Why do O'Brien-Fleming boundaries set a very high bar at early interim analyses?",
+   "options": [
+    "To spend little alpha early so the final test stays close to the usual threshold",
+    "To make early stopping impossible",
+    "Because early data are always biased",
+    "Because they are Bayesian"
+   ],
+   "answer": 0,
+   "explanation": "Early boundary Z ≈ 3.47 with three looks; final ≈ 2.00."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "A trial stops early for benefit. What should you expect about its effect estimate?",
+   "options": [
+    "It underestimates harm only",
+    "It is unbiased",
+    "It tends to overestimate the true effect",
+    "It cannot be reported"
+   ],
+   "answer": 2,
+   "explanation": "Stopping at a random high exaggerates the effect."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "What does \"non-binding\" futility mean?",
+   "options": [
+    "It applies only to safety",
+    "The trial must stop",
+    "The monitoring committee may continue despite crossing it without inflating type I error",
+    "Futility is tested after the final analysis"
+   ],
+   "answer": 2,
+   "explanation": "Non-binding bounds are advisory."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "In a Bayesian plot, what does the area of the posterior left of HR = 1 represent?",
+   "options": [
+    "The probability that the drug is beneficial",
+    "The prior probability",
+    "The power",
+    "The p-value"
+   ],
+   "answer": 0,
+   "explanation": "Posteriors read directly as probabilities."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "A sceptical prior centred on no effect pulls the posterior estimate toward HR = 1.",
+   "answer": true,
+   "explanation": "It tests whether the data could persuade a doubter."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "What does an asymmetric funnel plot with missing small unfavourable studies suggest?",
+   "options": [
+    "Possible publication bias or other small-study effects",
+    "High statistical power",
+    "Proof of fraud",
+    "Perfect homogeneity"
+   ],
+   "answer": 0,
+   "explanation": "Asymmetry can also have other causes; with fewer than ~10 studies funnel plots are unreliable."
+  }
+ ]
+}

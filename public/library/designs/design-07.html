@@ -1,0 +1,339 @@
+<!doctype html><html data-theme="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Module 7 · Biosimilar development programmes · More Trial Designs</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"><style>/* Layout: a single reading column (~70ch) with full-width figures; chapter
+   heads carry a trial "label strip" like a journal's article-type banner. */
+:root{
+  --bg:#f9fbfc; --surface:#ffffff; --band:#f1f5f8; --ink:#14202b; --muted:#566370;
+  --rule:#d9e1e7; --accent:#0d5f7c; --accent-soft:#e3f0f5; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11171c; --surface:#172028; --band:#151d24; --ink:#e5eaee; --muted:#9ba7b2;
+  --rule:#2a3540; --accent:#62b8d6; --accent-soft:#16303b; --warn:#f0c062; --warn-soft:#2e2614;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,[tabindex]:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto}
+.col{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display); font-weight:600; text-wrap:balance; line-height:1.15; margin:0}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem); letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem)}
+h3{font-size:1.25rem; margin:2.2rem 0 .7rem}
+p{margin:0 0 1rem}
+.eyebrow{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.lede{font-size:1.12rem; color:var(--muted); max-width:62ch}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid var(--rule); margin-bottom:40px}
+.brand{font-family:var(--f-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none}
+.brand span{color:var(--accent)}
+.topnav{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.88rem}
+.topnav a{text-decoration:none; color:var(--muted)}
+.topnav a:hover{color:var(--accent)}
+
+/* volume hero */
+.vhero{display:grid; gap:18px; margin-bottom:28px}
+.volno{font-family:var(--f-mono); color:var(--accent); font-size:.9rem; letter-spacing:.08em}
+
+/* table of contents */
+.toc{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:28px 0 48px; padding:0; list-style:none}
+.toc a{display:block; padding:14px 16px; border:1px solid var(--rule); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+.toc .n{font-family:var(--f-mono); font-size:.78rem; color:var(--accent)}
+.toc .t{display:block; font-family:var(--f-display); font-size:1.12rem; font-weight:600; margin-top:2px}
+.toc .d{display:block; font-size:.84rem; color:var(--muted)}
+
+/* section dividers */
+.part{border-top:2px solid var(--ink); padding-top:20px; margin-top:64px}
+.chapter{margin-top:72px}
+.strip{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding-block:10px; margin-bottom:22px}
+.strip .chn{font-family:var(--f-mono); font-size:.8rem; color:var(--accent); letter-spacing:.08em}
+.strip .tag{font-family:var(--f-mono); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.cite{font-size:.9rem; color:var(--muted); margin-top:8px}
+
+/* at-a-glance */
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:24px 0}
+.glance div{background:var(--surface); padding:12px 14px; min-width:0}
+.glance .k{font-family:var(--f-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+.glance .v{font-family:var(--f-display); font-size:1.5rem; font-weight:600; line-height:1.15; font-variant-numeric:tabular-nums}
+.glance .s{font-size:.8rem; color:var(--muted)}
+
+/* fact sheet */
+.facts{width:100%; border-collapse:collapse; font-size:.93rem; background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden}
+.facts th{width:30%; text-align:left; vertical-align:top; font-weight:600; padding:9px 14px; border-bottom:1px solid var(--rule); background:var(--band)}
+.facts td{padding:9px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+
+/* figures */
+.fig{margin:28px 0; padding:18px 18px 12px; background:var(--surface); border:1px solid var(--rule); border-radius:12px}
+.fig figcaption{margin-bottom:10px}
+.ft{font-weight:600; font-size:.98rem}
+.fnote{font-size:.8rem; color:var(--muted); margin:8px 0 0; max-width:none}
+.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.chart,.schem{display:block; width:100%; min-width:560px; height:auto; font-family:var(--f-body)}
+.fig.schemfig{background:var(--band)}
+
+/* svg tokens */
+.grid{stroke:var(--rule); stroke-width:1}
+.axis,.tickl{stroke:var(--muted); stroke-width:1}
+.ref{stroke:var(--ink); stroke-width:1.25; stroke-dasharray:3 3}
+.guide{stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4; opacity:.7}
+.tick{fill:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.axt{fill:var(--muted); font-size:12px}
+.mlab{fill:var(--muted); font-size:11px; font-family:var(--f-mono)}
+.ann{fill:var(--ink); font-size:12px; font-style:italic}
+.dl{fill:var(--ink); font-size:12.5px; font-weight:600}
+.dls{fill:var(--muted); font-size:11.5px}
+.rl{fill:var(--ink); font-size:13px; font-weight:600}
+.rls{fill:var(--muted); font-size:11.5px}
+.rv,.bv{fill:var(--ink); font-size:12.5px; font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.band{fill:var(--band)}
+.leader{stroke:var(--muted); stroke-width:1; fill:none}
+.kmline{fill:none; stroke-width:2.25; stroke-linejoin:round}
+.kmline.s1,.ci.s1,.mguide.s1{stroke:var(--s1)} .kmline.s2,.ci.s2,.mguide.s2{stroke:var(--s2)} .kmline.s3,.ci.s3,.mguide.s3{stroke:var(--s3)}
+.mguide{stroke-width:1; stroke-dasharray:3 3}
+.mdot.s1,.pt.s1,.bar.s1,.sw.s1{fill:var(--s1)} .mdot.s2,.pt.s2,.bar.s2,.sw.s2{fill:var(--s2)} .mdot.s3,.pt.s3,.bar.s3,.sw.s3{fill:var(--s3)}
+.mdot{stroke:var(--surface); stroke-width:2}
+.ci{stroke-width:2.25}
+.pt.open{fill:var(--surface); stroke-width:2.25} .pt.open.s1{stroke:var(--s1)} .pt.open.s3{stroke:var(--s3)}
+.bar.lite{opacity:.32}
+.dbl{stroke:var(--rule); stroke-width:4; stroke-linecap:round}
+.xh{stroke:var(--ink); stroke-width:1; opacity:0}
+.km.on .xh{opacity:.4}
+.tipt{cursor:default; outline:none}
+
+/* schematic */
+.sb{fill:var(--surface); stroke:var(--muted); stroke-width:1.25}
+.sb.a1{fill:color-mix(in srgb,var(--s1) 14%,var(--surface)); stroke:var(--s1); stroke-width:2}
+.sb.a2{fill:color-mix(in srgb,var(--s2) 14%,var(--surface)); stroke:var(--s2); stroke-width:2}
+.sb.a3{fill:color-mix(in srgb,var(--s3) 14%,var(--surface)); stroke:var(--s3); stroke-width:2}
+.sb.key{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.75}
+.sb.end{fill:var(--surface); stroke:var(--ink); stroke-width:1.75}
+.sb.note{fill:var(--warn-soft); stroke:var(--warn); stroke-width:1.25; stroke-dasharray:4 3}
+.st{fill:var(--ink); font-size:13px; text-anchor:middle}
+.st.b{font-weight:600}
+.st.s{fill:var(--muted); font-size:11.5px}
+.sa{stroke:var(--muted); stroke-width:1.5; fill:none}
+.ahp{fill:var(--muted)}
+
+/* data tables */
+.dtw{margin-top:10px; font-size:.85rem}
+.dtw summary{cursor:pointer; color:var(--accent); font-weight:500}
+.dt{border-collapse:collapse; margin-top:8px; font-size:.84rem; font-variant-numeric:tabular-nums; min-width:100%}
+.dt th,.dt td{padding:6px 10px; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap}
+.dt th{color:var(--muted); font-weight:600}
+
+/* callouts */
+.callout{border-left:3px solid var(--accent); background:var(--accent-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:20px 0; font-size:.95rem}
+.callout.caveat{border-color:var(--warn); background:var(--warn-soft)}
+.callout b{font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.86rem; margin:6px 0 0}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+.legend i.s1{background:var(--s1)} .legend i.s2{background:var(--s2)} .legend i.s3{background:var(--s3)}
+
+/* calculator */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; background:var(--surface); border:1px solid var(--rule); border-radius:12px; padding:18px; margin:20px 0}
+.calc label{display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px}
+.calc input,.calc select{width:100%; font:inherit; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink)}
+.calc .out{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:24px; border-top:1px solid var(--rule); padding-top:14px}
+.calc .out b{display:block; font-family:var(--f-display); font-size:1.7rem; font-variant-numeric:tabular-nums}
+.calc .out span{font-size:.8rem; color:var(--muted)}
+.formula{font-family:var(--f-mono); font-size:.9rem; background:var(--band); padding:10px 14px; border-radius:8px; overflow-x:auto}
+
+/* references */
+.refs{font-size:.86rem; color:var(--muted); padding-left:1.2rem}
+.refs li{margin-bottom:6px}
+
+/* tooltip */
+#tip{position:fixed; z-index:20; pointer-events:none; background:var(--ink); color:var(--bg); font-size:12.5px; line-height:1.45; padding:7px 10px; border-radius:7px; max-width:260px; opacity:0; transition:opacity .12s}
+#tip.on{opacity:1}
+#tip i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px}
+
+/* library home */
+.shelf{display:grid; gap:14px; margin:30px 0}
+.vol{display:grid; grid-template-columns:72px 1fr auto; gap:8px 18px; align-items:start; padding:18px; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none}
+a.vol:hover{border-color:var(--accent)}
+.vol .vn{font-family:var(--f-display); font-size:2rem; font-weight:600; color:var(--accent); line-height:1}
+.vol .vt{font-family:var(--f-display); font-size:1.25rem; font-weight:600; line-height:1.2}
+.vol .vc{font-size:.86rem; color:var(--muted); margin-top:4px}
+.vol .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--muted); white-space:nowrap}
+.vol .badge.live{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+.vol.soon{opacity:.78}
+.phase{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:26px 0 -4px}
+@media (max-width:560px){ .vol{grid-template-columns:48px 1fr} .vol .badge{grid-column:2; justify-self:start} .vol .vn{font-size:1.5rem} }
+@media (prefers-reduced-motion:reduce){ #tip{transition:none} }
+
+/* v2 additions: calculator groups, steps, levers, pros/cons */
+.calc .cgroup{grid-column:1/-1; margin:6px 0 -6px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.calc .cgroup:first-child{margin-top:0}
+.calc select:disabled{opacity:.5}
+.calc .out div{min-width:130px}
+.calc .steps{grid-column:1/-1; border-top:1px solid var(--rule); padding-top:12px; font-size:.9rem}
+.calc .steps summary{cursor:pointer; color:var(--accent); font-weight:500}
+.calc .steps ol{margin:10px 0 0; padding-left:1.4rem; display:grid; gap:7px}
+.calc .steps li{line-height:1.55}
+.steplist{counter-reset:st; list-style:none; padding:0; margin:18px 0 24px; display:grid; gap:12px; max-width:78ch}
+.steplist>li{counter-increment:st; position:relative; padding:12px 16px 12px 56px; background:var(--surface); border:1px solid var(--rule); border-radius:10px}
+.steplist>li::before{content:counter(st); position:absolute; left:14px; top:11px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-family:var(--f-mono); font-weight:500; display:grid; place-items:center; font-size:.85rem}
+.steplist.alt>li::before{content:"M" counter(st); background:var(--warn-soft); color:var(--warn); font-size:.74rem}
+.dt.lev td,.dt.cmp td,.dt.mx td,.dt.wk td{white-space:normal; vertical-align:top; min-width:120px}
+.dt.lev td:first-child,.dt.cmp td:first-child,.dt.mx td:first-child,.dt.wk td:first-child{font-weight:600; min-width:110px}
+.dt.lev,.dt.cmp,.dt.mx,.dt.wk{background:var(--surface); border:1px solid var(--rule); border-radius:10px; font-size:.86rem}
+.dt.mx td.on{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.pc{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:18px 0 8px}
+.pc>div{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:12px 16px; border-top:3px solid var(--s3)}
+.pc>.con{border-top-color:var(--s2)}
+.pc .pch{font-weight:600; margin:0 0 6px}
+.pc ul{margin:0; padding-left:1.1rem; font-size:.92rem}
+.pc li{margin-bottom:5px}
+details.qa{border:1px solid var(--rule); border-radius:10px; padding:10px 14px; margin:8px 0; background:var(--card, transparent)}
+details.qa summary{cursor:pointer; font-weight:600; color:var(--accent)}
+details.qa .col{margin-top:8px}
+
+.tool .out div{min-width:120px}
+.tool .full{grid-column:1/-1}
+.tool textarea{width:100%; font:inherit; font-family:var(--f-mono); font-size:.85rem; padding:7px 9px; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--ink); min-height:40px}
+.ttab{border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; margin-top:6px}
+.ttab th,.ttab td{padding:5px 9px; border-bottom:1px solid var(--rule); text-align:center}
+.ttab th{color:var(--muted); font-weight:600}
+.ttab td.e{color:var(--s3); font-weight:600} .ttab td.d{color:var(--s2); font-weight:600} .ttab td.x{background:var(--warn-soft); color:var(--warn); font-weight:600}
+.pill{display:inline-block; font-family:var(--f-mono); font-size:.72rem; padding:2px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.vnav{display:flex; justify-content:space-between; gap:12px; margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); font-size:.9rem}
+.vnav a{text-decoration:none}
+
+.disc{background:var(--warn-soft);color:var(--warn);font-size:.85rem;padding:7px 12px;border-radius:8px;margin:10px 0 0}
+.mk circle{fill:var(--ink)} .mk text{fill:var(--surface);font-size:12px;font-weight:700;text-anchor:middle;font-family:var(--f-body)}
+.keyed{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px;max-width:80ch}
+.keyed li{position:relative;padding-left:36px;line-height:1.55}
+.keyed li b.k{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:12px}
+.lbl{fill:var(--ink);font-size:12px} .lbl.s{fill:var(--muted);font-size:11px} .lbl.b{font-weight:700}
+.thr{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:6 4}
+.cens{stroke-width:1.6}
+.zone{opacity:.13}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.twocol .fig{margin:10px 0}
+.twocol > svg.chart{min-width:0}
+.qa{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 18px;margin:16px 0}
+.qa p{margin:6px 0}
+.chk{list-style:none;padding:0;display:grid;gap:8px;max-width:78ch}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.8rem}
+.calc .out .hi b{color:var(--accent)}
+
+.trial{border:1px solid var(--rule);border-radius:14px;padding:6px 18px 14px;margin:22px 0;background:var(--surface)}
+.trial h3{margin:12px 0 4px}
+.trial .cite{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.trial .facts{margin-top:10px}
+.lesson{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:12px 0 0}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/library/academy-theme.css"></head><body data-academy-module="mtd-07"><div class="ac-navwrap"><nav class="ac-nav" aria-label="Academy"><a class="ac-logo" href="/">TrialistMD <span>Academy</span></a><ul><li><a href="/">Home</a></li><li><a href="/modules">Modules</a></li><li><a href="/library" aria-current="page">Library</a></li><li><a href="/tools">Tools</a></li><li><a href="/verify">Verify</a></li></ul><a class="ac-who" href="/signin">Sign in</a></nav></div>
+<div class="wrap">
+<header class="topbar"><a class="brand" href="index.html">TrialistMD <span>More Trial Designs</span></a><nav class="topnav"><a href="/library">&larr; Academy library</a><a href="index.html">All modules</a><a href="design-07.html" aria-current=page>Module 7 · Biosimilar development programmes</a></nav></header>
+<div class="ac-cover"><img src="/library/covers/mtd-07.svg" alt="" width="720" height="220"></div><div class="ac-meta"><span class="ac-tag mtd">More Trial Designs · Module 7</span><span>10 min read</span><span>6 sections</span><span>6-question quiz</span><span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div><div class="vhero">
+  <p class="volno">MODULE 7 OF 12 · GENERICS AND BIOSIMILARS</p>
+  <h1>Biosimilar Development Programmes: Totality of Evidence</h1>
+  <p class="lede">Why biosimilars need more than bioequivalence, the stepwise totality-of-evidence approach from analytics to clinical equivalence, how comparative efficacy trials are designed and read, and the 2025 FDA proposal to drop most of them.</p>
+</div>
+<ul class="toc"><li><a href="#what"><span class="n">01</span><span class="t">Biosimilar is not generic</span><span class="d">Why proteins need more</span></a></li><li><a href="#pyramid"><span class="n">02</span><span class="t">Totality of evidence</span><span class="d">The development pyramid</span></a></li><li><a href="#ces"><span class="n">03</span><span class="t">Comparative efficacy studies</span><span class="d">Equivalence, not superiority</span></a></li><li><a href="#trials"><span class="n">04</span><span class="t">Real trials</span><span class="d">PLANETRA and HERITAGE</span></a></li><li><a href="#now"><span class="n">05</span><span class="t">Where regulation is heading</span><span class="d">FDA 2025 draft guidance</span></a></li><li><a href="#traps"><span class="n">06</span><span class="t">Traps and checklist</span><span class="d">Reading a biosimilar dossier</span></a></li></ul>
+<section id="what" class="part">
+  <p class="eyebrow">Introduction</p>
+  <h2>A biosimilar is not a generic</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A small-molecule generic is chemically identical to its reference, so bioequivalence is enough (Module 6). A <b>biosimilar</b> is a copy of a biological medicine (an antibody, hormone or fusion protein) made in living cells. Its manufacturing process differs from the originator's, so it cannot be identical: glycosylation, charge variants and aggregates will differ slightly. The regulatory standard is <b>"highly similar, with no clinically meaningful differences"</b> in safety, purity and potency (US Public Health Service Act §351(k); EMA similar biological medicinal products).</p></div></section>
+<section id="pyramid" class="part">
+  <p class="eyebrow">Development</p>
+  <h2>The totality-of-evidence pyramid</h2>
+  <div style="margin-top:14px"></div><figure class="fig"><figcaption><span class="ft">Stepwise biosimilar development: analytics at the base, clinical studies at the top</span></figcaption><div class="scroll"><svg class="schem" viewBox="0 0 620 300" role="img" aria-label="Totality-of-evidence pyramid"><rect x="145.0" y="20" width="330" height="58" rx="8" fill="var(--s2)" opacity=".9"/><text class="lbl b" x="310.0" y="45" text-anchor="middle" style="fill:var(--surface)">Comparative efficacy study</text><text class="lbl s" x="310.0" y="64" text-anchor="middle" style="fill:var(--surface)">equivalence trial; often no longer needed</text><rect x="100.0" y="86" width="420" height="58" rx="8" fill="var(--s3)" opacity=".9"/><text class="lbl b" x="310.0" y="111" text-anchor="middle" style="fill:var(--surface)">Clinical pharmacology</text><text class="lbl s" x="310.0" y="130" text-anchor="middle" style="fill:var(--surface)">comparative PK (and PD) study; immunogenicity</text><rect x="55.0" y="152" width="510" height="58" rx="8" fill="color-mix(in srgb,var(--s1) 55%,var(--surface))" opacity=".9"/><text class="lbl b" x="310.0" y="177" text-anchor="middle" style="fill:var(--surface)">Non-clinical</text><text class="lbl s" x="310.0" y="196" text-anchor="middle" style="fill:var(--surface)">in vitro functional assays; animal studies only if needed</text><rect x="10.0" y="218" width="600" height="58" rx="8" fill="var(--s1)" opacity=".9"/><text class="lbl b" x="310.0" y="243" text-anchor="middle" style="fill:var(--surface)">Comparative analytical assessment</text><text class="lbl s" x="310.0" y="262" text-anchor="middle" style="fill:var(--surface)">structure, glycosylation, purity, potency: the foundation</text></svg></div><p class="fnote">Diagram, not data.</p></figure><ol class="steplist"><li><b>Comparative analytical assessment</b> Dozens of quality attributes compared with many lots of the reference. This is the most sensitive step for detecting differences.</li><li><b>Comparative PK study</b> Usually healthy volunteers, single dose, parallel design (antibodies have long half-lives and are immunogenic, so crossovers are rare); the 90% CI of AUC and Cmax ratios within 80–125%.</li><li><b>Immunogenicity</b> Anti-drug antibodies compared, as they can change PK, efficacy and safety.</li><li><b>Comparative efficacy study (CES)</b> An equivalence trial in the most sensitive indication; extrapolation to the reference product's other indications is then justified scientifically.</li></ol></section>
+<section id="ces" class="part">
+  <p class="eyebrow">Clinical comparison</p>
+  <h2>Comparative efficacy studies: equivalence, not superiority</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>A CES does not ask whether the biosimilar works. The reference product already showed that. It asks whether any difference is small enough not to matter. The design is a randomised, double-blind <b>equivalence</b> trial with a pre-set margin on both sides, in a population and endpoint sensitive to differences (often response rate rather than survival). Sensitive endpoints and populations matter: a trial in a population where almost everyone responds, or almost no one does, cannot detect a difference.</p></div><figure class="fig"><figcaption><span class="ft">Equivalence intervals and margins</span></figcaption><div class="scroll"><svg class="chart" viewBox="0 0 680 230" role="img" aria-label="Equivalence intervals from two biosimilar trials"><line class="tickl" x1="120.0" x2="120.0" y1="186" y2="191"/><text class="tick" x="120.0" y="205" text-anchor="middle">-20</text><line class="tickl" x1="186.2" x2="186.2" y1="186" y2="191"/><text class="tick" x="186.2" y="205" text-anchor="middle">-15</text><line class="tickl" x1="252.5" x2="252.5" y1="186" y2="191"/><text class="tick" x="252.5" y="205" text-anchor="middle">-10</text><line class="tickl" x1="318.8" x2="318.8" y1="186" y2="191"/><text class="tick" x="318.8" y="205" text-anchor="middle">-5</text><line class="tickl" x1="385.0" x2="385.0" y1="186" y2="191"/><text class="tick" x="385.0" y="205" text-anchor="middle">0</text><line class="tickl" x1="451.2" x2="451.2" y1="186" y2="191"/><text class="tick" x="451.2" y="205" text-anchor="middle">+5</text><line class="tickl" x1="517.5" x2="517.5" y1="186" y2="191"/><text class="tick" x="517.5" y="205" text-anchor="middle">+10</text><line class="tickl" x1="583.8" x2="583.8" y1="186" y2="191"/><text class="tick" x="583.8" y="205" text-anchor="middle">+15</text><line class="tickl" x1="650.0" x2="650.0" y1="186" y2="191"/><text class="tick" x="650.0" y="205" text-anchor="middle">+20</text><line class="axis" x1="120" x2="650" y1="186" y2="186"/><line class="axis" x1="120" x2="120" y1="20" y2="186"/><text class="axt" x="385.0" y="222" text-anchor="middle">Difference in response rate, biosimilar − reference (percentage points)</text><rect x="186.2" y="20.0" width="397.5" height="166.0" rx="0" fill="var(--s1)" opacity="0.08" stroke="none"/><line class="thr" x1="186.2" x2="186.2" y1="20.0" y2="186.0"/><line class="thr" x1="583.8" x2="583.8" y1="20.0" y2="186.0"/><line class="ref" x1="385.0" x2="385.0" y1="20.0" y2="186.0"/><line x1="305.5" x2="517.5" y1="69.8" y2="69.8" stroke="var(--s1)" stroke-width="3"/><rect x="409.5" y="63.8" width="12.0" height="12.0" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="73.8" text-anchor="start">PLANETRA ACR20</text><line x1="344.2" x2="571.0" y1="136.2" y2="136.2" stroke="var(--s1)" stroke-width="3"/><rect x="452.3" y="130.2" width="12.0" height="12.0" fill="var(--s1)" stroke="var(--s1)" stroke-width="1.5"/><text class="lbl b" x="8.0" y="140.2" text-anchor="start">HERITAGE ORR</text><text class="lbl s" x="575.8" y="30.0" text-anchor="end">±15-point margin (PLANETRA)</text></svg></div><p class="fnote">PLANETRA: 95% CI of the ACR20 difference (−6 to 10) within ±15. HERITAGE: 95% CI of the ORR difference (−3.08 to 14.04); its primary analysis used the ORR ratio with a 90% CI.</p></figure></section>
+<section id="trials" class="part">
+  <p class="eyebrow">Real trials</p>
+  <h2>PLANETRA and HERITAGE</h2>
+  <div style="margin-top:14px"></div><div class="trial"><h3>PLANETRA (CT-P13, infliximab biosimilar)</h3><p style="margin:0;color:var(--muted)">Phase 3, randomised, double-blind, parallel group · active rheumatoid arthritis despite methotrexate</p><table class="facts"><tr><th>Randomised</th><td>CT-P13 3 mg/kg (n=302) vs reference infliximab (n=304), with methotrexate</td></tr><tr><th>Primary endpoint</th><td>ACR20 at week 30; equivalence if the 95% CI of the difference lies within ±15%</td></tr><tr><th>Result</th><td>ACR20 60.9% vs 58.6% (95% CI −6% to 10%), within the margin</td></tr><tr><th>Supporting data</th><td>EULAR good or moderate response 85.8% vs 87.1%; drug-related AEs 35.2% vs 35.9%; anti-drug antibodies 48.4% vs 48.2%</td></tr></table><div class="lesson"><b>Design lesson.</b> Equivalence on a sensitive endpoint, with matching immunogenicity, supported extrapolation of CT-P13 to inflammatory bowel disease and other infliximab indications, a decision that NOR-SWITCH later tested (Module 8).</div><p class="cite">Yoo DH, et al. <i>Ann Rheum Dis</i> 2013;72:1613–1620. <a href="https://doi.org/10.1136/annrheumdis-2012-203090">doi:10.1136/annrheumdis-2012-203090</a></p></div><div class="trial"><h3>HERITAGE (MYL-1401O, trastuzumab-dkst)</h3><p style="margin:0;color:var(--muted)">Phase 3, randomised, double-blind · ERBB2 (HER2)-positive metastatic breast cancer, first line with a taxane</p><table class="facts"><tr><th>Randomised</th><td>500 women; ITT population 458</td></tr><tr><th>Primary endpoint</th><td>Overall response rate (ORR) at week 24</td></tr><tr><th>Result</th><td>ORR 69.6% vs 64.0%; ratio 1.09 (90% CI 0.974–1.211) and difference 5.53 (95% CI −3.08 to 14.04), both within the equivalence boundaries</td></tr><tr><th>Week 48</th><td>No significant differences in time to progression, PFS (44.3% vs 44.7%) or OS (89.1% vs 85.1%)</td></tr><tr><th>Safety</th><td>At least one AE in 98.6% vs 94.7%; neutropenia 57.5% vs 53.3%</td></tr></table><div class="lesson"><b>Design lesson.</b> ORR, not survival, was chosen as the sensitive endpoint: survival in metastatic disease depends on many later treatments and would need a much larger trial to detect a small difference.</div><p class="cite">Rugo HS, et al. <i>JAMA</i> 2017;317:37–47. <a href="https://doi.org/10.1001/jama.2016.18305">doi:10.1001/jama.2016.18305</a></p></div></section>
+<section id="now" class="part">
+  <p class="eyebrow">Regulation today</p>
+  <h2>Where regulation is heading</h2>
+  <div style="margin-top:14px"></div><div class="col"><p>Experience with dozens of approved biosimilars has shown that comparative efficacy studies rarely detect differences that analytics and PK missed. On <b>29 October 2025</b> FDA issued draft guidance, <i>Scientific Considerations in Demonstrating Biosimilarity to a Reference Product: Updated Recommendations for Assessing the Need for Comparative Efficacy Studies</i>, proposing that a CES generally may not be needed for therapeutic proteins when comparative analytics, a PK similarity study and immunogenicity assessment are adequate. FDA described CES as taking 1–3 years and about US$24 million on average. EMA and the UK MHRA have moved in a similar direction for well-characterised products.</p><p>A CES may still be required where analytics cannot capture the clinically relevant attributes, or where PK similarity is not feasible or not informative (for example, locally acting products such as intravitreal injections). Because this is a draft guidance, check the current version before relying on it.</p></div></section>
+<section id="traps" class="part">
+  <p class="eyebrow">Pitfalls</p>
+  <h2>Traps and a checklist</h2>
+  <div style="margin-top:14px"></div><div class="callout caveat"><b>Common traps</b><ul style="margin:8px 0 0;padding-left:1.2rem"><li style="margin-bottom:6px">Reading an equivalence trial as a superiority trial: a "better" biosimilar response rate is not a selling point and may signal a difference.</li><li style="margin-bottom:6px">Choosing an insensitive endpoint or population, which makes equivalence easy to show and uninformative.</li><li style="margin-bottom:6px">Ignoring immunogenicity, which can change exposure and safety over time.</li><li style="margin-bottom:6px">Assuming every indication was tested: most are approved by extrapolation.</li></ul></div><ul class="chk"><li>What analytical similarity data support the product?</li><li>PK similarity: population, design, 90% CIs?</li><li>CES: endpoint sensitivity, margin justification, 95% or 90% CI?</li><li>Immunogenicity and its impact on PK?</li><li>Which indications were extrapolated, and on what scientific basis?</li></ul><h3>Key references</h3><ol class="refs"><li>US FDA. Scientific considerations in demonstrating biosimilarity to a reference product: updated recommendations for assessing the need for comparative efficacy studies. Draft guidance, October 2025.</li><li>EMA. Guideline on similar biological medicinal products containing biotechnology-derived proteins as active substance: non-clinical and clinical issues. EMEA/CHMP/BMWP/42832/2005 Rev1.</li><li>Yoo DH, et al. PLANETRA. <i>Ann Rheum Dis</i> 2013;72:1613–1620.</li><li>Rugo HS, et al. HERITAGE. <i>JAMA</i> 2017;317:37–47.</li><li>Webster CJ, Wong AC, Woollett GR. An efficient development paradigm for biosimilars. <i>BioDrugs</i> 2019;33:603–611.</li></ol></section>
+<p class="fnote" style="margin-top:48px">Educational reference for trialistmd.com. Trial results are quoted from the cited primary publications (abstracts checked December 2026); illustrative diagrams and simulated examples are labelled as such.</p>
+<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2><p>6 questions · pass mark 70% · counts toward the <strong>More Trial Designs</strong> certificate.</p><p data-ac-status>Sign in with your email to save your progress and earn the certificate.</p><div class="ac-row"><a class="ac-btn primary" href="/modules/mtd-07/quiz">Start the quiz</a><a class="ac-btn quiet" href="/library">All library modules</a></div></section><nav class="vnav"><a href="design-06.html">← Module 6 · Bioequivalence and replicate designs</a><a href="design-08.html">Module 8 · Switching and interchangeability studies →</a></nav>
+</div>
+<script>(function(){
+  var tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  function show(html, x, y){ tip.innerHTML = html; tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 14, window.innerWidth - w - 8); var top = y - h - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = top + 'px'; }
+  function hide(){ tip.classList.remove('on'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // per-mark tooltips
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove', function(e){ show(esc(el.getAttribute('data-tip')), e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show(esc(el.getAttribute('data-tip')), r.right, r.top); });
+    el.addEventListener('blur', hide);
+  });
+
+  // crosshair on survival curves
+  document.querySelectorAll('svg.km').forEach(function(svg){
+    var d; try { d = JSON.parse(svg.getAttribute('data-km')); } catch(e){ return; }
+    var xh = svg.querySelector('.xh');
+    svg.addEventListener('pointermove', function(e){
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < d.x0 || p.x > d.x0 + d.pw){ svg.classList.remove('on'); hide(); return; }
+      var frac = (p.x - d.x0) / d.pw, i = Math.round(frac * 120), month = d.xmax * i / 120;
+      var x = d.x0 + i / 120 * d.pw; xh.setAttribute('x1', x); xh.setAttribute('x2', x); svg.classList.add('on');
+      var html = '<b>Month ' + (Math.round(month * 10) / 10) + '</b>';
+      d.series.forEach(function(s){ html += '<br><i style="background:var(--s' + s.slot + ')"></i>' + esc(s.name) + ': ' + s.v[i] + '%'; });
+      show(html + '<br><span style="opacity:.7">modeled curve</span>', e.clientX, e.clientY);
+    });
+    svg.addEventListener('pointerleave', function(){ svg.classList.remove('on'); hide(); });
+  });
+
+
+  // shared math toolkit
+  function zq(p){ var a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],dd=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742],q,r;
+    if(p<0.02425){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    if(p>1-0.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((dd[0]*q+dd[1])*q+dd[2])*q+dd[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  function Phi(x){ var zz=Math.abs(x)/Math.SQRT2,t=1/(1+0.5*zz); var r=t*Math.exp(-zz*zz-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return x>=0?1-r/2:r/2; }
+  function lgam(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,tmp=x+5.5,s=1.000000000190015; tmp-=(x+0.5)*Math.log(tmp); for(var j=0;j<6;j++){y++;s+=c[j]/y;} return -tmp+Math.log(2.5066282746310005*s/x); }
+  function lchoose(n,k){ return lgam(n+1)-lgam(k+1)-lgam(n-k+1); }
+  function dbinom(k,n,p){ if(k<0||k>n) return 0; if(p<=0) return k===0?1:0; if(p>=1) return k===n?1:0; return Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)); }
+  function pbinom(k,n,p){ var s=0; for(var i=0;i<=k&&i<=n;i++) s+=dbinom(i,n,p); return Math.min(1,s); }  // P(X<=k)
+  function betacf(a,b,x){ var m,qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,h,aa,del; if(Math.abs(d)<1e-30)d=1e-30; d=1/d; h=d;
+    for(m=1;m<=200;m++){ var m2=2*m; aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-30)d=1e-30; c=1+aa/c; if(Math.abs(c)<1e-30)c=1e-30; d=1/d; del=d*c; h*=del; if(Math.abs(del-1)<3e-12) break; } return h; }
+  function pbeta(x,a,b){ if(x<=0) return 0; if(x>=1) return 1; var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x)); return x<(a+1)/(a+b+2)? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+  function qbeta(p,a,b){ var lo=0,hi=1; for(var i=0;i<80;i++){ var m=(lo+hi)/2; if(pbeta(m,a,b)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+  function cp(x,n,conf){ var al=1-(conf||0.95); return [x===0?0:qbeta(al/2,x,n-x+1), x===n?1:qbeta(1-al/2,x+1,n-x)]; }
+  function rng(seed){ var s=seed>>>0||1; return function(){ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  function rnorm(u){ var a=u(),b=u(); return Math.sqrt(-2*Math.log(a+1e-300))*Math.cos(2*Math.PI*b); }
+  function rgamma(k,u){ if(k<1){ return rgamma(k+1,u)*Math.pow(u(),1/k); } var d=k-1/3,c=1/Math.sqrt(9*d); for(;;){ var x=rnorm(u),v=1+c*x; if(v<=0) continue; v=v*v*v; var w=u(); if(w<1-0.0331*x*x*x*x) return d*v; if(Math.log(w)<0.5*x*x+d*(1-v+Math.log(v))) return d*v; } }
+  function rbeta(a,b,u){ var x=rgamma(a,u),y=rgamma(b,u); return x/(x+y); }
+  function f(x,n){ return Number(x).toFixed(n); }
+  function fi(x){ return Math.round(x).toLocaleString('en-US'); }
+  function pct(x,n){ return (x*100).toFixed(n===undefined?1:n)+'%'; }
+  function $(id){ return document.getElementById(id); }
+  function num(id){ return parseFloat($(id).value); }
+  function bindTool(id, run){ var el=$(id); if(!el) return; el.addEventListener('input', run); el.addEventListener('change', run); run(); }
+
+})();
+</script><script src="/library/academy.js" defer></script></body></html>

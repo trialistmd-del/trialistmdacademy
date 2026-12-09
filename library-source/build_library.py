@@ -1,4 +1,4 @@
-"""Rebuild the three TrialistMD reference libraries and publish them into the Academy website.
+"""Rebuild the TrialistMD reference libraries and publish them into the Academy website.
 
 Run from this folder (library-source):   python build_library.py
 First time only:                         pip install -r requirements.txt   (numpy, scipy)
@@ -6,6 +6,8 @@ First time only:                         pip install -r requirements.txt   (nump
   out/      Oncology Design Library (13 volumes)        sources: vols/, lib/tmd.py
   out_no/   Non-oncology Design Library (16 volumes)    sources: vols_no/, narr/ (narratives), lib/tmd_no.py
   rap2/     Regulatory Approval Pathways (10 modules)   sources: rap_mods/, lib/tmd_rap.py
+  charts_out/ Reading Trial Charts (14 modules)         sources: charts/, lib/tmd_ch.py (simulated-data figures)
+  designs_out/ More Trial Designs (12 modules)          sources: designs/, lib/tmd_md.py (real-trial results)
   quizzes/  One quiz per volume (<id>.json), 5–10 questions each
   covers.py The cover illustration for each volume
 
@@ -35,6 +37,8 @@ SERIES = [
     ('onc', 'out', 'oncology', 'vol-', 'oncology-design-library', 'oncology', 'Oncology Design Library', 'Vol.'),
     ('non', 'out_no', 'non-oncology', 'vol-', 'non-oncology-design-library', 'trial-design', 'Non-oncology Design Library', 'Vol.'),
     ('reg', 'rap2', 'regulatory', 'rap-', 'regulatory-approval-pathways', 'regulatory', 'Regulatory Approval Pathways', 'Module'),
+    ('chr', 'charts_out', 'charts', 'chart-', 'reading-trial-charts', 'chart-reading', 'Reading Trial Charts', 'Module'),
+    ('mtd', 'designs_out', 'designs', 'design-', 'more-trial-designs', 'trial-design', 'More Trial Designs', 'Module'),
 ]
 COURSES = {
     'oncology-design-library': dict(title='Oncology Trial Designs', short='Oncology designs', accent='rose',
@@ -46,6 +50,12 @@ COURSES = {
     'regulatory-approval-pathways': dict(title='Regulatory Approval Pathways', short='Regulatory pathways', accent='teal',
         certificateTitle='Regulatory Approval Pathways: Eight Regulators, Real Drugs',
         description='Ten modules on approval standards, review clocks, meetings, regional rules, dose justification and accelerated-approval case histories.'),
+    'reading-trial-charts': dict(title='Reading Trial Charts', short='Trial charts', accent='gold',
+        certificateTitle='Reading Trial Charts: Survival, Response, PK, Safety and Design Graphics',
+        description='Fourteen modules on reading the figures in trial papers: Kaplan-Meier and forest plots, waterfall, swimmer and spider plots, PK and exposure-response curves, safety graphics, CONSORT diagrams and interim boundaries.'),
+    'more-trial-designs': dict(title='More Trial Designs', short='More designs', accent='sage',
+        certificateTitle='More Trial Designs: Randomisation, Crossover, Bioequivalence, Biosimilar, Adaptive and Cluster Designs',
+        description='Twelve modules on designs beyond the standard parallel trial: randomisation and stratification, preference, factorial, crossover and N-of-1 trials, bioequivalence, biosimilars and switching, drop-the-arm, randomised withdrawal, delayed-start, cluster and stepped-wedge trials, each with real trial results.'),
 }
 TEXT_EDITION = 'https://claude.ai/artifact/6rVNvBnhaBd5da1Qqy3j5B'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?'
@@ -61,9 +71,9 @@ def esc(s):
 
 
 def build_sources():
-    for d in ('out', 'out_no', 'rap2'):
+    for d in ('out', 'out_no', 'rap2', 'charts_out', 'designs_out'):
         os.makedirs(d, exist_ok=True)
-    for script in ('build_all.py', 'build_no.py', 'build_rap.py'):
+    for script in ('build_all.py', 'build_no.py', 'build_rap.py', 'build_charts.py', 'build_designs.py'):
         print('running', script)
         subprocess.run([sys.executable, script], check=True, stdout=subprocess.DEVNULL)
 

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "What is the main idea of a drop-the-arm (MAMS) design?",
+  "options": [
+   "Several arms share one control, and unpromising arms are closed at planned interim analyses",
+   "Arms are added only after the trial ends",
+   "The control arm is dropped once the drug works",
+   "Patients drop out of one arm into another"
+  ],
+  "answer": 0,
+  "explanation": "Later patients go only to arms still in contention."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "In MAMS-TB, which arms were stopped at the interim analysis?",
+  "options": [
+   "The control arm",
+   "The moxifloxacin arm only",
+   "Both SQ109 arms",
+   "The high-dose rifampicin arm"
+  ],
+  "answer": 2,
+  "explanation": "They failed the prespecified efficacy thresholds."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "Which RECOVERY result shows why pre-specified subgroups matter?",
+  "options": [
+   "Hydroxychloroquine helped only ventilated patients",
+   "Dexamethasone reduced death in patients on oxygen or ventilation but not in those without oxygen",
+   "Dexamethasone harmed ventilated patients",
+   "All subgroups had identical effects"
+  ],
+  "answer": 1,
+  "explanation": "Ventilated RR 0.64; oxygen RR 0.82; no oxygen RR 1.19."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "Why should comparisons use concurrent controls only?",
+  "options": [
+   "It increases the sample size",
+   "Care and case mix change over time, so earlier controls may not be comparable",
+   "Regulators forbid shared controls",
+   "Concurrent controls are cheaper"
+  ],
+  "answer": 1,
+  "explanation": "Time trends can bias non-concurrent comparisons."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "An arm continuing to stage 2 of a MAMS trial is proof that the treatment works.",
+  "answer": false,
+  "explanation": "Continuing is a screening decision; confirmation comes at the final analysis."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Why does the arm selected as \"best\" tend to overestimate its effect?",
+  "options": [
+   "The control arm was smaller",
+   "Its patients were healthier by design",
+   "It was chosen partly because random variation made it look good",
+   "It had more patients"
+  ],
+  "answer": 2,
+  "explanation": "Selection bias: confirm with new patients."
+ }
+]

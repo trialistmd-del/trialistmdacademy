@@ -1,0 +1,74 @@
+[
+ {
+  "id": "q1",
+  "type": "mcq",
+  "prompt": "Why randomise clusters rather than individuals?",
+  "options": [
+   "The intervention works at group level or individual randomisation would cause contamination",
+   "Cluster trials need fewer participants",
+   "It removes the need for consent",
+   "It always increases power"
+  ],
+  "answer": 0,
+  "explanation": "Examples: community health worker programmes, hospital policies."
+ },
+ {
+  "id": "q2",
+  "type": "mcq",
+  "prompt": "With clusters of 100 and ICC 0.02, what is the design effect?",
+  "options": [
+   "1.02",
+   "2.98",
+   "2.00",
+   "100"
+  ],
+  "answer": 1,
+  "explanation": "DE = 1 + (m − 1)ρ = 1 + 99 × 0.02 = 2.98."
+ },
+ {
+  "id": "q3",
+  "type": "mcq",
+  "prompt": "What did the Nepal chlorhexidine trial find for severe omphalitis?",
+  "options": [
+   "Soap and water was best",
+   "No effect",
+   "An increase with chlorhexidine",
+   "A 75% reduction (IRR 0.25) vs dry cord care"
+  ],
+  "answer": 3,
+  "explanation": "Neonatal mortality was also 24% lower overall and 34% lower if enrolled within 24 h."
+ },
+ {
+  "id": "q4",
+  "type": "mcq",
+  "prompt": "What is the key analytical challenge in a stepped-wedge trial?",
+  "options": [
+   "There is no control period",
+   "Clusters never cross over",
+   "ICC cannot be estimated",
+   "The intervention effect is confounded with calendar time unless time is modelled"
+  ],
+  "answer": 3,
+  "explanation": "Later periods have more clusters on the intervention."
+ },
+ {
+  "id": "q5",
+  "type": "tf",
+  "prompt": "Analysing a cluster trial as if individuals were randomised gives confidence intervals that are too narrow.",
+  "answer": true,
+  "explanation": "Clustering must be accounted for with mixed models or GEE."
+ },
+ {
+  "id": "q6",
+  "type": "mcq",
+  "prompt": "Which design choice usually improves a cluster trial's efficiency most?",
+  "options": [
+   "Fewer, larger clusters",
+   "Ignoring the ICC",
+   "Unequal cluster sizes",
+   "More, smaller clusters rather than fewer, larger ones"
+  ],
+  "answer": 3,
+  "explanation": "The design effect grows with cluster size."
+ }
+]

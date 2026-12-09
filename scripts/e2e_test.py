@@ -70,7 +70,7 @@ with sync_playwright() as p:
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'ERR_TUNNEL' not in m.text and 'fonts.googleapis' not in m.text and m.text != 'Failed to load resource: net::ERR_FAILED' else None)
 
     page.goto(BASE); page.screenshot(path=f'{SHOTS}/01-home.png', full_page=True)
-    check('home renders four course cards', page.locator('a.card[href^="/modules#"]').count() == 4)
+    check('home renders six course cards', page.locator('a.card[href^="/modules#"]').count() == 6)
     axe(page, 'home')
 
     # Anonymous visitor: can read, cannot take quiz
@@ -123,9 +123,9 @@ with sync_playwright() as p:
 
     # ---- Library modules: Academy design, progress, quizzes, a second certificate ----
     page.goto(f'{BASE}/modules')
-    check('modules page lists 4 courses', page.locator('section.course').count() == 4)
-    check('modules page lists 42 module cards', page.locator('section.course article.card').count() == 42, str(page.locator('section.course article.card').count()))
-    axe(page, 'modules (4 courses)')
+    check('modules page lists 6 courses', page.locator('section.course').count() == 6)
+    check('modules page lists 68 module cards', page.locator('section.course article.card').count() == 68, str(page.locator('section.course article.card').count()))
+    axe(page, 'modules (6 courses)')
     page.goto(f'{BASE}/modules/reg-01')
     check('library module URL redirects to its page', page.url.endswith('/library/regulatory/rap-01.html'), page.url)
     page.wait_for_selector('.ac-nav')
@@ -153,7 +153,7 @@ with sync_playwright() as p:
     check('library page shows passed status', True)
     page.goto(f'{BASE}/dashboard')
     dash = page.inner_text('main')
-    check('dashboard shows regulatory certificate', 'Regulatory Approval Pathways: Eight Regulators, Real Drugs' in dash and '1 of 4 course certificates earned' in dash, dash[:400])
+    check('dashboard shows regulatory certificate', 'Regulatory Approval Pathways: Eight Regulators, Real Drugs' in dash and '1 of 6 course certificates earned' in dash, dash[:400])
     page.goto(f'{BASE}/library'); page.click('text=Open the series >> nth=0'); page.wait_for_load_state('load'); page.wait_for_selector('.ac-nav')
     check('series index page restyled', page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(252, 224, 208)')
 

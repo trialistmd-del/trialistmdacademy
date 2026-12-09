@@ -1,0 +1,112 @@
+{
+ "id": "mtd-10",
+ "title": "Randomised Withdrawal and Enrichment Designs",
+ "category": "trial-design",
+ "series": "More Trial Designs · Module 10",
+ "minutes": 10,
+ "summary": "How randomised withdrawal, randomised discontinuation and enriched-enrolment designs work, what the sorafenib RDT and the FREEDOM pregabalin trial showed, and why results apply only to the enriched population.",
+ "page": "/library/designs/design-10.html",
+ "cover": "/library/covers/mtd-10.svg",
+ "sections": [
+  {
+   "id": "what",
+   "title": "Start everyone on the drug, then randomise"
+  },
+  {
+   "id": "variants",
+   "title": "Variants of the design"
+  },
+  {
+   "id": "sorafenib",
+   "title": "Sorafenib randomised discontinuation trial"
+  },
+  {
+   "id": "freedom",
+   "title": "FREEDOM: pregabalin in fibromyalgia"
+  },
+  {
+   "id": "enrich",
+   "title": "Enrichment more broadly"
+  },
+  {
+   "id": "traps",
+   "title": "Traps and a checklist"
+  }
+ ],
+ "passMark": 70,
+ "references": [],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mcq",
+   "prompt": "In a randomised withdrawal design, who is randomised?",
+   "options": [
+    "Only non-responders",
+    "Healthy volunteers",
+    "Patients who responded or stayed stable during an open-label run-in on the drug",
+    "All screened patients"
+   ],
+   "answer": 2,
+   "explanation": "Randomisation follows the enrichment phase."
+  },
+  {
+   "id": "q2",
+   "type": "mcq",
+   "prompt": "In the sorafenib randomised discontinuation trial, what proportion were progression-free at 24 weeks?",
+   "options": [
+    "73% vs 65%",
+    "50% on sorafenib vs 18% on placebo",
+    "18% vs 50%",
+    "29% vs 24%"
+   ],
+   "answer": 1,
+   "explanation": "Stable patients who continued sorafenib did better than those switched to placebo."
+  },
+  {
+   "id": "q3",
+   "type": "mcq",
+   "prompt": "In FREEDOM, what fraction lost therapeutic response by the end of double-blind treatment?",
+   "options": [
+    "17% vs 50%",
+    "32% on pregabalin vs 61% on placebo",
+    "50% in both",
+    "61% on pregabalin vs 32% on placebo"
+   ],
+   "answer": 1,
+   "explanation": "Half of the placebo group lost response by day 19."
+  },
+  {
+   "id": "q4",
+   "type": "mcq",
+   "prompt": "What is the main limitation of a randomised withdrawal result?",
+   "options": [
+    "It needs more patients than a parallel trial",
+    "It cannot use time-to-event outcomes",
+    "It cannot be blinded",
+    "It applies to patients who already responded, not to all patients who might be prescribed the drug"
+   ],
+   "answer": 3,
+   "explanation": "The label should reflect the enriched population."
+  },
+  {
+   "id": "q5",
+   "type": "tf",
+   "prompt": "Withdrawal or rebound symptoms after switching to placebo can unblind patients and bias outcomes.",
+   "answer": true,
+   "explanation": "Tapering and careful outcome definitions help."
+  },
+  {
+   "id": "q6",
+   "type": "mcq",
+   "prompt": "Which FDA enrichment type does randomised withdrawal represent?",
+   "options": [
+    "Geographic enrichment",
+    "Practical enrichment",
+    "Prognostic enrichment",
+    "Predictive enrichment (selecting likely responders)"
+   ],
+   "answer": 3,
+   "explanation": "It selects patients by an observed early response."
+  }
+ ]
+}
