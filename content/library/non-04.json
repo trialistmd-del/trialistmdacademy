@@ -59,7 +59,8 @@
     "Cmax changes by less than 50%"
    ],
    "answer": 0,
-   "explanation": "Outside that range, the size of the change, the therapeutic window and the exposure–response relation decide the label."
+   "explanation": "Outside that range, the size of the change, the therapeutic window and the exposure–response relation decide the label.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -72,14 +73,16 @@
     "3.2-fold"
    ],
    "answer": 2,
-   "explanation": "AUC rose 1.5-, 3.2- and 6.3-fold in mild, moderate and severe impairment; half-life doubled and dialysis removed 62–68%."
+   "explanation": "AUC rose 1.5-, 3.2- and 6.3-fold in mild, moderate and severe impairment; half-life doubled and dialysis removed 62–68%.",
+   "section": "dabi-renal"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Dabigatran needed a dose adjustment in moderate (Child–Pugh B) hepatic impairment.",
    "answer": false,
-   "explanation": "AUC, half-life and renal clearance were comparable to healthy volunteers, so no adjustment was needed: one class may be enough."
+   "explanation": "AUC, half-life and renal clearance were comparable to healthy volunteers, so no adjustment was needed: one class may be enough.",
+   "section": "dabi-hepatic"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "Renal clearance"
    ],
    "answer": 0,
-   "explanation": "The M-23 metabolite fell to 22%, showing the CYP2C8 route was inhibited; the label consequence was to avoid the combination."
+   "explanation": "The M-23 metabolite fell to 22%, showing the CYP2C8 route was inhibited; the label consequence was to avoid the combination.",
+   "section": "gem-ceri"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "No effect"
    ],
    "answer": 2,
-   "explanation": "AUC rose 57%, 595% and 649% versus overnight fasting, which is why strict fasting is required."
+   "explanation": "AUC rose 57%, 595% and 649% versus overnight fasting, which is why strict fasting is required.",
+   "section": "abiraterone-food"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "Tocilizumab, an anti-IL-6 antibody, lowered simvastatin exposure because blocking IL-6 restores CYP3A4 activity.",
    "answer": true,
-   "explanation": "Simvastatin AUC fell to 43% of baseline at week 1 and 61% at week 5 in rheumatoid arthritis patients."
+   "explanation": "Simvastatin AUC fell to 43% of baseline at week 1 and 61% at week 5 in rheumatoid arthritis patients.",
+   "section": "toci-simva"
   }
  ]
 }

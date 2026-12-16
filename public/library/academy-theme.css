@@ -53,3 +53,5 @@ h1,h2,h3{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 section[id],[id].chapter{scroll-margin-top:96px}
 @media (max-width:720px){.ac-navwrap{position:static} section[id],[id].chapter{scroll-margin-top:16px}}
+.ac-byline{font-size:13px; line-height:1.5; color:var(--muted); margin:0 0 14px; max-width:72ch}
+a.ac-nct{white-space:nowrap; font-variant-numeric:tabular-nums}

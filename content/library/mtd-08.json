@@ -47,7 +47,8 @@
     "Whether CT-P13 was superior to infliximab"
    ],
    "answer": 0,
-   "explanation": "A single non-medical switch across six diseases."
+   "explanation": "A single non-medical switch across six diseases.",
+   "section": "norswitch"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "The products are identical"
    ],
    "answer": 1,
-   "explanation": "Non-inferior is not the same as identical."
+   "explanation": "Non-inferior is not the same as identical.",
+   "section": "norswitch"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "Exposure is the most sensitive signal of immunogenicity-driven differences"
    ],
    "answer": 3,
-   "explanation": "VOLTAIRE-X measured AUCτ and Cmax after the last switch."
+   "explanation": "VOLTAIRE-X measured AUCτ and Cmax after the last switch.",
+   "section": "designs"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "AUCτ ratio 105.2% and Cmax ratio 101.1%, both within 80–125%"
    ],
    "answer": 3,
-   "explanation": "It supported the first interchangeable adalimumab biosimilar in the US."
+   "explanation": "It supported the first interchangeable adalimumab biosimilar in the US.",
+   "section": "voltaire"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "In open-label switching, patients who know they were switched may report more symptoms (a nocebo effect).",
    "answer": true,
-   "explanation": "Blinded designs avoid this."
+   "explanation": "Blinded designs avoid this.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "Biosimilars may never be substituted"
    ],
    "answer": 2,
-   "explanation": "Interchangeability at prescriber level is accepted EU-wide."
+   "explanation": "Interchangeability at prescriber level is accepted EU-wide.",
+   "section": "reg"
   }
  ]
 }

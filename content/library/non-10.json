@@ -67,7 +67,8 @@
     "Is the upper confidence limit of the MACE hazard ratio below a pre-specified non-inferiority margin?"
    ],
    "answer": 3,
-   "explanation": "If non-inferiority is shown, superiority can then be tested hierarchically."
+   "explanation": "If non-inferiority is shown, superiority can then be tested hierarchically.",
+   "section": "savor-examine"
   },
   {
    "id": "q2",
@@ -80,14 +81,16 @@
     "Only HbA1c data"
    ],
    "answer": 0,
-   "explanation": "It created the modern CVOT; a March 2020 draft replaced it with a broader safety approach."
+   "explanation": "It created the modern CVOT; a March 2020 draft replaced it with a broader safety approach.",
+   "section": "primer"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "SAVOR-TIMI 53 was neutral on MACE but showed more hospitalisation for heart failure with saxagliptin.",
    "answer": true,
-   "explanation": "MACE HR 1.00; HF hospitalisation 3.5% vs 2.8% (HR 1.27)."
+   "explanation": "MACE HR 1.00; HF hospitalisation 3.5% vs 2.8% (HR 1.27).",
+   "section": "savor-examine"
   },
   {
    "id": "q4",
@@ -100,7 +103,8 @@
     "EMPA-REG OUTCOME and LEADER"
    ],
    "answer": 3,
-   "explanation": "EMPA-REG: MACE HR 0.86 with 38% lower CV death; LEADER: MACE HR 0.87 with CV death HR 0.78."
+   "explanation": "EMPA-REG: MACE HR 0.86 with 38% lower CV death; LEADER: MACE HR 0.87 with CV death HR 0.78.",
+   "section": "empa-reg"
   },
   {
    "id": "q5",
@@ -113,14 +117,16 @@
     "More gout flares"
    ],
    "answer": 2,
-   "explanation": "MACE HR 1.03 met the 1.3 margin, but all-cause death HR 1.22 and CV death HR 1.34 were higher than with allopurinol."
+   "explanation": "MACE HR 1.03 met the 1.3 margin, but all-cause death HR 1.22 and CV death HR 1.34 were higher than with allopurinol.",
+   "section": "cares"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "TRAVERSE used a wider non-inferiority margin (1.5) to show testosterone did not increase MACE in hypogonadal men.",
    "answer": true,
-   "explanation": "MACE 7.0% vs 7.3% (HR 0.96); more AF, acute kidney injury and pulmonary embolism were seen with testosterone."
+   "explanation": "MACE 7.0% vs 7.3% (HR 0.96); more AF, acute kidney injury and pulmonary embolism were seen with testosterone.",
+   "section": "traverse"
   }
  ]
 }

@@ -1,0 +1,78 @@
+{
+ "id": "effect-hr-median",
+ "title": "Hazard ratio to medians and landmark survival",
+ "category": "tools",
+ "group": "effect-survival",
+ "summary": "What a hazard ratio means in months and in survival at a landmark time, assuming exponential survival.",
+ "engine": "hr-median",
+ "inputs": [
+  {
+   "id": "medC",
+   "label": "Control median",
+   "type": "number",
+   "default": 12,
+   "min": 0.5,
+   "max": 600,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "hr",
+   "label": "Hazard ratio",
+   "type": "number",
+   "default": 0.7,
+   "min": 0.05,
+   "max": 5,
+   "step": 0.01
+  },
+  {
+   "id": "t",
+   "label": "Landmark time",
+   "type": "number",
+   "default": 24,
+   "min": 0.5,
+   "max": 600,
+   "step": 0.5,
+   "unit": "months"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "medT",
+   "label": "Treatment median",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "gain",
+   "label": "Difference in medians",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "sc",
+   "label": "Control survival at landmark",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "st",
+   "label": "Treatment survival at landmark",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "diff",
+   "label": "Absolute difference at landmark",
+   "decimals": 1,
+   "unit": "percentage points"
+  }
+ ],
+ "notes": [
+  "Exponential survival; under proportional hazards S_treatment(t) = S_control(t)^HR.",
+  "Real curves often are not exponential, so read published medians and landmark rates directly where available."
+ ],
+ "references": [
+  "Collett D. Modelling Survival Data in Medical Research. 3rd ed. CRC Press; 2015."
+ ]
+}

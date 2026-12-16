@@ -1,0 +1,82 @@
+{
+ "id": "ops-sites-needed",
+ "title": "Sites needed",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Number of sites required to finish enrolment in a target period.",
+ "engine": "sites-needed",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Patients to randomise",
+   "type": "number",
+   "default": 300,
+   "min": 1,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "months",
+   "label": "Target enrolment period",
+   "type": "number",
+   "default": 18,
+   "min": 1,
+   "max": 120,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "rate",
+   "label": "Randomised patients per site per month",
+   "type": "number",
+   "default": 0.5,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.01
+  },
+  {
+   "id": "ramp",
+   "label": "Months to activate all sites",
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 60,
+   "step": 0.5
+  },
+  {
+   "id": "buffer",
+   "label": "Extra sites for non-recruiting sites",
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "unit": "%",
+   "help": "Typically 10–20% of sites enrol no one."
+  }
+ ],
+ "outputs": [
+  {
+   "id": "sites",
+   "label": "Sites needed",
+   "decimals": 0,
+   "unit": "sites"
+  },
+  {
+   "id": "withBuffer",
+   "label": "Sites to activate including buffer",
+   "decimals": 0,
+   "unit": "sites"
+  },
+  {
+   "id": "perSite",
+   "label": "Average patients per recruiting site",
+   "decimals": 1,
+   "unit": "patients"
+  }
+ ],
+ "notes": [
+  "Assumes the same linear activation ramp as the recruitment timeline calculator."
+ ],
+ "references": []
+}

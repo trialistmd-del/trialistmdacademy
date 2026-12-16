@@ -43,7 +43,8 @@
     "One dose level"
    ],
    "answer": 1,
-   "explanation": "All lines start at zero."
+   "explanation": "All lines start at zero.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "Hyperprogression"
    ],
    "answer": 0,
-   "explanation": "Uncommon apparent growth before response."
+   "explanation": "Uncommon apparent growth before response.",
+   "section": "read"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "Immediately"
    ],
    "answer": 1,
-   "explanation": "Confirmation allows for pseudoprogression in clinically stable patients."
+   "explanation": "Confirmation allows for pseudoprogression in clinically stable patients.",
+   "section": "pseudo"
   },
   {
    "id": "q4",
@@ -82,14 +85,16 @@
     "From first documented response to progression or death"
    ],
    "answer": 3,
-   "explanation": "DoR is measured among responders."
+   "explanation": "DoR is measured among responders.",
+   "section": "dor"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Comparing duration of response between two arms is a fully randomised comparison.",
    "answer": false,
-   "explanation": "DoR is measured only in responders, a group selected by outcome."
+   "explanation": "DoR is measured only in responders, a group selected by outcome.",
+   "section": "dor"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "That patient's own nadir (lowest point)"
    ],
    "answer": 3,
-   "explanation": "RECIST PD is relative to the smallest sum on study."
+   "explanation": "RECIST PD is relative to the smallest sum on study.",
+   "section": "read"
   }
  ]
 }

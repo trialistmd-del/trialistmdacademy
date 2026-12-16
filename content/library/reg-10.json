@@ -47,7 +47,8 @@
     "Two adequate and well-controlled trials, or one plus confirmatory evidence"
    ],
    "answer": 3,
-   "explanation": "The 1997 FDA Modernization Act made explicit that one trial plus confirmatory evidence can suffice."
+   "explanation": "The 1997 FDA Modernization Act made explicit that one trial plus confirmatory evidence can suffice.",
+   "section": "intro"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "0.025"
    ],
    "answer": 2,
-   "explanation": "0.025² = 0.000625; the cost is that at 90% power each, both succeed only 81% of the time."
+   "explanation": "0.025² = 0.000625; the cost is that at 90% power each, both succeed only 81% of the time.",
+   "section": "primer"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "FDA's September 2023 draft guidance listed kinds of confirmatory evidence that can support approval on a single adequate and well-controlled trial.",
    "answer": true,
-   "explanation": "It listed seven kinds, including evidence from a closely related indication and mechanistic or pharmacodynamic evidence."
+   "explanation": "It listed seven kinds, including evidence from a closely related indication and mechanistic or pharmacodynamic evidence.",
+   "section": "intro"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "It skipped Phase 3"
    ],
    "answer": 2,
-   "explanation": "SOLO 1, SOLO 2 and CHRONOS supported approval on 28 March 2017: expedited programmes are not only for cancer."
+   "explanation": "SOLO 1, SOLO 2 and CHRONOS supported approval on 28 March 2017: expedited programmes are not only for cancer.",
+   "section": "phases"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "About 5%"
    ],
    "answer": 1,
-   "explanation": "93 of 240 decided requests were granted."
+   "explanation": "93 of 240 decided requests were granted.",
+   "section": "evidence"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "Orphan designation lowers the efficacy bar for approval.",
    "answer": false,
-   "explanation": "It gives incentives and exclusivity without lowering the bar, though trials can be smaller and single-trial or natural-history evidence is more often accepted in ultra-rare disease."
+   "explanation": "It gives incentives and exclusivity without lowering the bar, though trials can be smaller and single-trial or natural-history evidence is more often accepted in ultra-rare disease.",
+   "section": "rare"
   }
  ]
 }

@@ -43,7 +43,8 @@
     "A scheduled scan"
    ],
    "answer": 2,
-   "explanation": "Ticks mark censoring; drops mark events."
+   "explanation": "Ticks mark censoring; drops mark events.",
+   "section": "read"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "Censored patients are counted as events"
    ],
    "answer": 2,
-   "explanation": "Each step multiplies the curve by (1 − events/number at risk)."
+   "explanation": "Each step multiplies the curve by (1 − events/number at risk).",
+   "section": "idea"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "The average follow-up time"
    ],
    "answer": 0,
-   "explanation": "Read across from 50% to the curve and down to the time axis."
+   "explanation": "Read across from 50% to the curve and down to the time axis.",
+   "section": "numbers"
   },
   {
    "id": "q4",
@@ -82,14 +85,16 @@
     "Time from first patient in to data cut-off"
    ],
    "answer": 1,
-   "explanation": "Reverse KM avoids understating follow-up because early events stop contributing."
+   "explanation": "Reverse KM avoids understating follow-up because early events stop contributing.",
+   "section": "followup"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "A median that is \"not reached\" means the drug cures most patients.",
    "answer": false,
-   "explanation": "It means fewer than half have had the event so far; follow-up may simply be short."
+   "explanation": "It means fewer than half have had the event so far; follow-up may simply be short.",
+   "section": "numbers"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "The number of patients randomised to each arm only"
    ],
    "answer": 2,
-   "explanation": "Few patients at risk means an imprecise, jumpy estimate."
+   "explanation": "Few patients at risk means an imprecise, jumpy estimate.",
+   "section": "read"
   }
  ]
 }

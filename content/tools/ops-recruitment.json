@@ -1,0 +1,89 @@
+{
+ "id": "ops-recruitment",
+ "title": "Recruitment timeline",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Months to complete enrolment given sites, enrolment rate per site and how quickly sites are activated.",
+ "engine": "recruitment",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Patients to randomise",
+   "type": "number",
+   "default": 300,
+   "min": 1,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "sites",
+   "label": "Number of sites",
+   "type": "number",
+   "default": 30,
+   "min": 1,
+   "max": 5000,
+   "step": 1
+  },
+  {
+   "id": "rate",
+   "label": "Randomised patients per site per month",
+   "type": "number",
+   "default": 0.5,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.01
+  },
+  {
+   "id": "ramp",
+   "label": "Months to activate all sites",
+   "type": "number",
+   "default": 6,
+   "min": 0,
+   "max": 60,
+   "step": 0.5,
+   "help": "Sites assumed to open evenly over this period."
+  },
+  {
+   "id": "sf",
+   "label": "Screen failure rate",
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "months",
+   "label": "Months from first site activation to last patient randomised",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "screened",
+   "label": "Patients to screen",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "perMonth",
+   "label": "Randomisations per month once all sites are open",
+   "decimals": 1,
+   "unit": "patients"
+  },
+  {
+   "id": "perSite",
+   "label": "Average patients per site",
+   "decimals": 1,
+   "unit": "patients"
+  }
+ ],
+ "notes": [
+  "Linear site activation then a constant rate per site. Real recruitment is slower at first and varies by country; add contingency."
+ ],
+ "references": [
+  "Carter RE. Application of stochastic processes to participant recruitment in clinical trials. Control Clin Trials 2004;25:429–436."
+ ]
+}

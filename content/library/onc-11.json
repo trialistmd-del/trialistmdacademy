@@ -47,7 +47,8 @@
     "Only at the final analysis"
    ],
    "answer": 0,
-   "explanation": "Interim stages use an intermediate outcome such as failure-free survival with large α (0.5, then 0.25), so good arms are rarely dropped by chance."
+   "explanation": "Interim stages use an intermediate outcome such as failure-free survival with large α (0.5, then 0.25), so good arms are rarely dropped by chance.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "Drugs are free"
    ],
    "answer": 1,
-   "explanation": "A shared, contemporaneous control serves every comparison, and new arms can join as old ones finish."
+   "explanation": "A shared, contemporaneous control serves every comparison, and new arms can join as old ones finish.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "None of them"
    ],
    "answer": 2,
-   "explanation": "Docetaxel (HR 0.78) and abiraterone (HR 0.63) improved OS; zoledronic acid did not and celecoxib was dropped at an interim."
+   "explanation": "Docetaxel (HR 0.78) and abiraterone (HR 0.63) improved OS; zoledronic acid did not and celecoxib was dropped at an interim.",
+   "section": "stampede"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "Outcome-adaptive allocation"
    ],
    "answer": 0,
-   "explanation": "If the treatments do not interact, every patient informs both questions: two answers for roughly the price of one."
+   "explanation": "If the treatments do not interact, every patient informs both questions: two answers for roughly the price of one.",
+   "section": "compare"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "In PEACE-1, prostate radiotherapy improved overall survival in de novo metastatic castration-sensitive prostate cancer.",
    "answer": false,
-   "explanation": "Abiraterone improved rPFS and OS, including in the triplet with ADT and docetaxel; radiotherapy gave no OS gain but fewer serious GU events."
+   "explanation": "Abiraterone improved rPFS and OS, including in the triplet with ADT and docetaxel; radiotherapy gave no OS gain but fewer serious GU events.",
+   "section": "peace-1"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "ctDNA has no role"
    ],
    "answer": 2,
-   "explanation": "About 11.1 vs 6.9 months (ARPI vs taxane) in the 'all' signature, with no ARPI–taxane difference in TP53-altered tumours."
+   "explanation": "About 11.1 vs 6.9 months (ARPI vs taxane) in the 'all' signature, with no ARPI–taxane difference in TP53-altered tumours.",
+   "section": "probio"
   }
  ]
 }

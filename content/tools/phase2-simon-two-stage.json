@@ -1,0 +1,117 @@
+{
+ "id": "phase2-simon-two-stage",
+ "title": "Simon two-stage design",
+ "category": "tools",
+ "group": "phase-2",
+ "summary": "Optimal or minimax two-stage single-arm design that stops early for futility.",
+ "engine": "simon",
+ "inputs": [
+  {
+   "id": "p0",
+   "label": "Uninteresting response rate (p0)",
+   "type": "number",
+   "default": 20,
+   "min": 1,
+   "max": 90,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "p1",
+   "label": "Promising response rate (p1)",
+   "type": "number",
+   "default": 40,
+   "min": 2,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "alpha",
+   "label": "One-sided alpha",
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 20,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "power",
+   "label": "Power",
+   "type": "number",
+   "default": 80,
+   "min": 50,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "kind",
+   "label": "Design",
+   "type": "select",
+   "default": "optimal",
+   "options": [
+    {
+     "value": "optimal",
+     "label": "Optimal (smallest expected size under p0)"
+    },
+    {
+     "value": "minimax",
+     "label": "Minimax (smallest maximum size)"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "id": "n1",
+   "label": "Stage 1 patients",
+   "decimals": 0
+  },
+  {
+   "id": "r1",
+   "label": "Stop for futility if responses in stage 1 are at most",
+   "decimals": 0
+  },
+  {
+   "id": "n",
+   "label": "Total patients",
+   "decimals": 0
+  },
+  {
+   "id": "r",
+   "label": "Reject the drug if total responses are at most",
+   "decimals": 0
+  },
+  {
+   "id": "en0",
+   "label": "Expected sample size if p0 is true",
+   "decimals": 1
+  },
+  {
+   "id": "pet0",
+   "label": "Probability of stopping early if p0 is true",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "alpha",
+   "label": "Actual alpha",
+   "decimals": 2,
+   "unit": "%"
+  },
+  {
+   "id": "power",
+   "label": "Actual power",
+   "decimals": 1,
+   "unit": "%"
+  }
+ ],
+ "notes": [
+  "Exact binomial search up to 100 patients. Results match Simon (1989) Table 1, e.g. p0 20%, p1 40%: optimal 3/13, 12/43; minimax 4/18, 10/33."
+ ],
+ "references": [
+  "Simon R. Optimal two-stage designs for phase II clinical trials. Control Clin Trials 1989;10:1–10."
+ ]
+}

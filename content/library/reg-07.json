@@ -75,7 +75,8 @@
     "Manufacturing problems"
    ],
    "answer": 2,
-   "explanation": "E2100 showed PFS 11.8 vs 5.9 months but OS 26.7 vs 25.2 months (HR 0.88); the drug stayed approved for other cancers."
+   "explanation": "E2100 showed PFS 11.8 vs 5.9 months but OS 26.7 vs 25.2 months (HR 0.88); the drug stayed approved for other cancers.",
+   "section": "bev-breast"
   },
   {
    "id": "q2",
@@ -88,14 +89,16 @@
     "FDORA withdrawal"
    ],
    "answer": 1,
-   "explanation": "The Phase 2 survival result was a secondary endpoint in a trial judged at a lenient α of 0.2."
+   "explanation": "The Phase 2 survival result was a secondary endpoint in a trial judged at a lenient α of 0.2.",
+   "section": "olaratumab"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Melflufen was the first drug withdrawn under FDORA's expedited procedures, after its confirmatory trial improved PFS but pointed to worse overall survival.",
    "answer": true,
-   "explanation": "OCEAN: PFS HR 0.79 but OS HR 1.10 (19.8 vs 25.0 months); withdrawn 23 February 2024."
+   "explanation": "OCEAN: PFS HR 0.79 but OS HR 1.10 (19.8 vs 25.0 months); withdrawn 23 February 2024.",
+   "section": "melflufen"
   },
   {
    "id": "q4",
@@ -108,7 +111,8 @@
     "It caused deaths"
    ],
    "answer": 2,
-   "explanation": "A confirmatory trial in a different setting from the one required cannot rescue the approval."
+   "explanation": "A confirmatory trial in a different setting from the one required cannot rescue the approval.",
+   "section": "copanlisib"
   },
   {
    "id": "q5",
@@ -121,14 +125,16 @@
     "Spontaneous reports only"
    ],
    "answer": 1,
-   "explanation": "A possible increased risk of death in CLL led to withdrawal on 1 June 2022: harm only a randomised trial could reveal."
+   "explanation": "A possible increased risk of death in CLL led to withdrawal on 1 June 2022: harm only a randomised trial could reveal.",
+   "section": "umbralisib"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "Osimertinib converted from accelerated to regular approval in about 16 months because its randomised confirmatory trial (AURA3) was already running and showed a large effect.",
    "answer": true,
-   "explanation": "AURA3: PFS 10.1 vs 4.4 months (HR 0.30): accelerated approval working as intended."
+   "explanation": "AURA3: PFS 10.1 vs 4.4 months (HR 0.30): accelerated approval working as intended.",
+   "section": "osimertinib"
   }
  ]
 }

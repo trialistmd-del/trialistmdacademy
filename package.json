@@ -7,6 +7,7 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "check:content": "node --experimental-strip-types --no-warnings scripts/check-content.ts",
+    "test:tools": "node --experimental-strip-types --no-warnings scripts/test-tools.ts",
     "db:schema": "psql \"$DATABASE_URL\" -f db/schema.sql",
     "prebuild": "npm run check:content"
   },

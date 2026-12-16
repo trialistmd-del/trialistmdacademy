@@ -47,7 +47,8 @@
     "Change at the final scan only"
    ],
    "answer": 1,
-   "explanation": "Bars are sorted from largest increase to largest decrease."
+   "explanation": "Bars are sorted from largest increase to largest decrease.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "At least a 30% decrease in the sum of diameters versus baseline"
    ],
    "answer": 3,
-   "explanation": "PR is ≥30% decrease from baseline, with no new lesions or non-target progression."
+   "explanation": "PR is ≥30% decrease from baseline, with no new lesions or non-target progression.",
+   "section": "recist"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "The largest sum on study"
    ],
    "answer": 1,
-   "explanation": "PD is ≥20% above nadir and at least 5 mm absolute."
+   "explanation": "PD is ≥20% above nadir and at least 5 mm absolute.",
+   "section": "recist"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "Shrinkage below −20% counts as progression"
    ],
    "answer": 0,
-   "explanation": "The colour is the overall response, which includes new and non-target lesions."
+   "explanation": "The colour is the overall response, which includes new and non-target lesions.",
+   "section": "read"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Counting bars below −30% gives the objective response rate.",
    "answer": false,
-   "explanation": "Response also needs confirmation (often), no new lesions and no non-target progression."
+   "explanation": "Response also needs confirmation (often), no new lesions and no non-target progression.",
+   "section": "read"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "Best response category by colour"
    ],
    "answer": 0,
-   "explanation": "Pair it with a swimmer plot or a duration-of-response analysis."
+   "explanation": "Pair it with a swimmer plot or a duration-of-response analysis.",
+   "section": "traps"
   }
  ]
 }

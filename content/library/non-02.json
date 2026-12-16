@@ -59,7 +59,8 @@
     "From the dose in a similar marketed drug"
    ],
    "answer": 1,
-   "explanation": "For high-risk biologics such as agonists, the minimal anticipated biological effect level (MABEL) is used instead."
+   "explanation": "For high-risk biologics such as agonists, the minimal anticipated biological effect level (MABEL) is used instead.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -72,7 +73,8 @@
     "Sentinel dosing and MABEL-based starting doses"
    ],
    "answer": 3,
-   "explanation": "All six volunteers received the anti-CD28 superagonist at 10-minute intervals and developed cytokine release syndrome within 90 minutes."
+   "explanation": "All six volunteers received the anti-CD28 superagonist at 10-minute intervals and developed cytokine release syndrome within 90 minutes.",
+   "section": "tgn1412"
   },
   {
    "id": "q3",
@@ -85,14 +87,16 @@
     "The first SAD cohort"
    ],
    "answer": 1,
-   "explanation": "84 earlier participants had no severe events; the lesson concerns repeated-dose risk and exposure caps. The SAD, food and MAD parts overlapped in time."
+   "explanation": "84 earlier participants had no severe events; the lesson concerns repeated-dose risk and exposure caps. The SAD, food and MAD parts overlapped in time.",
+   "section": "bia"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "The EMA first-in-human guideline was revised in 2017 after the BIA 10-2474 events and advocates sentinel dosing in any cohort.",
    "answer": true,
-   "explanation": "It also says the starting dose should usually be just below pharmacologically active levels and requires an exposure limit in the protocol."
+   "explanation": "It also says the starting dose should usually be just below pharmacologically active levels and requires an exposure limit in the protocol.",
+   "section": "primer"
   },
   {
    "id": "q5",
@@ -105,7 +109,8 @@
     "An intrathecal antisense drug for SMA could not justifiably be given to healthy volunteers"
    ],
    "answer": 3,
-   "explanation": "Patients were dosed from the first dose; the CSF half-life was 4–6 months and motor scores improved at 9 mg."
+   "explanation": "Patients were dosed from the first dose; the CSF half-life was 4–6 months and motor scores improved at 9 mg.",
+   "section": "nusinersen"
   },
   {
    "id": "q6",
@@ -118,7 +123,8 @@
     "QT prolongation"
    ],
    "answer": 2,
-   "explanation": "As an RNA interference therapy that blocks PCSK9 synthesis, its long duration of effect was visible in the first study."
+   "explanation": "As an RNA interference therapy that blocks PCSK9 synthesis, its long duration of effect was visible in the first study.",
+   "section": "inclisiran"
   }
  ]
 }

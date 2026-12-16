@@ -3,6 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { currentUser } from '@/lib/auth';
 import NavLinks from '@/components/NavLinks';
+import { getToolMenu } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: { default: 'TrialistMD Academy', template: '%s · TrialistMD Academy' },
@@ -23,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="nav-wrap">
           <nav className="nav" aria-label="Main">
             <Link className="logo" href="/">TrialistMD <span>Academy</span></Link>
-            <NavLinks isAdmin={user?.role === 'admin'} />
+            <NavLinks isAdmin={user?.role === 'admin'} toolMenu={getToolMenu()} />
             <div className="who">
               {user ? (
                 <Link className="pill" href="/dashboard">My learning</Link>

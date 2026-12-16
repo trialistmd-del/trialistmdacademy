@@ -43,7 +43,8 @@
     "Is the drug bioequivalent to a generic?"
    ],
    "answer": 2,
-   "explanation": "It is a multiple crossover within one person."
+   "explanation": "It is a multiple crossover within one person.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "The trial was stopped for harm"
    ],
    "answer": 0,
-   "explanation": "Symptoms were as common on placebo as on atorvastatin."
+   "explanation": "Symptoms were as common on placebo as on atorvastatin.",
+   "section": "statin"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "All switched to a different statin"
    ],
    "answer": 0,
-   "explanation": "The individual results changed patient decisions."
+   "explanation": "The individual results changed patient decisions.",
+   "section": "statin"
   },
   {
    "id": "q4",
@@ -82,14 +85,16 @@
     "By counting how many patients improved"
    ],
    "answer": 0,
-   "explanation": "The model gives both a population estimate and heterogeneity."
+   "explanation": "The model gives both a population estimate and heterogeneity.",
+   "section": "series"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "An unblinded \"try it and see\" period counts as an N-of-1 trial.",
    "answer": false,
-   "explanation": "N-of-1 trials need randomised order and, ideally, blinding to control placebo and nocebo effects."
+   "explanation": "N-of-1 trials need randomised order and, ideally, blinding to control placebo and nocebo effects.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "A biosimilar comparator"
    ],
    "answer": 1,
-   "explanation": "The same suitability rules as Module 4 apply."
+   "explanation": "The same suitability rules as Module 4 apply.",
+   "section": "when"
   }
  ]
 }

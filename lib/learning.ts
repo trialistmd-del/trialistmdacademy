@@ -1,7 +1,8 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { db, type User, type Certificate } from './store';
-import { getCourse, getCourses, getModule, getPublishedModules, correctIndex, type Module } from './content';
+import { getCourse, getCourses, getModule, getPublishedModules, correctIndex, moduleHref, type Module } from './content';
+import { reviewLink } from './remediation';
 import { renderCertificatePdf } from './certificate';
 import { sendCertificateEmail } from './email';
 import { siteUrl } from './auth';
@@ -63,7 +64,8 @@ export async function answerQuestion(user: User, attemptId: string, questionId: 
   const prior = attempt.answers[questionId];
   const record = prior ?? { choice, correct: choice === right };
   if (!prior) await db().recordAnswer(attemptId, questionId, record);
-  return { correct: record.correct, choice: record.choice, answer: right, explanation: q.explanation };
+  const review = record.correct ? null : reviewLink(q, mod.sections, moduleHref(mod));
+  return { correct: record.correct, choice: record.choice, answer: right, explanation: q.explanation, review };
 }
 
 export async function finishAttempt(user: User, attemptId: string) {

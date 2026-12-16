@@ -35,7 +35,8 @@ for (const entry of manifest.modules) {
     if (m.cover && !fs.existsSync(path.join(process.cwd(), 'public', m.cover))) errors.push(`${where}: cover ${m.cover} missing`);
     const qids = new Set<string>();
     m.quiz.forEach(q => { if (qids.has(q.id)) errors.push(`${where}: duplicate question ${q.id}`); qids.add(q.id);
-      if (q.type === 'mcq' && q.answer >= q.options.length) errors.push(`${where}: ${q.id} answer out of range`); });
+      if (q.type === 'mcq' && q.answer >= q.options.length) errors.push(`${where}: ${q.id} answer out of range`);
+      if (q.section && !m.sections.some(s => s.id === q.section)) errors.push(`${where}: ${q.id} section "${q.section}" is not a section of this module`); });
     continue;
   }
   const fm = matter(fs.readFileSync(path.join(ROOT, entry.file), 'utf8'));
@@ -55,7 +56,15 @@ for (const t of manifest.tools) {
   try {
     const tool = ToolSchema.parse(JSON.parse(fs.readFileSync(path.join(ROOT, t.file), 'utf8')));
     if (!engines.includes(`'${tool.engine}'`)) errors.push(`${where}: engine "${tool.engine}" is not registered in lib/tools.ts`);
+    if (!manifest.toolGroups.some(g => g.id === tool.group)) errors.push(`${where}: group "${tool.group}" is not in manifest toolGroups`);
   } catch (e) { errors.push(`${where}: ${(e as Error).message}`); }
+}
+for (const l of manifest.toolLinks) {
+  const [file, anchor] = l.href.replace(/^\/library\//, '').split('#');
+  const f = path.join(process.cwd(), 'public', 'library', file);
+  if (!manifest.toolGroups.some(g => g.id === l.group)) errors.push(`toolLinks "${l.title}": group "${l.group}" is not in toolGroups`);
+  if (!fs.existsSync(f)) errors.push(`toolLinks "${l.title}": ${file} does not exist`);
+  else if (!fs.readFileSync(f, 'utf8').includes(`id="${anchor}"`)) errors.push(`toolLinks "${l.title}": no element with id="${anchor}" in ${file}`);
 }
 if (errors.length) { console.error(`Content check failed:\n- ${errors.join('\n- ')}`); process.exit(1); }
 console.log(`Content OK: ${manifest.courses.length} courses, ${manifest.modules.length} modules, ${manifest.tools.length} tools.`);

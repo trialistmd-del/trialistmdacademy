@@ -1,0 +1,104 @@
+{
+ "id": "sample-size-bioequivalence",
+ "title": "Sample size: bioequivalence (2×2 crossover)",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "Subjects needed for average bioequivalence from the within-subject CV and the expected test/reference ratio.",
+ "engine": "be-sample-size",
+ "inputs": [
+  {
+   "id": "cv",
+   "label": "Within-subject CV",
+   "type": "number",
+   "default": 25,
+   "min": 5,
+   "max": 100,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "gmr",
+   "label": "Expected geometric mean ratio (test/reference)",
+   "type": "number",
+   "default": 95,
+   "min": 80,
+   "max": 125,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "power",
+   "label": "Power",
+   "type": "number",
+   "default": 80,
+   "min": 50,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "alpha",
+   "label": "Alpha (each one-sided test)",
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 10,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "limits",
+   "label": "Acceptance limits",
+   "type": "select",
+   "default": "std",
+   "options": [
+    {
+     "value": "std",
+     "label": "80.00–125.00% (standard)"
+    },
+    {
+     "value": "nti",
+     "label": "90.00–111.11% (narrow therapeutic index, EMA)"
+    }
+   ]
+  },
+  {
+   "id": "dropout",
+   "label": "Expected dropout",
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "evaluable",
+   "label": "Evaluable subjects needed",
+   "decimals": 0,
+   "unit": "subjects"
+  },
+  {
+   "id": "total",
+   "label": "Subjects to dose (after dropout)",
+   "decimals": 0,
+   "unit": "subjects"
+  },
+  {
+   "id": "sw",
+   "label": "Within-subject SD on the log scale",
+   "decimals": 3
+  }
+ ],
+ "notes": [
+  "Two one-sided tests; power from the shifted central t approximation. Exact methods (Owen's Q, e.g. R PowerTOST) agree within about 2 subjects: CV 25%, GMR 95% gives 28 here and 28 exact.",
+  "For highly variable drugs (CV > 30%) consider a replicate design with scaled limits.",
+  "For planning and teaching. A trial statistician should confirm the final sample size."
+ ],
+ "references": [
+  "Diletti E, Hauschke D, Steinijans VW. Sample size determination for bioequivalence assessment by means of confidence intervals. Int J Clin Pharmacol Ther Toxicol 1991;29:1–8.",
+  "EMA. Guideline on the investigation of bioequivalence. CPMP/EWP/QWP/1401/98 Rev. 1, 2010."
+ ]
+}

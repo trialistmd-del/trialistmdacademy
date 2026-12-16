@@ -1,0 +1,86 @@
+{
+ "id": "pk-renal-function",
+ "title": "Renal function: Cockcroft-Gault and CKD-EPI 2021",
+ "category": "tools",
+ "group": "pk-dosing",
+ "summary": "Creatinine clearance and eGFR for eligibility criteria and renal-impairment categories.",
+ "engine": "renal-function",
+ "inputs": [
+  {
+   "id": "age",
+   "label": "Age",
+   "type": "number",
+   "default": 60,
+   "min": 18,
+   "max": 110,
+   "step": 1,
+   "unit": "years"
+  },
+  {
+   "id": "sex",
+   "label": "Sex",
+   "type": "select",
+   "default": "m",
+   "options": [
+    {
+     "value": "m",
+     "label": "Male"
+    },
+    {
+     "value": "f",
+     "label": "Female"
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "label": "Weight",
+   "type": "number",
+   "default": 70,
+   "min": 20,
+   "max": 300,
+   "step": 0.5,
+   "unit": "kg"
+  },
+  {
+   "id": "scr",
+   "label": "Serum creatinine",
+   "type": "number",
+   "default": 1.0,
+   "min": 0.1,
+   "max": 20,
+   "step": 0.01,
+   "unit": "mg/dL",
+   "help": "µmol/L ÷ 88.4 = mg/dL."
+  }
+ ],
+ "outputs": [
+  {
+   "id": "cg",
+   "label": "Creatinine clearance, Cockcroft-Gault",
+   "decimals": 1,
+   "unit": "mL/min"
+  },
+  {
+   "id": "egfr",
+   "label": "eGFR, CKD-EPI 2021 (race-free)",
+   "decimals": 1,
+   "unit": "mL/min/1.73 m²"
+  },
+  {
+   "id": "scrUmol",
+   "label": "Serum creatinine",
+   "decimals": 0,
+   "unit": "µmol/L"
+  }
+ ],
+ "notes": [
+  "FDA 2024 renal-impairment guidance accepts either eGFR or Cockcroft-Gault to assign categories; protocols should say which.",
+  "Cockcroft-Gault uses actual body weight here; some protocols specify ideal or adjusted weight."
+ ],
+ "references": [
+  "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron 1976;16:31–41.",
+  "Inker LA, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med 2021;385:1737–1749.",
+  "US FDA. Pharmacokinetics in Patients with Impaired Renal Function. Guidance for industry, 2024."
+ ]
+}

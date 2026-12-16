@@ -47,14 +47,16 @@
     "What is the maximum tolerated dose?"
    ],
    "answer": 1,
-   "explanation": "Phase 0 has no therapeutic intent: it checks target engagement (a pharmacodynamic or PK endpoint) before a full programme is funded."
+   "explanation": "Phase 0 has no therapeutic intent: it checks target engagement (a pharmacodynamic or PK endpoint) before a full programme is funded.",
+   "section": "microdosing"
   },
   {
    "id": "q2",
    "type": "tf",
    "prompt": "A Phase 0 trial uses toxicity or tumour response as its primary endpoint.",
    "answer": false,
-   "explanation": "The endpoint is pharmacodynamic or pharmacokinetic, never toxicity or response."
+   "explanation": "The endpoint is pharmacodynamic or pharmacokinetic, never toxicity or response.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -67,7 +69,8 @@
     "At least 2 of 3 patients with significant PAR reduction in tumour or blood cells"
    ],
    "answer": 3,
-   "explanation": "A dose was active if ≥ 2 of 3 patients showed a significant fall in PAR, each patient tested against their own baseline."
+   "explanation": "A dose was active if ≥ 2 of 3 patients showed a significant fall in PAR, each patient tested against their own baseline.",
+   "section": "veliparib"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "By tumour response"
    ],
    "answer": 1,
-   "explanation": "Part 1 defined the PARP-inhibitory dose (12 mg/m²) from lymphocyte PARP inhibition; part 2 then escalated temozolomide around it."
+   "explanation": "Part 1 defined the PARP-inhibitory dose (12 mg/m²) from lymphocyte PARP inhibition; part 2 then escalated temozolomide around it.",
+   "section": "rucaparib"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "No antibody mass added"
    ],
    "answer": 1,
-   "explanation": "A 50 mg antibody mass with imaging at day 4–5 gave the best tumour-to-background contrast; antibody mass changes how the tracer behaves."
+   "explanation": "A 50 mg antibody mass with imaging at day 4–5 gave the best tumour-to-background contrast; antibody mass changes how the tracer behaves.",
+   "section": "zr-trastuzumab"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "The ⁸⁹Zr-trastuzumab study replaced tumour biopsies with whole-body imaging and found uptake in lesions not seen on standard imaging, including brain metastases.",
    "answer": true,
-   "explanation": "The imaging variant of Phase 0 shows where the antibody goes across the whole body, including previously unknown lesions."
+   "explanation": "The imaging variant of Phase 0 shows where the antibody goes across the whole body, including previously unknown lesions.",
+   "section": "zr-trastuzumab"
   }
  ]
 }

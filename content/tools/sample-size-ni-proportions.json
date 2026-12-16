@@ -1,0 +1,114 @@
+{
+ "id": "sample-size-ni-proportions",
+ "title": "Sample size: non-inferiority, two proportions",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "Patients needed to show a new treatment's success rate is not worse than control by more than a margin.",
+ "engine": "ni-proportions",
+ "inputs": [
+  {
+   "id": "pc",
+   "label": "Expected success rate, control",
+   "type": "number",
+   "default": 80,
+   "min": 1,
+   "max": 99,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "pt",
+   "label": "Expected success rate, new treatment",
+   "type": "number",
+   "default": 80,
+   "min": 1,
+   "max": 99,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "margin",
+   "label": "Non-inferiority margin",
+   "type": "number",
+   "default": 10,
+   "min": 0.5,
+   "max": 30,
+   "step": 0.5,
+   "unit": "percentage points"
+  },
+  {
+   "id": "alpha",
+   "label": "One-sided alpha",
+   "type": "number",
+   "default": 2.5,
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "power",
+   "label": "Power",
+   "type": "number",
+   "default": 90,
+   "min": 50,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "ratio",
+   "label": "Allocation ratio (treatment : control)",
+   "type": "number",
+   "default": 1,
+   "min": 0.25,
+   "max": 4,
+   "step": 0.25
+  },
+  {
+   "id": "dropout",
+   "label": "Expected dropout",
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "nControl",
+   "label": "Control arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nTreatment",
+   "label": "Treatment arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "total",
+   "label": "Total to enrol (after dropout)",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nBeforeDropout",
+   "label": "Total before dropout adjustment",
+   "decimals": 0,
+   "unit": "patients"
+  }
+ ],
+ "notes": [
+  "Higher rates are better. Non-inferiority is shown if the lower confidence limit of (new − control) lies above −margin.",
+  "One-sided 2.5% corresponds to a two-sided 95% confidence interval (ICH E9, FDA 2016 non-inferiority guidance).",
+  "For planning and teaching. A trial statistician should confirm the final sample size."
+ ],
+ "references": [
+  "US FDA. Non-Inferiority Clinical Trials to Establish Effectiveness. Guidance for industry, 2016.",
+  "Chow SC, Shao J, Wang H. Sample Size Calculations in Clinical Research. 3rd ed. CRC Press; 2017."
+ ]
+}

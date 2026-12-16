@@ -47,7 +47,8 @@
     "So that a halving and a doubling sit the same distance from 1"
    ],
    "answer": 3,
-   "explanation": "Ratios are multiplicative; on a log axis 0.5 and 2 are equally far from 1, and their CIs become symmetric."
+   "explanation": "Ratios are multiplicative; on a log axis 0.5 and 2 are equally far from 1, and their CIs become symmetric.",
+   "section": "scales"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "The standard deviation"
    ],
    "answer": 0,
-   "explanation": "SE = SD/√n, so it falls with larger samples; the SD describes patient-to-patient spread and does not."
+   "explanation": "SE = SD/√n, so it falls with larger samples; the SD describes patient-to-patient spread and does not.",
+   "section": "bars"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "If the 95% confidence intervals of two group means overlap, the difference between the groups cannot be statistically significant.",
    "answer": false,
-   "explanation": "Intervals can overlap by up to about a quarter of their length while p is still below 0.05. Test the CI of the difference."
+   "explanation": "Intervals can overlap by up to about a quarter of their length while p is still below 0.05. Test the CI of the difference.",
+   "section": "bars"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "1"
    ],
    "answer": 0,
-   "explanation": "Absolute risk reduction = 1 percentage point = 0.01; NNT = 1/0.01 = 100."
+   "explanation": "Absolute risk reduction = 1 percentage point = 0.01; NNT = 1/0.01 = 100.",
+   "section": "tricks"
   },
   {
    "id": "q5",
@@ -93,7 +97,8 @@
     "Bar charts must use a log axis"
    ],
    "answer": 2,
-   "explanation": "Bars encode values by length, so their axis should start at zero."
+   "explanation": "Bars encode values by length, so their axis should start at zero.",
+   "section": "tricks"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "Later means may describe a smaller, selected group of patients"
    ],
    "answer": 3,
-   "explanation": "Drop-out shrinks the denominator; later means describe the patients who remained."
+   "explanation": "Drop-out shrinks the denominator; later means describe the patients who remained.",
+   "section": "anatomy"
   }
  ]
 }

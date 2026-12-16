@@ -43,7 +43,8 @@
     "Because they are Bayesian"
    ],
    "answer": 0,
-   "explanation": "Early boundary Z ≈ 3.47 with three looks; final ≈ 2.00."
+   "explanation": "Early boundary Z ≈ 3.47 with three looks; final ≈ 2.00.",
+   "section": "gsd"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "It cannot be reported"
    ],
    "answer": 2,
-   "explanation": "Stopping at a random high exaggerates the effect."
+   "explanation": "Stopping at a random high exaggerates the effect.",
+   "section": "gsd"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "Futility is tested after the final analysis"
    ],
    "answer": 2,
-   "explanation": "Non-binding bounds are advisory."
+   "explanation": "Non-binding bounds are advisory.",
+   "section": "gsd"
   },
   {
    "id": "q4",
@@ -82,14 +85,16 @@
     "The p-value"
    ],
    "answer": 0,
-   "explanation": "Posteriors read directly as probabilities."
+   "explanation": "Posteriors read directly as probabilities.",
+   "section": "bayes"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "A sceptical prior centred on no effect pulls the posterior estimate toward HR = 1.",
    "answer": true,
-   "explanation": "It tests whether the data could persuade a doubter."
+   "explanation": "It tests whether the data could persuade a doubter.",
+   "section": "bayes"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "Perfect homogeneity"
    ],
    "answer": 0,
-   "explanation": "Asymmetry can also have other causes; with fewer than ~10 studies funnel plots are unreliable."
+   "explanation": "Asymmetry can also have other causes; with fewer than ~10 studies funnel plots are unreliable.",
+   "section": "funnel"
   }
  ]
 }

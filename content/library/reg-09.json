@@ -47,7 +47,8 @@
     "PK data"
    ],
    "answer": 2,
-   "explanation": "87% of oncology AAs from 1992 to 2017 rested on response rate and 72% on single-arm trials."
+   "explanation": "87% of oncology AAs from 1992 to 2017 rested on response rate and 72% on single-arm trials.",
+   "section": "intro"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "When BICR is used"
    ],
    "answer": 0,
-   "explanation": "Unmet need decides whether a single-arm trial is acceptable."
+   "explanation": "Unmet need decides whether a single-arm trial is acceptable.",
+   "section": "primer"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "A tissue-agnostic approval covers a biomarker across tumour types, such as pembrolizumab for MSI-H/dMMR cancers.",
    "answer": true,
-   "explanation": "Pembrolizumab MSI-H/dMMR rested on 149 patients from 5 trials (ORR 39.6%); larotrectinib NTRK on 55 patients (ORR 75%)."
+   "explanation": "Pembrolizumab MSI-H/dMMR rested on 149 patients from 5 trials (ORR 39.6%); larotrectinib NTRK on 55 patients (ORR 75%).",
+   "section": "intro"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "Approves drugs in other countries"
    ],
    "answer": 0,
-   "explanation": "RTOR gave a median of 3.3 months from submission to approval in its first two years."
+   "explanation": "RTOR gave a median of 3.3 months from submission to approval in its first two years.",
+   "section": "paths"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "About 90%"
    ],
    "answer": 0,
-   "explanation": "Confirmation needs randomised PFS or OS; FDORA allows FDA to require the trial to be under way."
+   "explanation": "Confirmation needs randomised PFS or OS; FDORA allows FDA to require the trial to be under way.",
+   "section": "paths"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "Project Orbis lets FDA and partner agencies review oncology applications concurrently, while each agency keeps its own decision.",
    "answer": true,
-   "explanation": "Orbis had 23 approvals in 2024; partners include TGA, ANVISA, Health Canada, HSA, Swissmedic, MHRA and Israel."
+   "explanation": "Orbis had 23 approvals in 2024; partners include TGA, ANVISA, Health Canada, HSA, Swissmedic, MHRA and Israel.",
+   "section": "paths"
   }
  ]
 }

@@ -31,6 +31,30 @@ ROOT = os.path.join(HERE, '..')
 os.chdir(HERE)
 sys.path.insert(0, HERE)
 from covers import cover_svg  # noqa: E402
+from lib.quiz_sections import map_quiz  # noqa: E402
+
+# Shown on every library page. Change here and rebuild to update all pages.
+REVIEWER = 'Dr Mahanjit, physician and clinical pharmacologist'
+REVIEWED = 'December 2026'
+REGISTRY = {k: v for k, v in json.load(open(os.path.join(HERE, 'registry.json'), encoding='utf-8')).items() if not k.startswith('_')}
+CTGOV = 'https://clinicaltrials.gov/study/'
+
+
+def link_registry(h):
+    """Make bare NCT numbers into registry links and add the NCT link after each cited DOI we have checked."""
+    def bare(m):
+        return f'<a class="ac-nct" href="{CTGOV}{m.group(0)}" rel="noopener">{m.group(0)}</a>'
+    # only text outside tags and not already inside a link
+    parts = re.split(r'(<a\b[^>]*>.*?</a>|<[^>]+>)', h, flags=re.S)
+    for i, part in enumerate(parts):
+        if part and not part.startswith('<'):
+            parts[i] = re.sub(r'\bNCT\d{8}\b', bare, part)
+    h = ''.join(parts)
+    for doi, nct in REGISTRY.items():
+        anchor = f'<a href="https://doi.org/{doi}">doi:{doi}</a>'
+        if anchor in h and f'{anchor} · <a class="ac-nct"' not in h:
+            h = h.replace(anchor, f'{anchor} · <a class="ac-nct" href="{CTGOV}{nct}" rel="noopener">{nct}</a>')
+    return h
 
 SERIES = [
     # prefix, build dir, site dir, page prefix, course id, category, series label, unit
@@ -112,7 +136,10 @@ def restyle(h, mod=None, prefix=None, label=None, quiz_n=0, pass_mark=70, course
         strip = (f'<div class="ac-cover"><img src="/library/covers/{mod["id"]}.svg" alt="" width="720" height="220"></div>'
                  f'<div class="ac-meta"><span class="ac-tag {prefix}">{esc(label)}</span><span>{mod["minutes"]} min read</span>'
                  f'<span>{len(mod["sections"])} sections</span><span>{quiz_n}-question quiz</span>'
-                 f'<span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div>')
+                 f'<span class="ac-progress" aria-live="polite"><span class="ac-track"><span></span></span><span data-ac-count></span></span></div>'
+                 f'<p class="ac-byline">Prepared and reviewed by {esc(REVIEWER)} · Last reviewed {REVIEWED} · '
+                 f'Trial figures checked against the primary publications; registry numbers link to ClinicalTrials.gov. '
+                 f'Educational content, not clinical or regulatory advice.</p>')
         assert h.count('<div class="vhero"') == 1, mod['id']
         h = h.replace('<div class="vhero"', strip + '<div class="vhero"', 1)
         panel = (f'<section class="ac-quiz" aria-labelledby="ac-quiz-h"><h2 id="ac-quiz-h">Check your understanding</h2>'
@@ -122,6 +149,7 @@ def restyle(h, mod=None, prefix=None, label=None, quiz_n=0, pass_mark=70, course
                  f'<a class="ac-btn quiet" href="/library">All library modules</a></div></section>')
         assert h.count('<nav class="vnav"') == 1, mod['id']
         h = h.replace('<nav class="vnav"', panel + '<nav class="vnav"', 1)
+    h = link_registry(h)
     h = h.replace('</body>', '<script src="/library/academy.js" defer></script></body>', 1)
     return h
 
@@ -162,7 +190,7 @@ def main():
             qpath = os.path.join('quizzes', f'{mid}.json')
             if not os.path.exists(qpath):
                 sys.exit(f'Missing quiz: library-source/{qpath}')
-            quiz = json.load(open(qpath, encoding='utf-8'))
+            quiz = map_quiz(h, secs, json.load(open(qpath, encoding='utf-8')))
             label = f'{series} · {unit} {n}'
             mod = {'id': mid, 'title': title, 'category': category, 'series': label, 'minutes': minutes, 'summary': lede,
                    'page': f'/library/{dst}/{name}', 'cover': f'/library/covers/{mid}.svg', 'sections': secs,

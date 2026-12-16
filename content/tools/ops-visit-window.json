@@ -1,0 +1,66 @@
+{
+ "id": "ops-visit-window",
+ "title": "Visit window",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Target, earliest and latest study day for a protocol visit.",
+ "engine": "visit-window",
+ "inputs": [
+  {
+   "id": "unit",
+   "label": "Visit scheduled in",
+   "type": "select",
+   "default": "w",
+   "options": [
+    {
+     "value": "w",
+     "label": "Weeks after Day 1"
+    },
+    {
+     "value": "d",
+     "label": "Days after Day 1"
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "label": "Visit timing",
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 520,
+   "step": 1
+  },
+  {
+   "id": "window",
+   "label": "Window (±)",
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 60,
+   "step": 1,
+   "unit": "days"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "target",
+   "label": "Target study day",
+   "decimals": 0
+  },
+  {
+   "id": "earliest",
+   "label": "Earliest allowed study day",
+   "decimals": 0
+  },
+  {
+   "id": "latest",
+   "label": "Latest allowed study day",
+   "decimals": 0
+  }
+ ],
+ "notes": [
+  "Day 1 is the day of first dose, and there is no Day 0 (CDISC SDTM convention). A visit in week 12 is therefore Day 85."
+ ],
+ "references": []
+}

@@ -59,7 +59,8 @@
     "ICH E9 and E10"
    ],
    "answer": 2,
-   "explanation": "E5 covers ethnic factors and bridging; E17 covers planning and design of multiregional clinical trials."
+   "explanation": "E5 covers ethnic factors and bridging; E17 covers planning and design of multiregional clinical trials.",
+   "section": "intro"
   },
   {
    "id": "q2",
@@ -72,14 +73,16 @@
     "PMDA stopped accepting foreign data"
    ],
    "answer": 1,
-   "explanation": "Late-phase safeguards such as a Japanese safety run-in may still be requested."
+   "explanation": "Late-phase safeguards such as a Japanese safety run-in may still be requested.",
+   "section": "japan"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "A Chinese safety run-in before pivotal enrolment is a universal legal requirement for every drug.",
    "answer": false,
-   "explanation": "It is a common CDE request for novel or high-risk drugs, not a universal rule; ask at a pre-IND meeting."
+   "explanation": "It is a common CDE request for novel or high-risk drugs, not a universal rule; ask at a pre-IND meeting.",
+   "section": "china"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "Larger than the overall effect"
    ],
    "answer": 2,
-   "explanation": "About 23% Japanese patients are needed for Method 1 at 90% power."
+   "explanation": "About 23% Japanese patients are needed for Method 1 at 90% power.",
+   "section": "primer"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "Rule 101 waiver"
    ],
    "answer": 0,
-   "explanation": "HGR oversight moved to the NHC; a consultation draft appeared on 8 May 2026. Start HGR early."
+   "explanation": "HGR oversight moved to the NHC; a consultation draft appeared on 8 May 2026. Start HGR early.",
+   "section": "china"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "For a global programme, a reference approval (for example in the US) can unlock reliance routes in India, Brazil and the UK.",
    "answer": true,
-   "explanation": "Rule 101 waivers, ANVISA reliance (IN 289/2024) and the MHRA IRP reward careful sequencing of filings."
+   "explanation": "Rule 101 waivers, ANVISA reliance (IN 289/2024) and the MHRA IRP reward careful sequencing of filings.",
+   "section": "brazil-uk"
   }
  ]
 }

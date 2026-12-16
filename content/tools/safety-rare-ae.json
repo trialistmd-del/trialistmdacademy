@@ -1,0 +1,73 @@
+{
+ "id": "safety-rare-ae",
+ "title": "Rare adverse events: detection and the rule of three",
+ "category": "tools",
+ "group": "phase-2",
+ "summary": "Chance of seeing at least one case of an adverse event at a given incidence, and how many patients that needs.",
+ "engine": "ae-detection",
+ "inputs": [
+  {
+   "id": "p",
+   "label": "True incidence of the adverse event",
+   "type": "number",
+   "default": 1,
+   "min": 0.001,
+   "max": 50,
+   "step": 0.001,
+   "unit": "%"
+  },
+  {
+   "id": "n",
+   "label": "Patients exposed",
+   "type": "number",
+   "default": 300,
+   "min": 1,
+   "max": 1000000,
+   "step": 1
+  },
+  {
+   "id": "conf",
+   "label": "Probability or confidence wanted",
+   "type": "number",
+   "default": 95,
+   "min": 50,
+   "max": 99.9,
+   "step": 0.1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "prob",
+   "label": "Probability of observing at least one case",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "nNeeded",
+   "label": "Patients needed to see at least one case with that probability",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "upper0",
+   "label": "Upper confidence limit if 0 cases are seen in these patients",
+   "decimals": 3,
+   "unit": "%"
+  },
+  {
+   "id": "rule3",
+   "label": "Rule of three (3/n)",
+   "decimals": 3,
+   "unit": "%"
+  }
+ ],
+ "notes": [
+  "P(at least one) = 1 − (1 − p)^n. With zero events in n patients, the exact one-sided upper limit is 1 − (1 − conf)^(1/n); 3/n approximates the 95% limit.",
+  "ICH E1: about 300–600 patients for 6 months detects adverse events with an incidence of about 0.5–1%."
+ ],
+ "references": [
+  "Hanley JA, Lippman-Hand A. If nothing goes wrong, is everything all right? JAMA 1983;249:1743–1745.",
+  "ICH E1. The extent of population exposure to assess clinical safety. 1994."
+ ]
+}

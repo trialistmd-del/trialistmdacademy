@@ -59,14 +59,16 @@
     "A new toxicity"
    ],
    "answer": 2,
-   "explanation": "Meis 2003: RR 0.66 in 463 women; PROLONG: RR 0.95. FDA forced its removal on 6 April 2023: replicate in the target population."
+   "explanation": "Meis 2003: RR 0.66 in 463 women; PROLONG: RR 0.95. FDA forced its removal on 6 April 2023: replicate in the target population.",
+   "section": "makena"
   },
   {
    "id": "q2",
    "type": "tf",
    "prompt": "A first trial with z ≈ 4.0 has about a 98% chance that a same-sized replication would be significant, if the true effect equals the first estimate.",
    "answer": true,
-   "explanation": "Yet PROLONG was null: the populations differed, which no formula captures."
+   "explanation": "Yet PROLONG was null: the populations differed, which no formula captures.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -79,7 +81,8 @@
     "Conflicting Phase 3 trials (EMERGE positive at high dose, ENGAGE negative), with approval on amyloid reduction"
    ],
    "answer": 3,
-   "explanation": "The EU recommended refusal; in the US the confirmatory ENVISION trial was terminated and the drug discontinued in January 2024."
+   "explanation": "The EU recommended refusal; in the US the confirmatory ENVISION trial was terminated and the drug discontinued in January 2024.",
+   "section": "aducanumab"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "Manufacturing problems"
    ],
    "answer": 2,
-   "explanation": "HOPE showed a haemoglobin response in 51% vs 7%, but short surrogate trials can miss harm."
+   "explanation": "HOPE showed a haemoglobin response in 51% vs 7%, but short surrogate trials can miss harm.",
+   "section": "voxelotor"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "A lower dose"
    ],
    "answer": 2,
-   "explanation": "Lecanemab converted to traditional approval six months after accelerated approval."
+   "explanation": "Lecanemab converted to traditional approval six months after accelerated approval.",
+   "section": "lecanemab"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "In their first decade, EU conditional marketing authorisations took about four years to convert, and none was revoked or suspended.",
    "answer": true,
-   "explanation": "EU conditional authorisations have been slower to convert but have rarely failed."
+   "explanation": "EU conditional authorisations have been slower to convert but have rarely failed.",
+   "section": "intro"
   }
  ]
 }

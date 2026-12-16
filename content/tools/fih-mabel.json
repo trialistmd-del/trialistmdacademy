@@ -1,0 +1,96 @@
+{
+ "id": "fih-mabel",
+ "title": "First-in-human dose: MABEL from receptor occupancy",
+ "category": "tools",
+ "group": "first-in-human",
+ "summary": "Concentration and dose giving a chosen receptor occupancy, the core of a minimal anticipated biological effect level (MABEL) estimate for high-risk biologics.",
+ "engine": "mabel-ro",
+ "inputs": [
+  {
+   "id": "kd",
+   "label": "Binding affinity (Kd)",
+   "type": "number",
+   "default": 1,
+   "min": 0.0001,
+   "max": 100000,
+   "step": 0.0001,
+   "unit": "nM"
+  },
+  {
+   "id": "ro",
+   "label": "Target receptor occupancy",
+   "type": "number",
+   "default": 10,
+   "min": 0.1,
+   "max": 99,
+   "step": 0.1,
+   "unit": "%"
+  },
+  {
+   "id": "mw",
+   "label": "Molecular weight",
+   "type": "number",
+   "default": 150,
+   "min": 0.1,
+   "max": 1000,
+   "step": 0.1,
+   "unit": "kDa",
+   "help": "About 150 kDa for an IgG antibody."
+  },
+  {
+   "id": "vp",
+   "label": "Plasma volume",
+   "type": "number",
+   "default": 40,
+   "min": 20,
+   "max": 80,
+   "step": 1,
+   "unit": "mL/kg"
+  },
+  {
+   "id": "weight",
+   "label": "Body weight",
+   "type": "number",
+   "default": 70,
+   "min": 20,
+   "max": 150,
+   "step": 1,
+   "unit": "kg"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "conc",
+   "label": "Plasma concentration for the target occupancy",
+   "decimals": 3,
+   "unit": "nM"
+  },
+  {
+   "id": "concNgMl",
+   "label": "Same concentration",
+   "decimals": 2,
+   "unit": "ng/mL"
+  },
+  {
+   "id": "dose",
+   "label": "Dose filling the plasma volume to that concentration",
+   "decimals": 4,
+   "unit": "mg"
+  },
+  {
+   "id": "doseUgKg",
+   "label": "Dose per kg",
+   "decimals": 3,
+   "unit": "µg/kg"
+  }
+ ],
+ "notes": [
+  "Occupancy = C / (C + Kd), so C = Kd × RO / (1 − RO). Assumes the dose distributes initially into plasma and ignores target-mediated disposition and receptor turnover.",
+  "A full MABEL integrates in vitro potency (EC10–EC20), PK/PD modelling and the most sensitive species; TGN1412 is the cautionary case.",
+  "Educational; not a substitute for a PK/PD-based MABEL assessment."
+ ],
+ "references": [
+  "EMA. Guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials. EMEA/CHMP/SWP/28367/07 Rev. 1, 2017.",
+  "Saber H, Gudi R, Manning M, Wearne E, Leighton JK. An FDA oncology analysis of immune activating products and first-in-human dose selection. Regul Toxicol Pharmacol 2016;81:448–456."
+ ]
+}

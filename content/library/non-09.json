@@ -63,7 +63,8 @@
     "Approval in another country"
    ],
    "answer": 0,
-   "explanation": "Replication is the traditional standard; SOLO 1/2 and crisaborole AD-301/302 are identical twin trials."
+   "explanation": "Replication is the traditional standard; SOLO 1/2 and crisaborole AD-301/302 are identical twin trials.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -76,7 +77,8 @@
     "90%"
    ],
    "answer": 0,
-   "explanation": "0.9 × 0.9 = 0.81; at 80% power each, it falls to 64%."
+   "explanation": "0.9 × 0.9 = 0.81; at 80% power each, it falls to 64%.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -89,7 +91,8 @@
     "To replace placebo"
    ],
    "answer": 0,
-   "explanation": "PASI 75 was 77.1% with secukinumab 300 mg versus 44.0% with etanercept and 4.9% with placebo."
+   "explanation": "PASI 75 was 77.1% with secukinumab 300 mg versus 44.0% with etanercept and 4.9% with placebo.",
+   "section": "erasure-fixture"
   },
   {
    "id": "q4",
@@ -102,14 +105,16 @@
     "Only in patients who completed treatment"
    ],
    "answer": 0,
-   "explanation": "The estimand (ICH E9(R1)) states exactly what effect is estimated; semaglutide gave −14.9% vs −2.4%."
+   "explanation": "The estimand (ICH E9(R1)) states exactly what effect is estimated; semaglutide gave −14.9% vs −2.4%.",
+   "section": "step1"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "PARADIGM-HF showed sacubitril/valsartan was superior to an active control (enalapril), and stopped early for overwhelming benefit.",
    "answer": true,
-   "explanation": "Primary endpoint HR 0.80; CV death HR 0.80; all-cause death HR 0.84; median follow-up 27 months."
+   "explanation": "Primary endpoint HR 0.80; CV death HR 0.80; all-cause death HR 0.84; median follow-up 27 months.",
+   "section": "paradigm"
   },
   {
    "id": "q6",
@@ -122,7 +127,8 @@
     "Both superior on bleeding and efficacy"
    ],
    "answer": 2,
-   "explanation": "Non-inferiority came first, then superiority was tested; major bleeding was lower with 110 mg."
+   "explanation": "Non-inferiority came first, then superiority was tested; major bleeding was lower with 110 mg.",
+   "section": "re-ly"
   }
  ]
 }

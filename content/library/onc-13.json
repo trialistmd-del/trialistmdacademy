@@ -47,7 +47,8 @@
     "Phase IV replaces Phase III"
    ],
    "answer": 1,
-   "explanation": "Registries, pragmatic trials and real-world data fill gaps in rare harms, long-term follow-up and excluded populations."
+   "explanation": "Registries, pragmatic trials and real-world data fill gaps in rare harms, long-term follow-up and excluded populations.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "n/3"
    ],
    "answer": 2,
-   "explanation": "About 3/n is the upper 95% bound when zero events have been observed."
+   "explanation": "About 3/n is the upper 95% bound when zero events have been observed.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -73,14 +75,16 @@
     "More severe CRS"
    ],
    "answer": 1,
-   "explanation": "ALL CR was 85.5% vs 82.3% in ELIANA, and grade ≥ 3 CRS 16.1% vs 48.1%."
+   "explanation": "ALL CR was 85.5% vs 82.3% in ELIANA, and grade ≥ 3 CRS 16.1% vs 48.1%.",
+   "section": "cibmtr"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "CheckMate 153 embedded a randomised comparison of continuing versus stopping nivolumab at 1 year.",
    "answer": true,
-   "explanation": "Of 1,426 treated, 252 were randomised; continuing gave longer PFS (HR 0.56) and OS."
+   "explanation": "Of 1,426 treated, 252 were randomised; continuing gave longer PFS (HR 0.56) and OS.",
+   "section": "checkmate-153"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "They require randomisation"
    ],
    "answer": 1,
-   "explanation": "Without randomisation, differences reflect who received what; Phase IV evidence is strongest for safety and uptake, weakest for comparative effectiveness."
+   "explanation": "Without randomisation, differences reflect who received what; Phase IV evidence is strongest for safety and uptake, weakest for comparative effectiveness.",
+   "section": "flatiron"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "In the Flatiron study, real-world PFS correlated with overall survival at the patient level (ρ about 0.75).",
    "answer": true,
-   "explanation": "The study, co-authored with FDA scientists, also showed rapid uptake of PD-(L)1 therapy and PD-L1 testing."
+   "explanation": "The study, co-authored with FDA scientists, also showed rapid uptake of PD-(L)1 therapy and PD-L1 testing.",
+   "section": "flatiron"
   }
  ]
 }

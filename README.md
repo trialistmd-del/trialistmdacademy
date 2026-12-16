@@ -94,7 +94,9 @@ Each `## ` heading starts a section, and reading progress is tracked per section
 
 ### Add a calculator
 
-Create `content/tools/<id>.json` with `inputs`, `outputs` and an `engine` name, then list it under `tools` in the manifest. The two existing engines (`two-proportions`, `two-means`) cover sample size. A calculator that needs new maths takes one function in `lib/tools.ts`; that is the only kind of addition that needs code.
+Create `content/tools/<id>.json` with `inputs`, `outputs`, an `engine` name and a `group`, then list it under `tools` in the manifest. The group (one of `toolGroups` in the manifest: sample size, first-in-human, PK and dosing, phase 2, effect measures, analysis, trial execution, library) decides where the tool appears in the **Tools** dropdown in the top menu and on the Tools page. Links to calculators that live inside library pages go under `toolLinks` (`href` must point to an element id on the page; `npm run check:content` verifies it).
+
+There are 28 engines in `lib/tools.ts` (sample size for means, proportions, survival, non-inferiority, equivalence, single-arm, cluster, crossover and bioequivalence; first-in-human HED/MRSD and MABEL; 3+3; BSA; half-life; loading dose; renal function; Simon two-stage; exact CI; rare AEs; risk measures; HR to medians; group-sequential boundaries; Holm/Hochberg; recruitment, sites, screening funnel, event projection, timelines, drug supply and visit windows). `npm run test:tools` checks them against published values (for example Simon 1989 Table 1, Schoenfeld events, CKD-EPI 2021); `python scripts/e2e_tools.py` checks the menu and every tool page in a browser. A calculator that needs new maths takes one function in `lib/tools.ts`; that is the only kind of addition that needs code.
 
 ### Editing in the admin area
 
@@ -169,3 +171,15 @@ every quiz in a course issues that course's certificate (PDF, emailed, verifiabl
 
 Library modules are static pages in `public/library/` restyled in the Academy design; `/modules/<id>`
 redirects to them, and their quizzes use the same quiz and certificate engine as the lessons.
+
+## Quiz remediation and trial registry links
+
+- Every quiz question can carry `section` (a section id of its module). When a learner answers wrongly, the
+  feedback links to that section (new tab, so the quiz is kept) and the question is added to
+  **My learning → Review missed topics**, stored in the browser (`lib/missed.ts`). It clears when answered correctly later.
+- Library quizzes get `section` automatically at build time (`library-source/lib/quiz_sections.py`, word overlap with each
+  section). Lesson modules are matched at request time (`lib/remediation.ts`). Set `section` by hand in a quiz file to override.
+- `library-source/registry.json` maps a cited DOI to its ClinicalTrials.gov ID; the build adds the registry link after that
+  DOI and turns bare NCT numbers into links. Add a pair only after checking the registry record.
+- The reviewer line on each library page is `REVIEWER` / `REVIEWED` at the top of `library-source/build_library.py`.
+- Test: `python3 scripts/e2e_remediation.py` (demo server running).

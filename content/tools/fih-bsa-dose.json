@@ -1,0 +1,74 @@
+{
+ "id": "fih-bsa-dose",
+ "title": "Body surface area and mg/m² dosing",
+ "category": "tools",
+ "group": "first-in-human",
+ "summary": "Body surface area by the Mosteller and DuBois formulas, and the absolute dose for a mg/m² regimen.",
+ "engine": "bsa-dose",
+ "inputs": [
+  {
+   "id": "height",
+   "label": "Height",
+   "type": "number",
+   "default": 170,
+   "min": 50,
+   "max": 230,
+   "step": 1,
+   "unit": "cm"
+  },
+  {
+   "id": "weight",
+   "label": "Weight",
+   "type": "number",
+   "default": 70,
+   "min": 2,
+   "max": 300,
+   "step": 0.5,
+   "unit": "kg"
+  },
+  {
+   "id": "dose",
+   "label": "Dose",
+   "type": "number",
+   "default": 100,
+   "min": 0.001,
+   "max": 100000,
+   "step": 0.001,
+   "unit": "mg/m²"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "mosteller",
+   "label": "BSA, Mosteller",
+   "decimals": 3,
+   "unit": "m²"
+  },
+  {
+   "id": "dubois",
+   "label": "BSA, DuBois and DuBois",
+   "decimals": 3,
+   "unit": "m²"
+  },
+  {
+   "id": "dose",
+   "label": "Absolute dose (Mosteller BSA)",
+   "decimals": 1,
+   "unit": "mg"
+  },
+  {
+   "id": "doseKg",
+   "label": "Equivalent dose",
+   "decimals": 2,
+   "unit": "mg/kg"
+  }
+ ],
+ "notes": [
+  "Mosteller: √(height cm × weight kg / 3600). DuBois: 0.007184 × height^0.725 × weight^0.425.",
+  "Check the protocol for BSA capping (often 2.0–2.2 m²) and the rounding rules for dispensing."
+ ],
+ "references": [
+  "Mosteller RD. Simplified calculation of body-surface area. N Engl J Med 1987;317:1098.",
+  "Du Bois D, Du Bois EF. A formula to estimate the approximate surface area if height and weight be known. Arch Intern Med 1916;17:863–871."
+ ]
+}

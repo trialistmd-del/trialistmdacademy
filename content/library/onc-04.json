@@ -47,7 +47,8 @@
     "Dose escalation and efficacy expansion cohorts inside one protocol, added by amendment"
    ],
    "answer": 3,
-   "explanation": "Expansion cohorts (new tumour types, biomarker groups, doses) are added to the first-in-human protocol as signals emerge."
+   "explanation": "Expansion cohorts (new tumour types, biomarker groups, doses) are added to the first-in-human protocol as signals emerge.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "These drugs often have no MTD, so the real work is finding where they work"
    ],
    "answer": 3,
-   "explanation": "Escalation ends quickly without an MTD; expansion cohorts then locate tumour types and biomarker groups that respond."
+   "explanation": "Escalation ends quickly without an MTD; expansion cohorts then locate tumour types and biomarker groups that respond.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -73,14 +75,16 @@
     "Derived in a training set and confirmed in a separate validation set within the trial"
    ],
    "answer": 3,
-   "explanation": "The 22C3 cut-off was derived in 182 patients and confirmed in 313; ORR was about 45% at TPS ≥ 50% versus 19% overall in NSCLC."
+   "explanation": "The 22C3 cut-off was derived in 182 patients and confirmed in 313; ORR was about 45% at TPS ≥ 50% versus 19% overall in NSCLC.",
+   "section": "keynote-001"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "In CA209-003, nivolumab produced durable responses in melanoma, renal cell and lung cancer, but none in colorectal or prostate cancer.",
    "answer": true,
-   "explanation": "ORR was 28%, 27% and 18% in melanoma, RCC and NSCLC, and 0% in CRC and CRPC; the tumour-type survey shaped the pivotal programme."
+   "explanation": "ORR was 28%, 27% and 18% in melanoma, RCC and NSCLC, and 0% in CRC and CRPC; the tumour-type survey shaped the pivotal programme.",
+   "section": "ca209-003"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "ALK fusion"
    ],
    "answer": 0,
-   "explanation": "ORR was 61% in T790M-positive versus 21% in T790M-negative patients, using a mandatory biopsy and central test."
+   "explanation": "ORR was 61% in T790M-positive versus 21% in T790M-negative patients, using a mandatory biopsy and central test.",
+   "section": "aura"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "The FDA's 2022 guidance on expansion cohorts asks for a pre-specified rationale and sample size for each cohort and independent safety assessment.",
    "answer": true,
-   "explanation": "Because cohorts are single-arm and often added after seeing data, the guidance requires statistical discipline and a plan for when a cohort could support registration."
+   "explanation": "Because cohorts are single-arm and often added after seeing data, the guidance requires statistical discipline and a plan for when a cohort could support registration.",
+   "section": "primer"
   }
  ]
 }

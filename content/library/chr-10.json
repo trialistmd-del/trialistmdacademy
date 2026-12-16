@@ -43,7 +43,8 @@
     "Body weight only"
    ],
    "answer": 2,
-   "explanation": "Natural variation in exposure is used to study effects."
+   "explanation": "Natural variation in exposure is used to study effects.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "The highest dose is always best"
    ],
    "answer": 2,
-   "explanation": "This is the therapeutic-window reasoning behind dose optimisation."
+   "explanation": "This is the therapeutic-window reasoning behind dose optimisation.",
+   "section": "read"
   },
   {
    "id": "q3",
@@ -69,14 +71,16 @@
     "Randomisation failure"
    ],
    "answer": 1,
-   "explanation": "Clearance tracks disease burden (e.g. pembrolizumab, Turner 2018)."
+   "explanation": "Clearance tracks disease burden (e.g. pembrolizumab, Turner 2018).",
+   "section": "conf"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "Survival curves split by exposure quartile are a randomised comparison.",
    "answer": false,
-   "explanation": "Patients \"choose\" exposure through their biology."
+   "explanation": "Patients \"choose\" exposure through their biology.",
+   "section": "conf"
   },
   {
    "id": "q5",
@@ -89,7 +93,8 @@
     "Using steady-state exposure only"
    ],
    "answer": 1,
-   "explanation": "Also compare with randomised dose arms."
+   "explanation": "Also compare with randomised dose arms.",
+   "section": "conf"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "To check that the model fits the observed data"
    ],
    "answer": 3,
-   "explanation": "The model should pass through the observed rates."
+   "explanation": "The model should pass through the observed rates.",
+   "section": "read"
   }
  ]
 }

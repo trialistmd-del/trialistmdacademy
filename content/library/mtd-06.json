@@ -51,7 +51,8 @@
     "p > 0.05 for the difference"
    ],
    "answer": 1,
-   "explanation": "Average bioequivalence uses the 90% CI on the log scale."
+   "explanation": "Average bioequivalence uses the 90% CI on the log scale.",
+   "section": "rule"
   },
   {
    "id": "q2",
@@ -64,7 +65,8 @@
     "The limits are symmetric on the log scale: 1/0.8 = 1.25"
    ],
    "answer": 3,
-   "explanation": "Log-transformed data give multiplicative limits."
+   "explanation": "Log-transformed data give multiplicative limits.",
+   "section": "rule"
   },
   {
    "id": "q3",
@@ -77,7 +79,8 @@
     "A chi-squared test"
    ],
    "answer": 1,
-   "explanation": "Each one-sided test rejects one direction of non-equivalence."
+   "explanation": "Each one-sided test rejects one direction of non-equivalence.",
+   "section": "rule"
   },
   {
    "id": "q4",
@@ -90,14 +93,16 @@
     "For narrow-therapeutic-index drugs"
    ],
    "answer": 0,
-   "explanation": "ABEL scales limits to CVwR, capped at 50%, with a point-estimate constraint."
+   "explanation": "ABEL scales limits to CVwR, capped at 50%, with a point-estimate constraint.",
+   "section": "hvd"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "A narrow-therapeutic-index drug such as warfarin may need tighter limits (EMA 90.00–111.11% for AUC).",
    "answer": true,
-   "explanation": "Small exposure differences matter clinically for NTI drugs."
+   "explanation": "Small exposure differences matter clinically for NTI drugs.",
+   "section": "hvd"
   },
   {
    "id": "q6",
@@ -110,7 +115,8 @@
     "Only the kidney cohort met the criteria"
    ],
    "answer": 0,
-   "explanation": "All comparisons met FDA average and scaled BE; EMA NTI limits were narrowly missed for one comparison."
+   "explanation": "All comparisons met FDA average and scaled BE; EMA NTI limits were narrowly missed for one comparison.",
+   "section": "tacro"
   },
   {
    "id": "q7",
@@ -123,7 +129,8 @@
     "Healthy volunteers metabolise drugs faster"
    ],
    "answer": 1,
-   "explanation": "Exceptions include cytotoxic drugs, studied in patients."
+   "explanation": "Exceptions include cytotoxic drugs, studied in patients.",
+   "section": "design"
   }
  ]
 }

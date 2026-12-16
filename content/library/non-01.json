@@ -59,7 +59,8 @@
     "Efficacy"
    ],
    "answer": 2,
-   "explanation": "Phase 0 has no therapeutic intent: it asks how the body handles the drug and whether it reaches its target."
+   "explanation": "Phase 0 has no therapeutic intent: it asks how the body handles the drug and whether it reaches its target.",
+   "section": "zr-trastuzumab"
   },
   {
    "id": "q2",
@@ -72,7 +73,8 @@
     "Exposure is tiny, so an extended single-dose toxicity study in one species is enough"
    ],
    "answer": 3,
-   "explanation": "Reduced preclinical requirements (EMEA 2004, FDA 2006, ICH M3(R2)) are what make comparing several candidates affordable."
+   "explanation": "Reduced preclinical requirements (EMEA 2004, FDA 2006, ICH M3(R2)) are what make comparing several candidates affordable.",
+   "section": "microdosing"
   },
   {
    "id": "q3",
@@ -85,14 +87,16 @@
     "Within a 2-fold range (half to double)"
    ],
    "answer": 3,
-   "explanation": "Microdose studies are judged against a 2-fold rule."
+   "explanation": "Microdose studies are judged against a 2-fold rule.",
+   "section": "primer"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "In CREAM, microdosing predicted therapeutic-dose PK well for every compound, including warfarin's volume of distribution and oral erythromycin.",
    "answer": false,
-   "explanation": "Concordance was good for 3 of 5 (diazepam, midazolam, ZK253); warfarin volume was not predicted and oral erythromycin was undetectable."
+   "explanation": "Concordance was good for 3 of 5 (diazepam, midazolam, ZK253); warfarin volume was not predicted and oral erythromycin was undetectable.",
+   "section": "cream"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "¹⁴C microdosing with accelerator mass spectrometry on 10–15 µl plasma samples, avoiding a research-only therapeutic dose"
    ],
    "answer": 3,
-   "explanation": "Paediatric PK was obtained in 34 infants without a research-only therapeutic dose."
+   "explanation": "Paediatric PK was obtained in 34 infants without a research-only therapeutic dose.",
+   "section": "infant-para"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "The veliparib study shows that a Phase 0 study is not always a microdose: a limited pharmacologic dose was used so a pharmacodynamic effect could be seen.",
    "answer": true,
-   "explanation": "Doses of 10–50 mg inhibited tumour PAR, and 10 mg twice daily was recommended for combination trials."
+   "explanation": "Doses of 10–50 mg inhibited tumour PAR, and 10 mg twice daily was recommended for combination trials.",
+   "section": "veliparib"
   }
  ]
 }

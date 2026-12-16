@@ -47,7 +47,8 @@
     "It never uses biomarkers"
    ],
    "answer": 1,
-   "explanation": "An umbrella is the mirror image of a basket: one disease, one screening panel, many matched drug questions, plus a non-match sub-study."
+   "explanation": "An umbrella is the mirror image of a basket: one disease, one screening panel, many matched drug questions, plus a non-match sub-study.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "The number of drugs"
    ],
    "answer": 2,
-   "explanation": "If a biomarker occurs in 5% and half of matched patients enrol, each enrolled patient costs about 40 screens; the rarest biomarker sets the screening requirement."
+   "explanation": "If a biomarker occurs in 5% and half of matched patients enrol, each enrolled patient costs about 40 screens; the rarest biomarker sets the screening requirement.",
+   "section": "primer"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "In Lung-MAP's first period, most of the 1,864 enrolled patients were registered to a sub-study.",
    "answer": false,
-   "explanation": "Only 655 registered (46.7% of the 1,404 assigned); targeted sub-studies were largely negative, but the infrastructure was kept for new questions."
+   "explanation": "Only 655 registered (46.7% of the 1,404 assigned); targeted sub-studies were largely negative, but the infrastructure was kept for new questions.",
+   "section": "lung-map"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "All patients received sorafenib"
    ],
    "answer": 2,
-   "explanation": "Randomisation probabilities were updated by outcome within biomarker groups, using an 8-week disease control endpoint; sorafenib was favoured in KRAS-mutant tumours."
+   "explanation": "Randomisation probabilities were updated by outcome within biomarker groups, using an 8-week disease control endpoint; sorafenib was favoured in KRAS-mutant tumours.",
+   "section": "battle"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "Slow trials with an OS endpoint can be overtaken by practice; it showed no OS gain and closed after adjuvant osimertinib was approved"
    ],
    "answer": 3,
-   "explanation": "DFS HR was 0.75 (not significant) with no OS benefit; the trial was overtaken by osimertinib's approval."
+   "explanation": "DFS HR was 0.75 (not significant) with no OS benefit; the trial was overtaken by osimertinib's approval.",
+   "section": "alchemist"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "BATTLE's adaptive allocation produced hypotheses, such as sorafenib in KRAS-mutant NSCLC, rather than confirmed proof.",
    "answer": true,
-   "explanation": "Adaptive allocation learns but does not prove; findings need confirmation in later trials."
+   "explanation": "Adaptive allocation learns but does not prove; findings need confirmation in later trials.",
+   "section": "battle"
   }
  ]
 }

@@ -1,0 +1,151 @@
+{
+ "id": "sample-size-survival",
+ "title": "Sample size: time-to-event (log-rank)",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "Events and patients needed to detect a hazard ratio, such as overall or progression-free survival, with uniform accrual and fixed follow-up.",
+ "engine": "survival-events",
+ "inputs": [
+  {
+   "id": "hr",
+   "label": "Hazard ratio to detect",
+   "type": "number",
+   "default": 0.7,
+   "min": 0.1,
+   "max": 0.99,
+   "step": 0.01
+  },
+  {
+   "id": "medC",
+   "label": "Control median",
+   "type": "number",
+   "default": 12,
+   "min": 0.5,
+   "max": 240,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "alpha",
+   "label": "Significance level (alpha)",
+   "type": "number",
+   "default": 5,
+   "min": 0.1,
+   "max": 20,
+   "step": 0.1,
+   "unit": "%"
+  },
+  {
+   "id": "sides",
+   "label": "Test",
+   "type": "select",
+   "default": "2",
+   "options": [
+    {
+     "value": "2",
+     "label": "Two-sided"
+    },
+    {
+     "value": "1",
+     "label": "One-sided"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "label": "Power",
+   "type": "number",
+   "default": 80,
+   "min": 50,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "ratio",
+   "label": "Allocation ratio (treatment : control)",
+   "type": "number",
+   "default": 1,
+   "min": 0.25,
+   "max": 4,
+   "step": 0.25
+  },
+  {
+   "id": "accrual",
+   "label": "Accrual period",
+   "type": "number",
+   "default": 24,
+   "min": 1,
+   "max": 120,
+   "step": 1,
+   "unit": "months"
+  },
+  {
+   "id": "followup",
+   "label": "Additional follow-up after last patient",
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "unit": "months"
+  },
+  {
+   "id": "dropout",
+   "label": "Expected dropout",
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "events",
+   "label": "Events needed",
+   "decimals": 0,
+   "unit": "events"
+  },
+  {
+   "id": "total",
+   "label": "Total to enrol (after dropout)",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nControl",
+   "label": "Control arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nTreatment",
+   "label": "Treatment arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "medT",
+   "label": "Expected treatment median",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "pEvent",
+   "label": "Probability a patient has an event by the analysis",
+   "decimals": 1,
+   "unit": "%"
+  }
+ ],
+ "notes": [
+  "Events from Schoenfeld (1983); patients assume exponential survival, uniform accrual and a fixed analysis time.",
+  "The trial is driven by events: if events accrue slowly, follow-up is extended rather than more patients enrolled.",
+  "For planning and teaching. A trial statistician should confirm the final sample size."
+ ],
+ "references": [
+  "Schoenfeld D. Sample-size formula for the proportional-hazards regression model. Biometrics 1983;39:499–503.",
+  "Collett D. Modelling Survival Data in Medical Research. 3rd ed. CRC Press; 2015."
+ ]
+}

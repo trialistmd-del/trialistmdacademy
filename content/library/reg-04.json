@@ -43,7 +43,8 @@
     "The EMA"
    ],
    "answer": 2,
-   "explanation": "The Commission's authorisation is valid in every member state."
+   "explanation": "The Commission's authorisation is valid in every member state.",
+   "section": "intro"
   },
   {
    "id": "q2",
@@ -56,14 +57,16 @@
     "Copying another regulator's decision automatically"
    ],
    "answer": 0,
-   "explanation": "Examples include Project Orbis, the Access Consortium, the MHRA IRP, India's Rule 101 and ANVISA's IN 289/2024."
+   "explanation": "Examples include Project Orbis, the Access Consortium, the MHRA IRP, India's Rule 101 and ANVISA's IN 289/2024.",
+   "section": "intro"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Published review clocks are a good estimate of real approval times.",
    "answer": false,
-   "explanation": "EMA's 210 active days became a 430-day median in 2024 once clock stops and the Commission decision were included."
+   "explanation": "EMA's 210 active days became a 430-day median in 2024 once clock stops and the Commission decision were included.",
+   "section": "evidence"
   },
   {
    "id": "q4",
@@ -76,7 +79,8 @@
     "0 days: the US is usually first"
    ],
    "answer": 3,
-   "explanation": "At least half of new active substances are filed in the US first."
+   "explanation": "At least half of new active substances are filed in the US first.",
+   "section": "evidence"
   },
   {
    "id": "q5",
@@ -89,14 +93,16 @@
     "PDUFA"
    ],
    "answer": 1,
-   "explanation": "Work-sharing splits the assessment; reliance takes another assessment into account."
+   "explanation": "Work-sharing splits the assessment; reliance takes another assessment into account.",
+   "section": "intro"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "In CIRS data for 2020–2024, about 75% of FDA new active substance approvals used a facilitated pathway.",
    "answer": true,
-   "explanation": "Facilitated pathways are now the majority route at FDA, and common at TGA (63%) and Health Canada (53%)."
+   "explanation": "Facilitated pathways are now the majority route at FDA, and common at TGA (63%) and Health Canada (53%).",
+   "section": "evidence"
   }
  ]
 }

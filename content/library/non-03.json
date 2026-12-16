@@ -59,7 +59,8 @@
     "When the upper bound of the one-sided 95% CI for ΔΔQTc is below 10 ms at every time point"
    ],
    "answer": 3,
-   "explanation": "ΔΔQTc is the placebo- and baseline-corrected change; the threshold of regulatory concern is around 5 ms, tested with a 10 ms bound."
+   "explanation": "ΔΔQTc is the placebo- and baseline-corrected change; the threshold of regulatory concern is around 5 ms, tested with a 10 ms bound.",
+   "section": "moxifloxacin"
   },
   {
    "id": "q2",
@@ -72,14 +73,16 @@
     "As placebo"
    ],
    "answer": 1,
-   "explanation": "In a crossover study of 20 volunteers it raised ΔΔQTc by 7.5–12.5 ms."
+   "explanation": "In a crossover study of 20 volunteers it raised ΔΔQTc by 7.5–12.5 ms.",
+   "section": "moxifloxacin"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Fridericia's correction (QT ÷ ∛RR) is usually preferred to Bazett's because Bazett over-corrects at fast heart rates.",
    "answer": true,
-   "explanation": "QT shortens as heart rate rises, so it must be corrected for the RR interval."
+   "explanation": "QT shortens as heart rate rises, so it must be corrected for the RR interval.",
+   "section": "primer"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "QT studies only in patients"
    ],
    "answer": 1,
-   "explanation": "All 5 QT-positive drugs were detected with 9 participants per drug, leading to ICH E14 Q&A R3 (2015)."
+   "explanation": "All 5 QT-positive drugs were detected with 9 participants per drug, leading to ICH E14 Q&A R3 (2015).",
+   "section": "iqcsrc"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "No change"
    ],
    "answer": 1,
-   "explanation": "Mean ΔΔQTc was 18.5 ms at 60 mg and an estimated 12.6 ms at 40 mg."
+   "explanation": "Mean ΔΔQTc was 18.5 ms at 60 mg and an estimated 12.6 ms at 40 mg.",
+   "section": "citalopram"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "Monoclonal antibodies usually need a dedicated thorough QT study under ICH E14.",
    "answer": false,
-   "explanation": "ICH E14 Q&A R2 (2014) says large proteins have a low likelihood of direct ion-channel block, so a TQT is usually not needed; ECG monitoring remains."
+   "explanation": "ICH E14 Q&A R2 (2014) says large proteins have a low likelihood of direct ion-channel block, so a TQT is usually not needed; ECG monitoring remains.",
+   "section": "mab-qt"
   }
  ]
 }

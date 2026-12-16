@@ -1,0 +1,70 @@
+{
+ "id": "phase2-binomial-ci",
+ "title": "Exact confidence interval for a response rate",
+ "category": "tools",
+ "group": "phase-2",
+ "summary": "Clopper-Pearson exact confidence interval for responders out of patients.",
+ "engine": "binomial-ci",
+ "inputs": [
+  {
+   "id": "x",
+   "label": "Responders",
+   "type": "number",
+   "default": 7,
+   "min": 0,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "n",
+   "label": "Patients",
+   "type": "number",
+   "default": 20,
+   "min": 1,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "conf",
+   "label": "Confidence level",
+   "type": "number",
+   "default": 95,
+   "min": 50,
+   "max": 99.9,
+   "step": 0.1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "p",
+   "label": "Response rate",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "lo",
+   "label": "Lower limit",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "hi",
+   "label": "Upper limit",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "width",
+   "label": "Interval width",
+   "decimals": 1,
+   "unit": "percentage points"
+  }
+ ],
+ "notes": [
+  "Clopper-Pearson intervals are conservative (coverage at least the nominal level). FDA reviews of single-arm trials usually report them."
+ ],
+ "references": [
+  "Clopper CJ, Pearson ES. The use of confidence or fiducial limits illustrated in the case of the binomial. Biometrika 1934;26:404–413."
+ ]
+}

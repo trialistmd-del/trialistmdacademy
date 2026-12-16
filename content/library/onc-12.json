@@ -47,14 +47,16 @@
     "When the point estimates are identical"
    ],
    "answer": 1,
-   "explanation": "The margin is the largest loss of efficacy still acceptable in exchange for another benefit such as less toxicity or shorter treatment."
+   "explanation": "The margin is the largest loss of efficacy still acceptable in exchange for another benefit such as less toxicity or shorter treatment.",
+   "section": "primer"
   },
   {
    "id": "q2",
    "type": "tf",
    "prompt": "In a non-inferiority trial, intention-to-treat analysis is always the conservative choice.",
    "answer": false,
-   "explanation": "Poor adherence, crossover and misclassification make arms look alike, which helps the new arm; per-protocol analyses must agree."
+   "explanation": "Poor adherence, crossover and misclassification make arms look alike, which helps the new arm; per-protocol analyses must agree.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -67,7 +69,8 @@
     "Two endpoints"
    ],
    "answer": 1,
-   "explanation": "The margin must be justified statistically (preserve M1) and clinically (M2, usually smaller)."
+   "explanation": "The margin must be justified statistically (preserve M1) and clinically (M2, usually smaller).",
+   "section": "primer"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "6 months was inferior"
    ],
    "answer": 0,
-   "explanation": "HR 1.07 (90% CI 0.93–1.24) within a 3% absolute margin, with fewer cardiac stops (3% vs 8%)."
+   "explanation": "HR 1.07 (90% CI 0.93–1.24) within a 3% absolute margin, with fewer cardiac stops (3% vs 8%).",
+   "section": "persephone"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "Overall non-inferiority was not shown (HR 1.07, CI 1.00–1.15), but 3 months was non-inferior for CAPOX"
    ],
    "answer": 3,
-   "explanation": "Three months of CAPOX was non-inferior, six months was better for FOLFOX, and grade ≥ 2 neuropathy fell from about 46% to 15%."
+   "explanation": "Three months of CAPOX was non-inferior, six months was better for FOLFOX, and grade ≥ 2 neuropathy fell from about 46% to 15%.",
+   "section": "idea"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "ACOSOG Z0011 showed that omitting axillary dissection did not worsen survival in its population, despite enrolling fewer than half the planned patients.",
    "answer": true,
-   "explanation": "891 of 1,900 planned were randomised; 10-year OS was 86.3% vs 83.6%, and surgical morbidity fell from 70% to 25%. Its main caveat is being underpowered."
+   "explanation": "891 of 1,900 planned were randomised; 10-year OS was 86.3% vs 83.6%, and surgical morbidity fell from 70% to 25%. Its main caveat is being underpowered.",
+   "section": "z0011"
   }
  ]
 }

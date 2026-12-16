@@ -47,7 +47,8 @@
     "It always increases power"
    ],
    "answer": 0,
-   "explanation": "Examples: community health worker programmes, hospital policies."
+   "explanation": "Examples: community health worker programmes, hospital policies.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "100"
    ],
    "answer": 1,
-   "explanation": "DE = 1 + (m − 1)ρ = 1 + 99 × 0.02 = 2.98."
+   "explanation": "DE = 1 + (m − 1)ρ = 1 + 99 × 0.02 = 2.98.",
+   "section": "icc"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "A 75% reduction (IRR 0.25) vs dry cord care"
    ],
    "answer": 3,
-   "explanation": "Neonatal mortality was also 24% lower overall and 34% lower if enrolled within 24 h."
+   "explanation": "Neonatal mortality was also 24% lower overall and 34% lower if enrolled within 24 h.",
+   "section": "nepal"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "The intervention effect is confounded with calendar time unless time is modelled"
    ],
    "answer": 3,
-   "explanation": "Later periods have more clusters on the intervention."
+   "explanation": "Later periods have more clusters on the intervention.",
+   "section": "sw"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Analysing a cluster trial as if individuals were randomised gives confidence intervals that are too narrow.",
    "answer": true,
-   "explanation": "Clustering must be accounted for with mixed models or GEE."
+   "explanation": "Clustering must be accounted for with mixed models or GEE.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "More, smaller clusters rather than fewer, larger ones"
    ],
    "answer": 3,
-   "explanation": "The design effect grows with cluster size."
+   "explanation": "The design effect grows with cluster size.",
+   "section": "icc"
   }
  ]
 }

@@ -47,7 +47,8 @@
     "Patients drop out of one arm into another"
    ],
    "answer": 0,
-   "explanation": "Later patients go only to arms still in contention."
+   "explanation": "Later patients go only to arms still in contention.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "The high-dose rifampicin arm"
    ],
    "answer": 2,
-   "explanation": "They failed the prespecified efficacy thresholds."
+   "explanation": "They failed the prespecified efficacy thresholds.",
+   "section": "tb"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "All subgroups had identical effects"
    ],
    "answer": 1,
-   "explanation": "Ventilated RR 0.64; oxygen RR 0.82; no oxygen RR 1.19."
+   "explanation": "Ventilated RR 0.64; oxygen RR 0.82; no oxygen RR 1.19.",
+   "section": "recovery"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "Concurrent controls are cheaper"
    ],
    "answer": 1,
-   "explanation": "Time trends can bias non-concurrent comparisons."
+   "explanation": "Time trends can bias non-concurrent comparisons.",
+   "section": "error"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "An arm continuing to stage 2 of a MAMS trial is proof that the treatment works.",
    "answer": false,
-   "explanation": "Continuing is a screening decision; confirmation comes at the final analysis."
+   "explanation": "Continuing is a screening decision; confirmation comes at the final analysis.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "It had more patients"
    ],
    "answer": 2,
-   "explanation": "Selection bias: confirm with new patients."
+   "explanation": "Selection bias: confirm with new patients.",
+   "section": "error"
   }
  ]
 }

@@ -1,0 +1,173 @@
+{
+ "id": "analysis-multiplicity",
+ "title": "Multiplicity: Holm and Hochberg adjustments",
+ "category": "tools",
+ "group": "analysis",
+ "summary": "Adjusted p-values for up to five hypotheses, and how many are rejected by Bonferroni, Holm and Hochberg.",
+ "engine": "multiplicity",
+ "inputs": [
+  {
+   "id": "m",
+   "label": "Number of hypotheses",
+   "type": "select",
+   "default": "3",
+   "options": [
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    }
+   ]
+  },
+  {
+   "id": "alpha",
+   "label": "Family-wise alpha",
+   "type": "number",
+   "default": 5,
+   "min": 0.1,
+   "max": 20,
+   "step": 0.1,
+   "unit": "%"
+  },
+  {
+   "id": "p1",
+   "label": "p-value, hypothesis 1",
+   "type": "number",
+   "default": 0.01,
+   "min": 0,
+   "max": 1,
+   "step": 0.0001
+  },
+  {
+   "id": "p2",
+   "label": "p-value, hypothesis 2",
+   "type": "number",
+   "default": 0.04,
+   "min": 0,
+   "max": 1,
+   "step": 0.0001
+  },
+  {
+   "id": "p3",
+   "label": "p-value, hypothesis 3",
+   "type": "number",
+   "default": 0.03,
+   "min": 0,
+   "max": 1,
+   "step": 0.0001,
+   "help": "Ignored if beyond the number of hypotheses chosen above."
+  },
+  {
+   "id": "p4",
+   "label": "p-value, hypothesis 4",
+   "type": "number",
+   "default": 0.2,
+   "min": 0,
+   "max": 1,
+   "step": 0.0001,
+   "help": "Ignored if beyond the number of hypotheses chosen above."
+  },
+  {
+   "id": "p5",
+   "label": "p-value, hypothesis 5",
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.0001,
+   "help": "Ignored if beyond the number of hypotheses chosen above."
+  }
+ ],
+ "outputs": [
+  {
+   "id": "bonf",
+   "label": "Bonferroni threshold per hypothesis",
+   "decimals": 4
+  },
+  {
+   "id": "nBonf",
+   "label": "Rejected by Bonferroni",
+   "decimals": 0
+  },
+  {
+   "id": "nHolm",
+   "label": "Rejected by Holm",
+   "decimals": 0
+  },
+  {
+   "id": "nHoch",
+   "label": "Rejected by Hochberg",
+   "decimals": 0
+  },
+  {
+   "id": "holm1",
+   "label": "Holm adjusted p, hypothesis 1",
+   "decimals": 4
+  },
+  {
+   "id": "holm2",
+   "label": "Holm adjusted p, hypothesis 2",
+   "decimals": 4
+  },
+  {
+   "id": "holm3",
+   "label": "Holm adjusted p, hypothesis 3",
+   "decimals": 4
+  },
+  {
+   "id": "holm4",
+   "label": "Holm adjusted p, hypothesis 4",
+   "decimals": 4
+  },
+  {
+   "id": "holm5",
+   "label": "Holm adjusted p, hypothesis 5",
+   "decimals": 4
+  },
+  {
+   "id": "hoch1",
+   "label": "Hochberg adjusted p, hypothesis 1",
+   "decimals": 4
+  },
+  {
+   "id": "hoch2",
+   "label": "Hochberg adjusted p, hypothesis 2",
+   "decimals": 4
+  },
+  {
+   "id": "hoch3",
+   "label": "Hochberg adjusted p, hypothesis 3",
+   "decimals": 4
+  },
+  {
+   "id": "hoch4",
+   "label": "Hochberg adjusted p, hypothesis 4",
+   "decimals": 4
+  },
+  {
+   "id": "hoch5",
+   "label": "Hochberg adjusted p, hypothesis 5",
+   "decimals": 4
+  }
+ ],
+ "notes": [
+  "Reject a hypothesis when its adjusted p is at or below alpha. Hochberg is more powerful than Holm but assumes independent or positively dependent tests.",
+  "Confirmatory trials often use gatekeeping or graphical procedures instead (FDA 2022 multiple endpoints guidance)."
+ ],
+ "references": [
+  "Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat 1979;6:65–70.",
+  "Hochberg Y. A sharper Bonferroni procedure for multiple tests of significance. Biometrika 1988;75:800–802.",
+  "US FDA. Multiple Endpoints in Clinical Trials. Guidance for industry, 2022."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "sample-size-crossover",
+ "title": "Sample size: 2×2 crossover vs parallel",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "How many fewer patients a crossover needs, given the within-patient correlation.",
+ "engine": "crossover",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Total patients a parallel trial would need",
+   "type": "number",
+   "default": 120,
+   "min": 4,
+   "max": 100000,
+   "step": 2,
+   "unit": "patients"
+  },
+  {
+   "id": "rho",
+   "label": "Within-patient correlation between periods",
+   "type": "number",
+   "default": 0.6,
+   "min": 0,
+   "max": 0.95,
+   "step": 0.05
+  }
+ ],
+ "outputs": [
+  {
+   "id": "nCross",
+   "label": "Patients needed in a 2×2 crossover",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nPar",
+   "label": "Patients in the parallel trial",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "saving",
+   "label": "Fewer patients",
+   "decimals": 0,
+   "unit": "%"
+  }
+ ],
+ "notes": [
+  "Approximation for a continuous outcome with adequate washout and no carryover: n_crossover ≈ n_parallel × (1 − ρ) / 2."
+ ],
+ "references": [
+  "Senn S. Cross-over Trials in Clinical Research. 2nd ed. Wiley; 2002."
+ ]
+}

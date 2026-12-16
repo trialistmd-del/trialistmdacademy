@@ -47,7 +47,8 @@
     "The risk difference (or relative risk) between arms with a 95% CI"
    ],
    "answer": 3,
-   "explanation": "Left panel: incidence; right panel: difference with uncertainty."
+   "explanation": "Left panel: incidence; right panel: difference with uncertainty.",
+   "section": "dot"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "Grade ≥3 events within any-grade events"
    ],
    "answer": 3,
-   "explanation": "Severity matters as much as frequency."
+   "explanation": "Severity matters as much as frequency.",
+   "section": "fly"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "Upper left"
    ],
    "answer": 0,
-   "explanation": "Hepatocellular injury with jaundice."
+   "explanation": "Hepatocellular injury with jaundice.",
+   "section": "edish"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "A confirmed Hy's law case"
    ],
    "answer": 1,
-   "explanation": "An excess on drug suggests liver-injury potential."
+   "explanation": "An excess on drug suggests liver-injury potential.",
+   "section": "edish"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Patients on a drug for three times longer than placebo can report more AEs simply because of longer exposure.",
    "answer": true,
-   "explanation": "Exposure-adjusted incidence rates correct for this."
+   "explanation": "Exposure-adjusted incidence rates correct for this.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "P-values are not allowed for safety"
    ],
    "answer": 1,
-   "explanation": "Safety graphics show signals; they do not settle them."
+   "explanation": "Safety graphics show signals; they do not settle them.",
+   "section": "why"
   }
  ]
 }

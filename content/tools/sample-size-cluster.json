@@ -1,0 +1,70 @@
+{
+ "id": "sample-size-cluster",
+ "title": "Sample size: cluster randomised trials",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "Inflate an individually randomised sample size for clustering with the design effect.",
+ "engine": "cluster",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Total sample size if individually randomised",
+   "type": "number",
+   "default": 800,
+   "min": 2,
+   "max": 100000,
+   "step": 1,
+   "unit": "participants"
+  },
+  {
+   "id": "m",
+   "label": "Average cluster size",
+   "type": "number",
+   "default": 40,
+   "min": 1,
+   "max": 10000,
+   "step": 1
+  },
+  {
+   "id": "icc",
+   "label": "Intracluster correlation (ICC)",
+   "type": "number",
+   "default": 0.02,
+   "min": 0,
+   "max": 0.99,
+   "step": 0.005
+  }
+ ],
+ "outputs": [
+  {
+   "id": "de",
+   "label": "Design effect",
+   "decimals": 2
+  },
+  {
+   "id": "total",
+   "label": "Participants needed",
+   "decimals": 0,
+   "unit": "participants"
+  },
+  {
+   "id": "clusters",
+   "label": "Clusters needed (all arms)",
+   "decimals": 0,
+   "unit": "clusters"
+  },
+  {
+   "id": "perArm",
+   "label": "Clusters per arm (two arms)",
+   "decimals": 0,
+   "unit": "clusters"
+  }
+ ],
+ "notes": [
+  "Design effect = 1 + (m − 1) × ICC, equal cluster sizes. Unequal cluster sizes increase it further.",
+  "Trials with fewer than about 4–6 clusters per arm are unreliable whatever the calculation says."
+ ],
+ "references": [
+  "Campbell MK, et al. CONSORT 2010 statement: extension to cluster randomised trials. BMJ 2012;345:e5661."
+ ]
+}

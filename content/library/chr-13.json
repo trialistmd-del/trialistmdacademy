@@ -43,7 +43,8 @@
     "Model-based estimates (e.g. from MMRM), adjusted for covariates and missing-data assumptions"
    ],
    "answer": 3,
-   "explanation": "The caption should say which is plotted."
+   "explanation": "The caption should say which is plotted.",
+   "section": "means"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "The MCID"
    ],
    "answer": 1,
-   "explanation": "Some placebo patients improve more than the average drug patient."
+   "explanation": "Some placebo patients improve more than the average drug patient.",
+   "section": "spag"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "The number of drop-outs"
    ],
    "answer": 1,
-   "explanation": "eCDF plots show every responder threshold at once."
+   "explanation": "eCDF plots show every responder threshold at once.",
+   "section": "cdf"
   },
   {
    "id": "q4",
@@ -82,7 +85,8 @@
     "Completers are randomised again"
    ],
    "answer": 1,
-   "explanation": "Completers are a selected group."
+   "explanation": "Completers are a selected group.",
+   "section": "estimand"
   },
   {
    "id": "q5",
@@ -95,14 +99,16 @@
     "ICH E6(R3)"
    ],
    "answer": 2,
-   "explanation": "ICH E9(R1), 2019."
+   "explanation": "ICH E9(R1), 2019.",
+   "section": "traps"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "A statistically significant mean difference is always clinically important.",
    "answer": false,
-   "explanation": "Compare with the minimal clinically important difference."
+   "explanation": "Compare with the minimal clinically important difference.",
+   "section": "means"
   }
  ]
 }

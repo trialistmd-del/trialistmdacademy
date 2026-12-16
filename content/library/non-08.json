@@ -59,7 +59,8 @@
     "No need for randomisation"
    ],
    "answer": 2,
-   "explanation": "For 3 questions of 100 per arm, separate trials need 600 patients; a shared control with 1:1 allocation needs 400."
+   "explanation": "For 3 questions of 100 per arm, separate trials need 600 patients; a shared control with 1:1 allocation needs 400.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -72,7 +73,8 @@
     "A control patient randomised before an experimental arm existed"
    ],
    "answer": 3,
-   "explanation": "Non-concurrent controls raise time-trend and changing standard-of-care issues; PRINCIPLE's analysis included them."
+   "explanation": "Non-concurrent controls raise time-trend and changing standard-of-care issues; PRINCIPLE's analysis included them.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -85,14 +87,16 @@
     "Lower 28-day mortality (rate ratio 0.83), with the largest benefit in ventilated patients"
    ],
    "answer": 3,
-   "explanation": "The answer came in under three months using a pragmatic 2:1 usual-care allocation; ventilated patients had RR 0.64."
+   "explanation": "The answer came in under three months using a pragmatic 2:1 usual-care allocation; ventilated patients had RR 0.64.",
+   "section": "recovery-dex"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "The therapeutic heparin trial in severe COVID-19 was formed by harmonising three platforms into one trial, and stopped for futility.",
    "answer": true,
-   "explanation": "Median organ support-free days were 1 vs 4 (OR 0.83); major bleeding was 3.8% vs 2.3%."
+   "explanation": "Median organ support-free days were 1 vs 4 (OR 0.83); major bleeding was 3.8% vs 2.3%.",
+   "section": "heparin"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "It was never completed"
    ],
    "answer": 1,
-   "explanation": "26,411 people were randomised and 94% had at least three vaccine doses: a very large null result."
+   "explanation": "26,411 people were randomised and 94% had at least three vaccine doses: a very large null result.",
+   "section": "panoramic"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "DIAN-TU used a pooled, shared placebo across drug arms in a rare genetic form of Alzheimer's disease.",
    "answer": true,
-   "explanation": "Within each arm allocation was 3:1 drug to placebo; neither gantenerumab nor solanezumab slowed cognitive decline."
+   "explanation": "Within each arm allocation was 3:1 drug to placebo; neither gantenerumab nor solanezumab slowed cognitive decline.",
+   "section": "dian-tu"
   }
  ]
 }

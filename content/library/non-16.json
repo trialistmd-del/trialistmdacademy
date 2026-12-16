@@ -63,7 +63,8 @@
     "The highest systemic exposure under worst-case use (extensive, frequent application)"
    ],
    "answer": 3,
-   "explanation": "Exposure is compared with a threshold for systemic effects to give an exposure margin."
+   "explanation": "Exposure is compared with a threshold for systemic effects to give an exposure margin.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -76,7 +77,8 @@
     "A large SD (309 nM) and higher values in patients with very high BSA mean individual exposures matter"
    ],
    "answer": 3,
-   "explanation": "The margin on the mean is about 2.7, but mean + 2 SD exceeds the threshold."
+   "explanation": "The margin on the mean is about 2.7, but mean + 2 SD exceeds the threshold.",
+   "section": "primer"
   },
   {
    "id": "q3",
@@ -89,14 +91,16 @@
     "Human repeat insult patch test (HRIPT)"
    ],
    "answer": 3,
-   "explanation": "HRIPT has induction, rest and challenge phases; photosafety testing follows ICH S10."
+   "explanation": "HRIPT has induction, rest and challenge phases; photosafety testing follows ICH S10.",
+   "section": "local-tolerance"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "The vasoconstrictor (skin-blanching) assay can show bioequivalence of a generic topical corticosteroid without a clinical endpoint trial.",
    "answer": true,
-   "explanation": "FDA's final guidance was issued on 13 July 2026, after a 1995 guidance and a 2022 draft."
+   "explanation": "FDA's final guidance was issued on 13 July 2026, after a 1995 guidance and a 2022 draft.",
+   "section": "vca"
   },
   {
    "id": "q5",
@@ -109,7 +113,8 @@
     "Regulators prohibit placebo"
    ],
    "answer": 2,
-   "explanation": "Pivotal programmes (PSOARING, DERMIS, TRuE-AD) used 2:1 or 2:2:1 drug:vehicle with twin replication."
+   "explanation": "Pivotal programmes (PSOARING, DERMIS, TRuE-AD) used 2:1 or 2:2:1 drug:vehicle with twin replication.",
+   "section": "infocus"
   },
   {
    "id": "q6",
@@ -122,7 +127,8 @@
     "Worse than 0.75% cream in both trials"
    ],
    "answer": 2,
-   "explanation": "Itch also fell within 12 hours of the first 1.5% application."
+   "explanation": "Itch also fell within 12 hours of the first 1.5% application.",
+   "section": "true-ad"
   }
  ]
 }

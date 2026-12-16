@@ -59,7 +59,8 @@
     "Long-term safety data"
    ],
    "answer": 1,
-   "explanation": "It is small and short, using surrogates, sensitive scales or enriched events to maximise signal per patient."
+   "explanation": "It is small and short, using surrogates, sensitive scales or enriched events to maximise signal per patient.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -72,14 +73,16 @@
     "By a crossover design"
    ],
    "answer": 0,
-   "explanation": "Exacerbations occurred in 6% on dupilumab vs 44% on placebo (87% reduction)."
+   "explanation": "Exacerbations occurred in 6% on dupilumab vs 44% on placebo (87% reduction).",
+   "section": "dupi-asthma"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Ketamine's antidepressant effect was shown in only 7 patients because a crossover design makes each patient their own control.",
    "answer": true,
-   "explanation": "HDRS fell 14 points within 72 h after ketamine versus 0 after saline; the within-person SD is smaller."
+   "explanation": "HDRS fell 14 points within 72 h after ketamine versus 0 after saline; the within-person SD is smaller.",
+   "section": "ketamine"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "It is slow to change"
    ],
    "answer": 0,
-   "explanation": "LDL-C fell 40–72% with every-2-week dosing versus 5% on placebo over 12 weeks."
+   "explanation": "LDL-C fell 40–72% with every-2-week dosing versus 5% on placebo over 12 weeks.",
+   "section": "alirocumab"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "One mechanism (IL-17A) across three diseases: psoriasis, RA and uveitis"
    ],
    "answer": 3,
-   "explanation": "Responses were clinically relevant but variable across the three diseases; the risk of this design is small groups."
+   "explanation": "Responses were clinically relevant but variable across the three diseases; the risk of this design is small groups.",
+   "section": "secukinumab-poc"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "A dose-dependent fall in brain amyloid on PET in aducanumab's PRIME study proved clinical benefit in Alzheimer's disease.",
    "answer": false,
-   "explanation": "Imaging biomarkers must be interpreted cautiously: a biomarker effect may not translate into clinical benefit."
+   "explanation": "Imaging biomarkers must be interpreted cautiously: a biomarker effect may not translate into clinical benefit.",
+   "section": "prime"
   }
  ]
 }

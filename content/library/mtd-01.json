@@ -51,7 +51,8 @@
     "So staff cannot predict the last allocations in a block"
    ],
    "answer": 3,
-   "explanation": "With a fixed, known block size the final allocation in each block can be deduced."
+   "explanation": "With a fixed, known block size the final allocation in each block can be deduced.",
+   "section": "traps"
   },
   {
    "id": "q2",
@@ -64,7 +65,8 @@
     "Assigns patients alternately"
    ],
    "answer": 0,
-   "explanation": "Minimisation balances many factors at once; a weighted coin keeps it unpredictable."
+   "explanation": "Minimisation balances many factors at once; a weighted coin keeps it unpredictable.",
+   "section": "methods"
   },
   {
    "id": "q3",
@@ -77,7 +79,8 @@
     "About 50% more"
    ],
    "answer": 0,
-   "explanation": "Efficiency is 4k/(1+k)² = 8/9 = 89%, so about 1/0.89 ≈ 1.125 times as many patients."
+   "explanation": "Efficiency is 4k/(1+k)² = 8/9 = 89%, so about 1/0.89 ≈ 1.125 times as many patients.",
+   "section": "unequal"
   },
   {
    "id": "q4",
@@ -90,14 +93,16 @@
     "The same size"
    ],
    "answer": 2,
-   "explanation": "The √k rule: the control gets √k patients per patient in each experimental arm."
+   "explanation": "The √k rule: the control gets √k patients per patient in each experimental arm.",
+   "section": "unequal"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Allocation by date of birth or hospital number counts as randomisation if it produces balanced groups.",
    "answer": false,
-   "explanation": "It is quasi-random and predictable, so allocation cannot be concealed."
+   "explanation": "It is quasi-random and predictable, so allocation cannot be concealed.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -110,7 +115,8 @@
     "Ignoring them gives standard errors that are too large and loses power"
    ],
    "answer": 3,
-   "explanation": "The analysis should reflect the randomisation design."
+   "explanation": "The analysis should reflect the randomisation design.",
+   "section": "traps"
   }
  ]
 }

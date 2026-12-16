@@ -1,0 +1,140 @@
+{
+ "id": "fih-hed-mrsd",
+ "title": "First-in-human dose: HED and MRSD from the NOAEL",
+ "category": "tools",
+ "group": "first-in-human",
+ "summary": "Converts the NOAEL in the most appropriate species to a human equivalent dose by body surface area, then applies a safety factor to give the maximum recommended starting dose.",
+ "engine": "hed-mrsd",
+ "inputs": [
+  {
+   "id": "species",
+   "label": "Species",
+   "type": "select",
+   "default": "rat",
+   "options": [
+    {
+     "value": "mouse",
+     "label": "Mouse (Km 3)"
+    },
+    {
+     "value": "hamster",
+     "label": "Hamster (Km 5)"
+    },
+    {
+     "value": "rat",
+     "label": "Rat (Km 6)"
+    },
+    {
+     "value": "ferret",
+     "label": "Ferret (Km 7)"
+    },
+    {
+     "value": "guineapig",
+     "label": "Guinea pig (Km 8)"
+    },
+    {
+     "value": "rabbit",
+     "label": "Rabbit (Km 12)"
+    },
+    {
+     "value": "dog",
+     "label": "Dog (Km 20)"
+    },
+    {
+     "value": "monkey",
+     "label": "Monkey, e.g. cynomolgus or rhesus (Km 12)"
+    },
+    {
+     "value": "marmoset",
+     "label": "Marmoset (Km 6)"
+    },
+    {
+     "value": "squirrel",
+     "label": "Squirrel monkey (Km 7)"
+    },
+    {
+     "value": "baboon",
+     "label": "Baboon (Km 20)"
+    },
+    {
+     "value": "micropig",
+     "label": "Micro-pig (Km 27)"
+    },
+    {
+     "value": "minipig",
+     "label": "Mini-pig (Km 35)"
+    }
+   ]
+  },
+  {
+   "id": "noael",
+   "label": "NOAEL",
+   "type": "number",
+   "default": 50,
+   "min": 0.001,
+   "max": 100000,
+   "step": 0.001,
+   "unit": "mg/kg"
+  },
+  {
+   "id": "sf",
+   "label": "Safety factor",
+   "type": "number",
+   "default": 10,
+   "min": 1,
+   "max": 1000,
+   "step": 1,
+   "help": "Default 10; increase for steep dose-response, novel targets or irreversible toxicity."
+  },
+  {
+   "id": "weight",
+   "label": "Human body weight",
+   "type": "number",
+   "default": 60,
+   "min": 20,
+   "max": 150,
+   "step": 1,
+   "unit": "kg"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "hed",
+   "label": "Human equivalent dose",
+   "decimals": 3,
+   "unit": "mg/kg"
+  },
+  {
+   "id": "hedM2",
+   "label": "Human equivalent dose",
+   "decimals": 1,
+   "unit": "mg/m²"
+  },
+  {
+   "id": "mrsd",
+   "label": "Maximum recommended starting dose",
+   "decimals": 4,
+   "unit": "mg/kg"
+  },
+  {
+   "id": "mrsdMg",
+   "label": "MRSD for the chosen body weight",
+   "decimals": 3,
+   "unit": "mg"
+  },
+  {
+   "id": "factor",
+   "label": "Animal dose is divided by",
+   "decimals": 2
+  }
+ ],
+ "notes": [
+  "HED = NOAEL × (animal Km / human Km 37). FDA Table 1 divisors are rounded (rat 6.2, dog 1.8), so results differ slightly in the third digit.",
+  "Body-surface-area scaling does not apply to proteins over 100 kDa given intravascularly; those are scaled by mg/kg. For high-risk biologics, use the MABEL calculator as well and choose the lower dose.",
+  "Educational; the starting dose must be justified in the IB and agreed with the regulator."
+ ],
+ "references": [
+  "US FDA. Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers. Guidance for industry, July 2005.",
+  "EMA. Guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials. EMEA/CHMP/SWP/28367/07 Rev. 1, 2017."
+ ]
+}

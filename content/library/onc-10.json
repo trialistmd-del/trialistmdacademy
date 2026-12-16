@@ -47,7 +47,8 @@
     "Because patients choose their treatment"
    ],
    "answer": 2,
-   "explanation": "Randomisation removes selection bias; stratification tightens balance on key prognostic factors and blinding protects assessment."
+   "explanation": "Randomisation removes selection bias; stratification tightens balance on key prognostic factors and blinding protects assessment.",
+   "section": "infocus"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "The number of sites"
    ],
    "answer": 2,
-   "explanation": "Schoenfeld's formula gives the events needed to detect a hazard ratio; patient numbers then follow from accrual and follow-up."
+   "explanation": "Schoenfeld's formula gives the events needed to detect a hazard ratio; patient numbers then follow from accrual and follow-up.",
+   "section": "primer"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Moving from 1:1 to 2:1 allocation, as PALOMA-2 did, costs about 12.5% more events for the same power.",
    "answer": true,
-   "explanation": "p(1−p) falls from 0.25 to 0.222; at 3:1 the penalty is about 33%."
+   "explanation": "p(1−p) falls from 0.25 to 0.222; at 3:1 the penalty is about 33%.",
+   "section": "primer"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "Factorial allocation"
    ],
    "answer": 1,
-   "explanation": "Enrichment concentrated the effect: PFS HR 0.50 and OS HR 0.62, with 5-year OS 31.9% vs 16.3% despite 66% crossover."
+   "explanation": "Enrichment concentrated the effect: PFS HR 0.50 and OS HR 0.62, with 5-year OS 31.9% vs 16.3% despite 66% crossover.",
+   "section": "keynote-024"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "It was worse with palbociclib"
    ],
    "answer": 0,
-   "explanation": "PFS improved from 14.5 to 24.8 months (HR 0.58), but final OS was 53.9 vs 51.2 months: the PFS-versus-OS gap."
+   "explanation": "PFS improved from 14.5 to 24.8 months (HR 0.58), but final OS was 53.9 vs 51.2 months: the PFS-versus-OS gap.",
+   "section": "paloma-2"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "CheckMate 067 compared nivolumab plus ipilimumab and nivolumab alone each with a shared ipilimumab control, with α split across PFS and OS.",
    "answer": true,
-   "explanation": "Both nivolumab-containing arms beat ipilimumab on PFS and OS; the combination-versus-nivolumab comparison was descriptive."
+   "explanation": "Both nivolumab-containing arms beat ipilimumab on PFS and OS; the combination-versus-nivolumab comparison was descriptive.",
+   "section": "checkmate-067"
   }
  ]
 }

@@ -1,0 +1,75 @@
+{
+ "id": "ops-screening-funnel",
+ "title": "Screening funnel",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Patients to pre-screen, screen and randomise to deliver the completers the analysis needs.",
+ "engine": "screening-funnel",
+ "inputs": [
+  {
+   "id": "completers",
+   "label": "Completers required",
+   "type": "number",
+   "default": 200,
+   "min": 1,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "dropout",
+   "label": "Dropout after randomisation",
+   "type": "number",
+   "default": 15,
+   "min": 0,
+   "max": 90,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "sf",
+   "label": "Screen failure rate",
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 95,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "prescreen",
+   "label": "Pre-screening attrition (e.g. not interested, ineligible on records)",
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "randomised",
+   "label": "Patients to randomise",
+   "decimals": 0
+  },
+  {
+   "id": "screened",
+   "label": "Patients to screen",
+   "decimals": 0
+  },
+  {
+   "id": "failures",
+   "label": "Expected screen failures",
+   "decimals": 0
+  },
+  {
+   "id": "prescreened",
+   "label": "Patients to pre-screen",
+   "decimals": 0
+  }
+ ],
+ "notes": [
+  "Each stage divides by (1 − loss rate). Use the screen failure rate seen in similar trials at the same sites where possible."
+ ],
+ "references": []
+}

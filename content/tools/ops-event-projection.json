@@ -1,0 +1,98 @@
+{
+ "id": "ops-event-projection",
+ "title": "Event-driven timeline",
+ "category": "tools",
+ "group": "execution",
+ "summary": "When a time-to-event trial will reach its target number of events, given enrolment and survival assumptions.",
+ "engine": "event-projection",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Patients enrolled",
+   "type": "number",
+   "default": 400,
+   "min": 2,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "accrual",
+   "label": "Enrolment period",
+   "type": "number",
+   "default": 24,
+   "min": 1,
+   "max": 120,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "ratio",
+   "label": "Allocation ratio (treatment : control)",
+   "type": "number",
+   "default": 1,
+   "min": 0.25,
+   "max": 4,
+   "step": 0.25
+  },
+  {
+   "id": "medC",
+   "label": "Control median",
+   "type": "number",
+   "default": 12,
+   "min": 0.5,
+   "max": 240,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "hr",
+   "label": "Expected hazard ratio",
+   "type": "number",
+   "default": 0.7,
+   "min": 0.05,
+   "max": 3,
+   "step": 0.01
+  },
+  {
+   "id": "events",
+   "label": "Target events",
+   "type": "number",
+   "default": 250,
+   "min": 1,
+   "max": 100000,
+   "step": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "months",
+   "label": "Months from first patient in to target events",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "afterAccrual",
+   "label": "Months after the end of enrolment",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "atAccrual",
+   "label": "Events expected at the end of enrolment",
+   "decimals": 0,
+   "unit": "events"
+  },
+  {
+   "id": "maxEvents",
+   "label": "Maximum events possible (everyone has an event)",
+   "decimals": 0,
+   "unit": "events"
+  }
+ ],
+ "notes": [
+  "Uniform enrolment and exponential event times, no dropout. Blinded event monitoring during the trial replaces these assumptions with observed pooled data."
+ ],
+ "references": [
+  "Bagiella E, Heitjan DF. Predicting analysis times in randomized clinical trials. Stat Med 2001;20:2055–2063."
+ ]
+}

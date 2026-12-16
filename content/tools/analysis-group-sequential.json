@@ -1,0 +1,110 @@
+{
+ "id": "analysis-group-sequential",
+ "title": "Interim analysis boundaries",
+ "category": "tools",
+ "group": "analysis",
+ "summary": "O'Brien-Fleming or Pocock efficacy boundaries for equally spaced interim analyses, two-sided alpha 5%.",
+ "engine": "group-sequential",
+ "inputs": [
+  {
+   "id": "method",
+   "label": "Boundary",
+   "type": "select",
+   "default": "obf",
+   "options": [
+    {
+     "value": "obf",
+     "label": "O'Brien-Fleming"
+    },
+    {
+     "value": "pocock",
+     "label": "Pocock"
+    }
+   ]
+  },
+  {
+   "id": "looks",
+   "label": "Number of analyses (including final)",
+   "type": "select",
+   "default": "3",
+   "options": [
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    }
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "id": "z1",
+   "label": "Analysis 1: z boundary",
+   "decimals": 3
+  },
+  {
+   "id": "p1",
+   "label": "Analysis 1: nominal two-sided p",
+   "decimals": 5
+  },
+  {
+   "id": "z2",
+   "label": "Analysis 2: z boundary",
+   "decimals": 3
+  },
+  {
+   "id": "p2",
+   "label": "Analysis 2: nominal two-sided p",
+   "decimals": 5
+  },
+  {
+   "id": "z3",
+   "label": "Analysis 3: z boundary",
+   "decimals": 3
+  },
+  {
+   "id": "p3",
+   "label": "Analysis 3: nominal two-sided p",
+   "decimals": 5
+  },
+  {
+   "id": "z4",
+   "label": "Analysis 4: z boundary",
+   "decimals": 3
+  },
+  {
+   "id": "p4",
+   "label": "Analysis 4: nominal two-sided p",
+   "decimals": 5
+  },
+  {
+   "id": "z5",
+   "label": "Analysis 5: z boundary",
+   "decimals": 3
+  },
+  {
+   "id": "p5",
+   "label": "Analysis 5: nominal two-sided p",
+   "decimals": 5
+  }
+ ],
+ "notes": [
+  "Constants for two-sided alpha 0.05 from Jennison and Turnbull (2000), Table 2.3. Unequal spacing needs an alpha-spending function (Lan-DeMets).",
+  "O'Brien-Fleming keeps the final boundary close to 1.96; Pocock spends alpha evenly and makes the final test harder."
+ ],
+ "references": [
+  "Jennison C, Turnbull BW. Group Sequential Methods with Applications to Clinical Trials. Chapman & Hall/CRC; 2000.",
+  "O'Brien PC, Fleming TR. A multiple testing procedure for clinical trials. Biometrics 1979;35:549–556."
+ ]
+}

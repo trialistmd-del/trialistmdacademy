@@ -23,7 +23,7 @@ export default function ToolForm({ engine, inputs, outputs }: { engine: string; 
     if (!fn || Object.keys(errors).length) return null;
     try {
       const r = fn(Object.fromEntries(Object.entries(values).map(([k, v]) => [k, isNaN(Number(v)) ? v : Number(v)])));
-      return Object.values(r).every(x => Number.isFinite(x)) ? r : null;
+      return Number.isFinite(r[outputs[0].id]) ? r : null;
     } catch { return null; }
   }, [fn, values, errors]);
 
@@ -52,13 +52,13 @@ export default function ToolForm({ engine, inputs, outputs }: { engine: string; 
         <h2 id="out-h" style={{ fontSize: 24, margin: 0 }}>Result</h2>
         {result ? (
           <dl style={{ margin: 0 }}>
-            {outputs.map(o => (
+            {outputs.filter(o => !(/^(z|p|holm|hoch)\d$/.test(o.id) && !Number.isFinite(result[o.id]))).map(o => (
               <div key={o.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, borderBottom: '1px solid var(--divider)', padding: '8px 0' }}>
-                <dt>{o.label}</dt><dd style={{ margin: 0, fontWeight: 700 }}>{result[o.id]?.toFixed(o.decimals)}{o.unit ? ` ${o.unit}` : ''}</dd>
+                <dt>{o.label}</dt><dd style={{ margin: 0, fontWeight: 700, textAlign: 'right' }}>{Number.isFinite(result[o.id]) ? <>{result[o.id].toLocaleString('en-GB', { minimumFractionDigits: o.decimals, maximumFractionDigits: o.decimals })}{o.unit ? ` ${o.unit}` : ''}</> : '—'}</dd>
               </div>
             ))}
           </dl>
-        ) : <p>Check the highlighted inputs; for proportions, the two rates must differ.</p>}
+        ) : <p>No result for these inputs. Check the highlighted fields; for example, two rates must differ, a margin must leave room for the expected difference, and counts cannot exceed totals.</p>}
       </section>
     </div>
   );

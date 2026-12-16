@@ -47,7 +47,8 @@
     "Biosimilars have no reference product"
    ],
    "answer": 0,
-   "explanation": "The standard is \"highly similar, with no clinically meaningful differences\"."
+   "explanation": "The standard is \"highly similar, with no clinically meaningful differences\".",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "Comparative analytical assessment"
    ],
    "answer": 3,
-   "explanation": "Analytics are the most sensitive way to detect differences."
+   "explanation": "Analytics are the most sensitive way to detect differences.",
+   "section": "pyramid"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "The trial was stopped early"
    ],
    "answer": 2,
-   "explanation": "Equivalence was shown, supporting extrapolation to other indications."
+   "explanation": "Equivalence was shown, supporting extrapolation to other indications.",
+   "section": "trials"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "ORR needs more patients"
    ],
    "answer": 2,
-   "explanation": "Sensitive endpoints are chosen to detect differences."
+   "explanation": "Sensitive endpoints are chosen to detect differences.",
+   "section": "trials"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "FDA's October 2025 draft guidance proposed that comparative efficacy studies may generally not be needed for therapeutic proteins with adequate analytical and PK data.",
    "answer": true,
-   "explanation": "It reflects experience that such studies rarely reveal differences missed by analytics."
+   "explanation": "It reflects experience that such studies rarely reveal differences missed by analytics.",
+   "section": "now"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "As evidence of higher immunogenicity"
    ],
    "answer": 1,
-   "explanation": "Equivalence trials are not designed to show superiority."
+   "explanation": "Equivalence trials are not designed to show superiority.",
+   "section": "traps"
   }
  ]
 }

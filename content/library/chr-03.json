@@ -47,7 +47,8 @@
     "Patients live 32% longer"
    ],
    "answer": 1,
-   "explanation": "The HR is a ratio of instantaneous event rates, assumed constant over time."
+   "explanation": "The HR is a ratio of instantaneous event rates, assumed constant over time.",
+   "section": "hr"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "The log-rank test gains power"
    ],
    "answer": 2,
-   "explanation": "Delayed separation breaks the proportional-hazards assumption."
+   "explanation": "Delayed separation breaks the proportional-hazards assumption.",
+   "section": "ph"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "The survival rate at τ"
    ],
    "answer": 0,
-   "explanation": "RMST gives an absolute, interpretable effect that is valid under non-proportional hazards."
+   "explanation": "RMST gives an absolute, interpretable effect that is valid under non-proportional hazards.",
+   "section": "rmst"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "About 63% (0.40 raised to the power 0.5)"
    ],
    "answer": 3,
-   "explanation": "S_drug(t) = S_control(t)^HR = 0.40^0.5 ≈ 0.63."
+   "explanation": "S_drug(t) = S_control(t)^HR = 0.40^0.5 ≈ 0.63.",
+   "section": "calc"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "On a log(−log S) versus log time plot, parallel lines for the two arms are consistent with proportional hazards.",
    "answer": true,
-   "explanation": "Converging or crossing lines suggest non-proportional hazards."
+   "explanation": "Converging or crossing lines suggest non-proportional hazards.",
+   "section": "check"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "Control patients crossing over to the drug after progression"
    ],
    "answer": 3,
-   "explanation": "Crossover gives control patients the drug later, shrinking the survival difference."
+   "explanation": "Crossover gives control patients the drug later, shrinking the survival difference.",
+   "section": "traps"
   }
  ]
 }

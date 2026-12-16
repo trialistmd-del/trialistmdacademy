@@ -47,7 +47,8 @@
     "The trial moves straight to Phase III"
    ],
    "answer": 2,
-   "explanation": "Stopping after stage 1 when a drug is inactive limits how many patients receive an ineffective treatment."
+   "explanation": "Stopping after stage 1 when a drug is inactive limits how many patients receive an ineffective treatment.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "The maximum sample size"
    ],
    "answer": 1,
-   "explanation": "Optimal minimises expected sample size under H₀ (EN₀); minimax minimises the maximum sample size n."
+   "explanation": "Optimal minimises expected sample size under H₀ (EN₀); minimax minimises the maximum sample size n.",
+   "section": "infocus"
   },
   {
    "id": "q3",
@@ -73,14 +75,16 @@
     "Pooling would have diluted the pNET signal (ORR 16.7%) with carcinoid (2.4%)"
    ],
    "answer": 3,
-   "explanation": "Separate cohorts prevented dilution; the pNET signal was later confirmed in Phase III (PFS HR 0.42)."
+   "explanation": "Separate cohorts prevented dilution; the pNET signal was later confirmed in Phase III (PFS HR 0.42).",
+   "section": "sunitinib-net"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "The everolimus plus octreotide Phase II result alone was enough for approval in neuroendocrine tumours.",
    "answer": false,
-   "explanation": "It justified the RADIANT Phase III programme, which succeeded in two of three trials: a Phase II signal is not a Phase III result."
+   "explanation": "It justified the RADIANT Phase III programme, which succeeded in two of three trials: a Phase II signal is not a Phase III result.",
+   "section": "everolimus-net"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "A large effect in advanced basal cell carcinoma with no alternative treatment"
    ],
    "answer": 3,
-   "explanation": "ORR was 30% (metastatic, null 10%) and 43% (locally advanced, null 20%) by independent review; FDA approval followed in 2012."
+   "explanation": "ORR was 30% (metastatic, null 10%) and 43% (locally advanced, null 20%) by independent review; FDA approval followed in 2012.",
+   "section": "erivance"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "ERIVANCE used a single-stage exact binomial test rather than a two-stage design, so it had no early futility stop.",
    "answer": true,
-   "explanation": "With a strong prior signal and registration intent, the trial chose a single stage, giving up the early stop."
+   "explanation": "With a strong prior signal and registration intent, the trial chose a single stage, giving up the early stop.",
+   "section": "compare"
   }
  ]
 }

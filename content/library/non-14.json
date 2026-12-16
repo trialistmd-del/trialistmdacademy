@@ -59,7 +59,8 @@
     "No evidence"
    ],
    "answer": 1,
-   "explanation": "For accelerated approval the surrogate must be 'reasonably likely' to predict benefit, and the confirmatory trial should be under way."
+   "explanation": "For accelerated approval the surrogate must be 'reasonably likely' to predict benefit, and the confirmatory trial should be under way.",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -72,14 +73,16 @@
     "The company discontinued it in January 2024 before the confirmatory study completed"
    ],
    "answer": 3,
-   "explanation": "Approval came despite the advisory committee's lack of a recommendation; ENVISION was required."
+   "explanation": "Approval came despite the advisory committee's lack of a recommendation; ENVISION was required.",
+   "section": "aducanumab"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Lecanemab converted from accelerated to traditional approval within six months because its confirmatory trial (CLARITY AD) was already complete.",
    "answer": true,
-   "explanation": "Accelerated approval on 6 January 2023, traditional on 6 July 2023; CDR-SB difference −0.45."
+   "explanation": "Accelerated approval on 6 January 2023, traditional on 6 July 2023; CDR-SB difference −0.45.",
+   "section": "lecanemab"
   },
   {
    "id": "q4",
@@ -92,7 +95,8 @@
     "It was an emergency"
    ],
    "answer": 1,
-   "explanation": "Twin trials (ORION-10 and -11) showed about 50% placebo-corrected LDL-C reduction at day 510."
+   "explanation": "Twin trials (ORION-10 and -11) showed about 50% placebo-corrected LDL-C reduction at day 510.",
+   "section": "inclisiran"
   },
   {
    "id": "q5",
@@ -105,14 +109,16 @@
     "Manufacturing failure"
    ],
    "answer": 2,
-   "explanation": "EUAs move with evidence: use was limited to susceptible variants, then the EUAs were revoked."
+   "explanation": "EUAs move with evidence: use was limited to susceptible variants, then the EUAs were revoked.",
+   "section": "covid-eua"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "India's Rule 101 order (2024) means local clinical trials are automatically waived for any drug approved in the US, UK, Japan, Australia, Canada or EU.",
    "answer": false,
-   "explanation": "The waiver applies to specified categories and is considered case by case; PK, safety or post-marketing obligations may still apply."
+   "explanation": "The waiver applies to specified categories and is considered case by case; PK, safety or post-marketing obligations may still apply.",
+   "section": "rule101"
   }
  ]
 }

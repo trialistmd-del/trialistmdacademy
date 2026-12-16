@@ -47,7 +47,8 @@
     "Accelerated or conditional approval"
    ],
    "answer": 3,
-   "explanation": "Breakthrough and fast track change the process; priority review and vouchers change the clock; only accelerated or conditional approval changes the evidence (a surrogate now, clinical benefit later)."
+   "explanation": "Breakthrough and fast track change the process; priority review and vouchers change the clock; only accelerated or conditional approval changes the evidence (a surrogate now, clinical benefit later).",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "Only a fully validated surrogate"
    ],
    "answer": 2,
-   "explanation": "Validated surrogates support full approval; 'reasonably likely' surrogates support accelerated approval with confirmatory trials."
+   "explanation": "Validated surrogates support full approval; 'reasonably likely' surrogates support accelerated approval with confirmatory trials.",
+   "section": "intro"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Under FDORA (December 2022), FDA can require confirmatory trials to be under way before accelerated approval, and can withdraw approval through an expedited process.",
    "answer": true,
-   "explanation": "FDORA strengthened FDA's control over confirmatory obligations."
+   "explanation": "FDORA strengthened FDA's control over confirmatory obligations.",
+   "section": "mechanisms"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "Six months"
    ],
    "answer": 0,
-   "explanation": "It can be varied, suspended or revoked; in their first decade, conditional authorisations took about four years to convert."
+   "explanation": "It can be varied, suspended or revoked; in their first decade, conditional authorisations took about four years to convert.",
+   "section": "mechanisms"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "An oncology indication"
    ],
    "answer": 2,
-   "explanation": "A serious condition has substantial impact on day-to-day functioning or survival."
+   "explanation": "A serious condition has substantial impact on day-to-day functioning or survival.",
+   "section": "intro"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "About three-quarters of FDA novel approvals in 2025 used at least one expedited programme.",
    "answer": true,
-   "explanation": "About 72% used at least one expedited programme and half carried orphan designation (CDER 2025 report)."
+   "explanation": "About 72% used at least one expedited programme and half carried orphan designation (CDER 2025 report).",
+   "section": "evidence"
   }
  ]
 }

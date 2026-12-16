@@ -9,6 +9,7 @@ export const QuestionSchema = z.discriminatedUnion('type', [
     options: z.array(z.coerce.string().min(1)).min(2).max(6),  // coerce: YAML reads 1.3 as a number
     answer: z.number().int().min(0),
     explanation: z.string().min(1),
+    section: z.string().optional(),          // id of the module section that teaches this; wrong answers link there
   }),
   z.object({
     id: z.string().min(1),
@@ -16,6 +17,7 @@ export const QuestionSchema = z.discriminatedUnion('type', [
     prompt: z.string().min(1),
     answer: z.boolean(),
     explanation: z.string().min(1),
+    section: z.string().optional(),
   }),
 ]);
 
@@ -38,6 +40,7 @@ export const ToolSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
   category: z.string(),
+  group: z.string().default('sample-size'),  // a toolGroups id in the manifest; sets the Tools menu section
   summary: z.string(),
   engine: z.string(),                        // must be registered in lib/tools.ts
   inputs: z.array(z.object({
@@ -76,6 +79,8 @@ export const ManifestSchema = z.object({
   })),
   tools: z.array(z.object({ id: z.string(), file: z.string(), status: z.enum(['published', 'preview', 'draft']).default('published') })).default([]),
   comingSoon: z.array(z.object({ title: z.string(), category: z.string(), kind: z.enum(['module', 'tool']), blurb: z.string() })).default([]),
+  toolGroups: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), label: z.string(), blurb: z.string() })).default([]),
+  toolLinks: z.array(z.object({ title: z.string(), href: z.string().regex(/^\/library\/[a-z-]+\/[a-z0-9-]+\.html#[A-Za-z0-9-]+$/), group: z.string() })).default([]),
 });
 
 /** A library volume shown as a module: the page itself is static HTML in public/library; this file holds its metadata and quiz. */

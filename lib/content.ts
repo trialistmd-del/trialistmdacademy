@@ -177,6 +177,19 @@ export const getTools = cache((): (ToolDef & { status: string })[] =>
 
 export function getTool(id: string) { return getTools().find(t => t.id === id) ?? null; }
 
+export type ToolMenuGroup = { id: string; label: string; blurb: string; items: { title: string; href: string; preview?: boolean }[] };
+/** Tools and library calculator links arranged by group, in manifest order: used by the Tools menu and page. */
+export function getToolMenu(): ToolMenuGroup[] {
+  const m = getManifest(), tools = getTools();
+  return m.toolGroups.map(g => ({
+    ...g,
+    items: [
+      ...tools.filter(t => t.group === g.id).map(t => ({ title: t.title, href: `/tools/${t.id}`, preview: t.status === 'preview' })),
+      ...m.toolLinks.filter(l => l.group === g.id).map(l => ({ title: l.title, href: l.href })),
+    ],
+  })).filter(g => g.items.length > 0);
+}
+
 export function categoryOf(id: string) {
   return getManifest().categories.find(c => c.id === id) ?? { id, label: id, accent: 'mint' as const };
 }

@@ -1,0 +1,19 @@
+{
+ "_note": "DOI of a cited trial publication -> its ClinicalTrials.gov ID. Each pair was checked against the registry record on 15 Dec 2026 (the record lists the DOI, or the acronym and design match). Add a pair only after checking it the same way.",
+ "10.1016/S2213-2600(23)00389-2": "NCT02589782",
+ "10.1056/NEJMoa2117166": "NCT02589782",
+ "10.1016/S1473-3099(16)30274-2": "NCT01785186",
+ "10.1056/NEJMoa1600175": "NCT00468923",
+ "10.1056/NEJMoa1600176": "NCT00468923",
+ "10.1056/NEJMoa1600177": "NCT00468923",
+ "10.1056/NEJMoa1809944": "NCT01169259",
+ "10.1136/annrheumdis-2012-203090": "NCT01217086",
+ "10.1001/jama.2016.18305": "NCT02472964",
+ "10.1016/S0140-6736(17)30068-5": "NCT02148640",
+ "10.1007/s40257-022-00708-w": "NCT03210259",
+ "10.1111/jdv.14605": "NCT01891864",
+ "10.1056/NEJMoa2021436": "NCT04381936",
+ "10.1056/NEJMoa2022926": "NCT04381936",
+ "10.1056/NEJMoa0809335": "NCT00256204",
+ "10.1016/S0140-6736(06)68381-5": "NCT00109616"
+}

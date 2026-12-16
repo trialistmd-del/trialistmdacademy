@@ -51,7 +51,8 @@
     "It removes period effects"
    ],
    "answer": 0,
-   "explanation": "Between-patient variation drops out of the comparison."
+   "explanation": "Between-patient variation drops out of the comparison.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -64,7 +65,8 @@
     "120"
    ],
    "answer": 0,
-   "explanation": "n × (1 − ρ)/2 = 120 × 0.4 / 2 = 24."
+   "explanation": "n × (1 − ρ)/2 = 120 × 0.4 / 2 = 24.",
+   "section": "what"
   },
   {
    "id": "q3",
@@ -77,7 +79,8 @@
     "An acute infection that is cured by treatment"
    ],
    "answer": 3,
-   "explanation": "The condition must return to baseline between periods."
+   "explanation": "The condition must return to baseline between periods.",
+   "section": "gilron"
   },
   {
    "id": "q4",
@@ -90,14 +93,16 @@
     "Test for it first and then analyse period 1 only"
    ],
    "answer": 2,
-   "explanation": "Grizzle's two-stage approach inflates type I error and is discredited."
+   "explanation": "Grizzle's two-stage approach inflates type I error and is discredited.",
+   "section": "carry"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "In the Gilron 2009 crossover trial, the combination of gabapentin and nortriptyline gave lower pain than either drug alone.",
    "answer": true,
-   "explanation": "Mean pain was 2.3 on the combination vs 3.2 (gabapentin) and 2.9 (nortriptyline)."
+   "explanation": "Mean pain was 2.3 on the combination vs 3.2 (gabapentin) and 2.9 (nortriptyline).",
+   "section": "gilron"
   },
   {
    "id": "q6",
@@ -110,7 +115,8 @@
     "It invalidates the washout"
    ],
    "answer": 1,
-   "explanation": "Completers carry the information in a crossover."
+   "explanation": "Completers carry the information in a crossover.",
+   "section": "when"
   }
  ]
 }

@@ -47,7 +47,8 @@
     "It leaves the platform with a recommended population for confirmatory testing"
    ],
    "answer": 3,
-   "explanation": "Graduation occurs when the predictive probability of success in a future confirmatory trial passes a threshold (85% in I-SPY2)."
+   "explanation": "Graduation occurs when the predictive probability of success in a future confirmatory trial passes a threshold (85% in I-SPY2).",
+   "section": "primer"
   },
   {
    "id": "q2",
@@ -60,14 +61,16 @@
     "It is the same as overall survival"
    ],
    "answer": 2,
-   "explanation": "A fast, predictive endpoint lets the model update allocation and graduation decisions within a neoadjuvant setting."
+   "explanation": "A fast, predictive endpoint lets the model update allocation and graduation decisions within a neoadjuvant setting.",
+   "section": "i-spy2"
   },
   {
    "id": "q3",
    "type": "tf",
    "prompt": "Pembrolizumab graduated from I-SPY2 and its signal was confirmed by KEYNOTE-522, leading to approval in early triple-negative breast cancer.",
    "answer": true,
-   "explanation": "Estimated pCR was 60% vs 22% in I-SPY2; KEYNOTE-522 confirmed it (pCR 64.8% vs 51.2%)."
+   "explanation": "Estimated pCR was 60% vs 22% in I-SPY2; KEYNOTE-522 confirmed it (pCR 64.8% vs 51.2%).",
+   "section": "i-spy2"
   },
   {
    "id": "q4",
@@ -80,7 +83,8 @@
     "That adaptive randomisation is always biased"
    ],
    "answer": 1,
-   "explanation": "Median OS was 15.5 vs 11.9 months against concurrent controls, but 14.8 vs 13.8 months against all accumulated controls."
+   "explanation": "Median OS was 15.5 vs 11.9 months against concurrent controls, but 14.8 vs 13.8 months against all accumulated controls.",
+   "section": "gbm-agile"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "Objective response rate"
    ],
    "answer": 2,
-   "explanation": "Because OS is slow, the platform added a seamless Stage 2 to turn a graduated arm into registration evidence."
+   "explanation": "Because OS is slow, the platform added a seamless Stage 2 to turn a graduated arm into registration evidence.",
+   "section": "gbm-agile"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "BATTLE-2 used adaptive randomisation to confirm that KRAS status predicts which regimen works in NSCLC.",
    "answer": false,
-   "explanation": "The predictive KRAS hypothesis was not confirmed: adaptation cannot rescue a weak biomarker."
+   "explanation": "The predictive KRAS hypothesis was not confirmed: adaptation cannot rescue a weak biomarker.",
+   "section": "battle-2"
   }
  ]
 }

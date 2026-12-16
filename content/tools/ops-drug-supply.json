@@ -1,0 +1,105 @@
+{
+ "id": "ops-drug-supply",
+ "title": "Investigational product kits",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Rough estimate of kits needed for a parallel trial, including overage and site buffer stock.",
+ "engine": "drug-supply",
+ "inputs": [
+  {
+   "id": "n",
+   "label": "Patients randomised to receive kits",
+   "type": "number",
+   "default": 300,
+   "min": 1,
+   "max": 100000,
+   "step": 1
+  },
+  {
+   "id": "weeks",
+   "label": "Treatment duration",
+   "type": "number",
+   "default": 24,
+   "min": 1,
+   "max": 520,
+   "step": 1,
+   "unit": "weeks"
+  },
+  {
+   "id": "interval",
+   "label": "Dispensing interval",
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 52,
+   "step": 1,
+   "unit": "weeks"
+  },
+  {
+   "id": "kits",
+   "label": "Kits per dispensing visit",
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "id": "overage",
+   "label": "Overage for damage, loss and re-supply lag",
+   "type": "number",
+   "default": 30,
+   "min": 0,
+   "max": 200,
+   "step": 5,
+   "unit": "%"
+  },
+  {
+   "id": "sites",
+   "label": "Sites",
+   "type": "number",
+   "default": 30,
+   "min": 1,
+   "max": 5000,
+   "step": 1
+  },
+  {
+   "id": "buffer",
+   "label": "Buffer kits held per site",
+   "type": "number",
+   "default": 4,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "visits",
+   "label": "Dispensing visits per patient",
+   "decimals": 0
+  },
+  {
+   "id": "patientKits",
+   "label": "Kits dispensed to patients",
+   "decimals": 0,
+   "unit": "kits"
+  },
+  {
+   "id": "total",
+   "label": "Kits to manufacture",
+   "decimals": 0,
+   "unit": "kits"
+  },
+  {
+   "id": "perSite",
+   "label": "Average kits per site",
+   "decimals": 1,
+   "unit": "kits"
+  }
+ ],
+ "notes": [
+  "Blinded multi-arm trials need buffer stock of every arm at every site; IRT forecasting replaces this estimate once enrolment starts."
+ ],
+ "references": []
+}

@@ -493,14 +493,154 @@
   ],
   "tools": [
     {
+      "id": "sample-size-two-means",
+      "file": "tools/sample-size-two-means.json",
+      "status": "preview"
+    },
+    {
       "id": "sample-size-two-proportions",
       "file": "tools/sample-size-two-proportions.json",
       "status": "preview"
     },
     {
-      "id": "sample-size-two-means",
-      "file": "tools/sample-size-two-means.json",
-      "status": "preview"
+      "id": "sample-size-survival",
+      "file": "tools/sample-size-survival.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-ni-proportions",
+      "file": "tools/sample-size-ni-proportions.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-ni-means",
+      "file": "tools/sample-size-ni-means.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-single-arm",
+      "file": "tools/sample-size-single-arm.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-cluster",
+      "file": "tools/sample-size-cluster.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-crossover",
+      "file": "tools/sample-size-crossover.json",
+      "status": "published"
+    },
+    {
+      "id": "sample-size-bioequivalence",
+      "file": "tools/sample-size-bioequivalence.json",
+      "status": "published"
+    },
+    {
+      "id": "fih-hed-mrsd",
+      "file": "tools/fih-hed-mrsd.json",
+      "status": "published"
+    },
+    {
+      "id": "fih-mabel",
+      "file": "tools/fih-mabel.json",
+      "status": "published"
+    },
+    {
+      "id": "fih-three-plus-three",
+      "file": "tools/fih-three-plus-three.json",
+      "status": "published"
+    },
+    {
+      "id": "fih-bsa-dose",
+      "file": "tools/fih-bsa-dose.json",
+      "status": "published"
+    },
+    {
+      "id": "pk-half-life",
+      "file": "tools/pk-half-life.json",
+      "status": "published"
+    },
+    {
+      "id": "pk-loading-maintenance",
+      "file": "tools/pk-loading-maintenance.json",
+      "status": "published"
+    },
+    {
+      "id": "pk-renal-function",
+      "file": "tools/pk-renal-function.json",
+      "status": "published"
+    },
+    {
+      "id": "phase2-simon-two-stage",
+      "file": "tools/phase2-simon-two-stage.json",
+      "status": "published"
+    },
+    {
+      "id": "phase2-binomial-ci",
+      "file": "tools/phase2-binomial-ci.json",
+      "status": "published"
+    },
+    {
+      "id": "safety-rare-ae",
+      "file": "tools/safety-rare-ae.json",
+      "status": "published"
+    },
+    {
+      "id": "effect-risk-measures",
+      "file": "tools/effect-risk-measures.json",
+      "status": "published"
+    },
+    {
+      "id": "effect-hr-median",
+      "file": "tools/effect-hr-median.json",
+      "status": "published"
+    },
+    {
+      "id": "analysis-group-sequential",
+      "file": "tools/analysis-group-sequential.json",
+      "status": "published"
+    },
+    {
+      "id": "analysis-multiplicity",
+      "file": "tools/analysis-multiplicity.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-recruitment",
+      "file": "tools/ops-recruitment.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-sites-needed",
+      "file": "tools/ops-sites-needed.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-screening-funnel",
+      "file": "tools/ops-screening-funnel.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-event-projection",
+      "file": "tools/ops-event-projection.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-study-timeline",
+      "file": "tools/ops-study-timeline.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-drug-supply",
+      "file": "tools/ops-drug-supply.json",
+      "status": "published"
+    },
+    {
+      "id": "ops-visit-window",
+      "file": "tools/ops-visit-window.json",
+      "status": "published"
     }
   ],
   "comingSoon": [
@@ -509,6 +649,275 @@
       "category": "biostatistics",
       "kind": "module",
       "blurb": "Hypothesis tests, confidence intervals, multiplicity and estimands, explained with trial examples."
+    }
+  ],
+  "toolGroups": [
+    {
+      "id": "sample-size",
+      "label": "Sample size",
+      "blurb": "Superiority, non-inferiority, equivalence, survival, single-arm, cluster, crossover and bioequivalence."
+    },
+    {
+      "id": "first-in-human",
+      "label": "First-in-human and dose escalation",
+      "blurb": "Starting dose from NOAEL or MABEL, 3+3 behaviour and body-surface-area dosing."
+    },
+    {
+      "id": "pk-dosing",
+      "label": "PK and dosing",
+      "blurb": "Half-life, accumulation, loading and maintenance doses, renal function."
+    },
+    {
+      "id": "phase-2",
+      "label": "Phase 2 and safety",
+      "blurb": "Simon two-stage designs, exact response-rate intervals and rare adverse events."
+    },
+    {
+      "id": "effect-survival",
+      "label": "Effect measures and survival",
+      "blurb": "Risk differences, relative risks, NNT, hazard ratios and medians."
+    },
+    {
+      "id": "analysis",
+      "label": "Interim analysis and multiplicity",
+      "blurb": "Group-sequential boundaries and multiple-testing adjustments."
+    },
+    {
+      "id": "execution",
+      "label": "Trial execution",
+      "blurb": "Recruitment, sites, screening, event timelines, milestones, drug supply and visit windows."
+    },
+    {
+      "id": "library",
+      "label": "Calculators inside the library",
+      "blurb": "Calculators built into the reference series, each next to the design it illustrates."
+    }
+  ],
+  "toolLinks": [
+    {
+      "title": "Phase 0 planner",
+      "href": "/library/non-oncology/vol-01.html#t1",
+      "group": "library"
+    },
+    {
+      "title": "First-in-human dose planner",
+      "href": "/library/non-oncology/vol-02.html#t2",
+      "group": "library"
+    },
+    {
+      "title": "QT correction and ΔΔQTc bound",
+      "href": "/library/non-oncology/vol-03.html#t3",
+      "group": "library"
+    },
+    {
+      "title": "Clinical pharmacology dose adjustment",
+      "href": "/library/non-oncology/vol-04.html#t4",
+      "group": "library"
+    },
+    {
+      "title": "Proof-of-concept sample size",
+      "href": "/library/non-oncology/vol-05.html#t5",
+      "group": "library"
+    },
+    {
+      "title": "Emax dose-response",
+      "href": "/library/non-oncology/vol-06.html#t6",
+      "group": "library"
+    },
+    {
+      "title": "Group-sequential boundaries (non-oncology)",
+      "href": "/library/non-oncology/vol-07.html#t7",
+      "group": "library"
+    },
+    {
+      "title": "Shared-control efficiency",
+      "href": "/library/non-oncology/vol-08.html#t8",
+      "group": "library"
+    },
+    {
+      "title": "Non-inferiority and replication",
+      "href": "/library/non-oncology/vol-09.html#t9",
+      "group": "library"
+    },
+    {
+      "title": "Events to rule out a hazard-ratio margin (CVOT)",
+      "href": "/library/non-oncology/vol-10.html#t10",
+      "group": "library"
+    },
+    {
+      "title": "Head-to-head responder comparison",
+      "href": "/library/non-oncology/vol-11.html#t11",
+      "group": "library"
+    },
+    {
+      "title": "Small single-arm trial",
+      "href": "/library/non-oncology/vol-12.html#t12",
+      "group": "library"
+    },
+    {
+      "title": "Paediatric dose scaling",
+      "href": "/library/non-oncology/vol-13.html#t13",
+      "group": "library"
+    },
+    {
+      "title": "FDA review goal dates",
+      "href": "/library/non-oncology/vol-14.html#t14",
+      "group": "library"
+    },
+    {
+      "title": "Rare events and SIR",
+      "href": "/library/non-oncology/vol-15.html#t15",
+      "group": "library"
+    },
+    {
+      "title": "Topical exposure margin",
+      "href": "/library/non-oncology/vol-16.html#t16",
+      "group": "library"
+    },
+    {
+      "title": "3+3 planner",
+      "href": "/library/oncology/vol-02.html#t2",
+      "group": "library"
+    },
+    {
+      "title": "BOIN planner",
+      "href": "/library/oncology/vol-03.html#t3",
+      "group": "library"
+    },
+    {
+      "title": "Expansion cohort planner",
+      "href": "/library/oncology/vol-04.html#t4",
+      "group": "library"
+    },
+    {
+      "title": "Basket trial planner",
+      "href": "/library/oncology/vol-06.html#t6",
+      "group": "library"
+    },
+    {
+      "title": "Umbrella screening planner",
+      "href": "/library/oncology/vol-07.html#t7",
+      "group": "library"
+    },
+    {
+      "title": "Bayesian graduation calculator",
+      "href": "/library/oncology/vol-08.html#t8",
+      "group": "library"
+    },
+    {
+      "title": "Seamless phase II/III calculator",
+      "href": "/library/oncology/vol-09.html#t9",
+      "group": "library"
+    },
+    {
+      "title": "MAMS stage calculator",
+      "href": "/library/oncology/vol-11.html#t11",
+      "group": "library"
+    },
+    {
+      "title": "Phase IV safety planner",
+      "href": "/library/oncology/vol-13.html#t13",
+      "group": "library"
+    },
+    {
+      "title": "Regulatory programme finder",
+      "href": "/library/regulatory/rap-01.html#t1",
+      "group": "library"
+    },
+    {
+      "title": "Submission-to-approval timeline",
+      "href": "/library/regulatory/rap-02.html#tA",
+      "group": "library"
+    },
+    {
+      "title": "FDA meeting dates",
+      "href": "/library/regulatory/rap-03.html#tB",
+      "group": "library"
+    },
+    {
+      "title": "One submission, eight agencies",
+      "href": "/library/regulatory/rap-04.html#t4",
+      "group": "library"
+    },
+    {
+      "title": "Japanese \"Method 1\" local patients",
+      "href": "/library/regulatory/rap-05.html#t5",
+      "group": "library"
+    },
+    {
+      "title": "Lower dose, lower risk",
+      "href": "/library/regulatory/rap-06.html#t6r",
+      "group": "library"
+    },
+    {
+      "title": "Single-arm response-rate precision",
+      "href": "/library/regulatory/rap-07.html#t7",
+      "group": "library"
+    },
+    {
+      "title": "Probability of replication",
+      "href": "/library/regulatory/rap-08.html#t8",
+      "group": "library"
+    },
+    {
+      "title": "Single-arm trial for accelerated approval",
+      "href": "/library/regulatory/rap-09.html#t9",
+      "group": "library"
+    },
+    {
+      "title": "Why two trials?",
+      "href": "/library/regulatory/rap-10.html#t10",
+      "group": "library"
+    },
+    {
+      "title": "Hazard ratio to medians (chart reading)",
+      "href": "/library/charts/chart-03.html#hrcalc",
+      "group": "library"
+    },
+    {
+      "title": "RECIST target-lesion change",
+      "href": "/library/charts/chart-06.html#recist",
+      "group": "library"
+    },
+    {
+      "title": "Half-life from two concentrations (chart reading)",
+      "href": "/library/charts/chart-09.html#pkcalc",
+      "group": "library"
+    },
+    {
+      "title": "Bayesian probability of benefit from a reported HR",
+      "href": "/library/charts/chart-14.html#bayescalc",
+      "group": "library"
+    },
+    {
+      "title": "Cost of unequal allocation",
+      "href": "/library/designs/design-01.html#alloc",
+      "group": "library"
+    },
+    {
+      "title": "Bioequivalence 90% CI: does the study pass?",
+      "href": "/library/designs/design-06.html#becalc",
+      "group": "library"
+    },
+    {
+      "title": "Simon two-stage calculator (oncology)",
+      "href": "/library/oncology/vol-05.html#t5",
+      "group": "library"
+    },
+    {
+      "title": "Log-rank sample size",
+      "href": "/library/oncology/vol-10.html#calc",
+      "group": "library"
+    },
+    {
+      "title": "Non-inferiority planner (oncology)",
+      "href": "/library/oncology/vol-12.html#t12",
+      "group": "library"
+    },
+    {
+      "title": "Phase 0 planner (oncology)",
+      "href": "/library/oncology/vol-01.html#t1",
+      "group": "library"
     }
   ]
 }

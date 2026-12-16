@@ -47,7 +47,8 @@
     "The same previous treatment"
    ],
    "answer": 2,
-   "explanation": "A basket trial tests one targeted drug in patients who share an alteration; each histology forms a basket."
+   "explanation": "A basket trial tests one targeted drug in patients who share an alteration; each histology forms a basket.",
+   "section": "infocus"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "It worked only in colorectal cancer"
    ],
    "answer": 2,
-   "explanation": "ORR was 42% in NSCLC and 43% in ECD/LCH but 0–4% in colorectal cancer: histology mattered."
+   "explanation": "ORR was 42% in NSCLC and 43% in ECD/LCH but 0–4% in colorectal cancer: histology mattered.",
+   "section": "ve-basket"
   },
   {
    "id": "q3",
@@ -73,14 +75,16 @@
     "Too many statistical tests"
    ],
    "answer": 2,
-   "explanation": "Pooling is powerful when effects are similar but misleading when histology matters; Bayesian hierarchical models borrow strength in proportion to similarity."
+   "explanation": "Pooling is powerful when effects are similar but misleading when histology matters; Bayesian hierarchical models borrow strength in proportion to similarity.",
+   "section": "primer"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "In NCI-MATCH, most patients screened were assigned to a treatment subprotocol.",
    "answer": false,
-   "explanation": "Of 5,954 screened, 37.6% had an actionable alteration and only 17.8% were assigned; 7 of 27 reported substudies were positive."
+   "explanation": "Of 5,954 screened, 37.6% had an actionable alteration and only 17.8% were assigned; 7 of 27 reported substudies were positive.",
+   "section": "nci-match"
   },
   {
    "id": "q5",
@@ -93,14 +97,16 @@
     "A tumour-agnostic approval (FDA 2018)"
    ],
    "answer": 3,
-   "explanation": "ORR was 79% across many histologies with durable responses; histology largely did not matter for NTRK fusions."
+   "explanation": "ORR was 79% across many histologies with durable responses; histology largely did not matter for NTRK fusions.",
+   "section": "compare"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "The larotrectinib evidence came from pooling three single-arm trials (adult Phase I, paediatric Phase I/II and a Phase II basket).",
    "answer": true,
-   "explanation": "For an ultra-rare alteration, pooling trials gave enough patients, at the cost of heterogeneous eligibility."
+   "explanation": "For an ultra-rare alteration, pooling trials gave enough patients, at the cost of heterogeneous eligibility.",
+   "section": "larotrectinib"
   }
  ]
 }

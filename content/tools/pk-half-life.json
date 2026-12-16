@@ -1,0 +1,95 @@
+{
+ "id": "pk-half-life",
+ "title": "Half-life, accumulation and time to steady state",
+ "category": "tools",
+ "group": "pk-dosing",
+ "summary": "Elimination half-life from two concentrations, accumulation at a dosing interval and time to steady state.",
+ "engine": "half-life",
+ "inputs": [
+  {
+   "id": "c1",
+   "label": "First concentration",
+   "type": "number",
+   "default": 100,
+   "min": 0.0001,
+   "max": 1000000000.0,
+   "step": 0.01
+  },
+  {
+   "id": "t1",
+   "label": "Time of first sample",
+   "type": "number",
+   "default": 2,
+   "min": 0,
+   "max": 10000,
+   "step": 0.1,
+   "unit": "h"
+  },
+  {
+   "id": "c2",
+   "label": "Second concentration (same units)",
+   "type": "number",
+   "default": 50,
+   "min": 0.0001,
+   "max": 1000000000.0,
+   "step": 0.01
+  },
+  {
+   "id": "t2",
+   "label": "Time of second sample",
+   "type": "number",
+   "default": 8,
+   "min": 0,
+   "max": 10000,
+   "step": 0.1,
+   "unit": "h"
+  },
+  {
+   "id": "tau",
+   "label": "Dosing interval",
+   "type": "number",
+   "default": 12,
+   "min": 0.1,
+   "max": 10000,
+   "step": 0.1,
+   "unit": "h"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "thalf",
+   "label": "Half-life",
+   "decimals": 2,
+   "unit": "h"
+  },
+  {
+   "id": "k",
+   "label": "Elimination rate constant",
+   "decimals": 4,
+   "unit": "per h"
+  },
+  {
+   "id": "rac",
+   "label": "Accumulation ratio at this interval",
+   "decimals": 2
+  },
+  {
+   "id": "t90",
+   "label": "Time to 90% of steady state",
+   "decimals": 1,
+   "unit": "h"
+  },
+  {
+   "id": "t97",
+   "label": "Time to about 97% of steady state (5 half-lives)",
+   "decimals": 1,
+   "unit": "h"
+  }
+ ],
+ "notes": [
+  "Both samples must be in the terminal log-linear phase. Accumulation ratio = 1 / (1 − e^(−kτ)), assuming linear, one-compartment kinetics."
+ ],
+ "references": [
+  "Rowland M, Tozer TN. Clinical Pharmacokinetics and Pharmacodynamics. 4th ed. Lippincott Williams & Wilkins; 2011."
+ ]
+}

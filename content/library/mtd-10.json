@@ -47,7 +47,8 @@
     "All screened patients"
    ],
    "answer": 2,
-   "explanation": "Randomisation follows the enrichment phase."
+   "explanation": "Randomisation follows the enrichment phase.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "29% vs 24%"
    ],
    "answer": 1,
-   "explanation": "Stable patients who continued sorafenib did better than those switched to placebo."
+   "explanation": "Stable patients who continued sorafenib did better than those switched to placebo.",
+   "section": "sorafenib"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "61% on pregabalin vs 32% on placebo"
    ],
    "answer": 1,
-   "explanation": "Half of the placebo group lost response by day 19."
+   "explanation": "Half of the placebo group lost response by day 19.",
+   "section": "freedom"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "It applies to patients who already responded, not to all patients who might be prescribed the drug"
    ],
    "answer": 3,
-   "explanation": "The label should reflect the enriched population."
+   "explanation": "The label should reflect the enriched population.",
+   "section": "traps"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Withdrawal or rebound symptoms after switching to placebo can unblind patients and bias outcomes.",
    "answer": true,
-   "explanation": "Tapering and careful outcome definitions help."
+   "explanation": "Tapering and careful outcome definitions help.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "Predictive enrichment (selecting likely responders)"
    ],
    "answer": 3,
-   "explanation": "It selects patients by an observed early response."
+   "explanation": "It selects patients by an observed early response.",
+   "section": "enrich"
   }
  ]
 }

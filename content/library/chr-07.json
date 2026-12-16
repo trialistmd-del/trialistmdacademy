@@ -39,7 +39,8 @@
     "The dose was increased"
    ],
    "answer": 1,
-   "explanation": "Arrows mean the story is not finished."
+   "explanation": "Arrows mean the story is not finished.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -52,7 +53,8 @@
     "Only non-responders are shown"
    ],
    "answer": 0,
-   "explanation": "Censoring must be handled with KM methods."
+   "explanation": "Censoring must be handled with KM methods.",
+   "section": "read"
   },
   {
    "id": "q3",
@@ -65,14 +67,16 @@
     "Timing and duration of benefit, and reasons treatment stopped"
    ],
    "answer": 3,
-   "explanation": "Waterfall = depth; swimmer = timing and duration."
+   "explanation": "Waterfall = depth; swimmer = timing and duration.",
+   "section": "pair"
   },
   {
    "id": "q4",
    "type": "tf",
    "prompt": "Time to response in a swimmer plot depends partly on the scan schedule.",
    "answer": true,
-   "explanation": "Responses are only detected at scheduled scans."
+   "explanation": "Responses are only detected at scheduled scans.",
+   "section": "read"
   },
   {
    "id": "q5",
@@ -85,7 +89,8 @@
     "It must use a log axis"
    ],
    "answer": 2,
-   "explanation": "Always check how many treated patients are shown."
+   "explanation": "Always check how many treated patients are shown.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -98,7 +103,8 @@
     "That the patient should be excluded"
    ],
    "answer": 2,
-   "explanation": "Relevant to dose optimisation (Project Optimus)."
+   "explanation": "Relevant to dose optimisation (Project Optimus).",
+   "section": "read"
   }
  ]
 }

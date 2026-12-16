@@ -1,0 +1,116 @@
+{
+ "id": "effect-risk-measures",
+ "title": "Risk difference, relative risk, odds ratio and NNT",
+ "category": "tools",
+ "group": "effect-survival",
+ "summary": "Effect measures with 95% confidence intervals from events and patients in two arms.",
+ "engine": "risk-measures",
+ "inputs": [
+  {
+   "id": "ec",
+   "label": "Events, control",
+   "type": "number",
+   "default": 20,
+   "min": 0,
+   "max": 10000000.0,
+   "step": 1
+  },
+  {
+   "id": "nc",
+   "label": "Patients, control",
+   "type": "number",
+   "default": 100,
+   "min": 1,
+   "max": 10000000.0,
+   "step": 1
+  },
+  {
+   "id": "et",
+   "label": "Events, treatment",
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 10000000.0,
+   "step": 1
+  },
+  {
+   "id": "nt",
+   "label": "Patients, treatment",
+   "type": "number",
+   "default": 100,
+   "min": 1,
+   "max": 10000000.0,
+   "step": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "rc",
+   "label": "Risk, control",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "rt",
+   "label": "Risk, treatment",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "arr",
+   "label": "Absolute risk reduction",
+   "decimals": 1,
+   "unit": "percentage points"
+  },
+  {
+   "id": "arrLo",
+   "label": "ARR lower 95% limit",
+   "decimals": 1,
+   "unit": "percentage points"
+  },
+  {
+   "id": "arrHi",
+   "label": "ARR upper 95% limit",
+   "decimals": 1,
+   "unit": "percentage points"
+  },
+  {
+   "id": "rr",
+   "label": "Relative risk",
+   "decimals": 3
+  },
+  {
+   "id": "rrLo",
+   "label": "RR lower 95% limit",
+   "decimals": 3
+  },
+  {
+   "id": "rrHi",
+   "label": "RR upper 95% limit",
+   "decimals": 3
+  },
+  {
+   "id": "rrr",
+   "label": "Relative risk reduction",
+   "decimals": 1,
+   "unit": "%"
+  },
+  {
+   "id": "or",
+   "label": "Odds ratio",
+   "decimals": 3
+  },
+  {
+   "id": "nnt",
+   "label": "Number needed to treat (or harm)",
+   "decimals": 0,
+   "unit": "patients"
+  }
+ ],
+ "notes": [
+  "Wald interval for the risk difference; log-scale interval for the relative risk. With zero events in an arm, RR and OR are undefined."
+ ],
+ "references": [
+  "Altman DG. Confidence intervals for the number needed to treat. BMJ 1998;317:1309–1312."
+ ]
+}

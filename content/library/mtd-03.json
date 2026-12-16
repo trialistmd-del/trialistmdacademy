@@ -47,7 +47,8 @@
     "By comparing A + B with B only"
    ],
    "answer": 1,
-   "explanation": "Each patient contributes to both comparisons, which is why factorial trials are efficient."
+   "explanation": "Each patient contributes to both comparisons, which is why factorial trials are efficient.",
+   "section": "what"
   },
   {
    "id": "q2",
@@ -60,7 +61,8 @@
     "The drugs have the same side effects"
    ],
    "answer": 2,
-   "explanation": "If the effect of A depends on B, the margin estimates are averages that may mislead."
+   "explanation": "If the effect of A depends on B, the margin estimates are averages that may mislead.",
+   "section": "inter"
   },
   {
    "id": "q3",
@@ -73,7 +75,8 @@
     "9.4% vs 11.8%"
    ],
    "answer": 0,
-   "explanation": "Combining the two drugs gave the largest reduction, consistent with additive effects."
+   "explanation": "Combining the two drugs gave the largest reduction, consistent with additive effects.",
+   "section": "isis2"
   },
   {
    "id": "q4",
@@ -86,14 +89,16 @@
     "Rosuvastatin, not blood-pressure lowering overall"
    ],
    "answer": 3,
-   "explanation": "The factorial design gave a clear answer for each question separately."
+   "explanation": "The factorial design gave a clear answer for each question separately.",
+   "section": "hope3"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "A factorial trial powered for main effects is usually well powered to detect an interaction.",
    "answer": false,
-   "explanation": "Detecting an interaction needs roughly four times as many patients as a main effect of the same size."
+   "explanation": "Detecting an interaction needs roughly four times as many patients as a main effect of the same size.",
+   "section": "inter"
   },
   {
    "id": "q6",
@@ -106,7 +111,8 @@
     "To answer two prevention questions in one large population at little extra cost"
    ],
    "answer": 3,
-   "explanation": "Prevention trials are large and long, so factorial designs are attractive."
+   "explanation": "Prevention trials are large and long, so factorial designs are attractive.",
+   "section": "more"
   }
  ]
 }

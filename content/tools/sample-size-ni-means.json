@@ -1,0 +1,127 @@
+{
+ "id": "sample-size-ni-means",
+ "title": "Sample size: non-inferiority or equivalence, two means",
+ "category": "tools",
+ "group": "sample-size",
+ "summary": "Patients needed for a non-inferiority or equivalence comparison of a continuous outcome.",
+ "engine": "ni-means",
+ "inputs": [
+  {
+   "id": "kind",
+   "label": "Design",
+   "type": "select",
+   "default": "ni",
+   "options": [
+    {
+     "value": "ni",
+     "label": "Non-inferiority"
+    },
+    {
+     "value": "eq",
+     "label": "Equivalence (two one-sided tests)"
+    }
+   ]
+  },
+  {
+   "id": "delta",
+   "label": "Expected true difference (new − control)",
+   "type": "number",
+   "default": 0,
+   "min": -100,
+   "max": 100,
+   "step": 0.1,
+   "help": "Positive means the new treatment is better."
+  },
+  {
+   "id": "sd",
+   "label": "Standard deviation",
+   "type": "number",
+   "default": 10,
+   "min": 0.01,
+   "max": 1000,
+   "step": 0.1
+  },
+  {
+   "id": "margin",
+   "label": "Margin",
+   "type": "number",
+   "default": 4,
+   "min": 0.01,
+   "max": 100,
+   "step": 0.1,
+   "help": "Same units as the outcome."
+  },
+  {
+   "id": "alpha",
+   "label": "One-sided alpha",
+   "type": "number",
+   "default": 2.5,
+   "min": 0.5,
+   "max": 10,
+   "step": 0.5,
+   "unit": "%"
+  },
+  {
+   "id": "power",
+   "label": "Power",
+   "type": "number",
+   "default": 90,
+   "min": 50,
+   "max": 99,
+   "step": 1,
+   "unit": "%"
+  },
+  {
+   "id": "ratio",
+   "label": "Allocation ratio (treatment : control)",
+   "type": "number",
+   "default": 1,
+   "min": 0.25,
+   "max": 4,
+   "step": 0.25
+  },
+  {
+   "id": "dropout",
+   "label": "Expected dropout",
+   "type": "number",
+   "default": 10,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "%"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "nControl",
+   "label": "Control arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nTreatment",
+   "label": "Treatment arm",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "total",
+   "label": "Total to enrol (after dropout)",
+   "decimals": 0,
+   "unit": "patients"
+  },
+  {
+   "id": "nBeforeDropout",
+   "label": "Total before dropout adjustment",
+   "decimals": 0,
+   "unit": "patients"
+  }
+ ],
+ "notes": [
+  "Equivalence requires the confidence interval to lie within ±margin; with a true difference of 0 the power is split between the two one-sided tests.",
+  "For planning and teaching. A trial statistician should confirm the final sample size."
+ ],
+ "references": [
+  "Julious SA. Sample sizes for clinical trials with Normal data. Stat Med 2004;23:1921–1986."
+ ]
+}

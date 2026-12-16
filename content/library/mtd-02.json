@@ -43,7 +43,8 @@
     "They are analysed with the randomised patients"
    ],
    "answer": 2,
-   "explanation": "The preference cohort runs alongside the randomised trial."
+   "explanation": "The preference cohort runs alongside the randomised trial.",
+   "section": "designs"
   },
   {
    "id": "q2",
@@ -56,7 +57,8 @@
     "Outcomes were measured differently"
    ],
    "answer": 2,
-   "explanation": "Observational comparisons are subject to confounding."
+   "explanation": "Observational comparisons are subject to confounding.",
+   "section": "sport"
   },
   {
    "id": "q3",
@@ -69,7 +71,8 @@
     "Unblinded outcome assessors only"
    ],
    "answer": 0,
-   "explanation": "About half of those assigned surgery had it within 3 months and 30% of those assigned non-operative care crossed to surgery."
+   "explanation": "About half of those assigned surgery had it within 3 months and 30% of those assigned non-operative care crossed to surgery.",
+   "section": "sport"
   },
   {
    "id": "q4",
@@ -82,14 +85,16 @@
     "Randomisation happens after the outcome is known"
    ],
    "answer": 1,
-   "explanation": "It reduces disappointment bias but raises ethical concerns about consent."
+   "explanation": "It reduces disappointment bias but raises ethical concerns about consent.",
+   "section": "zelen"
   },
   {
    "id": "q5",
    "type": "tf",
    "prompt": "Per-protocol analyses of a trial with heavy crossover remove the selection bias introduced by crossover.",
    "answer": false,
-   "explanation": "They re-introduce selection bias, because who crosses over is not random."
+   "explanation": "They re-introduce selection bias, because who crosses over is not random.",
+   "section": "traps"
   },
   {
    "id": "q6",
@@ -102,7 +107,8 @@
     "When outcomes are measured by laboratory tests only"
    ],
    "answer": 2,
-   "explanation": "It lets researchers study the patients who would not be randomised, and check generalisability."
+   "explanation": "It lets researchers study the patients who would not be randomised, and check generalisability.",
+   "section": "designs"
   }
  ]
 }

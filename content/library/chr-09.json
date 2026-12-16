@@ -51,7 +51,8 @@
     "Zero-order elimination"
    ],
    "answer": 2,
-   "explanation": "The slope is −λz; half-life = ln2/λz."
+   "explanation": "The slope is −λz; half-life = ln2/λz.",
+   "section": "ct"
   },
   {
    "id": "q2",
@@ -64,7 +65,8 @@
     "Mode"
    ],
    "answer": 0,
-   "explanation": "PK parameters are right-skewed."
+   "explanation": "PK parameters are right-skewed.",
+   "section": "params"
   },
   {
    "id": "q3",
@@ -77,7 +79,8 @@
     "It is normally distributed"
    ],
    "answer": 2,
-   "explanation": "Tmax is a discrete sampled time."
+   "explanation": "Tmax is a discrete sampled time.",
+   "section": "ct"
   },
   {
    "id": "q4",
@@ -90,7 +93,8 @@
     "Two Tmax values"
    ],
    "answer": 1,
-   "explanation": "Steady state depends on half-life."
+   "explanation": "Steady state depends on half-life.",
+   "section": "ss"
   },
   {
    "id": "q5",
@@ -103,14 +107,16 @@
     "0"
    ],
    "answer": 1,
-   "explanation": "AUC = α·dose^β with β = 1."
+   "explanation": "AUC = α·dose^β with β = 1.",
+   "section": "prop"
   },
   {
    "id": "q6",
    "type": "tf",
    "prompt": "On an Emax dose-response curve, doses well above the ED50 usually add little extra effect.",
    "answer": true,
-   "explanation": "The curve plateaus; extra dose mainly adds toxicity."
+   "explanation": "The curve plateaus; extra dose mainly adds toxicity.",
+   "section": "emax"
   }
  ]
 }

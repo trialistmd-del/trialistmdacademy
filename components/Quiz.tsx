@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { addMissed, removeMissed } from '@/lib/missed';
 
 type Q = { id: string; type: 'mcq' | 'tf'; prompt: string; options: string[] };
-type Feedback = { correct: boolean; choice: number; answer: number; explanation: string };
+type Review = { href: string; title: string };
+type Feedback = { correct: boolean; choice: number; answer: number; explanation: string; review: Review | null };
+type Missed = { questionId: string; prompt: string; review: Review | null };
 type Result = { score: number; passed: boolean; passMark: number; right: number; total: number; certificate: { id: string } | null };
 
 async function post<T>(url: string, body: unknown): Promise<T> {
@@ -25,6 +28,7 @@ export default function Quiz({ moduleId, moduleTitle, moduleHref, courseTitle, q
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [missed, setMissed] = useState<Missed[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const fbRef = useRef<HTMLDivElement>(null);
 
@@ -32,7 +36,7 @@ export default function Quiz({ moduleId, moduleTitle, moduleHref, courseTitle, q
     setError(null); setBusy(true);
     try {
       const r = await post<{ attemptId: string }>('/api/quiz/start', { moduleId });
-      setAttemptId(r.attemptId); setI(0); setChoice(null); setFb(null); setRight(0); setResult(null);
+      setAttemptId(r.attemptId); setI(0); setChoice(null); setFb(null); setRight(0); setResult(null); setMissed([]);
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
   useEffect(() => { start(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
@@ -45,7 +49,13 @@ export default function Quiz({ moduleId, moduleTitle, moduleHref, courseTitle, q
     setBusy(true); setError(null);
     try {
       const r = await post<Feedback>('/api/quiz/answer', { attemptId, questionId: q.id, choice });
-      setFb(r); if (r.correct) setRight(n => n + 1);
+      setFb(r);
+      if (r.correct) { setRight(n => n + 1); removeMissed(moduleId, q.id); }
+      else {
+        setMissed(m => [...m, { questionId: q.id, prompt: q.prompt, review: r.review }]);
+        addMissed({ moduleId, moduleTitle, questionId: q.id, prompt: q.prompt,
+          sectionTitle: r.review?.title ?? moduleTitle, href: r.review?.href ?? moduleHref, missedAt: new Date().toISOString() });
+      }
       setTimeout(() => fbRef.current?.focus(), 0);
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   };
@@ -65,6 +75,20 @@ export default function Quiz({ moduleId, moduleTitle, moduleHref, courseTitle, q
         {result.passed
           ? <p className="success" role="status">{moduleTitle} is complete.</p>
           : <p className="error" role="status">Review the module and try again; there is no limit on attempts.</p>}
+        {missed.length > 0 && (
+          <div className="panel" style={{ margin: '16px 0' }}>
+            <h3 style={{ marginTop: 0 }}>Topics to review</h3>
+            <ul className="review-list">
+              {missed.map(m => (
+                <li key={m.questionId}>
+                  <a href={m.review?.href ?? moduleHref}>{m.review?.title ?? moduleTitle}</a>
+                  <span className="small"> · {m.prompt}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="small">These are also saved on this device under <Link href="/dashboard#missed">My learning → Review missed topics</Link>.</p>
+          </div>
+        )}
         {result.certificate && (
           <div className="panel" style={{ background: 'var(--mint)', margin: '16px 0' }}>
             <h3>You have completed {courseTitle}</h3>
@@ -108,6 +132,13 @@ export default function Quiz({ moduleId, moduleTitle, moduleHref, courseTitle, q
       {fb && (
         <div ref={fbRef} tabIndex={-1} className={`feedback ${fb.correct ? 'ok' : 'no'}`} role="status">
           <strong>{fb.correct ? 'Correct.' : 'Not quite.'}</strong> {fb.explanation}
+          {!fb.correct && (
+            <p className="review-link" style={{ margin: '10px 0 0' }}>
+              Review this in the module: <a href={fb.review?.href ?? moduleHref} target="_blank" rel="noopener">
+                {fb.review?.title ?? moduleTitle}<span className="visually-hidden"> (opens in a new tab)</span></a>
+              <span aria-hidden="true"> ↗</span>
+            </p>
+          )}
           <div className="row" style={{ marginTop: 12 }}>
             <button className="btn primary" onClick={next} disabled={busy}>{i < questions.length - 1 ? 'Next question' : 'See your result'}</button>
           </div>

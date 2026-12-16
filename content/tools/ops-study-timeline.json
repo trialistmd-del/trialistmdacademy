@@ -1,0 +1,108 @@
+{
+ "id": "ops-study-timeline",
+ "title": "Study timeline milestones",
+ "category": "tools",
+ "group": "execution",
+ "summary": "Last patient in, last patient last visit, database lock, topline results and the clinical study report, in months from first patient in.",
+ "engine": "study-timeline",
+ "inputs": [
+  {
+   "id": "enrol",
+   "label": "Enrolment period (FPI to LPI)",
+   "type": "number",
+   "default": 18,
+   "min": 0,
+   "max": 120,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "treat",
+   "label": "Treatment duration per patient",
+   "type": "number",
+   "default": 12,
+   "min": 0,
+   "max": 120,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "fu",
+   "label": "Post-treatment follow-up",
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 120,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "dbl",
+   "label": "LPLV to database lock",
+   "type": "number",
+   "default": 2,
+   "min": 0,
+   "max": 24,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "tlr",
+   "label": "Database lock to topline results",
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 12,
+   "step": 0.5,
+   "unit": "months"
+  },
+  {
+   "id": "csr",
+   "label": "Database lock to final CSR",
+   "type": "number",
+   "default": 4,
+   "min": 0,
+   "max": 24,
+   "step": 0.5,
+   "unit": "months"
+  }
+ ],
+ "outputs": [
+  {
+   "id": "lpi",
+   "label": "Last patient in",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "lplv",
+   "label": "Last patient last visit",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "dbl",
+   "label": "Database lock",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "topline",
+   "label": "Topline results",
+   "decimals": 1,
+   "unit": "months"
+  },
+  {
+   "id": "csr",
+   "label": "Clinical study report final",
+   "decimals": 1,
+   "unit": "months"
+  }
+ ],
+ "notes": [
+  "ICH E3 does not fix CSR timelines; EU CTR requires results summaries within 12 months of the end of the trial (6 months for paediatric trials)."
+ ],
+ "references": [
+  "Regulation (EU) No 536/2014, Article 37."
+ ]
+}

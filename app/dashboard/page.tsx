@@ -5,6 +5,7 @@ import { moduleHref } from '@/lib/content';
 import { courseStatuses, maybeIssueCertificate } from '@/lib/learning';
 import { formatDate } from '@/lib/certificate';
 import Progress from '@/components/Progress';
+import MissedTopics from '@/components/MissedTopics';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'My learning' };
@@ -43,6 +44,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           ))}
         </div>
       )}
+
+      <MissedTopics />
 
       {courses.map((c, ci) => {
         const started = c.modules.some(s => s.sectionsViewed > 0 || s.attempts > 0);
