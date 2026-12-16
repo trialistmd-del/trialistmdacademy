@@ -3,7 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { currentUser } from '@/lib/auth';
 import NavLinks from '@/components/NavLinks';
-import { getToolMenu } from '@/lib/content';
+import { getToolMenu, getManifest } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: { default: 'TrialistMD Academy', template: '%s · TrialistMD Academy' },
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
+  const roadmap = getManifest().comingSoon;
   return (
     <html lang="en">
       <head>
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/modules">Modules</Link>
               <a href="/library">Library</a>
               <Link href="/tools">Tools</Link>
+              <Link href="/search">Search</Link>
               <Link href="/verify">Verify a certificate</Link>
             </div>
             <div>
@@ -55,6 +57,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/account">Your account and data</Link>
             </div>
           </div>
+          {roadmap.length > 0 && (
+            <p className="wrap small roadmap">On the roadmap: {roadmap.map(r => r.title).join(' · ')}.</p>
+          )}
         </footer>
       </body>
     </html>

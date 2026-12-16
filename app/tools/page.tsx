@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import { getToolMenu, getTools, getManifest } from '@/lib/content';
+import { getToolMenu, getTools } from '@/lib/content';
 
 export const metadata = { title: 'Tools' };
 
 export default function Tools() {
   const groups = getToolMenu();
   const summaries = Object.fromEntries(getTools().map(t => [`/tools/${t.id}`, t.summary]));
-  const soon = getManifest().comingSoon.filter(c => c.kind === 'tool');
   const count = groups.reduce((n, g) => n + g.items.length, 0);
   return (
     <div className="wrap" style={{ paddingTop: 28 }}>
@@ -33,7 +32,6 @@ export default function Tools() {
           </div>
         </section>
       ))}
-      {soon.length > 0 && <div className="grid" style={{ marginTop: 20 }}>{soon.map(c => <article key={c.title} className="card soon"><span className="tag">Coming soon</span><h3>{c.title}</h3><p>{c.blurb}</p></article>)}</div>}
     </div>
   );
 }

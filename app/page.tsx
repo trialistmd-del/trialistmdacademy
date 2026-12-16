@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { currentUser } from '@/lib/auth';
-import { getManifest, getTools, categoryOf, moduleHref } from '@/lib/content';
+import { getToolMenu, getSampleQuiz, moduleHref } from '@/lib/content';
+import SampleQuiz from '@/components/SampleQuiz';
 import { courseStatuses } from '@/lib/learning';
 import Progress from '@/components/Progress';
 
@@ -34,12 +35,13 @@ function HeroArt() {
 
 export default async function Home() {
   const user = await currentUser();
-  const manifest = getManifest();
   const courses = await courseStatuses(user?.id ?? null);
   const statuses = courses.flatMap(c => c.modules);
   const passed = statuses.filter(s => s.passed).length;
   const totalModules = statuses.length;
-  const tools = getTools();
+  const toolMenu = getToolMenu();
+  const calcCount = toolMenu.reduce((n, g) => n + g.items.length, 0);
+  const sample = getSampleQuiz();
   const resume = user ? statuses.find(s => !s.passed && s.sectionsViewed > 0) ?? statuses.find(s => !s.passed) : null;
 
   return (
@@ -98,30 +100,36 @@ export default async function Home() {
         </div>
       </section>
 
-      {(tools.length > 0 || manifest.comingSoon.length > 0) && (
-        <section className="block" aria-labelledby="next-h">
-          <div className="wrap">
-            <p className="kicker">Tools and what is next</p>
-            <h2 id="next-h">More on the way</h2>
-            <div className="grid">
-              {tools.map(t => (
-                <article key={t.id} className="card a-grey">
-                  <span className="tag">Tool{t.status === 'preview' ? ' · preview' : ''}</span>
-                  <h3><Link href={`/tools/${t.id}`}>{t.title}</Link></h3>
-                  <p>{t.summary}</p>
-                </article>
-              ))}
-              {manifest.comingSoon.map(c => (
-                <article key={c.title} className="card soon">
-                  <span className={`tag a-${categoryOf(c.category).accent}`}>Coming soon · {categoryOf(c.category).label}</span>
-                  <h3>{c.title}</h3>
-                  <p>{c.blurb}</p>
-                </article>
-              ))}
+      {!user && (
+        <section className="block" id="try" aria-label="Sample quiz">
+          <div className="wrap narrow">
+            <div className="panel" style={{ background: '#FBEBC0' }}>
+              <SampleQuiz title={sample.title} note={sample.note} questions={sample.questions} signInHref="/signin" />
             </div>
           </div>
         </section>
       )}
+
+      <section className="block" aria-labelledby="tools-h">
+        <div className="wrap">
+          <p className="kicker">Tools</p>
+          <h2 id="tools-h">{calcCount} calculators for planning and reading trials</h2>
+          <p className="lede">Sample size, first-in-human dosing, pharmacokinetics, phase 2 designs, safety, effect sizes, interim analyses and trial operations. Each one shows its formula and sources.</p>
+          <div className="grid">
+            {toolMenu.map(g => (
+              <a key={g.id} className={`card ${g.id === 'library' ? 'a-lav' : 'a-mint'}`} href={`/tools#${g.id}`} style={{ textDecoration: 'none' }}>
+                <span className="tag">{g.items.length} {g.items.length === 1 ? 'calculator' : 'calculators'}</span>
+                <h3>{g.label}</h3>
+                <p>{g.blurb}</p>
+              </a>
+            ))}
+          </div>
+          <div className="row" style={{ marginTop: 18 }}>
+            <Link className="btn primary" href="/tools">All calculators</Link>
+            <Link className="btn quiet" href="/search">Search modules and calculators</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

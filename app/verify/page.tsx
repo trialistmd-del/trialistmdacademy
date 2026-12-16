@@ -1,6 +1,8 @@
 import { db } from '@/lib/store';
 import { normaliseCertId } from '@/lib/learning';
 import { formatDate } from '@/lib/certificate';
+import { getCourses } from '@/lib/content';
+import { DEMO_CERT_ID, demoCertificate } from '@/lib/demo-certificate';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Verify a certificate' };
@@ -8,7 +10,8 @@ export const metadata = { title: 'Verify a certificate' };
 export default async function Verify({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const raw = (await searchParams).id ?? '';
   const id = normaliseCertId(raw).slice(0, 40);
-  const cert = id ? await db().getCertificate(id) : null;
+  const isDemo = id === DEMO_CERT_ID;
+  const cert = isDemo ? demoCertificate(getCourses()[0]?.certificateTitle ?? 'TrialistMD Academy course') : id ? await db().getCertificate(id) : null;
   return (
     <div className="wrap narrow" style={{ paddingTop: 28 }}>
       <div className="panel">
@@ -22,10 +25,15 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
           </div>
           <button className="btn primary" type="submit">Check</button>
         </form>
+        <p className="small" style={{ marginTop: 12 }}>
+          No certificate to hand? <a href={`/verify?id=${DEMO_CERT_ID}`} className="btn soft" style={{ marginLeft: 6 }}>Try a sample ID</a>
+          <span className="visually-hidden"> ({DEMO_CERT_ID}, a demo record)</span>
+        </p>
         <div aria-live="polite" style={{ marginTop: 20 }}>
           {id && (cert ? (
             <div className="success" style={{ padding: 18 }}>
-              <p style={{ margin: 0 }}>Valid certificate <strong>{cert.id}</strong></p>
+              {isDemo && <p className="demo-note">Demo record: this sample shows what a real check looks like. It was not issued to a real person.</p>}
+              <p style={{ margin: 0 }}>{isDemo ? 'Sample certificate' : 'Valid certificate'} <strong>{cert.id}</strong></p>
               <dl style={{ margin: '10px 0 0', fontWeight: 500, color: 'var(--choc)' }}>
                 <dt style={{ fontWeight: 700 }}>Name</dt><dd style={{ margin: '0 0 6px' }}>{cert.learnerName}</dd>
                 <dt style={{ fontWeight: 700 }}>Course</dt><dd style={{ margin: '0 0 6px' }}>{cert.courseTitle}</dd>

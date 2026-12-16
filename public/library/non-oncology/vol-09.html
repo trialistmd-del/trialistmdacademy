@@ -487,7 +487,8 @@ details.qa .col{margin-top:8px}
       var e=num('t9-e'), l=num('t9-l'), u=num('t9-u'), m=num('t9-m'), p=num('t9-p'), o=$('t9-o');
       var ni = u<m ? 'Non-inferior' : 'Not shown non-inferior', sup = u<1 ? 'Superior' : (l>1 ? 'Inferior' : 'Not superior');
       var pp=(p>0&&p<100)? Math.pow(p/100,2)*100 : NaN;
-      o.innerHTML='<div><b>'+ni+'</b><span>upper limit '+u+' vs margin '+m+'</span></div><div><b>'+sup+'</b><span>upper limit vs 1.0</span></div><div><b>'+(isFinite(pp)?f(pp,1)+'%':'–')+'</b><span>probability both of two trials succeed</span></div>';
+      var ok=l<=e&&e<=u, est='<div><b>'+e+' ('+l+' to '+u+')</b><span>'+(ok?'estimate with 95% CI':'check: the estimate should lie between the limits')+'</span></div>';
+      o.innerHTML=est+'<div><b>'+ni+'</b><span>upper limit '+u+' vs margin '+m+'</span></div><div><b>'+sup+'</b><span>upper limit vs 1.0</span></div><div><b>'+(isFinite(pp)?f(pp,1)+'%':'–')+'</b><span>probability both of two trials succeed</span></div>';
     }
     bindTool('t9', run);
   })();

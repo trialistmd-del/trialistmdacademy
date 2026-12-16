@@ -5,11 +5,11 @@
   "prompt": "For a new molecular entity under PDUFA VII, when does the goal clock start?",
   "options": [
    "At the Day-74 letter",
+   "At the 60-day filing date",
    "On the day of submission",
-   "At the pre-NDA meeting",
-   "At the 60-day filing date"
+   "At the pre-NDA meeting"
   ],
-  "answer": 3,
+  "answer": 1,
   "explanation": "Standard review is 10 months and priority 6 months from filing: about 12 or 8 months from submission."
  },
  {
@@ -17,12 +17,12 @@
   "type": "mcq",
   "prompt": "Which designation shortens the FDA goal date?",
   "options": [
+   "Priority review (or a priority review voucher)",
    "Breakthrough therapy",
    "RTOR",
-   "Fast track",
-   "Priority review (or a priority review voucher)"
+   "Fast track"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Breakthrough, fast track, RTOR and Orbis change how the review runs, not the goal date."
  },
  {
@@ -39,10 +39,10 @@
   "options": [
    "An approval letter",
    "The Day-74 filing letter",
-   "A meeting request",
-   "FDA's decision that the application cannot be approved in its current form"
+   "FDA's decision that the application cannot be approved in its current form",
+   "A meeting request"
   ],
-  "answer": 3,
+  "answer": 2,
   "explanation": "First-cycle approval means approval at the first goal date without a CRL; 85% of 2025 novel approvals were first-cycle."
  },
  {

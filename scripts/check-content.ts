@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { checkCounts } from './check-counts.ts';
 import { ManifestSchema, ModuleFrontMatterSchema, ToolSchema, LibraryModuleSchema } from '../lib/content-schema.ts';
 
 const ROOT = path.join(process.cwd(), 'content');
@@ -66,5 +67,22 @@ for (const l of manifest.toolLinks) {
   if (!fs.existsSync(f)) errors.push(`toolLinks "${l.title}": ${file} does not exist`);
   else if (!fs.readFileSync(f, 'utf8').includes(`id="${anchor}"`)) errors.push(`toolLinks "${l.title}": no element with id="${anchor}" in ${file}`);
 }
+// Guest sample quiz: answer keys in range and review links that point at real sections.
+{
+  const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'sample-quiz.json'), 'utf8'));
+  for (const q of sample.questions) {
+    if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length)) errors.push(`sample-quiz ${q.id}: answer out of range`);
+    const [href, anchor] = String(q.review?.href ?? '').split('#');
+    if (href.startsWith('/library/')) {
+      const f = path.join(process.cwd(), 'public', href);
+      if (!fs.existsSync(f) || (anchor && !fs.readFileSync(f, 'utf8').includes(`id="${anchor}"`))) errors.push(`sample-quiz ${q.id}: review link ${q.review.href} not found`);
+    } else {
+      const m = href.match(/^\/modules\/([a-z0-9-]+)$/);
+      const entry = m && manifest.modules.find(x => x.id === m[1]);
+      if (!entry || (anchor && !fs.readFileSync(path.join(ROOT, entry.file), 'utf8').includes(`{#${anchor}}`))) errors.push(`sample-quiz ${q.id}: review link ${q.review?.href} not found`);
+    }
+  }
+}
+errors.push(...checkCounts());
 if (errors.length) { console.error(`Content check failed:\n- ${errors.join('\n- ')}`); process.exit(1); }
 console.log(`Content OK: ${manifest.courses.length} courses, ${manifest.modules.length} modules, ${manifest.tools.length} tools.`);

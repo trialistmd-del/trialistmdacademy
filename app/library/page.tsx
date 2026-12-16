@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import Link from 'next/link';
+import { getManifest } from '@/lib/content';
+import { numberWord } from '@/lib/words';
 
 export const metadata = { title: 'Library' };
 
@@ -13,12 +16,18 @@ function getLibrary(): Lib[] {
 
 export default function LibraryPage() {
   const libs = getLibrary();
+  const manifest = getManifest();
+  const published = manifest.modules.filter(m => m.status === 'published');
+  const inSeries = libs.reduce((n, l) => n + l.items.length, 0);
+  const lessonCourses = manifest.courses.filter(c => published.some(m => m.course === c.id && m.kind === 'lesson'));
+  const lessonModules = published.filter(m => m.kind === 'lesson').length;
   return (
     <div className="wrap">
       <section className="block" aria-labelledby="lib-h">
         <p className="kicker">Reference library</p>
         <h1 id="lib-h">Trial designs, regulatory pathways and trial charts, explained</h1>
-        <p className="lede">Five full reference series with interactive calculators, trial schematics, real-trial fact sheets and annotated charts. Free to read; no sign-in needed. The three short course modules, with quizzes and the certificate, are under <a href="/modules">Modules</a>.</p>
+        <p className="lede">{numberWord(libs.length, true)} reference series, {inSeries} modules in all, with interactive calculators, trial schematics, real-trial fact sheets and annotated charts. Free to read; no sign-in needed.</p>
+        <p>Each series is also a course. Together with {lessonCourses.length === 1 ? `the ${lessonCourses[0].title} course (${lessonModules} modules)` : `${lessonCourses.length} short courses (${lessonModules} modules)`}, that makes {manifest.courses.length} courses and {published.length} modules. Every module has a quiz and every course has a certificate; sign in and take them from <Link href="/modules">Modules</Link>.</p>
         <p className="disclaimer" role="note"><strong>Educational content; not regulatory or clinical advice.</strong> Figures were checked against primary publications and regulator pages in December 2026; check current guidance before acting on them.</p>
         <nav aria-label="Series" className="row" style={{ marginTop: 8 }}>
           {libs.map(l => <a key={l.id} className="btn quiet" href={`#${l.id}`}>{l.title}</a>)}

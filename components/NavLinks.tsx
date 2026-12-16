@@ -11,6 +11,7 @@ export default function NavLinks({ isAdmin, toolMenu }: { isAdmin: boolean; tool
     { href: '/modules', label: 'Modules' },
     { href: '/library', label: 'Library' },
     { href: '/tools', label: 'Tools' },
+    { href: '/search', label: 'Search' },
     { href: '/verify', label: 'Verify' },
     ...(isAdmin ? [{ href: '/admin', label: 'Admin' }] : []),
   ];

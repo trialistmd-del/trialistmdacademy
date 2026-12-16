@@ -41,7 +41,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           <h1 id="module-title">{mod.title}</h1>
           <p className="lede">{mod.summary}</p>
           <p className="disclaimer" role="note"><strong>Educational content; not regulatory or clinical advice.</strong> Figures are drawn from the cited publications and regulatory sources; check current guidance before acting on them.</p>
-          {!user && <p className="disclaimer" role="note" style={{ background: 'var(--mint)' }}><Link href={`/signin?next=/modules/${id}`}>Sign in with your email</Link> to save your place, take the quiz and earn the certificate.</p>}
+          {!user && <p className="disclaimer" role="note" style={{ background: 'var(--mint)' }}><Link href={`/signin?next=/modules/${id}`}>Sign in with your email</Link> to save your place, take the quiz and earn the certificate. Not ready yet? <Link href="/#try">Try two sample questions</Link>.</p>}
           {progress?.lastSection && valid.has(progress.lastSection) && !completion && (
             <p><Link className="btn soft" href={`#${progress.lastSection}`}>Resume where you stopped</Link></p>
           )}
@@ -61,7 +61,10 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
             <h2 id="h-end" style={{ marginTop: 0 }}>Check your understanding</h2>
             <p>{mod.quiz.length} questions · pass mark {mod.passMark}% · you can retake the quiz.</p>
             {completion ? <p className="success">You passed this module with {completion.bestScore}%.</p> : null}
-            <Link className="btn primary" href={`/modules/${id}/quiz`}>{completion ? 'Retake the quiz' : 'Start the quiz'}</Link>
+            <div className="row">
+              <Link className="btn primary" href={`/modules/${id}/quiz`}>{completion ? 'Retake the quiz' : user ? 'Start the quiz' : 'Sign in and start the quiz'}</Link>
+              {!user && <Link className="btn quiet" href="/#try">Try a 2-question sample first</Link>}
+            </div>
           </section>
 
           {mod.references.length > 0 && (

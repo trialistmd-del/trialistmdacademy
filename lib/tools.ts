@@ -21,9 +21,12 @@ export function qnorm(p: number): number {
 const num = (v: number | string) => (typeof v === 'number' ? v : parseFloat(v));
 const zAlpha = (alpha: number, sides: number | string) => qnorm(1 - alpha / (num(sides) === 1 ? 1 : 2));
 
+/** Rounds up, ignoring floating-point noise (200 x 1.95 = 390.00000000000006 must give 390, not 391). */
+const ceilSafe = (x: number) => Math.ceil(x - 1e-9);
+
 function inflate(nPerArm: number, dropoutPct: number, ratio: number) {
-  const n1 = Math.ceil(nPerArm / (1 - dropoutPct / 100));
-  const n2 = Math.ceil(n1 * ratio);
+  const n1 = ceilSafe(nPerArm / (1 - dropoutPct / 100));
+  const n2 = ceilSafe(n1 * ratio);
   return { n1, n2 };
 }
 
@@ -178,7 +181,7 @@ export const engines: Record<string, (i: Inputs) => Outputs> = {
     const A = num(i.accrual), F = num(i.followup), lc = Math.LN2 / num(i.medC), lt = lc * hr;
     const pe = (l: number) => 1 - (Math.exp(-l * F) - Math.exp(-l * (A + F))) / (l * A);
     const pbar = (pe(lc) + k * pe(lt)) / (1 + k);
-    const total = Math.ceil(D / pbar / (1 - num(i.dropout) / 100));
+    const total = ceilSafe(D / pbar / (1 - num(i.dropout) / 100));
     const nC = Math.ceil(total / (1 + k));
     return { events: D, total: nC + Math.ceil(nC * k), nControl: nC, nTreatment: Math.ceil(nC * k), medT: num(i.medC) / hr, pEvent: pbar * 100 };
   },
@@ -226,13 +229,13 @@ export const engines: Record<string, (i: Inputs) => Outputs> = {
   /** Cluster randomisation: design effect 1 + (m - 1) ICC. */
   'cluster': (i) => {
     const n = num(i.n), m = num(i.m), icc = num(i.icc);
-    const de = 1 + (m - 1) * icc, N = Math.ceil(n * de);
-    return { de, total: N, clusters: Math.ceil(N / m), perArm: Math.ceil(Math.ceil(N / m) / 2) };
+    const de = 1 + (m - 1) * icc, N = ceilSafe(n * de);
+    return { de, total: N, clusters: ceilSafe(N / m), perArm: Math.ceil(ceilSafe(N / m) / 2) };
   },
   /** 2x2 crossover vs parallel: n_crossover = n_parallel x (1 - rho) / 2. */
   'crossover': (i) => {
     const n = num(i.n), rho = num(i.rho);
-    const nx = Math.ceil(n * (1 - rho) / 2);
+    const nx = ceilSafe(n * (1 - rho) / 2);
     return { nCross: nx, nPar: n, saving: 100 * (1 - nx / n) };
   },
   /** FDA 2005: human equivalent dose by body surface area, then the maximum recommended starting dose. */
@@ -364,13 +367,13 @@ export const engines: Record<string, (i: Inputs) => Outputs> = {
   /** Sites needed for a target enrolment period. */
   'sites-needed': (i) => {
     const N = num(i.n), T = num(i.months), rate = num(i.rate), R = Math.min(num(i.ramp), num(i.months));
-    const S = Math.ceil(N / (rate * (T - R / 2)));
-    return { sites: S, withBuffer: Math.ceil(S * (1 + num(i.buffer) / 100)), perSite: N / S };
+    const S = ceilSafe(N / (rate * (T - R / 2)));
+    return { sites: S, withBuffer: ceilSafe(S * (1 + num(i.buffer) / 100)), perSite: N / S };
   },
   /** Screening funnel from the number of completers required. */
   'screening-funnel': (i) => {
     const comp = num(i.completers), drop = num(i.dropout) / 100, sf = num(i.sf) / 100, pre = num(i.prescreen) / 100;
-    const rand = Math.ceil(comp / (1 - drop)), scr = Math.ceil(rand / (1 - sf)), prescr = Math.ceil(scr / (1 - pre));
+    const rand = ceilSafe(comp / (1 - drop)), scr = ceilSafe(rand / (1 - sf)), prescr = ceilSafe(scr / (1 - pre));
     return { randomised: rand, screened: scr, prescreened: prescr, failures: scr - rand };
   },
   /** Months to reach a target number of events, uniform accrual and exponential survival. */
@@ -390,9 +393,9 @@ export const engines: Record<string, (i: Inputs) => Outputs> = {
   },
   /** Investigational product kits for a parallel trial. */
   'drug-supply': (i) => {
-    const visits = Math.ceil(num(i.weeks) / num(i.interval));
+    const visits = ceilSafe(num(i.weeks) / num(i.interval));
     const patientKits = num(i.n) * visits * num(i.kits);
-    const total = Math.ceil(patientKits * (1 + num(i.overage) / 100) + num(i.sites) * num(i.buffer));
+    const total = ceilSafe(patientKits * (1 + num(i.overage) / 100) + num(i.sites) * num(i.buffer));
     return { visits, patientKits, total, perSite: total / num(i.sites) };
   },
   /** Visit windows in study days (Day 1 = first dose). */

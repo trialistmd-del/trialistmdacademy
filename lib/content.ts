@@ -203,3 +203,8 @@ export function publicQuestions(mod: Module) {
 
 /** Normalised correct option index (true/false questions: True = 0, False = 1). */
 export function correctIndex(q: Question) { return q.type === 'mcq' ? q.answer : (q.answer ? 0 : 1); }
+
+// ---------- guest sample quiz ----------
+
+export interface SampleQuiz { title: string; note: string; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string; review: { href: string; title: string } }[] }
+export const getSampleQuiz = cache((): SampleQuiz => JSON.parse(read('sample-quiz.json')));

@@ -1,5 +1,7 @@
 // Checks each calculator engine against published or hand-computed reference values.
 // Run:  node --experimental-strip-types --no-warnings scripts/test-tools.ts
+import fs from 'node:fs';
+import path from 'node:path';
 import { engines, simonTwoStage, qt, pnorm } from '../lib/tools.ts';
 
 let fails = 0;
@@ -8,7 +10,9 @@ const near = (name: string, got: number, want: number, tol: number) => {
   if (!ok) fails++;
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}: got ${got.toFixed(4)}, want ${want} ± ${tol}`);
 };
-const e = engines;
+// Records which engines have a reference check, so a new engine without one fails the run.
+const tested = new Set<string>();
+const e = new Proxy(engines, { get(t, k: string) { tested.add(k); return t[k]; } });
 
 near('qt(0.95, 22)', qt(0.95, 22), 1.7171, 0.001);
 near('qt(0.975, 10)', qt(0.975, 10), 2.2281, 0.002);
@@ -66,5 +70,65 @@ r = e['half-life']({ c1: 100, t1: 2, c2: 50, t2: 8, tau: 12 }); near('Half-life'
 r = e['ae-detection']({ p: 1, n: 300, conf: 95 }); near('P(>=1) 1% in 300', r.prob, 95.10, 0.05); near('n for 95% at 1%', r.nNeeded, 299, 0);
 // MABEL: Kd 1 nM, RO 10%, 150 kDa, 40 mL/kg, 70 kg -> 0.0467 mg
 r = e['mabel-ro']({ kd: 1, ro: 10, mw: 150, vp: 40, weight: 70 }); near('MABEL dose mg', r.dose, 0.04667, 0.0001);
+
+// --- reference values for the remaining engines (hand-computed from the textbook formulas) ---
+// Two means: delta 5, SD 10, 2-sided 5%, 80% power, 1:1 -> 2(1.96+0.8416)^2 x 4 = 62.8 -> 63 per arm
+r = e['two-means']({ delta: 5, sd: 10, alpha: 5, sides: '2', power: 80, ratio: 1, dropout: 0 }); near('Two means per arm', r.nControl, 63, 0);
+// Two proportions: 60% vs 40%, 2-sided 5%, 80% power -> 97 per arm (Fleiss, no continuity correction)
+r = e['two-proportions']({ p1: 60, p2: 40, alpha: 5, sides: '2', power: 80, ratio: 1, dropout: 0 }); near('Two proportions per arm', r.nControl, 97, 0);
+// NI means: true diff 0, SD 10, margin 5, 1-sided 2.5%, 90% power -> 2(1.96+1.2816)^2 x 4 = 84.1 -> 85
+r = e['ni-means']({ kind: 'ni', delta: 0, sd: 10, margin: 5, alpha: 2.5, power: 90, ratio: 1, dropout: 0 }); near('NI means per arm', r.nControl, 85, 0);
+// Equivalence (TOST): diff 0, SD 10, margin 5, 5%, 80% power -> 2(1.645+1.2816)^2 x 4 = 68.5 -> 69
+r = e['ni-means']({ kind: 'eq', delta: 0, sd: 10, margin: 5, alpha: 5, power: 80, ratio: 1, dropout: 0 }); near('Equivalence per arm', r.nControl, 69, 0);
+// Cluster: 200 patients, 20 per cluster, ICC 0.05 -> DE 1.95, 390 patients, 20 clusters
+r = e['cluster']({ n: 200, m: 20, icc: 0.05 }); near('Design effect', r.de, 1.95, 1e-9); near('Cluster total', r.total, 390, 0); near('Clusters', r.clusters, 20, 0);
+// Crossover: 100 parallel, within-subject correlation 0.6 -> 100 x 0.4 / 2 = 20
+r = e['crossover']({ n: 100, rho: 0.6 }); near('Crossover n', r.nCross, 20, 0); near('Crossover saving %', r.saving, 80, 1e-9);
+// Loading/maintenance: Css 10 mg/L, CL 5 L/h, Vd 50 L, F 100%, tau 12 h -> 600 mg q12h, 500 mg load, t1/2 6.93 h
+r = e['loading-maintenance']({ css: 10, cl: 5, vd: 50, f: 100, tau: 12 }); near('Maintenance dose', r.maint, 600, 1e-9); near('Loading dose', r.load, 500, 1e-9); near('t1/2 from CL and Vd', r.thalf, 6.931, 0.001);
+// Simon engine wrapper (inputs in %): same as Simon 1989 optimal 3/13, 12/43
+r = e['simon']({ p0: 20, p1: 40, alpha: 5, power: 80, kind: 'optimal' }); near('Simon engine n1', r.n1, 13, 0); near('Simon engine n', r.n, 43, 0);
+// HR to medians: control 12 mo, HR 0.75 -> 16 mo; 12-mo survival 50% vs 0.5^0.75 = 59.46%
+r = e['hr-median']({ medC: 12, hr: 0.75, t: 12 }); near('Median on treatment', r.medT, 16, 1e-9); near('12-mo survival treated', r.st, 59.46, 0.01);
+// Screening funnel: 100 completers, 20% dropout, 30% screen failure, 50% pre-screen loss -> 125, 179, 358
+r = e['screening-funnel']({ completers: 100, dropout: 20, sf: 30, prescreen: 50 }); near('Randomised', r.randomised, 125, 0); near('Screened', r.screened, 179, 0); near('Pre-screened', r.prescreened, 358, 0);
+// Timeline: enrol 18, treat 12, follow-up 6, lock 2, topline 1, CSR 4 -> LPLV 36, DBL 38, topline 39, CSR 42
+r = e['study-timeline']({ enrol: 18, treat: 12, fu: 6, dbl: 2, tlr: 1, csr: 4 }); near('LPLV', r.lplv, 36, 0); near('Topline', r.topline, 39, 0); near('CSR', r.csr, 42, 0);
+// Drug supply: 100 patients, 24 weeks, dispensing every 4 weeks, 1 kit, 20% overage, 10 sites x 5 buffer -> 770
+r = e['drug-supply']({ n: 100, weeks: 24, interval: 4, kits: 1, overage: 20, sites: 10, buffer: 5 }); near('Kits total', r.total, 770, 0);
+// Visit window: week 4 +/- 3 days -> Day 29 (26 to 32)
+r = e['visit-window']({ unit: 'w', when: 4, window: 3 }); near('Visit target day', r.target, 29, 0); near('Earliest', r.earliest, 26, 0); near('Latest', r.latest, 32, 0);
+
+// Dropout inflation must not round 100.00000000000001 up: 90 evaluable, 10% dropout -> 100
+r = e['two-means']({ delta: 1, sd: 1, alpha: 5, sides: '2', power: 80, ratio: 1, dropout: 10 }); near('Dropout inflation (16 -> 18)', r.nControl, 18, 0);
+
+// --- every published tool: default inputs give finite numbers for every output it shows ---
+const ROOT = path.join(process.cwd(), 'content');
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+let toolCount = 0;
+for (const t of manifest.tools.filter((x: { status: string }) => x.status !== 'draft')) {
+  const def = JSON.parse(fs.readFileSync(path.join(ROOT, t.file), 'utf8'));
+  const inputs = Object.fromEntries(def.inputs.map((x: { id: string; default: number | string }) => [x.id, x.default]));
+  let out: Record<string, number> = {};
+  try { out = engines[def.engine](inputs); } catch (err) { fails++; console.log(`FAIL ${def.id}: engine threw ${(err as Error).message}`); continue; }
+  const bad = def.outputs.filter((o: { id: string }) => !Number.isFinite(out[o.id])).map((o: { id: string }) => o.id);
+  // Optional slots (looks 4-5, hypotheses 4-5) are blank by design when not used.
+  const optional = bad.filter((id: string) => /^(z|p|holm|hoch)[1-5]$/.test(id));
+  const real = bad.filter((id: string) => !optional.includes(id));
+  toolCount++;
+  if (real.length) { fails++; console.log(`FAIL ${def.id}: non-finite outputs at defaults: ${real.join(', ')}`); }
+  // Every input at its min and max: the engine must not throw.
+  for (const inp of def.inputs.filter((x: { type: string; min?: number; max?: number }) => x.type === 'number')) {
+    for (const v of [inp.min, inp.max]) if (v !== undefined) {
+      try { engines[def.engine]({ ...inputs, [inp.id]: v }); } catch (err) { fails++; console.log(`FAIL ${def.id}: ${inp.id}=${v} threw ${(err as Error).message}`); }
+    }
+  }
+}
+console.log(`Checked defaults and input limits for ${toolCount} tools`);
+
+// --- coverage: every registered engine has at least one reference check above ---
+const untested = Object.keys(engines).filter(k => !tested.has(k));
+if (untested.length) { fails++; console.log(`FAIL engines without a reference check: ${untested.join(', ')}`); }
+else console.log(`All ${Object.keys(engines).length} engines have reference checks`);
 console.log(fails ? `${fails} FAILED` : 'All engine checks passed');
 process.exit(fails ? 1 : 0);

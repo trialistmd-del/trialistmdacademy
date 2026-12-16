@@ -495,12 +495,12 @@
     {
       "id": "sample-size-two-means",
       "file": "tools/sample-size-two-means.json",
-      "status": "preview"
+      "status": "published"
     },
     {
       "id": "sample-size-two-proportions",
       "file": "tools/sample-size-two-proportions.json",
-      "status": "preview"
+      "status": "published"
     },
     {
       "id": "sample-size-survival",

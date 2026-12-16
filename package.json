@@ -8,6 +8,9 @@
     "lint": "tsc --noEmit",
     "check:content": "node --experimental-strip-types --no-warnings scripts/check-content.ts",
     "test:tools": "node --experimental-strip-types --no-warnings scripts/test-tools.ts",
+    "test:quiz": "node --experimental-strip-types --no-warnings scripts/test-quiz-keys.ts",
+    "test:embedded": "python3 scripts/e2e_embedded_calcs.py",
+    "test": "npm run check:content && npm run test:tools && npm run test:quiz",
     "db:schema": "psql \"$DATABASE_URL\" -f db/schema.sql",
     "prebuild": "npm run check:content"
   },

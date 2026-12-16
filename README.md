@@ -96,7 +96,7 @@ Each `## ` heading starts a section, and reading progress is tracked per section
 
 Create `content/tools/<id>.json` with `inputs`, `outputs`, an `engine` name and a `group`, then list it under `tools` in the manifest. The group (one of `toolGroups` in the manifest: sample size, first-in-human, PK and dosing, phase 2, effect measures, analysis, trial execution, library) decides where the tool appears in the **Tools** dropdown in the top menu and on the Tools page. Links to calculators that live inside library pages go under `toolLinks` (`href` must point to an element id on the page; `npm run check:content` verifies it).
 
-There are 28 engines in `lib/tools.ts` (sample size for means, proportions, survival, non-inferiority, equivalence, single-arm, cluster, crossover and bioequivalence; first-in-human HED/MRSD and MABEL; 3+3; BSA; half-life; loading dose; renal function; Simon two-stage; exact CI; rare AEs; risk measures; HR to medians; group-sequential boundaries; Holm/Hochberg; recruitment, sites, screening funnel, event projection, timelines, drug supply and visit windows). `npm run test:tools` checks them against published values (for example Simon 1989 Table 1, Schoenfeld events, CKD-EPI 2021); `python scripts/e2e_tools.py` checks the menu and every tool page in a browser. A calculator that needs new maths takes one function in `lib/tools.ts`; that is the only kind of addition that needs code.
+There are 30 engines in `lib/tools.ts` (sample size for means, proportions, survival, non-inferiority, equivalence, single-arm, cluster, crossover and bioequivalence; first-in-human HED/MRSD and MABEL; 3+3; BSA; half-life; loading dose; renal function; Simon two-stage; exact CI; rare AEs; risk measures; HR to medians; group-sequential boundaries; Holm/Hochberg; recruitment, sites, screening funnel, event projection, timelines, drug supply and visit windows). `npm run test:tools` checks them against published values (for example Simon 1989 Table 1, Schoenfeld events, CKD-EPI 2021); `python scripts/e2e_tools.py` checks the menu and every tool page in a browser. A calculator that needs new maths takes one function in `lib/tools.ts`; that is the only kind of addition that needs code.
 
 ### Editing in the admin area
 
@@ -124,10 +124,27 @@ Only the following, all in `db/schema.sql`: name, email, reading progress, quiz 
 ## 6. Testing
 
 ```bash
-npm run check:content                       # validates all content files
+npm test                                    # content check (incl. counts in page copy), calculator engines, quiz answer keys
+npm run test:embedded                       # Playwright: every calculator embedded in the library pages (serves public/ itself)
 ALLOW_DEV_STORE=1 ADMIN_EMAILS=admin@example.com SITE_URL=http://localhost:3000 npm run build && npx next start &
 python3 scripts/e2e_test.py                 # Playwright: full learner journey + axe WCAG A/AA checks
+python3 scripts/e2e_features.py             # library counts, sample quiz, demo certificate, search, homepage tools
 ```
+
+What the automated checks cover:
+
+- **Counts in page copy** (`scripts/check-counts.ts`, run by `check:content` and so before every build): every
+  "N modules / volumes" in course descriptions, library blurbs and series index pages must match the data, and
+  pages under `app/` and `components/` may not contain a typed count at all; they must compute it.
+- **Standalone calculators** (`npm run test:tools`): every engine has at least one published or hand-computed
+  reference value (the run fails if a new engine has none), every tool gives finite results at its defaults, and
+  no input at its minimum or maximum makes the engine throw.
+- **Embedded calculators** (`npm run test:embedded`): all library calculators load without script errors, show a
+  result with defaults, never show NaN/undefined/Infinity, and every input changes the result. Inputs that only
+  matter in another mode are listed, with the reason, in `CONDITIONAL` at the top of the script.
+- **Quiz answer keys** (`npm run test:quiz`): every answer is a valid option, options are distinct, every
+  question has an explanation and a valid review section, no prompt is repeated across modules, no module has
+  every answer in the same position, and the guest sample quiz never copies a graded question.
 
 The end-to-end test covers:
 - signing up with a code and with a magic link
@@ -145,9 +162,10 @@ The end-to-end test covers:
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Home, three modules, quizzes, progress, email sign-in, certificate | Done |
+| 1 | Home, foundations course, quizzes, progress, email sign-in, certificate | Done |
 | 2 | Admin editor and learner report, verification page, learner dashboard | Done (the editor works on existing modules; new modules are added as files) |
-| 3 | Calculators, chart reading, biostatistics, more designs | Content architecture and two sample-size tools (marked *preview*) in place; chart-reading and biostatistics modules still to be written |
+| 3 | Calculators, chart reading, more designs, search | Done: standalone and library calculators, Reading Trial Charts, More Trial Designs, site search with filters, guest sample quiz, demo certificate on /verify |
+| 4 | Biostatistics essentials | On the roadmap (listed in `comingSoon` in the manifest; shown in the site footer) |
 
 ## Reference library
 

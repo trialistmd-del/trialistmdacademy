@@ -1,0 +1,32 @@
+{
+  "title": "Try two sample questions",
+  "note": "These are not part of any graded quiz. Real module quizzes work the same way: one question at a time, the answer and a short explanation after each, and a link back to the section that teaches it.",
+  "questions": [
+    {
+      "id": "s1",
+      "prompt": "A new drug is compared with an active control in a non-inferiority trial. What does the non-inferiority margin set?",
+      "options": [
+        "The smallest benefit the new drug must show over the control",
+        "The largest loss of effect versus the control that would still be acceptable",
+        "The proportion of patients allowed to drop out",
+        "The p-value needed for the primary endpoint"
+      ],
+      "answer": 1,
+      "explanation": "The margin is the largest amount by which the new drug may be worse than the active control and still be judged acceptable. Non-inferiority is shown when the whole confidence interval for the difference stays on the acceptable side of that margin.",
+      "review": { "href": "/modules/non-oncology-designs#hypotheses", "title": "Superiority and non-inferiority" }
+    },
+    {
+      "id": "s2",
+      "prompt": "A trial reports an overall survival hazard ratio of 0.70 (95% CI 0.58 to 0.85). Which reading is correct?",
+      "options": [
+        "Patients on the new treatment lived 30% longer",
+        "30% of patients on the new treatment died",
+        "At any time point the rate of death was about 30% lower on the new treatment, if hazards are proportional",
+        "The result is not statistically significant"
+      ],
+      "answer": 2,
+      "explanation": "A hazard ratio compares event rates at each moment, so 0.70 means a death rate about 30% lower, assuming proportional hazards. It does not mean 30% longer survival, and because the confidence interval excludes 1 the result is significant at the 5% level.",
+      "review": { "href": "/library/charts/chart-03.html#hr", "title": "What a hazard ratio means, and what it does not" }
+    }
+  ]
+}
