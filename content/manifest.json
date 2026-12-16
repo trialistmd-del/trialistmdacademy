@@ -3,39 +3,15 @@
     {
       "id": "trialistmd-foundations",
       "title": "Clinical Trial Foundations",
-      "short": "Foundations",
+      "short": "Start here: trial basics",
       "certificateTitle": "Clinical Trial Foundations: Designs and Regulatory Approval",
       "description": "Three modules on how trials are designed, in and outside oncology, and how the evidence becomes an approved medicine.",
       "accent": "mint"
     },
     {
-      "id": "oncology-design-library",
-      "title": "Oncology Trial Designs",
-      "short": "Oncology designs",
-      "accent": "rose",
-      "certificateTitle": "Oncology Trial Designs: the 13-Volume Design Library",
-      "description": "Thirteen volumes, from Phase 0 microdosing to Phase IV registries, each read through three trials that defined the design."
-    },
-    {
-      "id": "non-oncology-design-library",
-      "title": "Non-oncology Trial Designs",
-      "short": "Non-oncology designs",
-      "accent": "lav",
-      "certificateTitle": "Non-oncology Trial Designs: the 16-Volume Design Library",
-      "description": "Sixteen volumes from microdosing to approval and post-marketing, including antibodies, paediatrics, rare diseases and topicals."
-    },
-    {
-      "id": "regulatory-approval-pathways",
-      "title": "Regulatory Approval Pathways",
-      "short": "Regulatory pathways",
-      "accent": "teal",
-      "certificateTitle": "Regulatory Approval Pathways: Eight Regulators, Real Drugs",
-      "description": "Ten modules on approval standards, review clocks, meetings, regional rules, dose justification and accelerated-approval case histories."
-    },
-    {
       "id": "reading-trial-charts",
       "title": "Reading Trial Charts",
-      "short": "Trial charts",
+      "short": "Reading trial results",
       "accent": "gold",
       "certificateTitle": "Reading Trial Charts: Survival, Response, PK, Safety and Design Graphics",
       "description": "Fourteen modules on reading the figures in trial papers: Kaplan-Meier and forest plots, waterfall, swimmer and spider plots, PK and exposure-response curves, safety graphics, CONSORT diagrams and interim boundaries."
@@ -43,10 +19,34 @@
     {
       "id": "more-trial-designs",
       "title": "More Trial Designs",
-      "short": "More designs",
+      "short": "Specialised designs: crossover to cluster",
       "accent": "sage",
       "certificateTitle": "More Trial Designs: Randomisation, Crossover, Bioequivalence, Biosimilar, Adaptive and Cluster Designs",
       "description": "Twelve modules on designs beyond the standard parallel trial: randomisation and stratification, preference, factorial, crossover and N-of-1 trials, bioequivalence, biosimilars and switching, drop-the-arm, randomised withdrawal, delayed-start, cluster and stepped-wedge trials, each with real trial results."
+    },
+    {
+      "id": "oncology-design-library",
+      "title": "Oncology Trial Designs",
+      "short": "Cancer trial designs",
+      "accent": "rose",
+      "certificateTitle": "Oncology Trial Designs: the 13-Volume Design Library",
+      "description": "Thirteen volumes, from Phase 0 microdosing to Phase IV registries, each read through three trials that defined the design."
+    },
+    {
+      "id": "non-oncology-design-library",
+      "title": "Non-oncology Trial Designs",
+      "short": "Designs across therapy areas",
+      "accent": "lav",
+      "certificateTitle": "Non-oncology Trial Designs: the 16-Volume Design Library",
+      "description": "Sixteen volumes from microdosing to approval and post-marketing, including antibodies, paediatrics, rare diseases and topicals."
+    },
+    {
+      "id": "regulatory-approval-pathways",
+      "title": "Regulatory Approval Pathways",
+      "short": "From trial to approval",
+      "accent": "teal",
+      "certificateTitle": "Regulatory Approval Pathways: Eight Regulators, Real Drugs",
+      "description": "Ten modules on approval standards, review clocks, meetings, regional rules, dose justification and accelerated-approval case histories."
     }
   ],
   "categories": [
