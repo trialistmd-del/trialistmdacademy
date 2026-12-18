@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dermatology Clinical Calculators | TrialistMD</title>
+<meta name="claude:search" content="A set of dermatology clinical calculators for clinicians: PASI, BSA, NAPSI, EASI, SCORAD, IGA response, SALT, VASI, IHS4, HiSCR, Hurley, GAGS, HECSI, UAS7, Fitzpatrick type, ABCDE and diagnostic criteria for atopic dermatitis. Pick a score from the sidebar, fill in the inputs and see the result, severity band and response from baseline, with references. Styled like an MDCalc-type clinical tool in TrialistMD blue and white.">
+<meta name="description" content="Free dermatology calculators for clinicians: severity scores (PASI, EASI, SCORAD, SALT, VASI, HiSCR, PDAI, CLASI, MASI), diagnostic criteria, SCORTEN, RegiSCAR, ALT-70, drug-allergy rules, fingertip units and steroid tools. Educational use.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant@5/600-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant@5/700.css">
+<style>
+:root{
+  color-scheme:light;
+  --blue:#2872fa; --blue-d:#1559ed; --text:#3A4F66; --head:#192a3d;
+  --line:#e1e8ed; --soft:#f2f5f7; --bg:#FAFBFC; --card:#ffffff; --bar:#29333c;
+  --muted:#6b7d90; --ok:#14866d; --ok-bg:#e6f6f1; --mild:#2872fa; --mild-bg:#eaf1ff;
+  --mod:#b26a00; --mod-bg:#fff4e0; --sev:#c0392b; --sev-bg:#fdecea; --vsev:#7b1d1d; --vsev-bg:#f7dede;
+  --shadow:0 12px 18px -6px rgba(34,56,101,.06);
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Cormorant',Georgia,serif;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --text:#c4cfdb; --head:#eef3f8; --line:#2c3a48; --soft:#1b2530; --bg:#121921; --card:#18212b;
+  --muted:#8a9bad; --ok-bg:#12352d; --mild-bg:#14264a; --mod-bg:#3a2a0e; --sev-bg:#3d1a17; --vsev-bg:#3a1414;
+  --ok:#4fd1ae; --mild:#7aa9ff; --mod:#f0b24a; --sev:#ff7b6e; --vsev:#ff9d9d;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--blue);text-decoration:none} a:hover{color:var(--blue-d);text-decoration:underline}
+h1,h2,h3,h4{color:var(--head);margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* top bar + header, echoing trialistmd.com */
+.topbar{background:var(--bar);color:#d4d6d8;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:42px;gap:16px}
+.topbar a{color:#d4d6d8}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+header.site{background:var(--card);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{font-family:var(--serif);font-weight:700;font-size:32px;color:var(--head);letter-spacing:.01em;line-height:1}
+.logo span{color:var(--blue)}
+.logo small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-top:4px}
+nav.main{display:flex;gap:26px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+nav.main a{color:var(--text)} nav.main a.on{color:var(--blue)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:6px;height:38px;padding:0 12px;cursor:pointer;font-size:12px;font-weight:600}
+.iconbtn:hover{border-color:var(--blue);color:var(--blue)}
+
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .wrap{padding:44px 24px 36px}
+.crumbs{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1.1}
+.hero h1 em{color:var(--blue);font-style:italic;font-weight:600}
+.hero p{max-width:760px;margin:14px 0 0;font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+
+.layout{display:grid;grid-template-columns:300px 1fr;gap:28px;padding:28px 24px 60px}
+aside.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.search{padding:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.search input{width:100%;height:40px;border:2px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg)}
+.search input:focus{border-color:var(--blue);outline:none}
+.group{padding:10px 0 4px}
+.group h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0 16px 4px;font-weight:700}
+.group button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 16px;cursor:pointer;font-size:14px;border-left:3px solid transparent}
+.group button:hover{background:var(--soft)}
+.group button.on{border-left-color:var(--blue);background:var(--mild-bg);color:var(--blue);font-weight:600}
+.group button small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.empty{padding:16px;font-size:13px;color:var(--muted)}
+
+.calc{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.calc-head{padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+.calc-head .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);margin-bottom:6px}
+.calc-head h2{font-family:var(--serif);font-size:34px;line-height:1.15}
+.calc-head p{margin:8px 0 0}
+.calc-body{display:grid;grid-template-columns:1fr 320px;gap:0}
+.inputs{padding:22px 28px;border-right:1px solid var(--line);min-width:0}
+.result-col{padding:22px;background:var(--soft);border-radius:0 0 10px 0}
+.result{position:sticky;top:16px}
+.fig{margin:0 0 20px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--head)}
+.fig svg{display:block;width:100%;height:auto;max-height:260px}
+.fig svg.narrow{display:none;max-height:none;max-width:360px;margin:0 auto}
+@media(max-width:620px){.fig svg.wide{display:none}.fig svg.narrow{display:block}}
+.fig .z0{fill:var(--card)}
+.fig text{font:600 10px var(--sans);fill:currentColor;text-anchor:middle}
+.fig text.n{font:700 13px var(--sans);fill:currentColor}.fig text.n.s{font-size:10px}
+.fig text.sub{font:500 9px var(--sans);fill:var(--muted)}
+.fig text.tl{font:700 10.5px var(--sans);text-anchor:start}.fig text.tx{font:500 10px var(--sans);text-anchor:start;fill:var(--text)}
+.fig [data-r]{cursor:pointer;transition:fill-opacity .15s}
+.fig [data-r]:hover{stroke:#192a3d;stroke-width:2.2}
+.wlist li[data-r]{cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid transparent}
+.wlist li[data-r]:hover{border-color:var(--line);background:var(--card)}
+.wlist li.on{background:var(--card);border-color:var(--head)}
+.wlist.inline{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.figtxt{max-width:320px;font-size:14px;margin:0}
+tr.hl td{background:color-mix(in srgb,var(--rc) 16%,transparent)}
+tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--rc)}
+.field.hl{background:color-mix(in srgb,var(--rc) 14%,transparent);box-shadow:inset 4px 0 0 var(--rc);border-radius:6px;padding:8px 10px}
+.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+.figrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.figrow svg{width:auto;max-width:100%;height:230px}
+.wlist{list-style:none;padding:0;margin:0;font-size:13px;font-weight:600}.wlist li{display:flex;align-items:center;gap:8px;margin:6px 0}.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sec{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--head);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.sec:first-child{margin-top:0}
+.field{margin-bottom:14px}
+.field label.lab{display:block;font-weight:600;font-size:14px;color:var(--head);margin-bottom:5px}
+.field .help{font-size:12.5px;color:var(--muted);margin-top:4px}
+select,input[type=number]{height:40px;border:2px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);width:100%;max-width:360px}
+select:focus,input[type=number]:focus{border-color:var(--blue);outline:none}
+select.incomplete,input.incomplete{border-color:#f3c98b}
+.grid{overflow-x:auto;margin-bottom:6px}
+.grid table{border-collapse:collapse;width:100%;min-width:520px}
+.grid th{font-size:12px;font-weight:700;text-align:left;color:var(--head);padding:6px 6px;border-bottom:2px solid var(--line);white-space:nowrap}
+.grid td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.grid td:first-child{font-weight:600;font-size:13.5px;color:var(--head);white-space:nowrap}
+.grid td small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;white-space:normal}
+.grid select,.grid input{max-width:none;min-width:72px;height:36px;padding:0 6px}
+.legend{font-size:12px;color:var(--muted);background:var(--soft);border-radius:6px;padding:8px 12px;margin:4px 0 14px}
+.legend div{margin:2px 0}.legend b{color:var(--head)}
+.jump{display:none;margin-bottom:14px}.jump select{max-width:none}
+.checks label,.radios label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;cursor:pointer;background:var(--card);font-size:14px}
+.checks label:hover,.radios label:hover{border-color:var(--blue)}
+.checks input,.radios input{margin-top:4px;accent-color:var(--blue)}
+.radios label b{color:var(--head)}
+.radios label span small{display:block;color:var(--muted);font-size:12.5px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+
+.score-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.score{font-family:var(--serif);font-weight:700;font-size:60px;line-height:1;color:var(--head);margin:6px 0 4px}
+.score small{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted)}
+.band{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin:6px 0 10px}
+.b-none{background:var(--line);color:var(--text)}
+.b-clear{background:var(--ok-bg);color:var(--ok)}
+.b-mild{background:var(--mild-bg);color:var(--mild)}
+.b-mod{background:var(--mod-bg);color:var(--mod)}
+.b-sev{background:var(--sev-bg);color:var(--sev)}
+.b-vsev{background:var(--vsev-bg);color:var(--vsev)}
+.detail{font-size:13px;margin-top:4px}
+.detail div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.detail div b{color:var(--head)}
+.incomplete-msg{font-size:13px;color:var(--mod);font-weight:600}
+.resp{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.resp input{max-width:none}
+.resp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.chip.yes{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:6px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.info{padding:8px 28px 26px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+.info h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;margin:20px 0 8px}
+.info p,.info li{font-size:14px}
+.info ul{padding-left:18px;margin:0}
+.info .full{grid-column:1/-1}
+.refs li{margin-bottom:6px}
+.note{font-size:13px;background:var(--mild-bg);border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:8px}
+.lock{padding:40px 28px;text-align:center}
+.lock h3{font-family:var(--serif);font-size:26px;margin-bottom:8px}
+
+.browse{padding:28px 24px 60px}
+.picker{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px;display:grid;grid-template-columns:minmax(240px,1.2fr) 1fr;gap:16px;align-items:end}
+.picker label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);margin-bottom:6px}
+.picker select,.picker input{width:100%;height:44px;border:2px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.picker select:focus,.picker input:focus{border-color:var(--blue);outline:none}
+.dz-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 12px;flex-wrap:wrap}
+.dz-head h2{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--head)}
+.dz-head span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--blue);transform:translateY(-2px)}
+.card .cg{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue)}
+.card b{font-size:17px;color:var(--head)}
+.card small{font-size:13px;color:var(--muted);line-height:1.4}
+.card .tc{margin-top:auto;padding-top:8px;font-size:12px;font-weight:600;color:var(--ok)}
+.card .tc.none{color:var(--muted);font-weight:500}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,30,45,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:28px 16px}
+.modal[hidden]{display:none}
+.modal-box{position:relative;width:min(1180px,100%);margin:auto 0}
+.modal-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.modal-bar select{flex:1;max-width:520px;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--card);color:var(--text);font:inherit;font-size:14px}
+.xbtn{margin-left:auto;height:40px;padding:0 16px;border-radius:6px;border:0;background:var(--card);color:var(--head);font-weight:700;cursor:pointer;font-size:14px;box-shadow:var(--shadow)}
+.xbtn:hover{background:var(--blue);color:#fff}
+body.locked{overflow:hidden}
+.trials{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.trials th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
+.trials td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.trials td.n{white-space:nowrap;font-weight:600}
+.trials .role{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--mild-bg);color:var(--blue)}
+.trials .role.p{background:var(--ok-bg);color:var(--ok)}
+@media (max-width:760px){.picker{grid-template-columns:1fr}.trials th:nth-child(3),.trials td:nth-child(3){display:none}.modal{padding:10px 6px}}
+
+footer.site{background:var(--soft);border-top:1px solid var(--line);font-size:13px}
+footer.site .wrap{padding:28px 24px;display:grid;grid-template-columns:2fr 1fr;gap:28px}
+footer.site .full-note{grid-column:1/-1;order:2;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
+footer.site h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--head);color:var(--card);padding:10px 18px;border-radius:6px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1100px){.calc-body{grid-template-columns:1fr}.inputs{border-right:0}.result-col{border-radius:0;border-top:1px solid var(--line)}.result{position:static}}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside.side{display:none}
+  .jump{display:block}
+  nav.main{display:none}
+  .hero h1{font-size:36px}
+  .info{grid-template-columns:1fr}
+  footer.site .wrap{grid-template-columns:1fr}
+  .topbar .addr{display:none}
+}
+@media print{.topbar,header.site,.browse,.btns,footer.site,.hero,.modal-bar{display:none}.modal{position:static;background:none;padding:0}body.locked{overflow:visible}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Clarity in Trials, Confidence in Decisions</span><span class="addr"><a href="https://trialistmd.com/">trialistmd.com</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a href="https://trialistmd.com/" class="logo" style="text-decoration:none">Trialist<span>MD</span><small>Clinical drug intelligence</small></a>
+  <nav class="main" aria-label="Main">
+    <a href="https://trialistmd.com/">Home</a>
+    <a href="https://trialistmd.com/">FDA Approved Drugs</a>
+    <a href="https://trialistmd.com/">Clinical Trials</a>
+    <a href="#" class="on">Calculators</a>
+    <a href="https://trialistmd.com/">About us</a>
+  </nav>
+  <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="crumbs">Home › Tools › Dermatology</div>
+  <h1>Dermatology clinical <em>calculators</em></h1>
+  <p>Severity scores, response definitions, diagnostic and classification criteria, bedside decision tools (SCORTEN, RegiSCAR, ALT-70, drug-allergy rules) and prescribing aids used in dermatology practice and clinical trials. Each tool cites its original publication. Everything is calculated in your browser; nothing you enter is stored or sent.</p>
+  <div class="pills"><span class="pill" id="countPill">—</span><span class="pill">Source-cited</span><span class="pill">For healthcare professionals</span><span class="pill">Educational use</span></div>
+</div></section>
+
+<div class="wrap browse">
+  <div class="picker">
+    <div><label for="disease">Choose a disease or area</label><select id="disease"></select></div>
+    <div><label for="q">Or search</label><input id="q" type="search" placeholder="Score, disease or drug name…" aria-label="Search calculators"></div>
+  </div>
+  <div class="dz-head"><h2 id="dzTitle">All tools</h2><span id="dzCount"></span></div>
+  <div class="cards" id="cards"></div>
+</div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Calculator">
+    <div class="modal-bar"><select id="jumpSel" aria-label="Switch calculator"></select><button class="xbtn" id="closeBtn" aria-label="Close calculator">✕ Close</button></div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<footer class="site"><div class="wrap">
+  <div><h4>Disclaimer</h4>These calculators are provided for educational use by healthcare professionals. They support, but do not replace, clinical judgement, and they are not a medical device. Severity bands and response definitions come from the cited publications and may differ from local guidelines or a given trial protocol. Always check results against the original source.</div>
+  <div class="full-note"><h4>Sources and ownership</h4>Each scoring method, index and set of criteria belongs to its original developers and is cited on its calculator. TrialistMD rebuilds the published scoring rules in its own words for education; it does not reproduce official questionnaires or forms and claims no ownership of them. Licensed instruments (for example DLQI and POEM) should be used through their official forms. Trial information comes from <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>, a service of the U.S. National Library of Medicine. TrialistMD is not affiliated with or endorsed by the instrument developers, ClinicalTrials.gov or any trial sponsor; drug and trial names are used only to identify the studies. Illustrations are original to TrialistMD.</div>
+  <div><h4>TrialistMD</h4>Evidence from trials to practice.<br><a href="https://trialistmd.com/">trialistmd.com</a><br><span style="color:var(--muted)">Content last reviewed: December 2026</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== shared option sets ===================== */
+const r1 = n => Math.round(n*10)/10;
+const r2 = n => Math.round(n*100)/100;
+const AREA6 = [ {v:0,l:'0 — none',g:'0 · 0%'},{v:1,l:'1 — 1–9%',g:'1 · <10%'},{v:2,l:'2 — 10–29%',g:'2 · 10–29%'},{v:3,l:'3 — 30–49%',g:'3 · 30–49%'},{v:4,l:'4 — 50–69%',g:'4 · 50–69%'},{v:5,l:'5 — 70–89%',g:'5 · 70–89%'},{v:6,l:'6 — 90–100%',g:'6 · ≥90%'} ];
+const SEV04 = [ {v:0,l:'0 — none'},{v:1,l:'1 — slight'},{v:2,l:'2 — moderate'},{v:3,l:'3 — marked'},{v:4,l:'4 — very marked'} ];
+const SEV03 = [ {v:0,l:'0 — none'},{v:1,l:'1 — mild'},{v:2,l:'2 — moderate'},{v:3,l:'3 — severe'} ];
+const SEV03H = [0,0.5,1,1.5,2,2.5,3].map(v=>({v,l:String(v)}));
+const Q04 = [0,1,2,3,4].map(v=>({v,l:String(v)}));
+const pmid = id => `<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/" target="_blank" rel="noopener">PMID ${id}</a>`;
+const band = (cls,label) => ({cls,label});
+
+/* ===================== calculator definitions ===================== */
+/* compute(v) receives a flat object of values (numbers / booleans / null when blank).
+   It returns {score, unit, band, detail:[[k,v]], summary} or {incomplete:true}. */
+const CALCS = [
+
+/* ---------- PSORIASIS ---------- */
+{ id:'pasi', name:'PASI', full:'Psoriasis Area and Severity Index', group:'Psoriasis', tags:'psoriasis plaque severity pasi 75 90',
+  intro:'Combines the redness, thickness and scaling of plaques with the extent of involvement in four body regions into a single score from 0 to 72.',
+  fields:[
+    {type:'grid', id:'p', rows:[{k:'h',l:'Head & neck',d:'weight 0.1'},{k:'u',l:'Upper limbs',d:'weight 0.2'},{k:'t',l:'Trunk',d:'weight 0.3'},{k:'l',l:'Lower limbs',d:'weight 0.4',}],
+     cols:[{k:'e',l:'Erythema',o:SEV04},{k:'i',l:'Induration',o:SEV04},{k:'s',l:'Scaling',o:SEV04},{k:'a',l:'Area',o:AREA6}]}
+  ],
+  compute(v){
+    const W={h:.1,u:.2,t:.3,l:.4}; let tot=0; const det=[];
+    for(const r in W){ const e=v[`p_${r}_e`],i=v[`p_${r}_i`],s=v[`p_${r}_s`],a=v[`p_${r}_a`];
+      if([e,i,s,a].some(x=>x===null)) return {incomplete:true};
+      const sub=W[r]*(e+i+s)*a; tot+=sub; det.push([{h:'Head & neck',u:'Upper limbs',t:'Trunk',l:'Lower limbs'}[r], r2(sub)]); }
+    tot=r1(tot);
+    const b = tot===0?band('b-clear','Clear'): tot<=10?band('b-mild','PASI ≤10'):band('b-sev','PASI >10 — moderate to severe');
+    return {score:tot, max:72, band:b, detail:det, summary:`PASI ${tot}/72`};
+  },
+  response:[50,75,90,100], respLabel:'PASI',
+  how:['Assess each region separately: head and neck, upper limbs (including axillae), trunk (including groin and buttocks, by convention), and lower limbs.','Grade the average erythema, induration (plaque thickness) and scaling of that region from 0 to 4.','Estimate the percentage of the region involved and select the matching area score (0–6).','The region score is weight × (E + I + S) × area; PASI is the sum of the four regions.'],
+  interp:['The score runs from 0 (no psoriasis) to 72.','A PASI above 10 is widely used as a threshold for moderate-to-severe disease, alongside BSA >10% or DLQI >10 (the "rule of tens").','Response is expressed as percentage improvement from baseline: PASI 75 and PASI 90 are standard trial endpoints; PASI 100 means complete clearance. Absolute PASI ≤2 or ≤3 is increasingly used in practice.'],
+  refs:[`Fredriksson T, Pettersson U. Severe psoriasis — oral therapy with a new retinoid. Dermatologica. 1978;157:238–44. ${pmid(357213)}`,
+        `Finlay AY. Current severe psoriasis and the rule of tens. Br J Dermatol. 2005;152:861–7. ${pmid(15888138)}`]
+},
+{ id:'bsa', name:'BSA', full:'Body surface area (palm method)', group:'Psoriasis', tags:'psoriasis body surface area palm extent',
+  intro:'Quick estimate of the extent of skin involvement using the patient\'s own palm, including the fingers, as roughly 1% of body surface area.',
+  fields:[
+    {type:'number', id:'palms', label:'Number of patient palm-areas affected', min:0, max:100, step:0.5, help:'One palm with fingers ≈ 1% BSA. Enter half-palms as 0.5.'}
+  ],
+  compute(v){ const p=v.palms; if(p===null) return {incomplete:true};
+    const s=r1(Math.min(p,100));
+    const b = s===0?band('b-clear','Clear'): s<3?band('b-mild','Mild (<3%)'): s<=10?band('b-mod','Moderate (3–10%)'):band('b-sev','Severe (>10%)');
+    return {score:s, unit:'% BSA', band:b, detail:[], summary:`BSA ${s}%`}; },
+  how:['Use the patient\'s hand, not yours: the whole palm plus the palmar surface of the fingers.','Count how many palm-sized areas the lesions would cover if gathered together.'],
+  interp:['The bands shown (<3% mild, 3–10% moderate, >10% severe) follow the American Academy of Dermatology psoriasis guideline.','BSA alone ignores location; disease on the face, scalp, genitals, palms, soles or nails may justify systemic therapy even with low BSA.'],
+  refs:[`Menter A, et al. Guidelines of care for the management of psoriasis and psoriatic arthritis: Section 1. Overview of psoriasis and guidelines of care for the treatment of psoriasis with biologics. J Am Acad Dermatol. 2008;58:826–50. ${pmid(18423260)}`]
+},
+{ id:'napsi', name:'NAPSI', full:'Nail Psoriasis Severity Index (fingernails)', group:'Psoriasis', tags:'nail psoriasis napsi pitting onycholysis',
+  intro:'Each nail is divided into four quadrants. Matrix and nail-bed disease are each scored by how many quadrants show any relevant sign, giving 0–8 per nail.',
+  fields:[
+    {type:'grid', id:'n', rows:['R thumb','R index','R middle','R ring','R little','L thumb','L index','L middle','L ring','L little'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'m',l:'Matrix (0–4)',o:Q04,def:0},{k:'b',l:'Nail bed (0–4)',o:Q04,def:0}]}
+  ],
+  compute(v){ let m=0,b=0; for(let i=0;i<10;i++){ const a=v[`n_${i}_m`],c=v[`n_${i}_b`]; if(a===null||c===null) return {incomplete:true}; m+=a;b+=c; }
+    const s=m+b; return {score:s, max:80, band:s===0?band('b-clear','No nail involvement'):band('b-none','Fingernails scored'), detail:[['Matrix total',m],['Nail-bed total',b]], summary:`NAPSI ${s}/80 (fingernails)`}; },
+  response:[50,75,90,100], respLabel:'NAPSI',
+  how:['Imagine each nail split into four quadrants by a vertical and a horizontal line.','Matrix score: number of quadrants showing any of pitting, leukonychia, red spots in the lunula or nail-plate crumbling.','Nail-bed score: number of quadrants showing any of onycholysis, splinter haemorrhages, oil-drop (salmon patch) discolouration or subungual hyperkeratosis.','This tool covers the ten fingernails (0–80). Adding toenails extends the range to 160.'],
+  interp:['There are no universally agreed severity bands; NAPSI is mainly used to track change over time and as a trial endpoint (for example NAPSI 50, 75, 100).','A target-nail version (the single worst nail, 0–8) is also used in trials.'],
+  refs:[`Rich P, Scher RK. Nail Psoriasis Severity Index: a useful tool for evaluation of nail psoriasis. J Am Acad Dermatol. 2003;49:206–12. ${pmid(12894066)}`]
+},
+{ id:'rule10', name:'Rule of tens', full:'Severe psoriasis screen (PASI, BSA, DLQI)', group:'Psoriasis', tags:'psoriasis severe rule of tens dlqi bsa pasi',
+  intro:'Flags psoriasis as severe when any one of PASI, BSA or DLQI exceeds 10. Enter the values you have already measured.',
+  fields:[
+    {type:'number', id:'pasi', label:'PASI', min:0, max:72, step:0.1},
+    {type:'number', id:'bsa', label:'BSA (%)', min:0, max:100, step:0.1},
+    {type:'number', id:'dlqi', label:'DLQI total (0–30)', min:0, max:30, step:1, help:'Enter a score obtained with a licensed copy of the DLQI.'}
+  ],
+  compute(v){ const vals=[['PASI',v.pasi],['BSA',v.bsa],['DLQI',v.dlqi]].filter(x=>x[1]!==null);
+    if(!vals.length) return {incomplete:true};
+    const over=vals.filter(x=>x[1]>10).map(x=>x[0]);
+    return {score:over.length, unit:`of ${vals.length} criteria >10`, band: over.length?band('b-sev','Severe by rule of tens'):band('b-mild','Not severe by rule of tens'),
+      detail:vals.map(x=>[x[0], x[1]+(x[1]>10?'  ▲ >10':'')]), summary: over.length?`Rule of tens met (${over.join(', ')} >10)`:'Rule of tens not met'}; },
+  how:['Enter any of the three values; the screen works with one, two or three of them.'],
+  interp:['Any single value above 10 classifies psoriasis as severe under this rule.','It is a pragmatic screen, not a validated instrument, and it does not capture high-impact sites.'],
+  refs:[`Finlay AY. Current severe psoriasis and the rule of tens. Br J Dermatol. 2005;152:861–7. ${pmid(15888138)}`]
+},
+
+/* ---------- ATOPIC DERMATITIS ---------- */
+{ id:'easi', name:'EASI', full:'Eczema Area and Severity Index', group:'Atopic dermatitis', tags:'atopic dermatitis eczema easi 75 severity',
+  intro:'Scores four signs of eczema and the extent of involvement in four body regions. Region weights differ for children aged 0–7 years. Range 0–72.',
+  fields:[
+    {type:'select', id:'age', label:'Age group', o:[{v:1,l:'8 years and older'},{v:0,l:'0–7 years'}], def:1},
+    {type:'grid', id:'e', rows:[{k:'h',l:'Head & neck'},{k:'u',l:'Upper limbs'},{k:'t',l:'Trunk'},{k:'l',l:'Lower limbs'}],
+     cols:[{k:'er',l:'Erythema',o:SEV03H},{k:'ed',l:'Oedema/papulation',o:SEV03H},{k:'ex',l:'Excoriation',o:SEV03H},{k:'li',l:'Lichenification',o:SEV03H},{k:'a',l:'Area',o:AREA6}]}
+  ],
+  compute(v){ if(v.age===null) return {incomplete:true};
+    const W = v.age===1?{h:.1,u:.2,t:.3,l:.4}:{h:.2,u:.2,t:.3,l:.3}; let tot=0; const det=[];
+    for(const r in W){ const s=['er','ed','ex','li'].map(k=>v[`e_${r}_${k}`]); const a=v[`e_${r}_a`];
+      if(s.some(x=>x===null)||a===null) return {incomplete:true};
+      const sub=W[r]*s.reduce((x,y)=>x+y,0)*a; tot+=sub; det.push([{h:'Head & neck',u:'Upper limbs',t:'Trunk',l:'Lower limbs'}[r]+` (×${W[r]})`, r2(sub)]); }
+    tot=r1(tot);
+    const b = tot===0?band('b-clear','Clear'): tot<=1?band('b-clear','Almost clear'): tot<=7?band('b-mild','Mild'): tot<=21?band('b-mod','Moderate'): tot<=50?band('b-sev','Severe'):band('b-vsev','Very severe');
+    return {score:tot, max:72, band:b, detail:det, summary:`EASI ${tot}/72 (${b.label.toLowerCase()})`}; },
+  response:[50,75,90,100], respLabel:'EASI',
+  how:['Grade erythema, oedema/papulation, excoriation and lichenification for each region from 0 to 3. Half-points are allowed.','Select the area score (0–6) for the proportion of the region with active eczema.','Region score = weight × (sum of the four signs) × area. Weights for age ≥8: head 0.1, upper limbs 0.2, trunk 0.3, lower limbs 0.4; for 0–7 years: 0.2, 0.2, 0.3, 0.3.','Dryness and itch are not part of EASI.'],
+  interp:['Bands shown: 0 clear; 0.1–1.0 almost clear; 1.1–7.0 mild; 7.1–21.0 moderate; 21.1–50.0 severe; 50.1–72 very severe (Leshem 2015).','An alternative set of strata is 0 clear, 0.1–5.9 mild, 6.0–22.9 moderate, 23–72 severe (Chopra 2017).','EASI 75 is the most common co-primary endpoint in atopic dermatitis trials, usually alongside a validated IGA. EASI is the HOME-recommended core instrument for clinical signs.'],
+  refs:[`Hanifin JM, et al. The eczema area and severity index (EASI): assessment of reliability in atopic dermatitis. Exp Dermatol. 2001;10:11–8. ${pmid(11168575)}`,
+        `Leshem YA, et al. What the Eczema Area and Severity Index score tells us about the severity of atopic dermatitis. Br J Dermatol. 2015;172:1353–7. ${pmid(25580670)}`,
+        `Chopra R, et al. Severity strata for EASI, mEASI, SCORAD, objective SCORAD, ADSI and BSA in adolescents and adults with atopic dermatitis. Br J Dermatol. 2017;177:1316–21. ${pmid(28485036)}`]
+},
+{ id:'scorad', name:'SCORAD', full:'SCORing Atopic Dermatitis (with objective SCORAD)', group:'Atopic dermatitis', tags:'atopic dermatitis eczema scorad oscorad objective',
+  intro:'Combines extent (A), intensity of six signs (B) and two patient-rated symptoms (C): SCORAD = A/5 + 7B/2 + C. Objective SCORAD leaves out C.',
+  fields:[
+    {type:'sec', l:'A — Extent'},
+    {type:'number', id:'a', label:'Extent of eczema (% body surface area, 0–100)', min:0, max:100, step:1, help:'Use the rule of nines on a front/back body map. Adults: head & neck 9, each upper limb 9, anterior trunk 18, back 18, each lower limb 18, genitals 1. Head and legs are proportioned differently in children under 2.'},
+    {type:'sec', l:'B — Intensity (score a representative area)'},
+    {type:'grid', id:'b', rows:[{k:'0',l:'Erythema'},{k:'1',l:'Oedema / papulation'},{k:'2',l:'Oozing / crusts'},{k:'3',l:'Excoriations'},{k:'4',l:'Lichenification'},{k:'5',l:'Dryness',d:'score on uninvolved skin'}], cols:[{k:'s',l:'Intensity (0–3)',o:SEV03}]},
+    {type:'sec', l:'C — Symptoms (average over the last 3 days and nights)'},
+    {type:'number', id:'itch', label:'Itch (0–10)', min:0, max:10, step:0.5},
+    {type:'number', id:'sleep', label:'Sleep loss (0–10)', min:0, max:10, step:0.5}
+  ],
+  compute(v){ const a=v.a; const items=[0,1,2,3,4,5].map(i=>v[`b_${i}_s`]);
+    if(a===null||items.some(x=>x===null)) return {incomplete:true};
+    const B=items.reduce((x,y)=>x+y,0); const o=r1(Math.min(a,100)/5+3.5*B);
+    const ob = o<8?'Clear':o<24?'Mild':o<38?'Moderate':'Severe';
+    const det=[['A (extent)',a+'%'],['B (intensity)',B+'/18'],['Objective SCORAD',o+'/83'+'  · '+ob]];
+    if(v.itch===null||v.sleep===null){
+      const b= o<8?band('b-clear','oSCORAD clear'):o<24?band('b-mild','oSCORAD mild'):o<38?band('b-mod','oSCORAD moderate'):band('b-sev','oSCORAD severe');
+      return {score:o, max:83, label:'Objective SCORAD', band:b, detail:det.concat([['C (symptoms)','not entered']]), summary:`Objective SCORAD ${o}/83 (${ob.toLowerCase()})`}; }
+    const C=v.itch+v.sleep; const s=r1(o+C);
+    const b= s<10?band('b-clear','Clear'): s<29?band('b-mild','Mild'): s<49?band('b-mod','Moderate'):band('b-sev','Severe');
+    return {score:s, max:103, label:'SCORAD', band:b, detail:det.concat([['C (symptoms)',C+'/20']]), summary:`SCORAD ${s}/103 (${b.label.toLowerCase()}); oSCORAD ${o}`}; },
+  response:[50,75,90], respLabel:'SCORAD',
+  how:['A: shade the involved skin on a body map and add up the percentages by the rule of nines.','B: pick a representative area of average severity for each sign and grade 0–3; grade dryness on skin without eczema.','C: ask the patient (or parent) to rate itch and sleep loss over the past three days and nights on 0–10 scales.','Leave the symptom fields blank to get the objective SCORAD alone (A/5 + 7B/2, range 0–83).'],
+  interp:['SCORAD bands (Chopra 2017): <10 clear, 10–28.9 mild, 29–48.9 moderate, ≥49 severe.','Objective SCORAD bands (Chopra 2017): <8 clear, 8–23.9 mild, 24–37.9 moderate, ≥38 severe. Dryness can make the score above zero even when eczema is clear.','Older guidance used <25 / 25–50 / >50 for SCORAD and <15 / 15–40 / >40 for objective SCORAD; check which bands a given study used.'],
+  refs:[`European Task Force on Atopic Dermatitis. Severity scoring of atopic dermatitis: the SCORAD index. Dermatology. 1993;186:23–31. ${pmid(8435513)}`,
+        `Kunz B, et al. Clinical validation and guidelines for the SCORAD index. Dermatology. 1997;195:10–9. ${pmid(9267730)}`,
+        `Oranje AP, et al. Practical issues on interpretation of scoring atopic dermatitis. Br J Dermatol. 2007;157:645–8. ${pmid(17714568)}`,
+        `Chopra R, et al. Severity strata for EASI, SCORAD and objective SCORAD. Br J Dermatol. 2017;177:1316–21. ${pmid(28485036)}`]
+},
+{ id:'iga', name:'IGA response', full:'Investigator Global Assessment (5-point) and treatment success', group:'Atopic dermatitis', tags:'iga viga-ad investigator global assessment success atopic dermatitis psoriasis pga',
+  intro:'A static five-point global rating of disease severity. In trials, "IGA success" usually means a score of 0 or 1 with at least a 2-grade improvement from baseline.',
+  fields:[
+    {type:'radio', id:'base', label:'Baseline grade', o:[0,1,2,3,4].map(v=>({v,l:String(v),d:['Clear','Almost clear','Mild','Moderate','Severe'][v]}))},
+    {type:'radio', id:'now', label:'Current grade', o:[
+      {v:0,l:'0 — Clear',d:'No inflammatory signs; residual discolouration may remain.'},
+      {v:1,l:'1 — Almost clear',d:'Barely perceptible redness and minimal raised lesions.'},
+      {v:2,l:'2 — Mild',d:'Slight but definite redness and raised lesions.'},
+      {v:3,l:'3 — Moderate',d:'Clearly visible redness and raised lesions; may include some oozing or crusting.'},
+      {v:4,l:'4 — Severe',d:'Marked redness and raised lesions, often with oozing or crusting.'}]}
+  ],
+  compute(v){ if(v.now===null) return {incomplete:true};
+    const names=['Clear','Almost clear','Mild','Moderate','Severe'];
+    const cls=['b-clear','b-clear','b-mild','b-mod','b-sev'][v.now];
+    if(v.base===null) return {score:v.now, max:4, band:band(cls,names[v.now]), detail:[['Baseline','not entered']], summary:`IGA ${v.now} (${names[v.now].toLowerCase()})`};
+    const drop=v.base-v.now; const succ = v.now<=1 && drop>=2;
+    return {score:v.now, max:4, band: succ?band('b-clear','IGA success'):band(cls,names[v.now]+' — not success'),
+      detail:[['Baseline',v.base+' ('+names[v.base]+')'],['Change',(drop>0?'−':drop<0?'+':'')+Math.abs(drop)+' grade(s)'],['Success (0/1 and ≥2-grade drop)',succ?'Yes':'No']],
+      summary:`IGA ${v.base}→${v.now}; success: ${succ?'yes':'no'}`}; },
+  how:['Rate the overall appearance of the lesions at the visit, without comparing with earlier visits.','Morphology wording here is an educational summary. Trials using the vIGA-AD require the official scale and investigator certification.'],
+  interp:['The 0/1 plus ≥2-grade improvement definition is the regulatory-standard success endpoint in atopic dermatitis and is used in a similar way for static PGA in psoriasis.','A baseline grade of 2 cannot reach success unless it falls to 0.'],
+  refs:[`Simpson E, et al. The Validated Investigator Global Assessment for Atopic Dermatitis (vIGA-AD). J Am Acad Dermatol. 2020;83:839–46. ${pmid(32344071)}`]
+},
+{ id:'hanifin', name:'Hanifin & Rajka', full:'Hanifin & Rajka diagnostic criteria for atopic dermatitis', group:'Atopic dermatitis', tags:'atopic dermatitis diagnosis criteria hanifin rajka',
+  intro:'Diagnosis requires at least 3 of 4 major features and at least 3 of 23 minor features.',
+  fields:[
+    {type:'sec', l:'Major features'},
+    {type:'checks', id:'M', o:['Itch','Typical morphology and distribution (flexural lichenification or linearity in adults; facial and extensor involvement in infants and children)','Chronic or chronically relapsing course','Personal or family history of atopy (asthma, allergic rhinitis, atopic dermatitis)']},
+    {type:'sec', l:'Minor features'},
+    {type:'checks', id:'m', cols:2, o:['Xerosis','Ichthyosis, palmar hyperlinearity or keratosis pilaris','Immediate (type I) skin-test reactivity','Raised serum IgE','Early age of onset','Tendency to skin infections (especially S. aureus, herpes simplex) or impaired cell-mediated immunity','Tendency to non-specific hand or foot dermatitis','Nipple eczema','Cheilitis','Recurrent conjunctivitis','Dennie–Morgan infraorbital fold','Keratoconus','Anterior subcapsular cataract','Orbital darkening','Facial pallor or facial erythema','Pityriasis alba','Anterior neck folds','Itch when sweating','Intolerance to wool and lipid solvents','Perifollicular accentuation','Food intolerance','Course influenced by environmental or emotional factors','White dermographism or delayed blanch']}
+  ],
+  compute(v){ const M=[0,1,2,3].filter(i=>v[`M_${i}`]).length; const m=[...Array(23).keys()].filter(i=>v[`m_${i}`]).length;
+    const met=M>=3&&m>=3;
+    return {score:met?'Met':'Not met', band: met?band('b-mod','Criteria fulfilled'):band('b-none','Criteria not fulfilled'), detail:[['Major features',M+' of 4 (need ≥3)'],['Minor features',m+' of 23 (need ≥3)']], summary:`Hanifin & Rajka: ${met?'fulfilled':'not fulfilled'} (major ${M}/4, minor ${m}/23)`, text:true}; },
+  how:['Tick each feature present on history or examination.'],
+  interp:['Designed as research criteria; they are sensitive but cumbersome, and several minor features are non-specific.','The UK Working Party criteria are a validated, simpler alternative.'],
+  refs:['Hanifin JM, Rajka G. Diagnostic features of atopic dermatitis. Acta Derm Venereol Suppl (Stockh). 1980;92:44–7.']
+},
+{ id:'ukwp', name:'UK Working Party', full:'UK Working Party diagnostic criteria for atopic dermatitis', group:'Atopic dermatitis', tags:'atopic dermatitis diagnosis criteria uk working party williams',
+  intro:'An itchy skin condition plus at least three of five supporting features. Some features are adapted for young children.',
+  fields:[
+    {type:'checks', id:'u4', o:['Child is younger than 4 years']},
+    {type:'sec', l:'Mandatory'},
+    {type:'checks', id:'mand', o:['An itchy skin condition (or parental report of scratching or rubbing in a child)']},
+    {type:'sec', l:'Plus 3 or more of'},
+    {type:'checks', id:'c', o:['History of involvement of skin creases: elbow folds, behind the knees, fronts of ankles or around the neck (including cheeks in children under 10)','Personal history of asthma or hay fever (or atopic disease in a first-degree relative in children under 4)','History of generally dry skin in the past year','Visible flexural eczema (or eczema of cheeks, forehead and outer limbs in children under 4)','Onset before age 2 (not used if the child is under 4)']}
+  ],
+  compute(v){ const under4=!!v.u4_0; const idx=[0,1,2,3,4].filter(i=>!(under4&&i===4));
+    const n=idx.filter(i=>v[`c_${i}`]).length; const mand=!!v.mand_0; const met=mand&&n>=3;
+    return {score:met?'Met':'Not met', band: met?band('b-mod','Criteria fulfilled'):band('b-none','Criteria not fulfilled'), detail:[['Itchy skin condition',mand?'Yes':'No'],['Supporting features',n+' of '+idx.length+' (need ≥3)']], summary:`UK Working Party criteria: ${met?'fulfilled':'not fulfilled'}`, text:true}; },
+  how:['Tick the mandatory criterion and each supporting feature present. If the child is under 4, the age-of-onset feature is ignored.'],
+  interp:['Validated in hospital and community settings and widely used in epidemiological studies.'],
+  refs:[`Williams HC, et al. The U.K. Working Party's diagnostic criteria for atopic dermatitis. I. Derivation of a minimum set of discriminators for atopic dermatitis. Br J Dermatol. 1994;131:383–96. ${pmid(7918015)}`]
+},
+
+/* ---------- HIDRADENITIS ---------- */
+{ id:'hurley', name:'Hurley stage', full:'Hurley staging for hidradenitis suppurativa', group:'Hidradenitis suppurativa', tags:'hidradenitis suppurativa hurley stage',
+  intro:'A static three-stage classification based on scarring and sinus tracts. Assign the stage of the most severely affected region.',
+  fields:[
+    {type:'radio', id:'s', label:'Most advanced region', o:[
+      {v:1,l:'Stage I',d:'Single or multiple abscesses without sinus tracts or scarring.'},
+      {v:2,l:'Stage II',d:'Recurrent abscesses with tract formation and scarring; one or more widely separated lesions.'},
+      {v:3,l:'Stage III',d:'Diffuse or near-diffuse involvement, or multiple interconnected tracts and abscesses across an entire area.'}]}
+  ],
+  compute(v){ if(v.s===null) return {incomplete:true}; const n=['','I','II','III'][v.s];
+    return {score:n, band:band(['','b-mild','b-mod','b-sev'][v.s],['','Mild','Moderate','Severe'][v.s]), detail:[], summary:`Hurley stage ${n}`, text:true}; },
+  how:['Examine every affected region and record the stage of the worst one.'],
+  interp:['Useful for treatment choice (especially surgery) but static and insensitive to change; use IHS4 or HiSCR to track response.'],
+  refs:['Hurley HJ. Axillary hyperhidrosis, apocrine bromhidrosis, hidradenitis suppurativa, and familial benign pemphigus: surgical approach. In: Roenigk RK, Roenigk HH, eds. Dermatologic Surgery. Marcel Dekker; 1989:729–39.']
+},
+{ id:'ihs4', name:'IHS4', full:'International Hidradenitis Suppurativa Severity Score System', group:'Hidradenitis suppurativa', tags:'hidradenitis suppurativa ihs4 severity',
+  intro:'A dynamic severity score: nodules × 1 + abscesses × 2 + draining tunnels × 4.',
+  fields:[
+    {type:'number', id:'n', label:'Inflammatory nodules', min:0, max:999, step:1},
+    {type:'number', id:'a', label:'Abscesses', min:0, max:999, step:1},
+    {type:'number', id:'t', label:'Draining tunnels (fistulae/sinuses)', min:0, max:999, step:1}
+  ],
+  compute(v){ if([v.n,v.a,v.t].some(x=>x===null)) return {incomplete:true};
+    const s=v.n+2*v.a+4*v.t; const b=s<=3?band('b-mild','Mild (≤3)'):s<=10?band('b-mod','Moderate (4–10)'):band('b-sev','Severe (≥11)');
+    return {score:s, band:b, detail:[['Nodules ×1',v.n],['Abscesses ×2',2*v.a],['Draining tunnels ×4',4*v.t]], summary:`IHS4 ${s} (${b.label.split(' ')[0].toLowerCase()})`}; },
+  how:['Count lesions across all affected body regions.','Only draining tunnels count; non-draining tunnels are not scored.'],
+  interp:['≤3 mild, 4–10 moderate, ≥11 severe.','IHS4-55 (≥55% reduction from baseline) has been proposed and validated as a dichotomous response measure.'],
+  response:[55], respLabel:'IHS4',
+  refs:[`Zouboulis CC, et al. Development and validation of the International Hidradenitis Suppurativa Severity Score System (IHS4). Br J Dermatol. 2017;177:1401–9. ${pmid(28636793)}`]
+},
+{ id:'hiscr', name:'HiSCR', full:'Hidradenitis Suppurativa Clinical Response', group:'Hidradenitis suppurativa', tags:'hidradenitis suppurativa hiscr response 50 75',
+  intro:'Response is a fall of at least 50% in the abscess plus inflammatory nodule (AN) count, with no increase in abscesses and no increase in draining tunnels.',
+  fields:[
+    {type:'grid', id:'h', rows:[{k:'b',l:'Baseline'},{k:'f',l:'Follow-up'}], numeric:true,
+     cols:[{k:'a',l:'Abscesses'},{k:'n',l:'Inflammatory nodules'},{k:'t',l:'Draining tunnels'}]}
+  ],
+  compute(v){ const g=k=>v[`h_${k}`]; const ks=['b_a','b_n','b_t','f_a','f_n','f_t'];
+    if(ks.some(k=>g(k)===null)) return {incomplete:true};
+    const anB=g('b_a')+g('b_n'), anF=g('f_a')+g('f_n');
+    if(anB===0) return {score:'—', band:band('b-none','Baseline AN count is 0'), detail:[], summary:'HiSCR not assessable', text:true};
+    const red=r1((anB-anF)/anB*100); const guard = g('f_a')<=g('b_a') && g('f_t')<=g('b_t');
+    const lv=[50,75,90,100].filter(x=>red>=x && guard);
+    const top=lv.length?lv[lv.length-1]:null;
+    return {score: top?`HiSCR ${top}`:'No response', band: top?band('b-clear','Responder'):band('b-none','Non-responder'),
+      detail:[['AN count',`${anB} → ${anF}`],['AN reduction',red+'%'],['Abscesses not increased',g('f_a')<=g('b_a')?'Yes':'No'],['Draining tunnels not increased',g('f_t')<=g('b_t')?'Yes':'No'],['Baseline AN ≥3 (validation population)',anB>=3?'Yes':'No']],
+      summary: top?`HiSCR ${top} achieved (AN ${anB}→${anF}, −${red}%)`:`HiSCR not achieved (AN ${anB}→${anF})`, text:true, chips:[50,75,90,100].map(x=>[`HiSCR${x}`, red>=x&&guard])}; },
+  how:['Count abscesses, inflammatory nodules and draining tunnels at baseline and follow-up across all regions.','The same rule at 75%, 90% and 100% reduction gives HiSCR75, HiSCR90 and HiSCR100.'],
+  interp:['HiSCR50 was validated in patients with at least 3 AN at baseline and is the primary endpoint of most phase 3 HS trials; newer trials increasingly use HiSCR75.'],
+  refs:[`Kimball AB, et al. Assessing the validity, responsiveness and meaningfulness of the Hidradenitis Suppurativa Clinical Response (HiSCR). Br J Dermatol. 2014;171:1434–42. ${pmid(25040429)}`]
+},
+
+/* ---------- HAIR ---------- */
+{ id:'salt', name:'SALT', full:'Severity of Alopecia Tool', group:'Alopecia areata', tags:'alopecia areata salt scalp hair loss',
+  intro:'Percentage of scalp hair loss, weighted by the area each of four scalp views represents. Range 0–100.',
+  fields:[
+    {type:'number', id:'v', label:'Vertex / top — % hair loss', min:0, max:100, step:1, help:'Represents 40% of the scalp.'},
+    {type:'number', id:'r', label:'Right side — % hair loss', min:0, max:100, step:1, help:'Represents 18% of the scalp.'},
+    {type:'number', id:'l', label:'Left side — % hair loss', min:0, max:100, step:1, help:'Represents 18% of the scalp.'},
+    {type:'number', id:'p', label:'Posterior (back) — % hair loss', min:0, max:100, step:1, help:'Represents 24% of the scalp.'}
+  ],
+  compute(v){ if([v.v,v.r,v.l,v.p].some(x=>x===null)) return {incomplete:true};
+    const s=r1(.4*v.v+.18*v.r+.18*v.l+.24*v.p);
+    const b= s===0?band('b-clear','No hair loss'): s<=20?band('b-mild','Limited (1–20%)'): s<50?band('b-mod','Moderate (21–49%)'): s<95?band('b-sev','Severe (50–94%)'):band('b-vsev','Very severe (95–100%)');
+    return {score:s, max:100, band:b, detail:[['Vertex ×0.40',r1(.4*v.v)],['Right ×0.18',r1(.18*v.r)],['Left ×0.18',r1(.18*v.l)],['Posterior ×0.24',r1(.24*v.p)],['SALT ≤20 (common trial target)',s<=20?'Yes':'No']], summary:`SALT ${s} (${b.label.split(' (')[0].toLowerCase()})`}; },
+  response:[50,75,90,100], respLabel:'SALT',
+  how:['Estimate the percentage of terminal hair lost within each of the four views.','Multiply each by its share of the scalp and add.'],
+  interp:['Categories follow the five AA-IGA levels: 0, 1–20, 21–49, 50–94 and 95–100% loss.','Phase 3 JAK inhibitor trials enrolled patients with SALT ≥50 and used absolute SALT ≤20 as the primary endpoint; relative SALT 50/75/90 are also reported.'],
+  refs:[`Olsen EA, et al. Alopecia areata investigational assessment guidelines — Part II. J Am Acad Dermatol. 2004;51:440–7. ${pmid(15337988)}`,
+        `Wyrwich KW, et al. The Alopecia Areata Investigator Global Assessment scale. Br J Dermatol. 2020;183:702–9. ${pmid(31970750)}`]
+},
+
+/* ---------- VITILIGO ---------- */
+{ id:'vasi', name:'VASI', full:'Vitiligo Area Scoring Index (F-VASI and T-VASI)', group:'Vitiligo', tags:'vitiligo vasi f-vasi t-vasi facial repigmentation',
+  intro:'For each body region, hand units of vitiligo are multiplied by the degree of depigmentation. Facial VASI (F-VASI) and total VASI (T-VASI) are reported.',
+  fields:[
+    {type:'grid', id:'v', rows:[{k:'f',l:'Face',d:'F-VASI; excludes neck and scalp'},{k:'n',l:'Scalp & neck'},{k:'h',l:'Hands'},{k:'u',l:'Upper extremities',d:'excl. hands; incl. axillae'},{k:'t',l:'Trunk'},{k:'l',l:'Lower extremities',d:'excl. feet; incl. buttocks'},{k:'ft',l:'Feet'}],
+     cols:[{k:'hu',l:'Hand units',num:{min:0,max:100,step:0.1}},{k:'d',l:'Depigmentation',o:[{v:0,l:'0%'},{v:.1,l:'10% — specks of depigmentation'},{v:.25,l:'25% — pigment exceeds white'},{v:.5,l:'50% — equal'},{v:.75,l:'75% — white exceeds pigment'},{v:.9,l:'90% — specks of pigment'},{v:1,l:'100% — no pigment'}]}]}
+  ],
+  compute(v){ const R=['f','n','h','u','t','l','ft']; let tot=0,face=0,orig=0; const det=[];
+    for(const r of R){ const hu=v[`v_${r}_hu`], d=v[`v_${r}_d`]; if(hu===null||d===null) return {incomplete:true};
+      const s=hu*d; tot+=s; if(r==='f') face=s; if(['h','u','t','l','ft'].includes(r)) orig+=s; }
+    tot=r2(tot); face=r2(face); orig=r2(orig);
+    return {score:tot, label:'T-VASI', max:100, band:band('b-none',`F-VASI ${face}`), detail:[['F-VASI (face)',face],['T-VASI (all regions)',tot],['Original VASI (5 regions, Hamzavi)',orig]], summary:`T-VASI ${tot}; F-VASI ${face}`}; },
+  response:[50,75,90], respLabel:'VASI (applies to the main score shown)',
+  how:['One hand unit is the patient\'s palm plus the palmar surface of all fingers, about 1% of body surface area.','For each region, estimate how many hand units of vitiligo are present and the average residual depigmentation inside those patches.','Region score = hand units × depigmentation fraction. Totals are the sum of regions. Enter 0 hand units for unaffected regions.'],
+  interp:['T-VASI ranges from 0 to 100. On the face, F-VASI typically ranges up to about 3.','F-VASI75 (≥75% improvement) was the primary endpoint of the phase 3 ruxolitinib cream trials; T-VASI50 is a common key secondary endpoint.','Use the response box below with the T-VASI baseline, or compare F-VASI values by hand.'],
+  refs:[`Hamzavi I, et al. Parametric modeling of narrowband UV-B phototherapy for vitiligo using a novel quantitative tool: the Vitiligo Area Scoring Index. Arch Dermatol. 2004;140:677–83. ${pmid(15210457)}`,
+        `Rosmarin D, et al. Two phase 3, randomized, controlled trials of ruxolitinib cream for vitiligo. N Engl J Med. 2022;387:1445–55. ${pmid(36260792)}`]
+},
+
+/* ---------- ACNE ---------- */
+{ id:'gags', name:'GAGS', full:'Global Acne Grading System', group:'Acne', tags:'acne gags global acne grading',
+  intro:'Six locations are each given a factor based on size. The worst lesion type at each site is graded 0–4, and score = factor × grade, summed.',
+  fields:[
+    {type:'grid', id:'g', rows:[{k:'0',l:'Forehead',d:'factor 2'},{k:'1',l:'Right cheek',d:'factor 2'},{k:'2',l:'Left cheek',d:'factor 2'},{k:'3',l:'Nose',d:'factor 1'},{k:'4',l:'Chin',d:'factor 1'},{k:'5',l:'Chest & upper back',d:'factor 3'}],
+     cols:[{k:'g',l:'Most severe lesion present',o:[{v:0,l:'0 — none'},{v:1,l:'1 — comedone(s)'},{v:2,l:'2 — papule(s)'},{v:3,l:'3 — pustule(s)'},{v:4,l:'4 — nodule(s)'}]}]}
+  ],
+  compute(v){ const F=[2,2,2,1,1,3]; let s=0; for(let i=0;i<6;i++){ const g=v[`g_${i}_g`]; if(g===null) return {incomplete:true}; s+=F[i]*g; }
+    const b= s===0?band('b-clear','No acne'): s<=18?band('b-mild','Mild (1–18)'): s<=30?band('b-mod','Moderate (19–30)'): s<=38?band('b-sev','Severe (31–38)'):band('b-vsev','Very severe (≥39)');
+    return {score:s, max:44, band:b, detail:[], summary:`GAGS ${s}/44 (${b.label.split(' (')[0].toLowerCase()})`}; },
+  how:['At each site, select the single most severe lesion type present, even if only one such lesion is seen.'],
+  interp:['1–18 mild, 19–30 moderate, 31–38 severe, ≥39 very severe.','Regulatory trials usually use lesion counts plus a static IGA rather than GAGS.'],
+  refs:[`Doshi A, Zaheer A, Stiller MJ. A comparison of current acne grading systems and proposal of a novel system. Int J Dermatol. 1997;36:416–8. ${pmid(9248884)}`]
+},
+
+/* ---------- HAND ECZEMA ---------- */
+{ id:'hecsi', name:'HECSI', full:'Hand Eczema Severity Index', group:'Hand eczema', tags:'hand eczema hecsi chronic hand eczema',
+  intro:'Six clinical signs are graded in five areas of both hands combined and multiplied by the extent of each area. Range 0–360.',
+  fields:[
+    {type:'grid', id:'k', rows:[{k:'0',l:'Fingertips'},{k:'1',l:'Fingers',d:'excluding tips'},{k:'2',l:'Palms'},{k:'3',l:'Backs of hands'},{k:'4',l:'Wrists'}],
+     cols:[{k:'er',l:'Erythema',o:Q04.slice(0,4)},{k:'in',l:'Infiltration/papulation',o:Q04.slice(0,4)},{k:'ve',l:'Vesicles',o:Q04.slice(0,4)},{k:'fi',l:'Fissures',o:Q04.slice(0,4)},{k:'sc',l:'Scaling',o:Q04.slice(0,4)},{k:'oe',l:'Oedema',o:Q04.slice(0,4)},
+           {k:'x',l:'Extent',o:[{v:0,l:'0 — 0%'},{v:1,l:'1 — 1–25%'},{v:2,l:'2 — 26–50%'},{v:3,l:'3 — 51–75%'},{v:4,l:'4 — 76–100%'}]}]}
+  ],
+  compute(v){ let s=0; const det=[]; const L=['Fingertips','Fingers','Palms','Backs of hands','Wrists'];
+    for(let i=0;i<5;i++){ const sg=['er','in','ve','fi','sc','oe'].map(k=>v[`k_${i}_${k}`]); const x=v[`k_${i}_x`];
+      if(sg.some(q=>q===null)||x===null) return {incomplete:true}; const sub=sg.reduce((a,b)=>a+b,0)*x; s+=sub; det.push([L[i],sub]); }
+    const b= s===0?band('b-clear','Clear'): s<=16?band('b-clear','Almost clear (1–16)'): s<=37?band('b-mod','Moderate (17–37)'): s<=116?band('b-sev','Severe (38–116)'):band('b-vsev','Very severe (≥117)');
+    return {score:s, max:360, band:b, detail:det, summary:`HECSI ${s}/360 (${b.label.split(' (')[0].toLowerCase()})`}; },
+  response:[75,90], respLabel:'HECSI',
+  how:['Score both hands together for each area. Grade each sign 0 (none) to 3 (severe).','Extent is the percentage of that area involved, summed across both hands.','Area score = (sum of six signs) × extent.'],
+  interp:['Bands (Oosterhaven 2020): 0 clear; 1–16 almost clear; 17–37 moderate; 38–116 severe; ≥117 very severe.','The smallest detectable change is about 40 points, so smaller changes in an individual may be measurement noise. HECSI-75 and HECSI-90 are common trial endpoints.'],
+  refs:[`Held E, et al. The hand eczema severity index (HECSI): a scoring system for clinical assessment of hand eczema. Br J Dermatol. 2005;152:302–7. ${pmid(15727643)}`,
+        `Oosterhaven JAF, Schuttelaar MLA. Responsiveness and interpretability of the Hand Eczema Severity Index. Br J Dermatol. 2020;182:932–9. ${pmid(31260086)}`]
+},
+
+/* ---------- URTICARIA ---------- */
+{ id:'uas7', name:'UAS7', full:'Urticaria Activity Score over 7 days', group:'Urticaria', tags:'chronic spontaneous urticaria csu uas7 wheals itch',
+  intro:'The patient records wheals (0–3) and itch (0–3) once daily for seven consecutive days. Range 0–42.',
+  fields:[
+    {type:'grid', id:'d', rows:[1,2,3,4,5,6,7].map(i=>({k:String(i),l:'Day '+i})),
+     cols:[{k:'w',l:'Wheals (24 h)',o:[{v:0,l:'0 — none'},{v:1,l:'1 — fewer than 20'},{v:2,l:'2 — 20 to 50'},{v:3,l:'3 — more than 50 or large confluent areas'}]},
+           {k:'i',l:'Itch',o:[{v:0,l:'0 — none'},{v:1,l:'1 — mild'},{v:2,l:'2 — moderate'},{v:3,l:'3 — intense'}]}]}
+  ],
+  compute(v){ let w=0,i=0; for(let d=1;d<=7;d++){ const a=v[`d_${d}_w`],b=v[`d_${d}_i`]; if(a===null||b===null) return {incomplete:true}; w+=a;i+=b; }
+    const s=w+i; const b= s===0?band('b-clear','Itch- and hive-free'): s<=6?band('b-clear','Well controlled (1–6)'): s<=15?band('b-mild','Mild (7–15)'): s<=27?band('b-mod','Moderate (16–27)'):band('b-sev','Severe (28–42)');
+    return {score:s, max:42, band:b, detail:[['Hives severity score (HSS7)',w+'/21'],['Itch severity score (ISS7)',i+'/21']], summary:`UAS7 ${s}/42 (${b.label.split(' (')[0].toLowerCase()})`}; },
+  how:['Use the patient diary for seven consecutive days. Missing days should be handled as specified by the source guideline or trial.','Itch grading: mild = present but not annoying; moderate = troublesome but not disrupting daily activity or sleep; intense = severe enough to disrupt daily activity or sleep.'],
+  interp:['Bands (Stull 2017): 0 itch- and hive-free; 1–6 well controlled; 7–15 mild; 16–27 moderate; 28–42 severe.','Phase 3 CSU trials typically use change in UAS7 or ISS7 at week 12, with UAS7 = 0 and UAS7 ≤6 as key secondary endpoints.'],
+  refs:[`Mlynek A, et al. How to assess disease activity in patients with chronic urticaria? Allergy. 2008;63:777–80. ${pmid(18445192)}`,
+        `Stull D, et al. Analysis of disease activity categories in chronic spontaneous/idiopathic urticaria. Br J Dermatol. 2017;177:1093–101. ${pmid(28295198)}`]
+},
+
+/* ---------- GENERAL ---------- */
+{ id:'fitz', name:'Fitzpatrick skin type', full:'Fitzpatrick skin phototype', group:'General', tags:'fitzpatrick skin type phototype sun burn tan',
+  intro:'Classifies skin by its usual response to first sun exposure of the season: tendency to burn and ability to tan.',
+  fields:[
+    {type:'radio', id:'t', label:'Usual reaction to sun', o:[
+      {v:1,l:'Type I',d:'Always burns, never tans.'},{v:2,l:'Type II',d:'Usually burns, tans with difficulty.'},
+      {v:3,l:'Type III',d:'Sometimes burns mildly, tans gradually.'},{v:4,l:'Type IV',d:'Rarely burns, tans readily.'},
+      {v:5,l:'Type V',d:'Very rarely burns, tans profusely; naturally brown skin.'},{v:6,l:'Type VI',d:'Never burns; deeply pigmented skin.'}]}
+  ],
+  compute(v){ if(v.t===null) return {incomplete:true}; const n=['','I','II','III','IV','V','VI'][v.t];
+    return {score:'Type '+n, band:band('b-none',v.t<=2?'High UV sensitivity':v.t<=4?'Intermediate UV sensitivity':'Low burn risk'), detail:[], summary:`Fitzpatrick skin type ${n}`, text:true}; },
+  how:['Ask about the reaction to roughly 45–60 minutes of midday sun after a period without exposure.'],
+  interp:['Used for phototherapy dosing, laser settings and skin cancer risk. It was designed for UV response, not as a measure of skin colour or ethnicity.','Erythema-based scores such as PASI and EASI may underestimate severity in types V–VI.'],
+  refs:[`Fitzpatrick TB. The validity and practicality of sun-reactive skin types I through VI. Arch Dermatol. 1988;124:869–71. ${pmid(3377516)}`]
+},
+{ id:'abcde', name:'ABCDE checklist', full:'ABCDE features of melanoma (educational)', group:'Skin oncology', tags:'melanoma abcde naevus mole skin cancer',
+  intro:'A memory aid for features that raise concern for melanoma in a pigmented lesion. It is not a diagnostic score.',
+  fields:[
+    {type:'checks', id:'f', o:['A — Asymmetry: the two halves do not match','B — Border irregularity: ragged, notched or blurred edge','C — Colour variation: several shades or colours within the lesion','D — Diameter greater than 6 mm','E — Evolving: change in size, shape, colour, elevation, or new symptoms such as bleeding or itch']}
+  ],
+  compute(v){ const n=[0,1,2,3,4].filter(i=>v[`f_${i}`]).length; const ev=!!v.f_4;
+    return {score:n, max:5, band: n===0?band('b-none','No ABCDE feature ticked'): (ev||n>=2)?band('b-sev','Refer for specialist assessment and dermoscopy'):band('b-mod','Review carefully; consider dermoscopy'),
+      detail:[['Evolution reported',ev?'Yes':'No']], summary:`ABCDE features present: ${n}/5${ev?' (evolving)':''}`}; },
+  how:['Tick each feature present. Compare with the patient\'s other moles ("ugly duckling" sign) as well.'],
+  interp:['Evolution is the most important single feature. Small (<6 mm) and amelanotic or nodular melanomas can lack several ABCD features, so a low count does not exclude melanoma.','The triage wording shown is a teaching prompt, not a validated cut-off.'],
+  refs:[`Abbasi NR, et al. Early diagnosis of cutaneous melanoma: revisiting the ABCD criteria. JAMA. 2004;292:2771–6. ${pmid(15585738)}`]
+},
+{ id:'dlqi', name:'DLQI', full:'Dermatology Life Quality Index', group:'Quality of life', tags:'dlqi quality of life patient reported outcome pro', locked:true,
+  intro:'Ten-item questionnaire on the impact of skin disease over the past week, scored 0–30.',
+  lockText:'The DLQI is copyright of Cardiff University and is reproduced here only once a licence is confirmed. Until then, administer a licensed copy and enter the total in the Rule of tens calculator.',
+  refs:[`Finlay AY, Khan GK. Dermatology Life Quality Index (DLQI) — a simple practical measure for routine clinical use. Clin Exp Dermatol. 1994;19:210–6. ${pmid(8033378)}`,
+        'Licensing: <a href="https://www.cardiff.ac.uk/medicine/resources/quality-of-life-questionnaires/dermatology-life-quality-index" target="_blank" rel="noopener">Cardiff University — DLQI</a>']
+}
+];
+
+/* expose for testing */
+/* ===================== Additional tools (added Dec 2026) ===================== */
+const YN = [{v:0,l:'No'},{v:1,l:'Yes'}];
+const sum = a => a.reduce((x,y)=>x+y,0);
+const anyNull = a => a.some(x=>x===null);
+const ckN = (v,id,n) => [...Array(n).keys()].filter(i=>v[`${id}_${i}`]);
+const AREA_LESION = [{v:0,l:'0 — none'},{v:1,l:'1 — 1–3 lesions, none >2 cm'},{v:2,l:'2 — 2–3 lesions, ≥2 >2 cm, none >6 cm'},{v:3,l:'3 — >3 lesions, none >2 cm'},{v:5,l:'5 — >3 lesions and/or ≥1 >6 cm'},{v:10,l:'10 — >3 lesions and/or ≥1 >16 cm or whole area'}];
+const MUC_LESION = [{v:0,l:'0 — none'},{v:1,l:'1 — 1 lesion'},{v:2,l:'2 — 2–3 lesions'},{v:5,l:'5 — >3 lesions or 2 lesions >2 cm'},{v:10,l:'10 — entire area'}];
+const SKIN12 = ['Ears','Nose','Rest of face','Neck','Chest','Abdomen','Back & buttocks','Arms','Hands','Legs','Feet','Genitals'];
+const MUC12 = ['Eyes','Nose','Buccal mucosa','Hard palate','Soft palate','Upper gingiva','Lower gingiva','Tongue','Floor of mouth','Labial mucosa','Posterior pharynx','Anogenital mucosa'];
+
+CALCS.push(
+
+/* ---------- PSORIASIS (more) ---------- */
+{ id:'pgabsa', name:'PGA × BSA', full:'Physician Global Assessment × Body Surface Area', group:'Psoriasis', tags:'psoriasis pga bsa composite simple',
+  intro:'A quick static alternative to PASI: multiply the 5-point physician global assessment by the % body surface area involved.',
+  fields:[
+    {type:'radio', id:'pga', label:'PGA (overall plaque severity)', o:[{v:0,l:'0 — Clear'},{v:1,l:'1 — Almost clear'},{v:2,l:'2 — Mild'},{v:3,l:'3 — Moderate'},{v:4,l:'4 — Severe'}]},
+    {type:'number', id:'bsa', label:'BSA involved (%)', min:0, max:100, step:0.5}
+  ],
+  compute(v){ if(v.pga===null||v.bsa===null) return {incomplete:true}; const s=r1(v.pga*v.bsa);
+    return {score:s, max:400, band: s===0?band('b-clear','Clear'):band('b-none','Composite score'), detail:[['PGA',v.pga],['BSA',v.bsa+'%']], summary:`PGA×BSA ${s} (PGA ${v.pga}, BSA ${v.bsa}%)`}; },
+  response:[50,75,90], respLabel:'PGA×BSA',
+  how:['Rate overall plaque erythema, induration and scaling on a 0–4 scale, then estimate BSA with the palm method.'],
+  interp:['Range 0–400. It correlated more closely with PASI than simplified PASI did in a registry of mostly mild–moderate psoriasis.','Percentage change (PGA×BSA 50/75) is used to track response; no validated severity bands exist.'],
+  refs:[`Walsh JA, et al. Product of the Physician Global Assessment and body surface area: a simple static measure of psoriasis severity. J Am Acad Dermatol. 2013;69:931–7. ${pmid(24054760)}`]
+},
+{ id:'gpp', name:'GPPGA / GPPASI', full:'Generalized pustular psoriasis: GPPGA and GPPASI', group:'Psoriasis', tags:'generalized pustular psoriasis gpp gppga gppasi spesolimab pustules',
+  intro:'GPPGA rates erythema, pustules and scaling (0–4 each) across the whole body. GPPASI applies the PASI method with pustules in place of thickness.',
+  fields:[
+    {type:'sec', l:'GPPGA (whole body)'},
+    {type:'select', id:'ge', label:'Erythema', o:Q04},
+    {type:'select', id:'gp', label:'Pustulation', o:Q04, help:'0 = no visible pustules (the primary endpoint in the Effisayil 1 trial).'},
+    {type:'select', id:'gs', label:'Scaling / crusting', o:Q04},
+    {type:'sec', l:'GPPASI (optional — by region)'},
+    {type:'grid', id:'q', rows:[{k:'h',l:'Head & neck',d:'×0.1'},{k:'u',l:'Upper limbs',d:'×0.2'},{k:'t',l:'Trunk',d:'×0.3'},{k:'l',l:'Lower limbs',d:'×0.4'}],
+     cols:[{k:'e',l:'Erythema',o:SEV04},{k:'p',l:'Pustules',o:SEV04},{k:'s',l:'Scaling',o:SEV04},{k:'a',l:'Area',o:AREA6}]}
+  ],
+  compute(v){ if(anyNull([v.ge,v.gp,v.gs])) return {incomplete:true};
+    const mean=(v.ge+v.gp+v.gs)/3, tot=Math.round(mean);
+    const det=[['Erythema',v.ge],['Pustulation subscore',v.gp+(v.gp===0?' ✓ (no pustules)':'')],['Scaling',v.gs],['Mean of subscores',r2(mean)]];
+    const W={h:.1,u:.2,t:.3,l:.4}; let g=0, ok=true;
+    for(const r in W){ const x=['e','p','s','a'].map(k=>v[`q_${r}_${k}`]); if(anyNull(x)){ok=false;break;} g+=W[r]*(x[0]+x[1]+x[2])*x[3]; }
+    det.push(['GPPASI (0–72)', ok?r1(g):'not entered']);
+    const succ = tot<=1;
+    return {score:tot, max:4, label:'GPPGA total', band: succ?band('b-clear','GPPGA 0/1 (clear/almost clear)'):band(['','','b-mild','b-mod','b-sev'][tot],['','','Mild','Moderate','Severe'][tot]), detail:det,
+      summary:`GPPGA total ${tot} (pustulation ${v.gp})${ok?`; GPPASI ${r1(g)}`:''}`}; },
+  how:['Score erythema, pustules and scaling for the whole body from 0 (none) to 4 (severe).','The GPPGA total here is the mean of the three subscores rounded to the nearest whole number.','GPPASI is optional: grade each region as in PASI, using pustules instead of thickness.'],
+  interp:['In the Effisayil 1 trial of spesolimab, the primary endpoint was a GPPGA pustulation subscore of 0 at week 1, and a GPPGA total of 0 or 1 was a key secondary endpoint.','The rounding rule used here is an approximation; check the scoring rule used in any protocol you are following.'],
+  refs:[`Bachelez H, et al. Trial of spesolimab for generalized pustular psoriasis. N Engl J Med. 2021;385:2431–40. ${pmid(34936739)}`,
+        `Elewski BE, et al. Improvements in GPPGA scores with spesolimab in Effisayil 1. J Am Acad Dermatol. 2023;89:36–44. ${pmid(36870370)}`]
+},
+{ id:'pppasi', name:'PPPASI', full:'Palmoplantar Pustulosis Area and Severity Index', group:'Psoriasis', tags:'palmoplantar pustulosis ppp pppasi palm sole pustules',
+  intro:'PASI-style score for the palms and soles: erythema, pustules and desquamation (0–4) × area (0–6) × region weight. Range 0–72.',
+  fields:[
+    {type:'grid', id:'pp', rows:[{k:'rp',l:'Right palm',d:'×0.2'},{k:'lp',l:'Left palm',d:'×0.2'},{k:'rs',l:'Right sole',d:'×0.3'},{k:'ls',l:'Left sole',d:'×0.3'}],
+     cols:[{k:'e',l:'Erythema',o:SEV04},{k:'p',l:'Pustules',o:SEV04},{k:'d',l:'Desquamation',o:SEV04},{k:'a',l:'Area',o:AREA6}]}
+  ],
+  compute(v){ const W={rp:.2,lp:.2,rs:.3,ls:.3}; let t=0; const det=[];
+    for(const r in W){ const x=['e','p','d','a'].map(k=>v[`pp_${r}_${k}`]); if(anyNull(x)) return {incomplete:true}; const s=W[r]*(x[0]+x[1]+x[2])*x[3]; t+=s; det.push([{rp:'Right palm',lp:'Left palm',rs:'Right sole',ls:'Left sole'}[r],r2(s)]); }
+    t=r1(t); return {score:t, max:72, band:t===0?band('b-clear','Clear'):band('b-none','Scored'), detail:det, summary:`PPPASI ${t}/72`}; },
+  response:[50,75,90], respLabel:'PPPASI',
+  how:['Score each palm and sole separately for erythema, pustules and desquamation (0–4) and the % of the surface involved (0–6).'],
+  interp:['No validated severity bands; PPPASI 50/75 are used as trial endpoints.'],
+  refs:[`Bhushan M, et al. Oral liarozole in the treatment of palmoplantar pustular psoriasis: a randomized, double-blind, placebo-controlled study. Br J Dermatol. 2001;145:546–53. ${pmid(11703279)}`]
+},
+
+/* ---------- ATOPIC / ITCH PROs ---------- */
+{ id:'poem', name:'POEM', full:'Patient-Oriented Eczema Measure (scoring)', group:'Atopic dermatitis', tags:'poem patient oriented eczema measure pro atopic',
+  intro:'Seven eczema symptoms, each scored by the number of days present in the past week. Range 0–28. Questionnaire wording is not reproduced; use the official form from the University of Nottingham.',
+  fields:[
+    {type:'grid', id:'po', rows:['Itch','Sleep disturbed','Bleeding','Weeping / oozing','Cracking','Flaking','Dryness / roughness'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'d',l:'Days in past week',o:[{v:0,l:'0 — no days'},{v:1,l:'1 — 1–2 days'},{v:2,l:'2 — 3–4 days'},{v:3,l:'3 — 5–6 days'},{v:4,l:'4 — every day'}]}]}
+  ],
+  compute(v){ const x=[...Array(7).keys()].map(i=>v[`po_${i}_d`]); if(anyNull(x)) return {incomplete:true}; const s=sum(x);
+    const b=s<=2?band('b-clear','Clear / almost clear'):s<=7?band('b-mild','Mild'):s<=16?band('b-mod','Moderate'):s<=24?band('b-sev','Severe'):band('b-vsev','Very severe');
+    return {score:s, max:28, band:b, detail:[], summary:`POEM ${s}/28 (${b.label.toLowerCase()})`}; },
+  how:['Transfer the patient\'s answers from the official POEM form: each symptom is scored by how many days it occurred in the last week.'],
+  interp:['Bands (Charman 2013): 0–2 clear/almost clear; 3–7 mild; 8–16 moderate; 17–24 severe; 25–28 very severe.','A change of about 3.4 points is commonly cited as the minimal important difference.'],
+  refs:[`Charman CR, et al. Translating POEM scores into clinical practice by suggesting severity strata. Br J Dermatol. 2013;169:1326–32. ${pmid(24024631)}`,
+        'Official form and licence information: <a href="https://www.nottingham.ac.uk/research/groups/cebd/resources/poem.aspx" target="_blank" rel="noopener">University of Nottingham — POEM</a>']
+},
+{ id:'itch', name:'Pruritus NRS / VAS', full:'Itch intensity: numeric rating scale or visual analogue scale', group:'Atopic dermatitis', tags:'itch pruritus nrs vas peak worst numeric rating prurigo',
+  intro:'Classifies a 0–10 itch rating into severity categories and, with a baseline, checks the ≥4-point responder threshold used in trials.',
+  fields:[
+    {type:'number', id:'now', label:'Current itch score (0–10)', min:0, max:10, step:0.1, help:'Worst itch in the past 24 hours, or the average over 7 days for weekly scores.'},
+    {type:'number', id:'base', label:'Baseline itch score (optional)', min:0, max:10, step:0.1}
+  ],
+  compute(v){ if(v.now===null) return {incomplete:true}; const s=v.now;
+    const b=s===0?band('b-clear','No pruritus'):s<4?band('b-mild','Mild'):s<7?band('b-mod','Moderate'):s<9?band('b-sev','Severe'):band('b-vsev','Very severe');
+    const det=[]; let sm=`Itch ${s}/10 (${b.label.toLowerCase()})`;
+    if(v.base!==null){ const d=r1(v.base-s); det.push(['Change from baseline',(d>=0?'−':'+')+Math.abs(d)]); det.push(['≥4-point improvement',d>=4?'Yes':'No']); det.push(['≥3-point improvement',d>=3?'Yes':'No']); sm+=`; change −${d}`; }
+    return {score:s, max:10, band:b, detail:det, summary:sm}; },
+  how:['Use the same recall period and anchors at every visit.'],
+  interp:['Categories (Reich 2012, derived for VAS and widely applied to NRS): 0 none; >0–<4 mild; ≥4–<7 moderate; ≥7–<9 severe; ≥9 very severe.','A ≥4-point fall is the usual responder definition in phase 3 atopic dermatitis and prurigo nodularis trials.'],
+  refs:[`Reich A, et al. Visual analogue scale: evaluation of the instrument for the assessment of pruritus. Acta Derm Venereol. 2012;92:497–501. ${pmid(22102095)}`]
+},
+
+/* ---------- HS (more) ---------- */
+{ id:'mss', name:'mSS', full:'Modified Sartorius Score (hidradenitis suppurativa)', group:'Hidradenitis suppurativa', tags:'hidradenitis suppurativa sartorius mss score region',
+  intro:'Scores each affected region: 3 points for involvement, plus lesion counts, the longest distance between lesions and whether lesions are separated by normal skin.',
+  fields:[
+    {type:'grid', id:'ms', numeric:false,
+     rows:['Left axilla','Right axilla','Left groin','Right groin','Genital','Left gluteal','Right gluteal','Inframammary / other'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'n',l:'Nodules',num:{min:0,max:200,step:1}},{k:'f',l:'Fistulas',num:{min:0,max:200,step:1}},{k:'s',l:'Scars',num:{min:0,max:200,step:1}},{k:'o',l:'Other',num:{min:0,max:200,step:1}},
+           {k:'d',l:'Longest distance',o:[{v:0,l:'none'},{v:2,l:'<5 cm'},{v:4,l:'5–10 cm'},{v:8,l:'>10 cm'}],def:0},
+           {k:'x',l:'Separated by normal skin?',o:[{v:0,l:'Yes / no lesions'},{v:9,l:'No (confluent)'}],def:0}]}
+  ],
+  compute(v){ let t=0; const det=[]; const L=['L axilla','R axilla','L groin','R groin','Genital','L gluteal','R gluteal','Other'];
+    for(let i=0;i<8;i++){ const g=k=>v[`ms_${i}_${k}`]??0; const n=g('n'),f=g('f'),s=g('s'),o=g('o');
+      const inv=(n+f+s+o)>0; if(!inv) continue; const sc=3+2*n+4*f+s+o+g('d')+g('x'); t+=sc; det.push([L[i],sc]); }
+    return {score:t, band:t===0?band('b-clear','No lesions recorded'):band('b-none','Scored'), detail:det.length?det:[['Regions involved','none']], summary:`Modified Sartorius score ${t}`}; },
+  how:['Leave count fields blank or 0 for uninvolved regions.','Per involved region: 3 + 2 × nodules + 4 × fistulas + scars + other lesions + distance points (2/4/8) + 9 if lesions are not separated by normal skin.','For a region with a single lesion, use that lesion\'s size as the distance.'],
+  interp:['Open-ended score; mainly used to track change. Largely replaced in trials by HiSCR and IHS4.'],
+  refs:[`Sartorius K, et al. Objective scoring of hidradenitis suppurativa reflecting the role of tobacco smoking and obesity. Br J Dermatol. 2009;161:831–9. ${pmid(19438453)}`]
+},
+
+/* ---------- ACNE ---------- */
+{ id:'acneiga', name:'Acne IGA', full:'Acne Investigator Global Assessment (5-point) and success', group:'Acne', tags:'acne iga investigator global assessment success fda',
+  intro:'Static 5-point global rating of facial acne. Trial success is usually IGA 0/1 with at least a 2-grade improvement from baseline.',
+  fields:[
+    {type:'select', id:'b', label:'Baseline grade (optional)', o:[0,1,2,3,4].map(v=>({v,l:String(v)}))},
+    {type:'radio', id:'n', label:'Current grade', o:[
+      {v:0,l:'0 — Clear',d:'No inflammatory or non-inflammatory lesions.'},
+      {v:1,l:'1 — Almost clear',d:'Rare comedones; at most one small papule.'},
+      {v:2,l:'2 — Mild',d:'Some comedones; a few papules and pustules; no nodules.'},
+      {v:3,l:'3 — Moderate',d:'Many comedones, papules and pustules; at most one nodule.'},
+      {v:4,l:'4 — Severe',d:'Covers most of the face with many lesions; a few nodules may be present.'}]}
+  ],
+  compute(v){ if(v.n===null) return {incomplete:true}; const N=['Clear','Almost clear','Mild','Moderate','Severe'];
+    const det=[]; let succ=null; if(v.b!==null){ succ=v.n<=1&&(v.b-v.n)>=2; det.push(['Baseline',v.b]); det.push(['Success (0/1 and ≥2-grade drop)',succ?'Yes':'No']); }
+    return {score:v.n, max:4, band: succ?band('b-clear','IGA success'):band(['b-clear','b-clear','b-mild','b-mod','b-sev'][v.n],N[v.n]), detail:det, summary:`Acne IGA ${v.n} (${N[v.n].toLowerCase()})${succ!==null?`; success ${succ?'yes':'no'}`:''}`}; },
+  how:['Rate the face as a whole at the visit, without reference to earlier visits. The descriptions are an educational summary of the scale published in FDA acne guidance.'],
+  interp:['Co-primary endpoints in acne registration trials are usually IGA success plus absolute change in inflammatory and non-inflammatory lesion counts at week 12.'],
+  refs:['US FDA. Acne Vulgaris: Establishing Effectiveness of Drugs Intended for Treatment — Guidance for Industry (draft, 2018).']
+},
+
+/* ---------- PIGMENTATION ---------- */
+{ id:'masi', name:'MASI / mMASI', full:'Melasma Area and Severity Index (and modified MASI)', group:'Pigmentation', tags:'melasma masi mmasi pigmentation hyperpigmentation face',
+  intro:'Face divided into forehead, right malar, left malar and chin. MASI combines area, darkness and homogeneity; modified MASI drops homogeneity.',
+  fields:[
+    {type:'grid', id:'mz', rows:[{k:'f',l:'Forehead',d:'×0.3'},{k:'r',l:'Right malar',d:'×0.3'},{k:'l',l:'Left malar',d:'×0.3'},{k:'c',l:'Chin',d:'×0.1'}],
+     cols:[{k:'a',l:'Area',o:AREA6},{k:'d',l:'Darkness',o:[{v:0,l:'0 — normal'},{v:1,l:'1 — barely visible'},{v:2,l:'2 — mild'},{v:3,l:'3 — moderate'},{v:4,l:'4 — severe'}]},{k:'h',l:'Homogeneity',o:[{v:0,l:'0 — normal'},{v:1,l:'1 — specks'},{v:2,l:'2 — small patchy (<1.5 cm)'},{v:3,l:'3 — patches >2 cm'},{v:4,l:'4 — uniform'}]}]}
+  ],
+  compute(v){ const W={f:.3,r:.3,l:.3,c:.1}; let M=0,m=0;
+    for(const r in W){ const a=v[`mz_${r}_a`],d=v[`mz_${r}_d`],h=v[`mz_${r}_h`]; if(anyNull([a,d])) return {incomplete:true}; m+=W[r]*a*d; if(h===null) M=null; else if(M!==null) M+=W[r]*a*(d+h); }
+    m=r1(m); const det=[['mMASI (0–24)',m],['MASI (0–48)',M===null?'needs homogeneity':r1(M)]];
+    return {score:m, max:24, label:'mMASI', band:m===0?band('b-clear','No melasma'):band('b-none','Scored'), detail:det, summary:`mMASI ${m}${M!==null?`; MASI ${r1(M)}`:''}`}; },
+  response:[50,75], respLabel:'mMASI',
+  how:['For each zone grade the area involved (0–6) and the darkness (0–4). Add homogeneity (0–4) to also get the original MASI.','MASI = Σ weight × area × (darkness + homogeneity); mMASI = Σ weight × area × darkness.'],
+  interp:['mMASI is more reliable than MASI because homogeneity is hard to grade consistently. No validated severity bands are widely adopted.'],
+  refs:[`Kimbrough-Green CK, et al. Topical retinoic acid (tretinoin) for melasma in black patients. Arch Dermatol. 1994;130:727–33. ${pmid(8002642)}`,
+        `Pandya AG, et al. Reliability assessment and validation of the Melasma Area and Severity Index (MASI) and a new modified MASI scoring method. J Am Acad Dermatol. 2011;64:78–83. ${pmid(20398960)}`]
+},
+
+/* ---------- BULLOUS ---------- */
+{ id:'pdai', name:'PDAI', full:'Pemphigus Disease Area Index', group:'Autoimmune blistering', tags:'pemphigus pdai vulgaris foliaceus blistering activity',
+  intro:'Activity is scored from erosions/blisters in 12 skin areas, the scalp and 12 mucosal sites (0–250). Damage records post-inflammatory change (0–13).',
+  fields:[
+    {type:'sec', l:'Skin — 12 areas'},
+    {type:'grid', id:'ps', rows:SKIN12.map((l,i)=>({k:String(i),l})), cols:[{k:'a',l:'Erosions / blisters',o:AREA_LESION,def:0},{k:'d',l:'Post-inflammatory change',o:YN,def:0}]},
+    {type:'sec', l:'Scalp'},
+    {type:'select', id:'sc', label:'Scalp erosions / blisters', o:[{v:0,l:'0 — none'},{v:1,l:'1 — one quadrant'},{v:2,l:'2 — two quadrants'},{v:3,l:'3 — three quadrants'},{v:4,l:'4 — whole scalp'},{v:10,l:'10 — at least one lesion >6 cm'}], def:0},
+    {type:'select', id:'scd', label:'Scalp post-inflammatory change', o:YN, def:0},
+    {type:'sec', l:'Mucosa — 12 sites'},
+    {type:'grid', id:'pm', rows:MUC12.map((l,i)=>({k:String(i),l})), cols:[{k:'a',l:'Erosions / blisters',o:MUC_LESION,def:0}]}
+  ],
+  compute(v){ let sk=0,dm=0,mu=0; for(let i=0;i<12;i++){ sk+=v[`ps_${i}_a`]??0; dm+=v[`ps_${i}_d`]??0; mu+=v[`pm_${i}_a`]??0; }
+    const sc=v.sc??0; dm+=v.scd??0; const act=sk+sc+mu;
+    const b= act===0?band('b-clear','No activity'): act<15?band('b-mild','Moderate (<15)'): act<45?band('b-mod','Significant (15–44)'):band('b-sev','Extensive (≥45)');
+    return {score:act, max:250, label:'PDAI activity', band:b, detail:[['Skin activity (0–120)',sk],['Scalp activity (0–10)',sc],['Mucosal activity (0–120)',mu],['Damage (0–13)',dm]], summary:`PDAI activity ${act}/250 (skin ${sk}, scalp ${sc}, mucosa ${mu}); damage ${dm}`}; },
+  how:['For each area choose the option describing the number and size of erosions or blisters. Count only active lesions for activity; healed post-inflammatory change counts as damage.','Lesion-size anchors are summarised from the published PDAI form; use the official instrument for trials.'],
+  interp:['Cut-offs (Boulard 2016): <15 moderate, 15–44 significant, ≥45 extensive pemphigus.'],
+  refs:[`Murrell DF, et al. Definitions and outcome measures for mucous membrane pemphigoid / pemphigus: consensus statement (including PDAI). J Am Acad Dermatol. 2008;58:1043–6. ${pmid(18339444)}`,
+        `Boulard C, et al. Calculation of cut-off values based on ABSIS and PDAI for moderate, significant and extensive pemphigus. Br J Dermatol. 2016;175:142–9. ${pmid(26800395)}`]
+},
+{ id:'bpdai', name:'BPDAI', full:'Bullous Pemphigoid Disease Area Index', group:'Autoimmune blistering', tags:'bullous pemphigoid bpdai blistering urticaria',
+  intro:'Activity is the sum of skin blisters/erosions (0–120), urticaria/erythema (0–120) and mucosal blisters/erosions (0–120). Damage is pigmentation (0–12).',
+  fields:[
+    {type:'sec', l:'Skin — 12 areas'},
+    {type:'grid', id:'bs', rows:SKIN12.map((l,i)=>({k:String(i),l})), cols:[{k:'b',l:'Blisters / erosions',o:AREA_LESION,def:0},{k:'u',l:'Urticaria / erythema',o:AREA_LESION.map(o=>({v:o.v,l:o.l.replace('lesions','lesions').replace('cm','cm')})),def:0},{k:'p',l:'Pigmentation (damage)',o:YN,def:0}]},
+    {type:'sec', l:'Mucosa — 12 sites'},
+    {type:'grid', id:'bm', rows:MUC12.map((l,i)=>({k:String(i),l})), cols:[{k:'a',l:'Blisters / erosions',o:MUC_LESION,def:0}]}
+  ],
+  compute(v){ let b=0,u=0,m=0,p=0; for(let i=0;i<12;i++){ b+=v[`bs_${i}_b`]??0; u+=v[`bs_${i}_u`]??0; p+=v[`bs_${i}_p`]??0; m+=v[`bm_${i}_a`]??0; }
+    const a=b+u+m; return {score:a, max:360, label:'BPDAI activity', band:a===0?band('b-clear','No activity'):band('b-none','Scored'), detail:[['Blisters/erosions (0–120)',b],['Urticaria/erythema (0–120)',u],['Mucosa (0–120)',m],['Pigmentation damage (0–12)',p]], summary:`BPDAI activity ${a} (blisters ${b}, urticaria ${u}, mucosa ${m})`}; },
+  how:['Score blisters/erosions and urticarial/erythematous lesions separately in each skin area using the size/number anchors. Urticaria anchors in the official form use lesion size bands similar to those shown.'],
+  interp:['Severity bands have been proposed in later studies but are not universally agreed; use the score to track change.'],
+  refs:[`Murrell DF, et al. Definitions and outcome measures for bullous pemphigoid: recommendations by an international panel of experts. J Am Acad Dermatol. 2012;66:479–85. ${pmid(22056920)}`]
+},
+
+/* ---------- LUPUS / CTD ---------- */
+{ id:'clasi', name:'CLASI (activity)', full:'Cutaneous Lupus Erythematosus Disease Area and Severity Index — activity', group:'Connective tissue disease', tags:'cutaneous lupus clasi dle scle activity',
+  intro:'Activity score from erythema and scale/hypertrophy in 13 areas, plus mucosal lesions and alopecia. Range 0–70.',
+  fields:[
+    {type:'grid', id:'cl', rows:['Scalp','Ears','Nose (incl. malar)','Rest of face','V-area of neck','Posterior neck & shoulders','Chest','Abdomen','Back & buttocks','Arms','Hands','Legs','Feet'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'e',l:'Erythema',o:[{v:0,l:'0 — absent'},{v:1,l:'1 — pink, faint'},{v:2,l:'2 — red'},{v:3,l:'3 — dark red/purple, crusted or haemorrhagic'}],def:0},{k:'s',l:'Scale / hypertrophy',o:[{v:0,l:'0 — absent'},{v:1,l:'1 — scale'},{v:2,l:'2 — verrucous / hypertrophic'}],def:0}]},
+    {type:'select', id:'mm', label:'Mucous membrane lesions', o:YN, def:0},
+    {type:'select', id:'hl', label:'Recent hair loss (within 30 days)', o:YN, def:0},
+    {type:'select', id:'al', label:'Non-scarring alopecia', o:[{v:0,l:'0 — absent'},{v:1,l:'1 — diffuse, non-inflammatory'},{v:2,l:'2 — focal or patchy in one quadrant'},{v:3,l:'3 — focal or patchy in more than one quadrant'}], def:0}
+  ],
+  compute(v){ let e=0,s=0; for(let i=0;i<13;i++){ e+=v[`cl_${i}_e`]??0; s+=v[`cl_${i}_s`]??0; }
+    const t=e+s+(v.mm??0)+(v.hl??0)+(v.al??0);
+    return {score:t, max:70, label:'CLASI activity', band:t===0?band('b-clear','No activity'):band('b-none','Scored'), detail:[['Erythema',e],['Scale / hypertrophy',s],['Mucosa',v.mm??0],['Hair loss + alopecia',(v.hl??0)+(v.al??0)]], summary:`CLASI activity ${t}/70`}; },
+  response:[50], respLabel:'CLASI-A',
+  how:['Score the worst lesion in each area. The damage component (dyspigmentation, scarring/atrophy) is scored separately on the official form and is not included here.'],
+  interp:['A ≥50% fall in CLASI-A (CLASI-50) is a common trial endpoint, e.g. in anifrolumab and litifilimab studies. Published severity bands vary, so none are applied here.'],
+  refs:[`Albrecht J, et al. The CLASI (Cutaneous Lupus Erythematosus Disease Area and Severity Index): an outcome instrument for cutaneous lupus erythematosus. J Invest Dermatol. 2005;125:889–94. ${pmid(16297185)}`]
+},
+{ id:'mrss', name:'mRSS', full:'Modified Rodnan Skin Score (systemic sclerosis)', group:'Connective tissue disease', tags:'scleroderma systemic sclerosis mrss rodnan skin thickness',
+  intro:'Skin thickness is graded 0–3 by palpation at 17 sites. Range 0–51.',
+  fields:[
+    {type:'grid', id:'rs', rows:['Face','Anterior chest','Abdomen','Right fingers','Left fingers','Right hand (dorsum)','Left hand (dorsum)','Right forearm','Left forearm','Right upper arm','Left upper arm','Right thigh','Left thigh','Right lower leg','Left lower leg','Right foot','Left foot'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'t',l:'Thickness',o:[{v:0,l:'0 — normal'},{v:1,l:'1 — mild'},{v:2,l:'2 — moderate'},{v:3,l:'3 — severe (cannot pinch)'}],def:0}]}
+  ],
+  compute(v){ let t=0; for(let i=0;i<17;i++) t+=v[`rs_${i}_t`]??0;
+    return {score:t, max:51, band:t===0?band('b-clear','Normal skin'):band('b-none','Scored'), detail:[], summary:`mRSS ${t}/51`}; },
+  how:['Pinch the skin between the thumbs at each site and grade thickening. Use the same examiner where possible.'],
+  interp:['Used to classify diffuse vs limited cutaneous disease and as a primary endpoint in diffuse SSc trials. A change of about 3–5 points is often cited as clinically meaningful.'],
+  refs:[`Clements P, et al. Inter and intraobserver variability of total skin thickness score (modified Rodnan TSS) in systemic sclerosis. J Rheumatol. 1995;22:1281–5. ${pmid(7562759)}`]
+},
+{ id:'sjogren', name:'ACR/EULAR Sjögren', full:'2016 ACR/EULAR classification criteria for primary Sjögren\'s', group:'Connective tissue disease', tags:'sjogren sjögren sicca dry eyes mouth anti-ro ssa classification',
+  intro:'Applies to people with ocular or oral dryness (or suspected disease) who have none of the exclusion conditions. A weighted total ≥4 classifies as primary Sjögren\'s.',
+  fields:[
+    {type:'checks', id:'s', o:['Labial salivary gland biopsy: focal lymphocytic sialadenitis with focus score ≥1 (3 points)','Anti-SSA/Ro antibody positive (3 points)','Ocular staining score ≥5 (or van Bijsterveld ≥4) in at least one eye (1 point)','Schirmer test ≤5 mm/5 min in at least one eye (1 point)','Unstimulated whole saliva flow ≤0.1 mL/min (1 point)']}
+  ],
+  compute(v){ const P=[3,3,1,1,1]; const s=sum(P.map((p,i)=>v[`s_${i}`]?p:0));
+    return {score:s, max:9, band:s>=4?band('b-mod','Meets classification (≥4)'):band('b-none','Does not meet (<4)'), detail:[], summary:`ACR/EULAR Sjögren score ${s} (${s>=4?'meets':'does not meet'} criteria)`}; },
+  how:['Exclusions include prior head-and-neck radiation, active hepatitis C, AIDS, sarcoidosis, amyloidosis, graft-versus-host disease and IgG4-related disease.','Stop anticholinergic drugs before testing dryness where possible.'],
+  interp:['Classification criteria are designed for research cohorts; they do not replace clinical diagnosis.'],
+  refs:[`Shiboski CH, et al. 2016 ACR/EULAR classification criteria for primary Sjögren\'s syndrome. Arthritis Rheumatol. 2017;69:35–45. ${pmid(27785888)}`]
+},
+{ id:'behcet', name:'ICBD (Behçet\'s)', full:'International Criteria for Behçet\'s Disease (2014)', group:'Connective tissue disease', tags:'behcet behçet oral ulcers genital aphthosis pathergy icbd',
+  intro:'Points for each manifestation; a total of 4 or more classifies as Behçet\'s disease.',
+  fields:[
+    {type:'checks', id:'b', o:['Ocular lesions (2)','Oral aphthosis (2)','Genital aphthosis (2)','Skin lesions — pseudofolliculitis, erythema nodosum (1)','Neurological manifestations (1)','Vascular manifestations — arterial/venous thrombosis, aneurysm, phlebitis (1)','Positive pathergy test (1, optional)']}
+  ],
+  compute(v){ const P=[2,2,2,1,1,1,1]; const s=sum(P.map((p,i)=>v[`b_${i}`]?p:0));
+    return {score:s, max:10, band:s>=4?band('b-mod','Behçet\'s classified (≥4)'):band('b-none','Not classified (<4)'), detail:[], summary:`ICBD score ${s}`}; },
+  how:['Tick each manifestation present now or in the past. Pathergy testing is optional; where it is done and positive, add 1 point.'],
+  interp:['Sensitivity is higher than the older ISG (1990) criteria, at the cost of some specificity.'],
+  refs:[`International Team for the Revision of the ICBD. The International Criteria for Behçet\'s Disease (ICBD). J Eur Acad Dermatol Venereol. 2014;28:338–47. ${pmid(23441863)}`]
+},
+{ id:'caspar', name:'CASPAR', full:'CASPAR classification criteria for psoriatic arthritis', group:'Psoriasis', tags:'psoriatic arthritis caspar classification joint dactylitis',
+  intro:'For a patient with inflammatory joint, spine or entheseal disease, 3 or more points classify as psoriatic arthritis.',
+  fields:[
+    {type:'checks', id:'entry', o:['Inflammatory articular disease present (joint, spine or entheses) — required']},
+    {type:'radio', id:'pso', label:'Psoriasis', o:[{v:0,l:'None'},{v:2,l:'Current psoriasis (2)'},{v:1,l:'Personal history of psoriasis (1)'},{v:1.01,l:'Family history only — first/second-degree relative (1)'}]},
+    {type:'checks', id:'c', o:['Psoriatic nail dystrophy — onycholysis, pitting, hyperkeratosis (1)','Negative rheumatoid factor (1)','Dactylitis — current or recorded by a rheumatologist (1)','Juxta-articular new bone formation on hand/foot X-ray (1)']}
+  ],
+  compute(v){ if(v.pso===null) return {incomplete:true}; const s=Math.floor(v.pso)+ckN(v,'c',4).length; const met=!!v.entry_0&&s>=3;
+    return {score:s, max:6, band: met?band('b-mod','Meets CASPAR'): !v.entry_0?band('b-none','Entry criterion not met'):band('b-none','Does not meet (<3)'), detail:[['Inflammatory articular disease',v.entry_0?'Yes':'No']], summary:`CASPAR ${s} points — ${met?'meets':'does not meet'} criteria`}; },
+  how:['Only one psoriasis option scores: current psoriasis outranks history, which outranks family history.'],
+  interp:['Specificity about 99% and sensitivity about 91% in the original study. Dermatologists can use it to support rheumatology referral.'],
+  refs:[`Taylor W, et al. Classification criteria for psoriatic arthritis: development of new criteria from a large international study. Arthritis Rheum. 2006;54:2665–73. ${pmid(16871531)}`]
+},
+{ id:'dapsa', name:'DAPSA', full:'Disease Activity in Psoriatic Arthritis', group:'Psoriasis', tags:'psoriatic arthritis dapsa joint count crp activity',
+  intro:'Sum of swollen and tender joint counts, patient global and pain ratings, and CRP in mg/dL.',
+  fields:[
+    {type:'number', id:'sjc', label:'Swollen joint count (0–66)', min:0, max:66, step:1},
+    {type:'number', id:'tjc', label:'Tender joint count (0–68)', min:0, max:68, step:1},
+    {type:'number', id:'pg', label:'Patient global assessment (0–10)', min:0, max:10, step:0.1},
+    {type:'number', id:'pp', label:'Patient pain (0–10)', min:0, max:10, step:0.1},
+    {type:'number', id:'crp', label:'CRP (mg/dL)', min:0, max:50, step:0.01, help:'Enter in mg/dL (divide mg/L by 10).'}
+  ],
+  compute(v){ const x=[v.sjc,v.tjc,v.pg,v.pp,v.crp]; if(anyNull(x)) return {incomplete:true}; const s=r1(sum(x));
+    const b=s<=4?band('b-clear','Remission (≤4)'):s<=14?band('b-mild','Low activity (>4–14)'):s<=28?band('b-mod','Moderate activity (>14–28)'):band('b-sev','High activity (>28)');
+    return {score:s, band:b, detail:[], summary:`DAPSA ${s} (${b.label.split(' (')[0].toLowerCase()})`}; },
+  how:['Use 66/68-joint counts; CRP in mg/dL.'],
+  interp:['Activity states: remission ≤4; low >4–14; moderate >14–28; high >28.'],
+  refs:[`Schoels M, et al. Application of the DAREA/DAPSA score for assessment of disease activity in psoriatic arthritis. Ann Rheum Dis. 2010;69:1441–7. ${pmid(20525844)}`]
+},
+
+/* ---------- SEVERE CUTANEOUS ADVERSE REACTIONS ---------- */
+{ id:'scorten', name:'SCORTEN', full:'SCORTEN — mortality in SJS/TEN', group:'Drug reactions', tags:'scorten sjs ten stevens johnson toxic epidermal necrolysis mortality',
+  intro:'Seven independent risk factors measured within 24 hours of admission predict mortality in Stevens–Johnson syndrome / toxic epidermal necrolysis.',
+  fields:[
+    {type:'checks', id:'s', o:['Age ≥40 years','Associated malignancy','Heart rate ≥120 /min','Detached or compromised skin >10% BSA on day 1','Serum urea (BUN) >28 mg/dL (>10 mmol/L)','Serum glucose >252 mg/dL (>14 mmol/L)','Serum bicarbonate <20 mmol/L']}
+  ],
+  compute(v){ const n=ckN(v,'s',7).length; const M=['3.2%','3.2%','12.1%','35.3%','58.3%','>90%','>90%','>90%'];
+    const b=n<=1?band('b-mild',`Predicted mortality ${M[n]}`):n===2?band('b-mod',`Predicted mortality ${M[n]}`):n<=4?band('b-sev',`Predicted mortality ${M[n]}`):band('b-vsev',`Predicted mortality ${M[n]}`);
+    return {score:n, max:7, band:b, detail:[], summary:`SCORTEN ${n} — predicted mortality ${M[n]}`}; },
+  how:['Score within the first 24 hours of admission; repeating on day 3 improves prediction.'],
+  interp:['Predicted mortality by score: 0–1: 3.2%; 2: 12.1%; 3: 35.3%; 4: 58.3%; ≥5: >90%.','Supportive care in a burns or intensive care unit is recommended for higher scores.'],
+  refs:[`Bastuji-Garin S, et al. SCORTEN: a severity-of-illness score for toxic epidermal necrolysis. J Invest Dermatol. 2000;115:149–53. ${pmid(10951229)}`]
+},
+{ id:'regiscar', name:'RegiSCAR (DRESS)', full:'RegiSCAR scoring system for DRESS', group:'Drug reactions', tags:'dress regiscar drug reaction eosinophilia systemic symptoms',
+  intro:'Classifies a suspected drug reaction with eosinophilia and systemic symptoms as no, possible, probable or definite case.',
+  fields:[
+    {type:'select', id:'fe', label:'Fever ≥38.5 °C', o:[{v:-1,l:'No / unknown (−1)'},{v:0,l:'Yes (0)'}]},
+    {type:'select', id:'ln', label:'Enlarged lymph nodes (≥2 sites, >1 cm)', o:[{v:0,l:'No / unknown (0)'},{v:1,l:'Yes (+1)'}]},
+    {type:'select', id:'eo', label:'Eosinophilia', o:[{v:0,l:'<0.7 ×10⁹/L or <10% (0)'},{v:1,l:'0.7–1.499 ×10⁹/L or 10–19.9% (+1)'},{v:2,l:'≥1.5 ×10⁹/L or ≥20% (+2)'}]},
+    {type:'select', id:'al', label:'Atypical lymphocytes', o:[{v:0,l:'No / unknown (0)'},{v:1,l:'Yes (+1)'}]},
+    {type:'select', id:'rx', label:'Skin rash extent >50% BSA', o:[{v:0,l:'No / unknown (0)'},{v:1,l:'Yes (+1)'}]},
+    {type:'select', id:'rs', label:'Rash suggestive (≥2 of: oedema, infiltration, purpura, scaling)', o:[{v:-1,l:'No (−1)'},{v:0,l:'Unknown (0)'},{v:1,l:'Yes (+1)'}]},
+    {type:'select', id:'bx', label:'Biopsy suggesting DRESS', o:[{v:-1,l:'No (−1)'},{v:0,l:'Yes / unknown (0)'}]},
+    {type:'select', id:'org', label:'Internal organs involved', o:[{v:0,l:'None (0)'},{v:1,l:'One (+1)'},{v:2,l:'Two or more (+2)'}]},
+    {type:'select', id:'res', label:'Resolution in ≥15 days', o:[{v:-1,l:'No / unknown (−1)'},{v:0,l:'Yes (0)'}]},
+    {type:'select', id:'ex', label:'Alternative causes excluded by ≥3 biological tests (e.g. ANA, blood culture, hepatitis serology, Mycoplasma/Chlamydia)', o:[{v:0,l:'No / unknown (0)'},{v:1,l:'Yes (+1)'}]}
+  ],
+  compute(v){ const k=['fe','ln','eo','al','rx','rs','bx','org','res','ex']; if(anyNull(k.map(x=>v[x]))) return {incomplete:true}; const s=sum(k.map(x=>v[x]));
+    const b=s<2?band('b-none','No case (<2)'):s<=3?band('b-mild','Possible case (2–3)'):s<=5?band('b-mod','Probable case (4–5)'):band('b-sev','Definite case (>5)');
+    return {score:s, band:b, detail:[], summary:`RegiSCAR ${s} — ${b.label.toLowerCase()}`}; },
+  how:['Score each item; "unknown" answers carry the points shown.'],
+  interp:['<2 no case; 2–3 possible; 4–5 probable; >5 definite DRESS.'],
+  refs:[`Kardaun SH, et al. Variability in the clinical pattern of cutaneous side-effects of drugs with systemic symptoms: does a DRESS syndrome really exist? Br J Dermatol. 2007;156:609–11. ${pmid(17300272)}`]
+},
+{ id:'penfast', name:'PEN-FAST', full:'PEN-FAST penicillin allergy decision rule', group:'Drug reactions', tags:'penicillin allergy pen-fast delabel oral challenge',
+  intro:'Identifies patients with a reported penicillin allergy who are at low risk of true allergy and may be suitable for direct oral challenge.',
+  fields:[
+    {type:'checks', id:'p', o:['Five years or less since the reaction, or unknown (2)','Anaphylaxis/angioedema OR severe cutaneous adverse reaction (2)','Treatment was required for the reaction, or unknown (1)']}
+  ],
+  compute(v){ const P=[2,2,1]; const s=sum(P.map((p,i)=>v[`p_${i}`]?p:0)); const R=['<1%','5%','5%','20%','50%','50%'];
+    const b=s===0?band('b-clear','Very low risk'):s<=2?band('b-mild','Low risk'):s===3?band('b-mod','Moderate risk'):band('b-sev','High risk');
+    return {score:s, max:5, band:b, detail:[['Approx. positive allergy test rate',R[s]]], summary:`PEN-FAST ${s} (${b.label.toLowerCase()})`}; },
+  how:['A severe cutaneous adverse reaction includes SJS/TEN, DRESS and AGEP; such patients should not have a direct oral challenge.'],
+  interp:['Score 0: very low (<1%); 1–2: low (~5%); 3: moderate (~20%); 4–5: high (~50%) risk of a positive allergy test.','A score <3 identifies low-risk patients for whom a direct oral challenge may be considered under local protocol.'],
+  refs:[`Trubiano JA, et al. Development and validation of a penicillin allergy clinical decision rule. JAMA Intern Med. 2020;180:745–52. ${pmid(32176248)}`]
+},
+{ id:'sulffast', name:'SULF-FAST', full:'SULF-FAST trimethoprim-sulfamethoxazole allergy decision rule', group:'Drug reactions', tags:'sulfa sulfonamide co-trimoxazole tmp-smx allergy sulf-fast',
+  intro:'Same structure as PEN-FAST, applied to a reported sulfonamide antibiotic allergy.',
+  fields:[
+    {type:'checks', id:'p', o:['Five years or less since the reaction, or unknown (2)','Anaphylaxis/angioedema OR severe cutaneous adverse reaction (2)','Treatment was required for the reaction, or unknown (1)']}
+  ],
+  compute(v){ const P=[2,2,1]; const s=sum(P.map((p,i)=>v[`p_${i}`]?p:0)); const scar=!!v.p_1;
+    return {score:s, max:5, band:s<3?band('b-mild','Low risk (<3)'):band('b-sev','Elevated risk (≥3)'), detail:[['Direct oral challenge',scar?'Not appropriate (anaphylaxis/SCAR history)':s<3?'May be considered':'Refer to allergy']], summary:`SULF-FAST ${s} (${s<3?'low':'elevated'} risk)`}; },
+  how:['Use for antimicrobial sulfonamide allergy labels.'],
+  interp:['<3: low risk — a TMP-SMX direct oral challenge may be considered under local protocol. ≥3: refer to allergy/immunology.','Patients with prior anaphylaxis or a severe cutaneous reaction should not be challenged directly.'],
+  refs:[`Horn SR, et al. Should we follow the penicillin allergy label trail in approaching patients with a sulfonamide allergy label? Allergy Asthma Proc. 2026;47:177–83. ${pmid(42050833)}`,
+        'MDCalc — <a href="https://www.mdcalc.com/calc/10624/trimethoprim-sulfamethoxazole-allergy-decision-rule-sulf-fast" target="_blank" rel="noopener">SULF-FAST</a> (point values)']
+},
+
+/* ---------- INFECTION, WOUNDS, BURNS ---------- */
+{ id:'alt70', name:'ALT-70', full:'ALT-70 score for lower-limb cellulitis', group:'Infection, wounds & burns', tags:'cellulitis pseudocellulitis alt-70 red leg',
+  intro:'Helps separate true lower-extremity cellulitis from mimics (pseudocellulitis) in adults with a red leg.',
+  fields:[
+    {type:'checks', id:'a', o:['Asymmetric — unilateral involvement (3)','Age ≥70 years (2)','White cell count ≥10,000/µL (1)','Heart rate ≥90 /min (1)']}
+  ],
+  compute(v){ const P=[3,2,1,1]; const s=sum(P.map((p,i)=>v[`a_${i}`]?p:0));
+    const b=s<=2?band('b-clear','Cellulitis unlikely (0–2)'):s<=4?band('b-mod','Indeterminate (3–4)'):band('b-sev','Cellulitis likely (5–7)');
+    return {score:s, max:7, band:b, detail:[], summary:`ALT-70 ${s} — ${b.label.toLowerCase()}`}; },
+  how:['Do not use with abscess/fluctuance, penetrating trauma, burns, diabetic ulcer, orthopaedic hardware, recent surgery or IV antibiotics in the past 48 hours.'],
+  interp:['0–2: pseudocellulitis likely (>83%); reconsider the differential. 3–4: uncertain; consider dermatology review. 5–7: cellulitis likely (>82%).'],
+  refs:[`Raff AB, et al. Development and validation of the ALT-70 cellulitis score. J Am Acad Dermatol. 2017;76:618–25. ${pmid(28215446)}`]
+},
+{ id:'pedis', name:'PEDIS', full:'PEDIS score for diabetic foot ulcers', group:'Infection, wounds & burns', tags:'diabetic foot ulcer pedis perfusion extent depth infection sensation',
+  intro:'Grades Perfusion, Extent, Depth, Infection and Sensation; the summed score predicts difficulty in healing and amputation.',
+  fields:[
+    {type:'select', id:'p', label:'Perfusion', o:[{v:0,l:'No peripheral arterial disease (0)'},{v:1,l:'PAD without critical limb ischaemia (1)'},{v:2,l:'Critical limb ischaemia (2)'}]},
+    {type:'select', id:'e', label:'Extent', o:[{v:0,l:'Skin intact (0)'},{v:1,l:'<1 cm² (1)'},{v:2,l:'1–3 cm² (2)'},{v:3,l:'>3 cm² (3)'}]},
+    {type:'select', id:'d', label:'Depth', o:[{v:0,l:'Skin intact (0)'},{v:1,l:'Superficial (1)'},{v:2,l:'Fascia, muscle or tendon (2)'},{v:3,l:'Bone or joint (3)'}]},
+    {type:'select', id:'i', label:'Infection', o:[{v:0,l:'None (0)'},{v:1,l:'Surface infection (1)'},{v:2,l:'Abscess, fasciitis and/or septic arthritis (2)'},{v:3,l:'Systemic inflammatory response (3)'}]},
+    {type:'select', id:'s', label:'Sensation', o:[{v:0,l:'Intact (0)'},{v:1,l:'Loss of protective sensation (1)'}]}
+  ],
+  compute(v){ const k=['p','e','d','i','s']; if(anyNull(k.map(x=>v[x]))) return {incomplete:true}; const s=sum(k.map(x=>v[x]));
+    return {score:s, max:12, band:s>=7?band('b-sev','High risk (≥7)'):band('b-mild','Lower risk (<7)'), detail:[['Classification',`P${v.p+1} E${v.e} D${v.d} I${v.i+1} S${v.s+1}`]], summary:`PEDIS ${s}/12`}; },
+  how:['Use in inpatients with a diabetic foot ulcer. Assess depth with a sterile blunt probe and imaging where needed.'],
+  interp:['A summed score of 7 or more was associated with a significantly greater probability of non-healing or amputation.','The PEDIS classification letters (grades) are also shown; the infection grade maps to the IWGDF/IDSA infection severity.'],
+  refs:[`Chuan F, et al. Reliability and validity of the PEDIS classification system and score in patients with diabetic foot ulcer. PLoS One. 2015;10:e0124739. ${pmid(25875097)}`]
+},
+{ id:'braden', name:'Braden', full:'Braden Scale for pressure injury risk', group:'Infection, wounds & burns', tags:'braden pressure ulcer injury risk nursing',
+  intro:'Six subscales scored 1 (worst) to 4 (friction/shear 1–3). Lower totals mean higher risk. Range 6–23.',
+  fields:[
+    {type:'select', id:'se', label:'Sensory perception', o:[{v:1,l:'1 — completely limited'},{v:2,l:'2 — very limited'},{v:3,l:'3 — slightly limited'},{v:4,l:'4 — no impairment'}]},
+    {type:'select', id:'mo', label:'Moisture', o:[{v:1,l:'1 — constantly moist'},{v:2,l:'2 — often moist'},{v:3,l:'3 — occasionally moist'},{v:4,l:'4 — rarely moist'}]},
+    {type:'select', id:'ac', label:'Activity', o:[{v:1,l:'1 — bedfast'},{v:2,l:'2 — chairfast'},{v:3,l:'3 — walks occasionally'},{v:4,l:'4 — walks frequently'}]},
+    {type:'select', id:'mb', label:'Mobility', o:[{v:1,l:'1 — completely immobile'},{v:2,l:'2 — very limited'},{v:3,l:'3 — slightly limited'},{v:4,l:'4 — no limitation'}]},
+    {type:'select', id:'nu', label:'Nutrition', o:[{v:1,l:'1 — very poor'},{v:2,l:'2 — probably inadequate'},{v:3,l:'3 — adequate'},{v:4,l:'4 — excellent'}]},
+    {type:'select', id:'fr', label:'Friction and shear', o:[{v:1,l:'1 — problem'},{v:2,l:'2 — potential problem'},{v:3,l:'3 — no apparent problem'}]}
+  ],
+  compute(v){ const k=['se','mo','ac','mb','nu','fr']; if(anyNull(k.map(x=>v[x]))) return {incomplete:true}; const s=sum(k.map(x=>v[x]));
+    const b=s<=9?band('b-vsev','Very high risk (≤9)'):s<=12?band('b-sev','High risk (10–12)'):s<=14?band('b-mod','Moderate risk (13–14)'):s<=18?band('b-mild','Mild risk (15–18)'):band('b-clear','No added risk (19–23)');
+    return {score:s, max:23, band:b, detail:[], summary:`Braden ${s} — ${b.label.split(' (')[0].toLowerCase()}`}; },
+  how:['Choose the closest description for each subscale. Wording is abbreviated; use the official Braden form in clinical records.'],
+  interp:['Common risk bands: ≤9 very high; 10–12 high; 13–14 moderate; 15–18 mild; 19–23 no added risk. Institutional cut-offs vary.'],
+  refs:[`Bergstrom N, et al. The Braden Scale for predicting pressure sore risk. Nurs Res. 1987;36:205–10. ${pmid(3299278)}`]
+},
+{ id:'burns', name:'Rule of nines (burns/BSA)', full:'Rule of nines — % body surface area (adult and child)', group:'Infection, wounds & burns', tags:'rule of nines burns tbsa body surface area sjs ten detachment',
+  intro:'Estimates the total body surface area involved by burns, epidermal detachment (SJS/TEN) or erythroderma. Children have a larger head share.',
+  fields:[
+    {type:'select', id:'age', label:'Patient', o:[{v:1,l:'Adult'},{v:0,l:'Young child / infant'}], def:1},
+    {type:'number', id:'h', label:'Head & neck — % of this region involved', min:0, max:100, step:5},
+    {type:'number', id:'ra', label:'Right arm — % involved', min:0, max:100, step:5},
+    {type:'number', id:'la', label:'Left arm — % involved', min:0, max:100, step:5},
+    {type:'number', id:'at', label:'Front of trunk — % involved', min:0, max:100, step:5},
+    {type:'number', id:'pt', label:'Back of trunk — % involved', min:0, max:100, step:5},
+    {type:'number', id:'rl', label:'Right leg — % involved', min:0, max:100, step:5},
+    {type:'number', id:'ll', label:'Left leg — % involved', min:0, max:100, step:5},
+    {type:'number', id:'g', label:'Perineum/genitals — % involved', min:0, max:100, step:5}
+  ],
+  compute(v){ if(v.age===null) return {incomplete:true}; const W=v.age===1?{h:9,ra:9,la:9,at:18,pt:18,rl:18,ll:18,g:1}:{h:18,ra:9,la:9,at:18,pt:18,rl:14,ll:14,g:1};
+    const k=Object.keys(W); if(k.every(x=>v[x]===null)) return {incomplete:true}; const t=r1(sum(k.map(x=>(v[x]??0)*W[x]/100)));
+    return {score:t, unit:'% TBSA', band:t>10?band('b-sev','>10% TBSA'):band('b-mild','≤10% TBSA'), detail:k.filter(x=>v[x]).map(x=>[({h:'Head & neck',ra:'Right arm',la:'Left arm',at:'Front trunk',pt:'Back trunk',rl:'Right leg',ll:'Left leg',g:'Perineum'})[x]+` (${W[x]}%)`, r1(v[x]*W[x]/100)+'%']), summary:`TBSA ${t}%`}; },
+  how:['Enter the percentage of each region involved (100 = whole region). Leave uninvolved regions blank.','For burns, do not include superficial (erythema-only) areas. For SJS/TEN, count detached plus detachable (Nikolsky-positive) skin.'],
+  interp:['Weights — adult: head 9, each arm 9, front trunk 18, back trunk 18, each leg 18, perineum 1. Young child: head 18, each leg 14.','In SJS/TEN: <10% SJS, 10–30% overlap, >30% TEN. For children, a Lund–Browder chart is more accurate.'],
+  refs:['Wallace AB. The exposure treatment of burns. Lancet. 1951;1:501–4.']
+},
+
+/* ---------- THERAPY TOOLS ---------- */
+{ id:'ftu', name:'Fingertip units', full:'Fingertip unit (FTU) calculator for topical therapy', group:'Topical & systemic therapy', tags:'fingertip unit ftu topical steroid cream amount grams prescribe',
+  intro:'Estimates how much topical product to apply and to prescribe. One adult FTU (a line of cream from the tip to the first crease of the index finger) ≈ 0.5 g.',
+  fields:[
+    {type:'grid', id:'f', rows:[{k:'fn',l:'Face & neck',d:'2.5 FTU'},{k:'ar',l:'Arm (excl. hand)',d:'3 FTU each'},{k:'ha',l:'Hand (both sides)',d:'1 FTU each'},{k:'ft',l:'Front of trunk',d:'7 FTU'},{k:'bk',l:'Back incl. buttocks',d:'7 FTU'},{k:'lg',l:'Leg (excl. foot)',d:'6 FTU each'},{k:'fo',l:'Foot',d:'2 FTU each'}],
+     cols:[{k:'n',l:'How many to treat',o:[{v:0,l:'0'},{v:1,l:'1'},{v:2,l:'2'}],def:0}]},
+    {type:'number', id:'ap', label:'Applications per day', min:1, max:4, step:1},
+    {type:'number', id:'dy', label:'Number of days', min:1, max:365, step:1}
+  ],
+  compute(v){ const F={fn:2.5,ar:3,ha:1,ft:7,bk:7,lg:6,fo:2}; let ftu=0; for(const k in F) ftu+=(v[`f_${k}_n`]??0)*F[k];
+    if(ftu===0||v.ap===null||v.dy===null) return {incomplete:true}; const g1=ftu*0.5, tot=g1*v.ap*v.dy;
+    return {score:r1(tot), unit:'g total', band:band('b-none',`${r1(ftu)} FTU = ${r1(g1)} g per application`), detail:[['FTU per application',r1(ftu)],['Grams per application',r1(g1)],['Grams per day',r1(g1*v.ap)],['Suggested pack size','≥ '+Math.ceil(tot/15)*15+' g']], summary:`${r1(ftu)} FTU (${r1(g1)} g) × ${v.ap}/day × ${v.dy} days ≈ ${r1(tot)} g`}; },
+  how:['Select how many of each area need treatment (e.g. both arms = 2).','Children need less: roughly one-third to one-half of the adult FTU for the same area, depending on age.'],
+  interp:['Whole-body treatment of an adult needs about 40 FTU (~20 g) per application.'],
+  refs:[`Long CC, Finlay AY. The finger-tip unit — a new practical measure. Clin Exp Dermatol. 1991;16:444–7. ${pmid(1806320)}`]
+},
+{ id:'tcs', name:'Topical steroid potency', full:'Topical corticosteroid potency lookup (US class I–VII, UK/WHO group)', group:'Topical & systemic therapy', tags:'topical corticosteroid steroid potency class clobetasol betamethasone mometasone hydrocortisone',
+  intro:'Look up the usual potency class of common topical corticosteroids. Potency depends on molecule, concentration and vehicle.',
+  fields:[
+    {type:'select', id:'d', label:'Preparation', o:[
+      ['Clobetasol propionate 0.05% (cream/ointment/foam)',1,'Very potent'],['Halobetasol propionate 0.05%',1,'Very potent'],['Betamethasone dipropionate 0.05% augmented ointment',1,'Very potent'],['Diflorasone diacetate 0.05% ointment',1,'Very potent'],
+      ['Fluocinonide 0.05% (cream/ointment/gel)',2,'Potent'],['Desoximetasone 0.25% (cream/ointment)',2,'Potent'],['Mometasone furoate 0.1% ointment',2,'Potent'],['Halcinonide 0.1% cream',2,'Potent'],['Amcinonide 0.1% ointment',2,'Potent'],
+      ['Betamethasone valerate 0.1% ointment',3,'Potent'],['Fluticasone propionate 0.005% ointment',3,'Potent'],['Triamcinolone acetonide 0.5% cream',3,'Potent'],['Desoximetasone 0.05% cream',3,'Potent'],
+      ['Mometasone furoate 0.1% cream',4,'Potent'],['Triamcinolone acetonide 0.1% ointment',4,'Moderate'],['Fluocinolone acetonide 0.025% ointment',4,'Moderate–potent'],['Hydrocortisone valerate 0.2% ointment',4,'Moderate'],
+      ['Betamethasone valerate 0.1% cream',5,'Potent'],['Fluticasone propionate 0.05% cream',5,'Potent'],['Hydrocortisone butyrate 0.1%',5,'Potent'],['Triamcinolone acetonide 0.1% cream',5,'Moderate'],['Prednicarbate 0.1% cream',5,'Moderate'],['Fluocinolone acetonide 0.025% cream',5,'Moderate'],
+      ['Clobetasone butyrate 0.05%',null,'Moderate'],
+      ['Desonide 0.05%',6,'Mild–moderate'],['Alclometasone dipropionate 0.05%',6,'Moderate'],['Fluocinolone acetonide 0.01% solution/oil',6,'Mild–moderate'],
+      ['Hydrocortisone 1–2.5%',7,'Mild'],['Hydrocortisone acetate 1%',7,'Mild']
+    ].map((x,i)=>({v:i,l:x[0],cls:x[1],uk:x[2]}))}
+  ],
+  compute(v){ if(v.d===null) return {incomplete:true}; const o=CALCS.find(c=>c.id==='tcs').fields[0].o[v.d];
+    const US=['','I — superpotent','II — high','III — upper mid','IV — mid','V — lower mid','VI — mild','VII — least potent'];
+    const cls=o.cls?US[o.cls]:'Not marketed in the US';
+    return {score:o.cls?['','I','II','III','IV','V','VI','VII'][o.cls]:'—', text:true, label:'US class', band:band(o.cls&&o.cls<=2?'b-sev':o.cls&&o.cls<=5?'b-mod':'b-mild',`UK/WHO: ${o.uk}`), detail:[['Preparation',o.l],['US class',cls],['UK/WHO group',o.uk]], summary:`${o.l}: US class ${cls}; UK ${o.uk}`}; },
+  how:['Pick the molecule, strength and vehicle. Ointments are generally more potent than creams of the same molecule and strength.'],
+  interp:['Classifications differ between sources and countries; confirm with your national formulary (e.g. BNF, US prescribing information).','Use the lowest potency that works; avoid very potent agents on the face, flexures and in young children without specialist advice.'],
+  refs:[`Ference JD, Last AR. Choosing topical corticosteroids. Am Fam Physician. 2009;79:135–40. ${pmid(19178066)}`]
+},
+{ id:'steroid', name:'Steroid conversion', full:'Systemic glucocorticoid dose equivalence', group:'Topical & systemic therapy', tags:'steroid conversion prednisone prednisolone dexamethasone methylprednisolone hydrocortisone equivalent',
+  intro:'Converts an oral or IV glucocorticoid dose to equivalent anti-inflammatory doses of other glucocorticoids.',
+  fields:[
+    {type:'select', id:'d', label:'Current glucocorticoid', o:[{v:0,l:'Hydrocortisone'},{v:1,l:'Cortisone'},{v:2,l:'Prednisone'},{v:3,l:'Prednisolone'},{v:4,l:'Methylprednisolone'},{v:5,l:'Triamcinolone'},{v:6,l:'Deflazacort'},{v:7,l:'Dexamethasone'},{v:8,l:'Betamethasone'}]},
+    {type:'number', id:'mg', label:'Total daily dose (mg)', min:0, max:2000, step:0.25}
+  ],
+  compute(v){ if(v.d===null||v.mg===null) return {incomplete:true};
+    const N=['Hydrocortisone','Cortisone','Prednisone','Prednisolone','Methylprednisolone','Triamcinolone','Deflazacort','Dexamethasone','Betamethasone'], E=[20,25,5,5,4,4,6,0.75,0.6];
+    const pe=v.mg/E[v.d]*5; return {score:r1(pe), unit:'mg prednisolone-equivalent', band:band('b-none',`${v.mg} mg ${N[v.d].toLowerCase()}`), detail:N.map((n,i)=>[n,r2(v.mg/E[v.d]*E[i])+' mg']), summary:`${v.mg} mg ${N[v.d].toLowerCase()} ≈ ${r1(pe)} mg prednisolone`}; },
+  how:['Equivalences reflect anti-inflammatory (glucocorticoid) potency only; mineralocorticoid effects and duration of action differ.'],
+  interp:['Equivalent doses used: hydrocortisone 20, cortisone 25, prednisone 5, prednisolone 5, methylprednisolone 4, triamcinolone 4, deflazacort 6, dexamethasone 0.75, betamethasone 0.6 mg. Sources differ slightly (betamethasone 0.6–0.75 mg).','Long-acting agents (dexamethasone, betamethasone) suppress the HPA axis more for the same equivalent dose.'],
+  refs:[`Liu D, et al. A practical guide to the monitoring and management of the complications of systemic corticosteroid therapy. Allergy Asthma Clin Immunol. 2013;9:30. ${pmid(23947590)}`]
+},
+
+/* ---------- ONCOLOGY / HAEMATOLOGY RELATED ---------- */
+{ id:'hfaicos', name:'HFA-ICOS (RAF + MEK)', full:'HFA-ICOS baseline cardiovascular risk before RAF + MEK inhibitors', group:'Skin oncology', tags:'melanoma braf mek dabrafenib trametinib encorafenib binimetinib cardio-oncology hfa icos',
+  intro:'Baseline cardiotoxicity risk before combination BRAF + MEK inhibitors (e.g. dabrafenib + trametinib, encorafenib + binimetinib) for melanoma.',
+  fields:[
+    {type:'sec', l:'Previous cardiovascular disease'},
+    {type:'checks', id:'c', o:['Heart failure or cardiomyopathy (very high)','Myocardial infarction or CABG (high)','Stable angina (high)','Severe valvular heart disease (high)','Borderline LVEF 50–54% (medium, 2 points)','Arrhythmia — AF, flutter, VT or VF (medium, 1 point)']},
+    {type:'sec', l:'Cardiac biomarkers (where available)'},
+    {type:'checks', id:'b', o:['Elevated baseline troponin (medium, 2 points)','Elevated baseline BNP or NT-proBNP (medium, 2 points)']},
+    {type:'sec', l:'Demographic and risk factors'},
+    {type:'checks', id:'d', o:['Age ≥65 years (medium, 1 point)','Hypertension (medium, 2 points)','Diabetes mellitus (medium, 1 point)','Chronic kidney disease, eGFR <60 (medium, 1 point)','Prior anthracycline exposure (high)','Prior radiotherapy to left chest or mediastinum (medium, 2 points)','Current smoker or significant smoking history (medium, 1 point)','Obesity, BMI >30 kg/m² (medium, 1 point)']}
+  ],
+  compute(v){ const C=['VH','H','H','H',2,1], B=[2,2], D=[1,2,1,1,'H',2,1,1];
+    let vh=false,h=false,pts=0,n=0;
+    const add=(arr,id)=>arr.forEach((x,i)=>{ if(!v[`${id}_${i}`]) return; n++; if(x==='VH') vh=true; else if(x==='H') h=true; else pts+=x; });
+    add(C,'c'); add(B,'b'); add(D,'d');
+    let r; if(vh) r=['Very high','b-vsev']; else if(h||pts>=5) r=['High','b-sev']; else if(pts>=2) r=['Medium','b-mod']; else r=['Low','b-clear'];
+    return {score:r[0], text:true, band:band(r[1],`${r[0]} risk`), detail:[['Risk factors ticked',n],['Medium-risk points',pts]], summary:`HFA-ICOS (RAF+MEK) baseline risk: ${r[0].toLowerCase()}`}; },
+  how:['Tick every factor present at baseline. The highest-level factor sets the category; medium factors add points.'],
+  interp:['Low: no factor or one 1-point factor. Medium: medium factors totalling 2–4 points. High: ≥5 medium points or any high factor. Very high: any very high factor.','Higher-risk patients warrant cardio-oncology review and closer monitoring (echocardiography, BP, biomarkers) during therapy.'],
+  refs:[`Lyon AR, et al. Baseline cardiovascular risk assessment in cancer patients scheduled to receive cardiotoxic cancer therapies (HFA-ICOS position statement). Eur J Heart Fail. 2020;22:1945–60. ${pmid(32463967)}`]
+},
+{ id:'isthbat', name:'ISTH-BAT', full:'ISTH-SSC Bleeding Assessment Tool', group:'Haematology overlap', tags:'bleeding assessment tool isth bat bruising von willebrand',
+  intro:'Totals bleeding symptom scores across 14 domains. Dermatologists meet it when assessing easy bruising or purpura.',
+  fields:[
+    {type:'select', id:'sx', label:'Patient', o:[{v:0,l:'Adult man'},{v:1,l:'Adult woman'},{v:2,l:'Child (<18 years)'}]},
+    {type:'grid', id:'bt', rows:['Epistaxis','Cutaneous (bruising, petechiae)','Bleeding from minor wounds','Oral cavity','Gastrointestinal','Haematuria','Tooth extraction','Surgery','Menorrhagia','Postpartum haemorrhage','Muscle haematomas','Haemarthrosis','CNS bleeding','Other (e.g. umbilical stump, cephalhaematoma, post-venepuncture)'].map((l,i)=>({k:String(i),l})),
+     cols:[{k:'s',l:'Score',o:[{v:0,l:'0 — none / trivial'},{v:1,l:'1 — present, no medical help'},{v:2,l:'2 — consultation only'},{v:3,l:'3 — treatment (local, drug, iron)'},{v:4,l:'4 — transfusion, replacement or surgery'}],def:0}]}
+  ],
+  compute(v){ if(v.sx===null) return {incomplete:true}; let t=0; for(let i=0;i<14;i++) t+=v[`bt_${i}_s`]??0; const cut=[4,6,3][v.sx];
+    return {score:t, band:t>=cut?band('b-sev',`Abnormal (≥${cut})`):band('b-clear',`Within normal range (<${cut})`), detail:[['Abnormal cut-off for this patient','≥'+cut]], summary:`ISTH-BAT ${t} (${t>=cut?'abnormal':'normal'} for ${['adult man','adult woman','child'][v.sx]})`}; },
+  how:['Only symptoms before and at diagnosis count. For CNS bleeding the official tool scores only 0, 3 (subdural) or 4 (intracerebral). Use the official form for detailed anchors.'],
+  interp:['Abnormal scores: ≥4 in adult men, ≥6 in adult women, ≥3 in children.'],
+  refs:[`Rodeghiero F, et al. ISTH/SSC bleeding assessment tool. J Thromb Haemost. 2010;8:2063–5. ${pmid(20626619)}`,
+        `Elbatarny M, et al. Normal range of bleeding scores for the ISTH-BAT. Haemophilia. 2014;20:831–5. ${pmid(25196510)}`]
+}
+);
+
+/* ===================== Original illustrations (TrialistMD, drawn for this page) ===================== */
+/* Colour-coded, clickable regions. SEL holds the region the user picked (figure or input row). */
+let SEL=null;
+const BL='#2872fa', SKIN='#f6d6c2', SKIN2='#eec3a8';
+const SK='stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"';
+const PAL={teal:'#0ea5a4',violet:'#7c3aed',amber:'#f59e0b',blue:'#2872fa',pink:'#ec4899',green:'#10b981'};
+function rf(color, frac, key){
+  const sel = key!==null && SEL===key, dim = key!==null && SEL!==null && !sel;
+  const tag = key===null?'':`data-r="${key}" class="rg"`;
+  if(dim) return `fill="#e4e9ef" fill-opacity="1" stroke="#b3c0cc" stroke-width="1.1" ${tag}`;
+  const op = sel?1:(frac===null||frac===undefined||isNaN(frac)?0.42:(frac<=0?0.2:0.42+0.55*Math.min(1,frac)));
+  return `fill="${color}" fill-opacity="${op.toFixed(2)}" stroke="${sel?'#192a3d':color}" stroke-width="${sel?2.6:1.3}" ${sel?'filter="url(#glow)"':''} ${tag}`;
+}
+const DEFS='<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#192a3d" flood-opacity=".45"/></filter></defs>';
+const cap=(svg,txt)=>`<div class="figwrap">${svg}</div><figcaption>${txt}</figcaption>`;
+const hint='<b>Tip:</b> click a coloured area to jump to its inputs, or click an input to see its area.';
+
+/* ---------- body ---------- */
+const ARM='M37,48 Q27,50 25,62 L21,96 Q19,112 15,128 Q12,138 17,141 Q22,143 24,135 L30,106 L35,80 Z';
+const LEG='M38,140 L59,140 L58,168 Q57,200 55,232 Q55,244 58,252 L41,252 Q43,244 42,232 Q38,200 38,168 Z';
+const TRUNK='M38,46 Q60,40 82,46 Q88,52 86,64 Q84,92 80,118 Q79,130 83,142 L37,142 Q41,130 40,118 Q36,92 34,64 Q32,52 38,46 Z';
+const MIR='transform="translate(120,0) scale(-1,1)"';
+const BCOL={h:PAL.teal,u:PAL.violet,t:PAL.amber,l:BL};
+function bodyFig(fr, nums){
+  const one=(dx,back)=>{ const n=nums?nums[back?'b':'f']:null;
+    return `<g transform="translate(${dx},0)">
+      <g ${rf(BCOL.u,fr.u,'u')}><path d="${ARM}"/><path d="${ARM}" ${MIR}/></g>
+      <g ${rf(BCOL.l,fr.l,'l')}><path d="${LEG}"/><path d="${LEG}" ${MIR}/></g>
+      <path d="${TRUNK}" ${rf(BCOL.t,fr.t,'t')}/>
+      <g ${rf(BCOL.h,fr.h,'h')}><rect x="54" y="34" width="12" height="12" rx="3"/><ellipse cx="60" cy="22" rx="13" ry="15"/></g>
+      <g pointer-events="none" stroke="#192a3d" fill="none" stroke-width="1" opacity=".55">
+      ${back?'<path d="M60,50 V136"/><path d="M46,60 q6,10 0,20 M74,60 q-6,10 0,20"/>':'<circle cx="55" cy="20" r="1.3" fill="#192a3d"/><circle cx="65" cy="20" r="1.3" fill="#192a3d"/><path d="M56,28 q4,3 8,0"/><circle cx="60" cy="104" r="1.2" fill="#192a3d"/>'}</g>
+      ${n?`<g pointer-events="none"><text x="60" y="26" class="n">${n.h}</text><text x="22" y="92" class="n s">${n.u}</text><text x="98" y="92" class="n s">${n.u}</text><text x="60" y="94" class="n">${n.t}</text><text x="49" y="196" class="n s">${n.l}</text><text x="71" y="196" class="n s">${n.l}</text></g>`:''}
+      <text x="60" y="266" class="lb">${back?'Back':'Front'}</text></g>`; };
+  return `<svg viewBox="0 0 250 272" role="img" aria-label="Body regions diagram">${DEFS}${one(5,false)}${one(125,true)}</svg>`;
+}
+function legend(items){ return `<ul class="wlist">${items.map(([k,c,t])=>`<li data-r="${k}" class="${SEL===k?'on':''}"><span class="sw" style="background:${c}"></span>${t}</li>`).join('')}</ul>`; }
+
+function regionBodyFig(prefix, ageKey){ return v=>{
+  const a=r=>v[`${prefix}_${r}_a`]===null?null:v[`${prefix}_${r}_a`]/6;
+  const W = ageKey && v[ageKey]===0 ? {h:20,u:20,t:30,l:30} : {h:10,u:20,t:30,l:40};
+  return cap(`<div class="figrow">${bodyFig({h:a('h'),u:a('u'),t:a('t'),l:a('l')})}
+    ${legend([['h',BCOL.h,`Head &amp; neck · ${W.h}%`],['u',BCOL.u,`Upper limbs · ${W.u}%`],['t',BCOL.t,`Trunk · ${W.t}%`],['l',BCOL.l,`Lower limbs · ${W.l}%`]])}</div>`,
+  `Region weights shown beside each colour. Colour deepens with the area score (0–6). ${hint}`); }; }
+
+function ruleNinesFig(){
+  return cap(`<div class="figrow">${bodyFig({h:.5,u:.5,t:.5,l:.5},{f:{h:'4.5',u:'4.5',t:'18',l:'9'},b:{h:'4.5',u:'4.5',t:'18',l:'9'}})}
+    ${legend([['h',BCOL.h,'Head &amp; neck · 9%'],['u',BCOL.u,'Each upper limb · 9%'],['t',BCOL.t,'Trunk front 18% + back 18%'],['l',BCOL.l,'Each lower limb · 18%']])}</div>`,
+  'Adult rule of nines (%); genitals add 1%. Children under 2 have a larger head share and smaller leg share. Click a colour to highlight that region.');
+}
+
+/* ---------- scalp (SALT) ---------- */
+const SCOL={r:PAL.violet,l:PAL.teal,v:PAL.amber,p:BL};
+function saltFig(v){
+  const p=k=>v[k]===null?null:v[k]/100, pc=k=>v[k]===null?'—':v[k]+'%';
+  const headPath='M40,118 C20,100 14,70 18,52 C24,22 50,10 72,14 C90,18 100,32 98,48 L106,70 L98,72 C100,78 98,82 96,84 C98,88 96,92 92,94 C90,104 80,106 72,104 L74,126';
+  const sideRegion='M74,10 Q100,20 94,40 Q80,38 70,46 Q62,52 60,50 Q48,50 44,66 Q40,84 30,98 Q8,72 18,40 Q32,10 74,10 Z';
+  const profile=(id,key,mirror)=>`<g ${mirror?MIR:''}>
+     <clipPath id="${id}"><path d="${headPath} L40,118 Z"/></clipPath>
+     <path d="${headPath} L40,118 Z" fill="${SKIN}" ${SK}/>
+     <path d="${sideRegion}" clip-path="url(#${id})" ${rf(SCOL[key],p(key),key)}/>
+     <path d="${headPath}" fill="none" ${SK} pointer-events="none"/>
+     <g pointer-events="none"><ellipse cx="54" cy="66" rx="6" ry="10" fill="${SKIN2}" ${SK}/><path d="M52,60 q4,4 0,10" fill="none" stroke="currentColor" stroke-width="1"/>
+     <circle cx="88" cy="52" r="1.6" fill="currentColor"/></g></g>`;
+  const top=id=>`<ellipse cx="21" cy="70" rx="4" ry="11" fill="${SKIN2}" ${SK}/><ellipse cx="99" cy="70" rx="4" ry="11" fill="${SKIN2}" ${SK}/>
+     <clipPath id="${id}"><ellipse cx="60" cy="66" rx="38" ry="50"/></clipPath>
+     <ellipse cx="60" cy="66" rx="38" ry="50" fill="${SKIN}" ${SK}/>
+     <path d="M15,10 H105 V94 Q84,84 60,96 Q36,84 15,94 Z" clip-path="url(#${id})" ${rf(SCOL.v,p('v'),'v')}/>
+     <ellipse cx="60" cy="66" rx="38" ry="50" fill="none" ${SK} pointer-events="none"/><path d="M54,114 L60,124 L66,114" fill="${SKIN}" ${SK}/>`;
+  const bk=`<path d="M44,100 L41,128 M76,100 L79,128" ${SK} fill="none"/>
+     <ellipse cx="20" cy="66" rx="5" ry="12" fill="${SKIN2}" ${SK}/><ellipse cx="100" cy="66" rx="5" ry="12" fill="${SKIN2}" ${SK}/>
+     <ellipse cx="60" cy="58" rx="40" ry="48" fill="${SKIN}" ${SK}/>
+     <ellipse cx="60" cy="56" rx="33" ry="41" ${rf(SCOL.p,p('p'),'p')}/>`;
+  const cell=(x,y,inner,t,w,k)=>`<g transform="translate(${x},${y})">${inner}<text x="60" y="146" class="lb">${t}</text><text x="60" y="160" class="sub">weight ${w} · loss ${pc(k)}</text></g>`;
+  const wide=`<svg class="wide" viewBox="0 0 520 166" role="img" aria-label="Four scalp views used for the SALT score">${DEFS}
+    ${cell(0,0,profile('cpr','r',false),'Right side','0.18','r')}${cell(130,0,profile('cpl','l',true),'Left side','0.18','l')}
+    ${cell(260,0,top('ctop'),'Vertex (top)','0.40','v')}${cell(390,0,bk,'Posterior (back)','0.24','p')}</svg>`;
+  const grid=`<svg class="narrow" viewBox="0 0 260 340" role="img" aria-label="Four scalp views used for the SALT score">${DEFS}
+    ${cell(0,0,profile('cpr2','r',false),'Right side','0.18','r')}${cell(135,0,profile('cpl2','l',true),'Left side','0.18','l')}
+    ${cell(0,172,top('ctop2'),'Vertex (top)','0.40','v')}${cell(135,172,bk,'Posterior (back)','0.24','p')}</svg>`;
+  return cap(wide+grid+legend([['r',SCOL.r,'Right side'],['l',SCOL.l,'Left side'],['v',SCOL.v,'Vertex'],['p',SCOL.p,'Posterior']]).replace('wlist','wlist inline'),
+    `Each colour is one scalp view; it deepens as % hair loss rises. ${hint}`);
+}
+
+/* ---------- hands (HECSI, palm unit) ---------- */
+const HCOL={'0':PAL.pink,'1':PAL.violet,'2':PAL.amber,'3':BL,'4':PAL.teal};
+function handShape(x,z,dorsal,keyed=true){
+  const K=k=>keyed?k:null;
+  const F=[[21,22,48],[35,16,54],[49,18,52],[63,26,44]];
+  let s=`<g transform="rotate(${dorsal?32:-32} ${x+(dorsal?82:18)} 96)"><rect x="${x+(dorsal?76:12)}" y="60" width="13" height="40" rx="6.5" ${rf(HCOL['1'],z.f,K('1'))}/><rect x="${x+(dorsal?76:12)}" y="60" width="13" height="13" rx="6.5" ${rf(HCOL['0'],z.tip,K('0'))}/></g>`;
+  for(const [ox,ty,len] of F){ const fx=dorsal?x+100-ox-12:x+ox;
+    s+=`<rect x="${fx}" y="${ty}" width="12" height="${len+10}" rx="6" ${rf(HCOL['1'],z.f,K('1'))}/><rect x="${fx}" y="${ty}" width="12" height="13" rx="6" ${rf(HCOL['0'],z.tip,K('0'))}/>`; }
+  s+=dorsal?`<rect x="${x+18}" y="66" width="62" height="58" rx="14" ${rf(HCOL['3'],z.back,K('3'))}/>`:`<rect x="${x+18}" y="66" width="62" height="58" rx="14" ${rf(HCOL['2'],z.palm,K('2'))}/>`;
+  s+=`<rect x="${x+28}" y="122" width="42" height="20" rx="5" ${rf(HCOL['4'],z.wr,K('4'))}/>`;
+  if(dorsal) s+=`<path d="M${x+34},78 v20 M${x+46},76 v22 M${x+58},78 v20" stroke="currentColor" stroke-width="0.8" opacity=".5" pointer-events="none"/>`;
+  else s+=`<path d="M${x+28},92 q20,-8 44,0 M${x+30},104 q18,8 36,-2" stroke="currentColor" stroke-width="0.8" fill="none" opacity=".45" pointer-events="none"/>`;
+  return s;
+}
+function hecsiFig(v){
+  const z=i=>v[`k_${i}_x`]===null?null:v[`k_${i}_x`]/4;
+  const zones={tip:z(0),f:z(1),palm:z(2),back:z(3),wr:z(4)};
+  const svg=`<svg viewBox="0 0 250 166" role="img" aria-label="Five hand areas used for HECSI">${DEFS}
+    <g>${handShape(10,zones,false)}<text x="59" y="160" class="lb">Palm side</text></g>
+    <g>${handShape(140,zones,true)}<text x="189" y="160" class="lb">Back of hand</text></g></svg>`;
+  return cap(`<div class="figrow">${svg}${legend([['0',HCOL['0'],'Fingertips'],['1',HCOL['1'],'Fingers'],['2',HCOL['2'],'Palms'],['3',HCOL['3'],'Backs of hands'],['4',HCOL['4'],'Wrists']])}</div>`,
+    `Score both hands together; colour deepens with the extent score (0–4). ${hint}`);
+}
+function palmFig(){
+  const z={tip:1,f:1,palm:1,back:0,wr:null};
+  return `<svg viewBox="0 0 120 162" role="img" aria-label="Patient palm including fingers">${handShape(10,z,false,false).replace(/fill="#[0-9a-f]+" fill-opacity="[0-9.]+"/g,`fill="${PAL.amber}" fill-opacity=".85"`).replace(/stroke="#[0-9a-f]+" stroke-width="1.3"/g,'stroke="#192a3d" stroke-width="1.3"')}<text x="59" y="158" class="lb">≈ 1% BSA</text></svg>`;
+}
+function bsaFig(){ return cap(`<div class="figrow">${palmFig()}<p class="figtxt">The patient's <b>whole palm plus fingers</b> (shaded) ≈ <b>1%</b> of body surface area. Count how many of these would cover all the lesions.</p></div>`,'Use the patient\'s hand, not the examiner\'s.'); }
+
+function depigGrid(pct,x){
+  const order=[...Array(100).keys()].sort((a,b)=>((a*37)%101)-((b*37)%101));
+  const white=new Set(order.slice(0,Math.round(pct)));
+  let s=''; for(let i=0;i<100;i++){ const cx=x+(i%10)*6, cy=Math.floor(i/10)*6; s+=`<rect x="${cx}" y="${cy}" width="6" height="6" fill="${white.has(i)?'#fffaf5':'#a0693f'}"/>`; }
+  return s+`<rect x="${x}" y="0" width="60" height="60" fill="none" ${SK}/>`;
+}
+function vasiFig(){
+  const L=[100,90,75,50,25,10];
+  const svg=`<svg viewBox="0 0 460 90" role="img" aria-label="Residual depigmentation levels">${L.map((p,i)=>`<g>${depigGrid(p,i*78)}<text x="${i*78+30}" y="78" class="lb">${p}%</text></g>`).join('')}</svg>`;
+  return cap(`<div class="figrow">${palmFig()}<div style="flex:1;min-width:260px">${svg}</div></div>`,'Left: one hand unit (patient\'s palm with fingers ≈ 1% BSA). Right: residual depigmentation inside a patch — white squares are depigmented skin, brown squares retained pigment.');
+}
+
+function napsiFig(){
+  const q=(x,y,c)=>`<rect x="${x}" y="${y}" width="32" height="50" fill="${c}" fill-opacity=".35"/>`;
+  const svg=`<svg viewBox="0 0 340 170" role="img" aria-label="Nail divided into four quadrants">
+    <path d="M40,165 V60 Q40,10 90,10 Q140,10 140,60 V165" fill="${SKIN}" ${SK}/>
+    <clipPath id="cnail"><rect x="58" y="30" width="64" height="100" rx="18"/></clipPath>
+    <g clip-path="url(#cnail)">${q(58,30,PAL.pink)}${q(90,30,PAL.violet)}${q(58,80,PAL.amber)}${q(90,80,PAL.teal)}</g>
+    <rect x="58" y="30" width="64" height="100" rx="18" fill="none" ${SK}/>
+    <path d="M62,124 Q90,100 118,124" fill="#ffffff" stroke="currentColor" stroke-width="1"/>
+    <line x1="90" y1="30" x2="90" y2="130" stroke="#192a3d" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="58" y1="80" x2="122" y2="80" stroke="#192a3d" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="74" y="60" class="n">1</text><text x="106" y="60" class="n">2</text><text x="74" y="108" class="n">3</text><text x="106" y="108" class="n">4</text>
+    <text x="150" y="40" class="tl" fill="${PAL.violet}">Matrix signs (per quadrant):</text>
+    <text x="150" y="56" class="tx">pitting · leukonychia · red spots</text><text x="150" y="70" class="tx">in lunula · plate crumbling</text>
+    <text x="150" y="98" class="tl" fill="${PAL.amber}">Nail-bed signs (per quadrant):</text>
+    <text x="150" y="114" class="tx">onycholysis · splinter haemorrhages</text><text x="150" y="128" class="tx">oil-drop (salmon) patch</text><text x="150" y="142" class="tx">subungual hyperkeratosis</text>
+    <text x="90" y="146" class="sub">lunula</text></svg>`;
+  return cap(svg,'Each nail is split into four quadrants. Count quadrants with any matrix sign (0–4) and, separately, any nail-bed sign (0–4).');
+}
+
+const GCOL={'0':PAL.amber,'1':PAL.pink,'2':PAL.violet,'3':PAL.teal,'4':BL,'5':PAL.green};
+function gagsFig(v){
+  const g=i=>v[`g_${i}_g`]===null?null:v[`g_${i}_g`]/4;
+  const svg=`<svg viewBox="0 0 300 180" role="img" aria-label="Six GAGS sites">${DEFS}
+    <clipPath id="cface"><ellipse cx="80" cy="88" rx="52" ry="68"/></clipPath>
+    <ellipse cx="80" cy="88" rx="52" ry="68" fill="${SKIN}" ${SK}/>
+    <rect x="20" y="18" width="120" height="36" clip-path="url(#cface)" ${rf(GCOL['0'],g(0),'0')}/>
+    <ellipse cx="50" cy="100" rx="16" ry="19" ${rf(GCOL['1'],g(1),'1')}/>
+    <ellipse cx="110" cy="100" rx="16" ry="19" ${rf(GCOL['2'],g(2),'2')}/>
+    <path d="M80,66 L70,108 Q80,114 90,108 Z" ${rf(GCOL['3'],g(3),'3')}/>
+    <ellipse cx="80" cy="142" rx="18" ry="10" ${rf(GCOL['4'],g(4),'4')}/>
+    <g pointer-events="none"><path d="M58,72 q8,-5 16,0 M86,72 q8,-5 16,0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M70,126 q10,5 20,0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <ellipse cx="80" cy="88" rx="52" ry="68" fill="none" ${SK}/>
+    <text x="80" y="42" class="n s">×2</text><text x="50" y="104" class="n s">×2</text><text x="110" y="104" class="n s">×2</text><text x="80" y="102" class="n s">×1</text><text x="80" y="146" class="n s">×1</text></g>
+    <path d="M190,40 L270,40 L282,150 L178,150 Z" ${rf(GCOL['5'],g(5),'5')}/><path d="M215,40 q15,14 30,0" fill="none" stroke="currentColor" stroke-width="1.2" pointer-events="none"/>
+    <text x="230" y="100" class="n" pointer-events="none">×3</text><text x="230" y="170" class="lb">Chest &amp; upper back</text>
+    <text x="80" y="174" class="lb">Face (patient's right on left)</text></svg>`;
+  return cap(svg,`×n = area factor. Colour deepens with the worst lesion grade at each site. ${hint}`);
+}
+
+function fitzFig(v){
+  const C=['#f6e1d3','#ecc8ab','#d6a37c','#b37a51','#83522f','#4a2d1c'];
+  const svg=`<svg viewBox="0 0 360 80" role="img" aria-label="Skin phototypes I to VI">${DEFS}${C.map((c,i)=>`<g><circle cx="${30+i*60}" cy="32" r="${v.t===i+1?25:20}" fill="${c}" stroke="${v.t===i+1?BL:'currentColor'}" stroke-width="${v.t===i+1?3.5:1}" ${v.t===i+1?'filter="url(#glow)"':''}/><text x="${30+i*60}" y="74" class="lb">${['I','II','III','IV','V','VI'][i]}</text></g>`).join('')}</svg>`;
+  return cap(svg,'Illustrative constitutive skin tones. Classify by burning and tanning history, not by colour alone.');
+}
+
+function hurleyFig(v){
+  const st=(x,n,inner)=>`<g><rect x="${x}" y="6" width="104" height="70" rx="10" fill="${SKIN}" stroke="${v.s===n?BL:'currentColor'}" stroke-width="${v.s===n?3:1.2}" ${v.s===n?'filter="url(#glow)"':''}/>${inner}<text x="${x+52}" y="94" class="lb">Stage ${['','I','II','III'][n]}</text></g>`;
+  const nod=(cx,cy,r=7)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e2574c" stroke="#7b1d1d" stroke-width="1"/><circle cx="${cx-2}" cy="${cy-2}" r="${r/3}" fill="#fde68a"/>`;
+  const tract=d=>`<path d="${d}" fill="none" stroke="#7b1d1d" stroke-width="3" stroke-linecap="round"/>`;
+  const scar=d=>`<path d="${d}" fill="none" stroke="#8a5a44" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+  const svg=`<svg viewBox="0 0 360 100" role="img" aria-label="Hurley stages">${DEFS}
+    ${st(4,1,nod(34,40)+nod(70,32,6))}
+    ${st(128,2,nod(150,40)+tract('M150,40 Q165,28 178,40')+nod(178,40,6)+scar('M195,54 l14,-8 l8,10')+nod(208,30,5))}
+    ${st(252,3,tract('M262,30 Q280,20 298,32 T336,30')+tract('M266,56 Q290,44 312,58 T340,52')+tract('M298,32 L304,56')+nod(270,44,6)+nod(322,42,7)+nod(300,62,5)+scar('M258,68 h80'))}</svg>`;
+  return cap(svg,'Schematic: red = abscesses/nodules, dark lines = sinus tracts, dashed = scarring. The selected stage is outlined.');
+}
+
+const FIGS={ pasi:regionBodyFig('p'), easi:regionBodyFig('e','age'), salt:saltFig, hecsi:hecsiFig, bsa:bsaFig, vasi:vasiFig, napsi:napsiFig, gags:gagsFig, fitz:fitzFig, hurley:hurleyFig, scorad:ruleNinesFig };
+const RCOL={pasi:BCOL,easi:BCOL,scorad:BCOL,salt:SCOL,hecsi:HCOL,gags:GCOL};
+
+CALCS.forEach(c=>{ if(FIGS[c.id]) c.fig=FIGS[c.id]; });
+const MCOL={f:PAL.amber,r:PAL.pink,l:PAL.violet,c:PAL.teal};
+function masiFig(v){
+  const fr=k=>{ const a=v[`mz_${k}_a`], d=v[`mz_${k}_d`]; return a===null?null:(a/6)*((d??2)/4+.25); };
+  const svg=`<svg viewBox="0 0 170 190" role="img" aria-label="MASI facial zones">${DEFS}
+    <clipPath id="cmf"><ellipse cx="85" cy="92" rx="56" ry="74"/></clipPath>
+    <ellipse cx="85" cy="92" rx="56" ry="74" fill="${SKIN}" ${SK}/>
+    <rect x="20" y="14" width="130" height="44" clip-path="url(#cmf)" ${rf(MCOL.f,fr('f'),'f')}/>
+    <path d="M36,80 Q40,70 62,76 L66,118 Q48,126 36,110 Z" ${rf(MCOL.r,fr('r'),'r')}/>
+    <path d="M134,80 Q130,70 108,76 L104,118 Q122,126 134,110 Z" ${rf(MCOL.l,fr('l'),'l')}/>
+    <path d="M62,140 Q85,132 108,140 Q104,162 85,166 Q66,162 62,140 Z" ${rf(MCOL.c,fr('c'),'c')}/>
+    <g pointer-events="none"><path d="M60,70 q9,-5 18,0 M92,70 q9,-5 18,0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <path d="M85,76 L80,104 Q85,108 90,104" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M74,124 q11,6 22,0" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    <ellipse cx="85" cy="92" rx="56" ry="74" fill="none" ${SK}/>
+    <text x="85" y="40" class="n s">×0.3</text><text x="50" y="100" class="n s">×0.3</text><text x="120" y="100" class="n s">×0.3</text><text x="85" y="154" class="n s">×0.1</text></g></svg>`;
+  return cap(`<div class="figrow">${svg}${legend([['f',MCOL.f,'Forehead · 30%'],['r',MCOL.r,'Right malar · 30%'],['l',MCOL.l,'Left malar · 30%'],['c',MCOL.c,'Chin · 10%']])}</div>`,`Colour deepens with area and darkness. ${hint}`);
+}
+function burnsFig(v){
+  const ad=v.age!==0, p=k=>v[k]===null?null:v[k]/100, avg=(a,b)=>(p(a)===null&&p(b)===null)?null:((p(a)??0)+(p(b)??0))/2;
+  const nums=ad?{f:{h:'4.5',u:'4.5',t:'18',l:'9'},b:{h:'4.5',u:'4.5',t:'18',l:'9'}}:{f:{h:'9',u:'4.5',t:'18',l:'7'},b:{h:'9',u:'4.5',t:'18',l:'7'}};
+  return cap(`<div class="figrow">${bodyFig({h:p('h'),u:avg('ra','la'),t:avg('at','pt'),l:avg('rl','ll')},nums)}
+    ${legend([['h',BCOL.h,`Head &amp; neck · ${ad?9:18}%`],['u',BCOL.u,'Each arm · 9%'],['t',BCOL.t,'Trunk front 18% + back 18%'],['l',BCOL.l,`Each leg · ${ad?18:14}%`]])}</div>`,
+    `${ad?'Adult':'Young child'} rule of nines (front/back shares shown on the figure; perineum 1%). Shading follows the % entered.`);
+}
+FIGS.masi=masiFig; FIGS.burns=burnsFig; RCOL.masi=MCOL;
+CALCS.forEach(c=>{ if(FIGS[c.id]) c.fig=FIGS[c.id]; });
+
+
+if (typeof module !== 'undefined') module.exports = { CALCS };
+
+
+/* ===================== pivotal-trial use (verified on ClinicalTrials.gov, Dec 2026) =====================
+   [trial, NCT, drug, how the tool was used, phase]  — phase 3 unless stated; start date 2016 or later */
+const TRIALS = {
+ pasi:[['IMMhance','NCT02672852','Risankizumab','Primary (PASI 90)'],['IMMvent','NCT02694523','Risankizumab vs adalimumab','Primary (PASI 90)'],
+  ['POETYK PSO-1','NCT03624127','Deucravacitinib','Co-primary (PASI 75)'],['POETYK PSO-2','NCT03611751','Deucravacitinib','Co-primary (PASI 75)'],
+  ['Deucravacitinib phase 3','NCT04167462','Deucravacitinib','Primary (PASI 75)'],['BE READY','NCT03410992','Bimekizumab','Co-primary (PASI 90)'],
+  ['BE VIVID','NCT03370133','Bimekizumab vs ustekinumab','Co-primary (PASI 90)'],['BE SURE','NCT03412747','Bimekizumab vs adalimumab','Co-primary (PASI 90)'],
+  ['BE RADIANT','NCT03536884','Bimekizumab vs secukinumab','Primary (PASI 100)'],['OASIS-1','NCT03482011','Mirikizumab','Co-primary (PASI 90)'],
+  ['OASIS-2','NCT03535194','Mirikizumab vs secukinumab','Co-primary (PASI 90)'],['Tildrakizumab China','NCT05108766','Tildrakizumab','Primary (PASI 75)'],
+  ['ONWARD1','NCT06586112','Icotrokinra','Co-primary (PASI 90)'],['ONWARD2','NCT06588738','Icotrokinra','Co-primary (PASI 90)']],
+ napsi:[['OASIS-1','NCT03482011','Mirikizumab','Secondary'],['Zasocitinib phase 3','NCT06108544','Zasocitinib (TAK-279)','Secondary'],
+  ['Zasocitinib phase 3','NCT06088043','Zasocitinib (TAK-279)','Secondary'],['Brodalumab (KHK4827)','NCT02982005','Brodalumab','Secondary'],
+  ['Ixekizumab China','NCT03364309','Ixekizumab','Secondary']],
+ gpp:[['Effisayil 1 (phase 2)','NCT03782792','Spesolimab','Primary (GPPGA pustulation 0)'],['Effisayil 2 (phase 2b)','NCT04399837','Spesolimab','Flare definition'],
+  ['Effisayil ON (phase 2 extension)','NCT03886246','Spesolimab','Outcome measure'],['Zasocitinib GPP/EP','NCT06323356','Zasocitinib (TAK-279)','Outcome measure']],
+ pppasi:[['Brodalumab PPP','NCT04061252','Brodalumab','Primary'],['Spesolimab PPP (phase 2b)','NCT04015518','Spesolimab','Primary'],
+  ['Sonelokimab PPP','NCT07951983','Sonelokimab','Primary']],
+ caspar:[['KEEPsAKE 1','NCT03675308','Risankizumab','Eligibility'],['SELECT-PsA 1','NCT03104400','Upadacitinib','Eligibility'],
+  ['DISCOVER-1','NCT03162796','Guselkumab','Eligibility'],['BE OPTIMAL','NCT03895203','Bimekizumab','Eligibility'],
+  ['Bimekizumab vs risankizumab PsA','NCT06624228','Bimekizumab','Eligibility']],
+ dapsa:[['DISCOVER-1','NCT03162796','Guselkumab','Secondary'],['DISCOVER-2','NCT03158285','Guselkumab','Secondary'],
+  ['Zasocitinib PsA','NCT06671496','Zasocitinib (TAK-279)','Secondary']],
+ easi:[['Measure Up 1','NCT03569293','Upadacitinib','Co-primary (EASI 75)'],['JADE MONO-1','NCT03349060','Abrocitinib','Co-primary (EASI 75)'],
+  ['JADE COMPARE','NCT03720470','Abrocitinib vs dupilumab','Co-primary (EASI 75)'],['Heads Up','NCT03738397','Upadacitinib vs dupilumab','Primary (EASI 75)'],
+  ['ECZTRA 1','NCT03131648','Tralokinumab','Co-primary (EASI 75)'],['ECZTRA 3','NCT03363854','Tralokinumab + TCS','Co-primary (EASI 75)'],
+  ['ADhere','NCT04250337','Lebrikizumab + TCS','Co-primary (EASI 75)'],['ADvantage','NCT05149313','Lebrikizumab + TCS','Primary (EASI 75)'],
+  ['ARCADIA 1','NCT03985943','Nemolizumab','Co-primary (EASI 75)'],['ARCADIA 2','NCT03989349','Nemolizumab','Co-primary (EASI 75)'],
+  ['LIBERTY AD PEDS','NCT03345914','Dupilumab (6–11 y)','Co-primary (EASI 75)'],['Tilrekimig vs dupilumab','NCT07783425','Tilrekimig','Primary']],
+ iga:[['Measure Up 1','NCT03569293','Upadacitinib','Co-primary (vIGA-AD 0/1)'],['JADE MONO-1','NCT03349060','Abrocitinib','Co-primary (IGA 0/1)'],
+  ['ECZTRA 1','NCT03131648','Tralokinumab','Co-primary (IGA 0/1)'],['ADhere','NCT04250337','Lebrikizumab + TCS','Co-primary (IGA 0/1)'],
+  ['ARCADIA 1','NCT03985943','Nemolizumab','Co-primary (IGA 0/1)'],['ARCADIA 2','NCT03989349','Nemolizumab','Co-primary (IGA 0/1)'],
+  ['TRuE-AD3','NCT04921969','Ruxolitinib cream (children)','Primary (IGA treatment success)']],
+ scorad:[['Measure Up 1','NCT03569293','Upadacitinib','Secondary'],['ECZTRA 1','NCT03131648','Tralokinumab','Key secondary']],
+ hanifin:[['Measure Up 1','NCT03569293','Upadacitinib','Eligibility'],['TRuE-AD3','NCT04921969','Ruxolitinib cream','Eligibility'],
+  ['Difamilast (OPA-15406)','NCT05650320','Difamilast ointment','Eligibility']],
+ poem:[['Measure Up 1','NCT03569293','Upadacitinib','Secondary']],
+ itch:[['PRIME','NCT04183335','Dupilumab (prurigo nodularis)','Primary (WI-NRS ≥4-point)'],['PRIME2','NCT04202679','Dupilumab (prurigo nodularis)','Primary (WI-NRS ≥4-point)'],
+  ['Measure Up 1','NCT03569293','Upadacitinib','Key secondary (worst pruritus NRS)']],
+ dlqi:[['Measure Up 1','NCT03569293','Upadacitinib','Secondary']],
+ hiscr:[['BE HEARD I','NCT04242446','Bimekizumab','Primary (HiSCR50)'],['BE HEARD II','NCT04242498','Bimekizumab','Primary (HiSCR50)'],
+  ['VELA-1','NCT06411899','Sonelokimab','Primary (HiSCR75)'],['VELA-2','NCT06411379','Sonelokimab','Primary (HiSCR75)'],
+  ['STOP-HS1','NCT05620823','Povorcitinib','Primary (HiSCR50)'],['STOP-HS2','NCT05620836','Povorcitinib','Primary (HiSCR50)'],
+  ['Step-Up HS','NCT05889182','Upadacitinib','Primary (HiSCR)'],['Secukinumab HS extension','NCT04179175','Secukinumab','Primary (HiSCR)']],
+ ihs4:[['Lunsayil 1 (phase 2b/3)','NCT05819398','Spesolimab','Secondary'],['RECHARGE-1','NCT06799000','Remibrutinib','Secondary'],
+  ['RECHARGE-2','NCT06840392','Remibrutinib','Secondary'],['Sonelokimab adolescents','NCT06768671','Sonelokimab','Secondary']],
+ hurley:[['BE HEARD I','NCT04242446','Bimekizumab','Eligibility'],['BE HEARD II','NCT04242498','Bimekizumab','Eligibility'],
+  ['STOP-HS1','NCT05620823','Povorcitinib','Eligibility'],['STOP-HS2','NCT05620836','Povorcitinib','Eligibility'],
+  ['VELA-1','NCT06411899','Sonelokimab','Eligibility']],
+ salt:[['BRAVE-AA1','NCT03570749','Baricitinib','Primary (SALT ≤20)'],['BRAVE-AA2','NCT03899259','Baricitinib','Primary (SALT ≤20)'],
+  ['ALLEGRO-2b/3','NCT03732807','Ritlecitinib','Primary (SALT ≤20)'],['UP-AA','NCT06012240','Upadacitinib','Primary (SALT ≤20)']],
+ vasi:[['TRuE-V1','NCT04052425','Ruxolitinib cream','Primary (F-VASI75)'],['TRuE-V2','NCT04057573','Ruxolitinib cream','Primary (F-VASI75)'],
+  ['TRuE-V LTE','NCT04530344','Ruxolitinib cream','Outcome measure'],['Ruxolitinib cream, children','NCT06548360','Ruxolitinib cream','Outcome measure'],
+  ['Povorcitinib vitiligo','NCT06113445','Povorcitinib','Primary (F-VASI75)'],['Povorcitinib vitiligo','NCT06113471','Povorcitinib','Primary (F-VASI75)'],
+  ['Upadacitinib vitiligo','NCT06118411','Upadacitinib','Primary (F-VASI75)']],
+ acneiga:[['Clascoterone (CB-03-01)','NCT02608450','Clascoterone cream','Co-primary (IGA success)'],['Denifanstat (ASC40)','NCT06192264','Denifanstat','Primary (IGA success)'],
+  ['Clascoterone China','NCT06403501','Clascoterone cream','Primary (IGA success)']],
+ hecsi:[['DELTA 1','NCT04871711','Delgocitinib cream','Key secondary (HECSI 75)'],['DELTA 2','NCT04872101','Delgocitinib cream','Key secondary (HECSI 75)'],
+  ['DELTA FORCE','NCT05259722','Delgocitinib vs alitretinoin','Primary (HECSI change)'],['Tralokinumab hand eczema','NCT05958407','Tralokinumab','Outcome measure']],
+ uas7:[['LIBERTY-CSU CUPID','NCT04180488','Dupilumab','Primary (UAS7 change)'],['REMIX-1','NCT05030311','Remibrutinib','Primary (UAS7 change)'],
+  ['REMIX-2','NCT05032157','Remibrutinib','Primary (UAS7 change)'],['EMBARQ-CSU1','NCT06445023','Barzolvolimab','Primary (UAS7 change)'],
+  ['EMBARQ-CSU2','NCT06455202','Barzolvolimab','Primary (UAS7 change)']],
+ masi:[['Cysteamine vs hydroquinone','NCT05969587','Cysteamine cream','Primary (single centre)']],
+ pdai:[['ADDRESS','NCT04598451','Efgartigimod','Outcome measure'],['ADDRESS+','NCT04598477','Efgartigimod','Outcome measure'],
+  ['PEGASUS','NCT03762265','Rilzabrutinib','Outcome measure'],['BRILLIANT','NCT06696716','Tirabrutinib (ONO-4059)','Outcome measure'],
+  ['B007 (phase 2/3)','NCT06454357','B007','Outcome measure']],
+ bpdai:[['LIBERTY-BP ADEPT (phase 2/3)','NCT04206553','Dupilumab','Outcome measure'],['FJORD','NCT04612790','Benralizumab','Outcome measure'],
+  ['BALLAD extension','NCT05681481','Efgartigimod','Outcome measure']],
+ clasi:[['Anifrolumab CLE','NCT06015737','Anifrolumab','CLE pivotal trial'],['LILAC (phase 2)','NCT02847598','Litifilimab','Primary in CLE part'],
+  ['Litifilimab CLE extension','NCT06044337','Litifilimab','Outcome measure'],['TOPAZ-1','NCT04895241','Litifilimab (SLE)','Secondary'],
+  ['TOPAZ-2','NCT04961567','Litifilimab (SLE)','Secondary'],['POETYK SLE-1','NCT05617677','Deucravacitinib (SLE)','Secondary'],
+  ['SELECT-SLE','NCT05843643','Upadacitinib (SLE)','Secondary'],['SLE-BRAVE','NCT03616912','Baricitinib (SLE)','Secondary']],
+ mrss:[['RESOLVE-1','NCT03398837','Lenabasum','Outcome measure'],['Divozilimab SSc','NCT05726630','Divozilimab','Outcome measure']],
+ sjogren:[['NEPTUNUS-1','NCT05350072','Ianalumab','Eligibility'],['Nipocalimab SjD','NCT06741969','Nipocalimab','Eligibility'],
+  ['Telitacicept pSS','NCT05673993','Telitacicept','Eligibility'],['THALASSA','NCT07621809','Ianalumab','Eligibility']],
+ penfast:[['PALACE (randomised, phase n/a)','NCT04454229','Direct oral penicillin challenge','Selects low-risk patients']]
+};
+
+/* ===================== UI ===================== */
+if (typeof document !== 'undefined') {
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GROUPS = [...new Set(CALCS.map(c=>c.group))];
+$('#countPill').textContent = CALCS.length + ' tools';
+
+let DZ='';
+function initPicker(){
+  $('#disease').innerHTML=`<option value="">All diseases and areas (${CALCS.length})</option>`+GROUPS.map(g=>`<option value="${esc(g)}">${esc(g)} (${CALCS.filter(c=>c.group===g).length})</option>`).join('');
+}
+function renderCards(){
+  const f=$('#q').value.trim().toLowerCase();
+  const items=CALCS.filter(c=>(f||!DZ||c.group===DZ) && (!f || (c.name+' '+c.full+' '+c.group+' '+(c.tags||'')+' '+(TRIALS[c.id]||[]).map(t=>t.join(' ')).join(' ')).toLowerCase().includes(f)));
+  $('#dzTitle').textContent = f ? `Search: “${$('#q').value.trim()}”` : (DZ || 'All diseases and areas');
+  $('#dzCount').textContent = `${items.length} tool${items.length===1?'':'s'} · click a card to open the calculator`;
+  $('#cards').innerHTML = items.length ? items.map(c=>{ const n=(TRIALS[c.id]||[]).length;
+    return `<button class="card" data-id="${c.id}"><span class="cg">${esc(c.group)}</span><b>${esc(c.name)}</b><small>${esc(c.full)}</small><span class="tc ${n?'':'none'}">${n?`Used in ${n} registered trial${n>1?'s':''} since 2016`:'Practice tool · no trial listing'}</span></button>`; }).join('')
+    : '<div class="empty">No calculator matches. Try a disease name such as "eczema" or "vitiligo", or a drug such as "dupilumab".</div>';
+}
+$('#disease').addEventListener('change',e=>{ DZ=e.target.value; renderCards(); });
+$('#q').addEventListener('input',renderCards);
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.card[data-id]'); if(b){ location.hash=b.dataset.id; }});
+
+function trialsHTML(c){
+  const t=TRIALS[c.id];
+  if(!t||!t.length) return `<div class="full"><h3>Use in pivotal trials (2016 onwards)</h3><p class="note">No registered phase 3 trial starting in 2016 or later was found that uses this tool as an endpoint or entry criterion. It is mainly a bedside, diagnostic or prescribing aid.</p></div>`;
+  return `<div class="full"><h3>Use in pivotal trials (2016 onwards)</h3>
+   <table class="trials"><thead><tr><th>Trial</th><th>NCT number</th><th>Drug</th><th>How the score was used</th></tr></thead><tbody>`+
+   t.map(([n,id,d,r])=>`<tr><td>${esc(n)}</td><td class="n"><a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">${id}</a></td><td>${esc(d)}</td><td><span class="role ${/primary/i.test(r)&&!/secondary/i.test(r)?'p':''}">${esc(r)}</span></td></tr>`).join('')+
+   `</tbody></table><p class="note">Phase 3 unless stated, start date 2016 or later, checked against ClinicalTrials.gov in December 2026. The list shows examples, not every trial. "Outcome measure" means the score is a registered outcome; check the record for whether it is primary or secondary.</p></div>`;
+}
+
+function selectHTML(id,opts,def,short){
+  return `<select data-k="${id}" class="${def===undefined?'incomplete':''}"><option value=""${def===undefined?' selected':''}>${short?'–':'Select…'}</option>`+
+    opts.map(o=>`<option value="${o.v}"${def!==undefined&&o.v===def?' selected':''}>${esc(short?(o.g??o.l.split(' — ')[0]):o.l)}</option>`).join('')+`</select>`;
+}
+function numHTML(id,f){ return `<input type="number" inputmode="decimal" data-k="${id}" min="${f.min??''}" max="${f.max??''}" step="${f.step??'any'}" class="incomplete" aria-label="${esc(f.label||id)}">`; }
+
+function fieldHTML(f){
+  switch(f.type){
+    case 'sec': return `<div class="sec">${esc(f.l)}</div>`;
+    case 'select': return `<div class="field"><label class="lab">${esc(f.label)}</label>${selectHTML(f.id,f.o,f.def)}${f.help?`<div class="help">${esc(f.help)}</div>`:''}</div>`;
+    case 'number': return `<div class="field" data-row="${f.id}"><label class="lab">${esc(f.label)}</label>${numHTML(f.id,f)}${f.help?`<div class="help">${esc(f.help)}</div>`:''}</div>`;
+    case 'checks': return `<div class="field checks ${f.cols===2?'cols2':''}">`+f.o.map((t,i)=>`<label><input type="checkbox" data-k="${f.id}_${i}"><span>${esc(t)}</span></label>`).join('')+`</div>`;
+    case 'radio': return `<div class="field"><label class="lab">${esc(f.label)}</label><div class="radios">`+f.o.map(o=>`<label><input type="radio" name="${f.id}" data-k="${f.id}" value="${o.v}"><span><b>${esc(o.l)}</b>${o.d?`<small>${esc(o.d)}</small>`:''}</span></label>`).join('')+`</div></div>`;
+    case 'grid': {
+      let h=`<div class="grid"><table><thead><tr><th></th>`+f.cols.map(c=>`<th>${esc(c.l)}</th>`).join('')+`</tr></thead><tbody>`;
+      for(const r of f.rows){
+        h+=`<tr data-row="${r.k}"><td>${esc(r.l)}${r.d?`<small>${esc(r.d)}</small>`:''}</td>`;
+        for(const c of f.cols){ const k=`${f.id}_${r.k}_${c.k}`;
+          h+= `<td>${(f.numeric||c.num)?numHTML(k,Object.assign({label:r.l+' '+c.l},c.num||{min:0,step:1})):selectHTML(k,c.o,c.def,true)}</td>`; }
+        h+=`</tr>`;
+      }
+      h+=`</tbody></table></div>`;
+      const seen=new Set(); const leg=f.cols.filter(c=>c.o && c.o.some(o=>o.l.includes(' — ')) && !seen.has(c.o) && seen.add(c.o));
+      if(leg.length) h+=`<div class="legend">`+leg.map(c=>`<div><b>${esc(f.cols.filter(x=>x.o===c.o).map(x=>x.l).join(' / '))}:</b> ${c.o.map(o=>esc(o.l)).join(' · ')}</div>`).join('')+`</div>`;
+      return h;
+    }
+  }
+  return '';
+}
+
+let current=null;
+function readValues(root){
+  const v={};
+  root.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(el.type==='checkbox'){ v[k]=el.checked; }
+    else if(el.type==='radio'){ if(!(k in v)) v[k]=null; if(el.checked) v[k]=Number(el.value); }
+    else { if(el.value===''){ v[k]=null; } else { let n=Number(el.value); if(Number.isNaN(n)) n=null; else { const mn=el.min!==''?Number(el.min):null, mx=el.max!==''?Number(el.max):null; if(mn!==null&&n<mn) n=mn; if(mx!==null&&n>mx) n=mx; } v[k]=n; }
+      el.classList.toggle('incomplete', el.value==='');
+    }
+  });
+  return v;
+}
+
+function renderCalc(c){
+  current=c; SEL=null;
+  const infoBlocks = c.locked?'':`
+    <div><h3>How to use</h3><ul>${c.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>Interpretation</h3><ul>${c.interp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  $('#jumpSel').innerHTML = GROUPS.map(g=>`<optgroup label="${esc(g)}">`+CALCS.filter(x=>x.group===g).map(x=>`<option value="${x.id}"${x===c?' selected':''}>${esc(g)} — ${esc(x.name)}</option>`).join('')+`</optgroup>`).join('');
+  $('#main').innerHTML = `<article class="calc">
+    <div class="calc-head"><span class="tag">${esc(c.group)}</span><h2>${esc(c.full)}</h2><p>${esc(c.intro)}</p></div>
+    ${c.locked?`<div class="lock"><h3>Licence pending</h3><p>${esc(c.lockText)}</p></div>`:`
+    <div class="calc-body">
+      <div class="inputs" id="inputs">${c.fig?'<figure class="fig" id="fig"></figure>':''}${c.fields.map(fieldHTML).join('')}</div>
+      <div class="result-col"><div class="result" id="result"></div></div>
+    </div>`}
+    <div class="info">${infoBlocks}
+      ${trialsHTML(c)}
+      <div class="full"><h3>References</h3><ol class="refs">${c.refs.map(r=>`<li>${r}</li>`).join('')}</ol></div>
+    </div></article>`;
+  if(!c.locked){ $('#inputs').addEventListener('input',update); $('#inputs').addEventListener('change',update);
+    $('#inputs').addEventListener('pointerdown',e=>{ const t=e.target.closest('#fig [data-r]'); if(!t) return; e.preventDefault(); pick(t.dataset.r, true); });
+    $('#inputs').addEventListener('keydown',e=>{ const t=e.target.closest('#fig [data-r]'); if(t&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(t.dataset.r,true); } });
+    $('#inputs').addEventListener('focusin',e=>{ const row=e.target.closest('[data-row]'); if(row && RCOL[current.id] && row.dataset.row in RCOL[current.id] && SEL!==row.dataset.row) pick(row.dataset.row,false); });
+    update(); }
+  document.title = `${c.name} calculator | TrialistMD`;
+}
+
+function pick(k, fromFig){
+  const cols=RCOL[current.id]; SEL = (fromFig && SEL===k) ? null : k;
+  document.querySelectorAll('#inputs [data-row]').forEach(r=>{ const on = SEL!==null && r.dataset.row===SEL && cols && (SEL in cols);
+    r.classList.toggle('hl',on); if(on) r.style.setProperty('--rc',cols[SEL]); });
+  if(current.fig){ try{ $('#fig').innerHTML=current.fig(readValues($('#inputs'))); }catch(e){} }
+  if(fromFig && SEL!==null){ const row=document.querySelector(`#inputs [data-row="${SEL}"]`); if(row){ row.scrollIntoView({block:'nearest',behavior:'smooth'}); const inp=row.querySelector('select,input'); if(inp) inp.focus({preventScroll:true}); } }
+}
+let lastSummary='';
+function update(){
+  const c=current, root=$('#inputs'); const v=readValues(root); if(c.fig){ try{ $('#fig').innerHTML=c.fig(v); }catch(e){} } const r=c.compute(v); const out=$('#result');
+  const baseVal = out.querySelector('#baseline')?.value ?? '';
+  if(r.incomplete){
+    lastSummary='';
+    out.innerHTML=`<div class="score-label">${esc(c.name)}</div><div class="score">—</div><div class="incomplete-msg">Complete all highlighted fields to see the result.</div>${buttons(true)}`;
+    return;
+  }
+  lastSummary=r.summary;
+  const scoreTxt = r.text ? `<div class="score" style="font-size:44px">${esc(r.score)}</div>` : `<div class="score">${r.score}${r.max?` <small>/ ${r.max}</small>`:''}${r.unit?` <small>${esc(r.unit)}</small>`:''}</div>`;
+  let respHTML='';
+  if(c.response && typeof r.score==='number'){
+    respHTML=`<div class="resp"><label class="score-label" for="baseline">Response from baseline</label>
+      <input type="number" id="baseline" min="0" step="any" placeholder="Enter baseline ${esc(c.respLabel)}" value="${esc(baseVal)}">
+      <div id="respOut"></div></div>`;
+  }
+  const chips = r.chips?`<div class="resp"><div class="score-label">Response thresholds</div><div class="chips">${r.chips.map(([l,y])=>`<span class="chip ${y?'yes':''}">${y?'✓ ':''}${esc(l)}</span>`).join('')}</div></div>`:'';
+  out.innerHTML = `<div class="score-label">${esc(r.label||c.name)}</div>${scoreTxt}
+    <span class="band ${r.band.cls}">${esc(r.band.label)}</span>
+    ${r.detail.length?`<div class="detail">${r.detail.map(([k,val])=>`<div><span>${esc(k)}</span><b>${esc(val)}</b></div>`).join('')}</div>`:''}
+    ${chips}${respHTML}${buttons(false)}`;
+  const bi=out.querySelector('#baseline');
+  if(bi){ const go=()=>respond(c,r.score,bi.value); bi.addEventListener('input',go); go(); }
+}
+function respond(c,cur,base){
+  const o=$('#respOut'); if(!o) return;
+  const b=Number(base); if(base===''||!(b>0)){ o.innerHTML=`<div class="help" style="font-size:12.5px;color:var(--muted);margin-top:6px">Enter a baseline above 0 to calculate % improvement.</div>`; return; }
+  const pct=r1((b-cur)/b*100);
+  o.innerHTML=`<div class="detail" style="margin-top:8px"><div><span>Change</span><b>${pct>=0?'−':'+'}${Math.abs(pct)}%</b></div></div>
+    <div class="chips">${c.response.map(t=>`<span class="chip ${pct>=t?'yes':''}">${pct>=t?'✓ ':''}${esc(c.respLabel.split(' ')[0])} ${t}</span>`).join('')}</div>`;
+  const resp=c.response.filter(t=>pct>=t).pop();
+  lastSummary = lastSummary.split(' | ')[0] + ` | baseline ${b}, change ${pct>=0?'−':'+'}${Math.abs(pct)}%${resp!==undefined?`, ${c.respLabel.split(' ')[0]} ${resp} achieved`:''}`;
+}
+function buttons(dis){ return `<div class="btns"><button class="btn" id="copyBtn" ${dis?'disabled':''}>Copy result</button><button class="btn ghost" id="resetBtn">Reset</button></div>`; }
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='copyBtn' && lastSummary){
+    const txt=`${lastSummary} — calculated with TrialistMD (${new Date().toISOString().slice(0,10)})`;
+    try{ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied to clipboard')).catch(()=>toast('Copy blocked here — select the result text instead')); }catch(err){ toast('Copy blocked here'); }
+  }
+  if(e.target.id==='resetBtn'){ renderCalc(current); $('#modal').scrollTo({top:0,behavior:'smooth'}); }
+});
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1600); }
+
+let lastFocus=null;
+function route(){ const id=location.hash.slice(1); const c=CALCS.find(x=>x.id===id);
+  if(c){ const wasOpen=!$('#modal').hidden; if(!wasOpen) lastFocus=document.activeElement;
+    renderCalc(c); $('#modal').hidden=false; document.body.classList.add('locked'); $('#modal').scrollTop=0; if(!wasOpen) $('#closeBtn').focus({preventScroll:true}); }
+  else { $('#modal').hidden=true; document.body.classList.remove('locked'); document.title='Dermatology clinical calculators | TrialistMD'; if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+}
+function closeModal(){ try{ history.pushState('',document.title,location.pathname+location.search); }catch(e){ location.hash=''; } route(); }
+window.addEventListener('hashchange',route);
+$('#closeBtn').addEventListener('click',closeModal);
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#modal').hidden) closeModal(); });
+$('#jumpSel').addEventListener('change',e=>{ location.hash=e.target.value; });
+
+/* theme */
+function setTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem('tmd-theme',t);}catch(e){} }
+let saved=null; try{ saved=localStorage.getItem('tmd-theme'); }catch(e){}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+initPicker(); renderCards(); route();
+
+/* keep inputs across page reloads (republish) */
+const H=window.claude?.hot;
+function collect(){ const o={}; document.querySelectorAll('#inputs [data-k], #baseline').forEach(el=>{ const k=el.id==='baseline'?'#baseline':el.dataset.k+(el.type==='radio'?'='+el.value:''); o[k]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value; }); return o; }
+function snap(){ try{ H?.snapshot?.(()=>({h:location.hash.slice(1), v:collect()})); }catch(e){} }
+document.addEventListener('input',snap,true); document.addEventListener('change',snap,true);
+try{ H?.ready?.(d=>{ if(!d||!d.h) return; if(location.hash.slice(1)!==d.h){ location.hash=d.h; route(); }
+  const v=d.v||{}; let base=null;
+  for(const k in v){ if(k==='#baseline'){ base=v[k]; continue; }
+    const [key,val]=k.split('='); const el = val!==undefined ? document.querySelector(`#inputs [data-k="${key}"][value="${val}"]`) : document.querySelector(`#inputs [data-k="${key}"]`);
+    if(!el) continue; if(el.type==='checkbox'||el.type==='radio') el.checked=v[k]; else el.value=v[k]; }
+  update(); const b=document.querySelector('#baseline'); if(b&&base!==null){ b.value=base; b.dispatchEvent(new Event('input')); } }); }catch(e){}
+}
+
+/* ===================== Worked-example tests (run in Node) =====================
+PASI  all regions E=I=S=4, A=6  → 0.1·12·6+0.2·12·6+0.3·12·6+0.4·12·6 = 72
+PASI  trunk E2 I2 S1 A3, others 0 → 0.3·5·3 = 4.5
+EASI  age≥8, all signs 3, A6     → 72 ; age 0–7 same inputs → 72
+EASI  lower limbs signs 2,2,1,1 A4 (age≥8) → 0.4·6·4 = 9.6 (moderate)
+SCORAD A=40, B=10, itch 6, sleep 4 → 8+35+10 = 53 (severe) ; oSCORAD 43
+SALT  100/100/100/100 → 100 ; vertex 50 only → 20 (limited)
+IHS4  3 nodules, 2 abscesses, 1 tunnel → 3+4+4 = 11 (severe)
+HiSCR baseline A4 N6 T2, follow-up A2 N2 T2 → AN 10→4, −60%: HiSCR50 yes, HiSCR75 no
+GAGS  all sites grade 4 → 44 ; forehead 2 + chest 3 → 4+9 = 13 (mild)
+HECSI all signs 3, extent 4 → 5·18·4 = 360
+UAS7  each day wheals 2 itch 2 → 28 (severe)
+VASI  face 1 HU × 0.75, hands 2 HU × 1 → F-VASI 0.75, T-VASI 2.75, original 2
+NAPSI all nails matrix 4 bed 4 → 80
+============================================================================== */
+</script>
+</body>
+</html>
