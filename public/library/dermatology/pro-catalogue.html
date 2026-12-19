@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient-Reported Outcomes in Dermatology Trials | TrialistMD</title>
+<meta name="claude:search" content="A searchable catalogue of patient-reported outcome (PRO) instruments used in clinical trials, with dermatology in most depth plus generic, rheumatology, respiratory, gastroenterology, oncology and neurology measures. Filter by disease, concept, licence type and endpoint role, switch between cards and a table, and open each PRO to see the phase 3 trials that listed it, with ClinicalTrials.gov links. Styled as a TrialistMD reference page in blue and white.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant@5/600-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant@5/700.css">
+<style>
+:root{color-scheme:light;--blue:#2872fa;--blue-d:#1559ed;--text:#3A4F66;--head:#192a3d;--line:#e1e8ed;--soft:#f2f5f7;--bg:#FAFBFC;--card:#fff;--bar:#29333c;--muted:#6b7d90;
+  --ok:#14866d;--ok-bg:#e6f6f1;--warn:#b26a00;--warn-bg:#fff4e0;--red:#c0392b;--red-bg:#fdecea;--chip:#eaf1ff;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Cormorant',Georgia,serif;--shadow:0 12px 18px -6px rgba(34,56,101,.06)}
+[data-theme=dark]{color-scheme:dark;--text:#c4cfdb;--head:#eef3f8;--line:#2c3a48;--soft:#1b2530;--bg:#121921;--card:#18212b;--muted:#8a9bad;--ok:#4fd1ae;--ok-bg:#12352d;--warn:#f0b24a;--warn-bg:#3a2a0e;--red:#ff7b6e;--red-bg:#3d1a17;--chip:#14264a;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.6 var(--sans);color:var(--text);background:var(--bg);overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{color:var(--head);margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+
+/* shared TrialistMD chrome */
+/* TrialistMD site chrome: shared top bar, header and footer (used on WordPress pages and static tool pages) */
+.tmd-chrome,.tmd-chrome *{box-sizing:border-box}
+.tmd-chrome{--tc-blue:#2872fa;--tc-blue-d:#1559ed;--tc-text:#3A4F66;--tc-head:#192a3d;--tc-line:#e1e8ed;--tc-soft:#f2f5f7;--tc-card:#fff;--tc-bar:#29333c;--tc-muted:#6b7d90;
+  --tc-sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;--tc-serif:'Cormorant',Georgia,serif;font-family:var(--tc-sans);line-height:1.5}
+.tmd-chrome a{text-decoration:none}
+.tmd-wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+/* top bar */
+.tmd-top{background:var(--tc-bar);color:#d4d6d8;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tmd-top .tmd-wrap{display:flex;justify-content:space-between;align-items:center;min-height:42px;gap:16px}
+.tmd-social{display:flex;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.tmd-social a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#d4d6d8;transition:background .15s,color .15s}
+.tmd-social a:hover{background:rgba(255,255,255,.12);color:#fff}
+.tmd-social svg{width:15px;height:15px;fill:currentColor}
+/* header */
+.tmd-head{background:var(--tc-card);border-bottom:1px solid var(--tc-line);position:relative;z-index:50}
+.tmd-head .tmd-wrap{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:20px}
+.tmd-brand{display:flex;align-items:center;gap:12px;color:var(--tc-head)}
+.tmd-brand img{width:46px;height:46px;border-radius:10px;display:block}
+.tmd-brand b{display:block;font-family:var(--tc-serif);font-weight:700;font-size:32px;line-height:1;letter-spacing:.01em;color:var(--tc-head)}
+.tmd-brand b span{color:var(--tc-blue)}
+.tmd-brand small{display:block;font-size:11px;font-weight:500;color:var(--tc-muted);letter-spacing:.04em;margin-top:4px}
+.tmd-nav>ul{display:flex;gap:24px;margin:0;padding:0;list-style:none;align-items:center}
+.tmd-nav li{position:relative;list-style:none;margin:0}
+.tmd-nav a{display:block;color:var(--tc-text);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:10px 0}
+.tmd-nav a:hover,.tmd-nav a.on{color:var(--tc-blue)}
+.tmd-nav .has-sub>a::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 3px 7px}
+.tmd-sub{position:absolute;left:-16px;top:100%;min-width:210px;background:var(--tc-card);border:1px solid var(--tc-line);border-radius:8px;box-shadow:0 14px 30px -10px rgba(34,56,101,.25);padding:6px 0;margin:0;list-style:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:.15s}
+.tmd-nav .has-sub:hover>.tmd-sub,.tmd-nav .has-sub:focus-within>.tmd-sub{opacity:1;visibility:visible;transform:none}
+.tmd-sub a{padding:8px 16px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:600}
+.tmd-sub a:hover{background:var(--tc-soft)}
+.tmd-burger{display:none;border:1px solid var(--tc-line);background:var(--tc-card);border-radius:6px;width:44px;height:40px;cursor:pointer;padding:0;color:var(--tc-head)}
+.tmd-burger span,.tmd-burger span::before,.tmd-burger span::after{display:block;width:20px;height:2px;background:currentColor;margin:auto;position:relative;content:""}
+.tmd-burger span::before{position:absolute;top:-6px}.tmd-burger span::after{position:absolute;top:6px}
+/* footer */
+.tmd-foot{background:var(--tc-bar);color:#c3ccd5;font-size:13px;margin-top:0}
+.tmd-foot .tmd-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:40px 0 28px}
+.tmd-foot h4{color:#fff;font-family:var(--tc-sans);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;font-weight:700}
+.tmd-foot ul{list-style:none;margin:0;padding:0}
+.tmd-foot li{margin:0 0 8px}
+.tmd-foot a{color:#c3ccd5}.tmd-foot a:hover{color:#fff}
+.tmd-foot .tmd-brand b{color:#fff}.tmd-foot .tmd-brand b span{color:#7aa9ff}.tmd-foot .tmd-brand small{color:#9fb0c0}
+.tmd-foot p{margin:14px 0 0;max-width:340px;line-height:1.6}
+.tmd-foot .tmd-social{margin-top:4px}
+.tmd-foot .tmd-legal{border-top:1px solid rgba(255,255,255,.1);padding:16px 0 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#9fb0c0}
+@media (max-width:1060px){.tmd-nav>ul{gap:16px}}
+@media (max-width:960px){
+  .tmd-top .tmd-tag{font-size:10.5px}
+  .tmd-burger{display:block}
+  .tmd-nav{position:absolute;left:0;right:0;top:100%;background:var(--tc-card);border-bottom:1px solid var(--tc-line);box-shadow:0 18px 30px -12px rgba(34,56,101,.25);display:none}
+  .tmd-head.open .tmd-nav{display:block}
+  .tmd-nav>ul{flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 14px}
+  .tmd-nav>ul>li{border-bottom:1px solid var(--tc-line)}
+  .tmd-nav a{padding:13px 0;font-size:13px}
+  .tmd-sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 8px 14px;min-width:0;display:none}
+  .tmd-nav .has-sub.open>.tmd-sub{display:block}
+  .tmd-brand b{font-size:27px}.tmd-brand img{width:40px;height:40px}
+  .tmd-foot .tmd-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.tmd-top .tmd-tag{display:none}.tmd-top .tmd-wrap{justify-content:center}.tmd-foot .tmd-cols{grid-template-columns:1fr}}
+@media print{.tmd-top,.tmd-nav,.tmd-burger,.tmd-foot{display:none}}
+
+[data-theme="dark"] .tmd-head,[data-theme="dark"] .tmd-sub,[data-theme="dark"] .tmd-nav{--tc-card:#18212b;--tc-line:#2c3a48;--tc-text:#c4cfdb;--tc-head:#eef3f8;--tc-soft:#1b2530}
+</style>
+</head>
+<body>
+<style>
+.topbar{background:var(--bar);color:#d4d6d8;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:42px}.topbar a{color:#d4d6d8}
+header.site{background:var(--card);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{font-family:var(--serif);font-weight:700;font-size:32px;color:var(--head);line-height:1}.logo span{color:var(--blue)}
+.logo small{display:block;font:500 11px var(--sans);color:var(--muted);letter-spacing:.04em;margin-top:4px}
+nav.main{display:flex;gap:26px;font-size:12px;font-weight:700;text-transform:uppercase}nav.main a{color:var(--text)}nav.main a.on{color:var(--blue)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:6px;height:38px;padding:0 12px;cursor:pointer;font-size:12px;font-weight:600}
+@media(max-width:860px){nav.main{display:none}.topbar .addr{display:none}}
+</style>
+<div class="tmd-chrome" id="tmd-header"><div class="tmd-top"><div class="tmd-wrap"><span class="tmd-tag">Clarity in Trials, Confidence in Decisions</span><ul class="tmd-social"><li><a href="#" aria-label="TrialistMD on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.2l4.3 6 5-6H20l-6.3 7.4L21 21h-5.2l-4.7-6.6L5.4 21H3l7-8.2z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6zm4.2 14a4.2 4.2 0 0 1-4.2 4.2H8A4.2 4.2 0 0 1 3.8 16V8A4.2 4.2 0 0 1 8 3.8h8A4.2 4.2 0 0 1 20.2 8z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a></li></ul></div></div><header class="tmd-head"><div class="tmd-wrap"><a class="tmd-brand" href="https://trialistmd.com/" aria-label="TrialistMD home"><img src="https://trialistmd.com/wp-content/uploads/2026/03/cropped-cropped-logo-2-150x150.webp" alt="" width="46" height="46"><span><b>Trialist<span>MD</span></b><small>Clinical drug intelligence</small></span></a><button class="tmd-burger" aria-label="Open menu" aria-expanded="false"><span></span></button><nav class="tmd-nav" aria-label="Main"><ul><li><a data-k="home" href="https://trialistmd.com/">Home</a></li><li><a data-k="fda" href="https://trialistmd.com/fda-approved-drugs/">FDA Approved Drugs</a></li><li class="has-sub"><a data-k="trials" href="https://trialistmd.com/clinical-trial/">Clinical Trials</a><ul class="tmd-sub"><li><a href="https://trialistmd.com/category/acne/">Acne</a></li><li><a href="https://trialistmd.com/category/alopecia-areata/">Alopecia Areata</a></li><li><a href="https://trialistmd.com/category/atopic-dermatitis/">Atopic Dermatitis</a></li><li><a href="https://trialistmd.com/category/psoriasis/">Psoriasis</a></li><li><a href="https://trialistmd.com/category/skin-oncology/">Skin Oncology</a></li><li><a href="https://trialistmd.com/category/urticaria/">Urticaria</a></li><li><a href="https://trialistmd.com/category/vitiligo/">Vitiligo</a></li><li><a href="https://trialistmd.com/category/others/">Others</a></li><li><a href="https://trialistmd.com/pro/">Patient-Reported Outcomes</a></li></ul></li><li><a data-k="calc" href="https://trialistmd.com/calculators/">Calculators</a></li><li><a data-k="about" href="https://trialistmd.com/about-us-2/">About us</a></li><li><a data-k="privacy" href="https://trialistmd.com/privacy/">Privacy</a></li><li><a data-k="contact" href="https://trialistmd.com/contact-us/">Contact Us</a></li></ul></nav></div></header></div>
+
+<style>
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .wrap{padding:40px 24px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+.crumbs{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1.08}.hero h1 em{color:var(--blue);font-weight:600}
+.hero p{margin:14px 0 0;max-width:680px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-family:var(--serif);font-size:40px;line-height:1;color:var(--head)}
+.kpi span{font-size:13px;color:var(--muted)}
+.notice{margin-top:16px;font-size:13px;background:var(--warn-bg);color:var(--text);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:36px}}
+
+.intro{border-bottom:1px solid var(--line)}
+.intro .wrap{padding:34px 24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:36px}
+.intro h2,.examples h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin-bottom:12px}
+.intro h3{font-family:var(--serif);font-size:24px;margin:22px 0 8px}
+.intro p{font-size:15px;line-height:1.7;margin:0 0 12px}
+.kinds{margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.65}.kinds li{margin-bottom:6px}
+.intro-side{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:20px 22px;align-self:start;position:sticky;top:20px}
+.intro-side h3{margin-top:0;font-size:22px}.intro-side ol{padding-left:18px;font-size:14px;line-height:1.6;margin:0 0 14px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.stat-row div{background:var(--card);border-radius:8px;padding:10px 12px}
+.stat-row b{display:block;font-family:var(--serif);font-size:32px;line-height:1;color:var(--head)}.stat-row span{font-size:12px;color:var(--muted)}
+.examples{background:var(--soft);border-bottom:1px solid var(--line)}
+.examples .wrap{padding:34px 24px}
+.examples .lead{max-width:860px;font-size:15px;margin:0 0 18px}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.ex h3{font-family:var(--serif);font-size:23px;line-height:1.15;margin:4px 0 4px}
+.ex p{margin:0;font-size:14px;line-height:1.6}
+.ex .why{color:var(--muted);font-size:13.5px}
+.ex .ref{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}
+.ex-tag{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px}
+.ex-tag.p{background:var(--red-bg);color:var(--red)}.ex-tag.s{background:var(--chip);color:var(--blue)}
+.ex-foot{margin-top:16px}
+.epbox{background:var(--chip);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6}
+.ept{font-size:13px;line-height:1.5}.ept small{display:block;color:var(--muted);margin-top:3px}
+.card .ep{font-size:12.5px;color:var(--muted);border-left:3px solid var(--blue);padding-left:8px}
+@media(max-width:900px){.intro .wrap{grid-template-columns:1fr}.intro-side{position:static}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="crumbs">Home › Clinical trials › Dermatology outcome measures</div>
+    <h1>Patient-reported outcomes in <em>dermatology trials</em></h1>
+    <p>25 dermatology PRO instruments, with scoring methods, licensing terms and the exact endpoint wording registered by phase 2, 3 and 4 trials on ClinicalTrials.gov.</p>
+    <div class="notice"><b>Item text is not reproduced.</b> Obtain each instrument, its scoring manual and a licence from the copyright holder before use. Licence notes are a guide only; confirm current terms on the holder's site.</div>
+  </div>
+  <div><div class="kpis" id="kpis"></div><button class="btn ghost" id="themeBtn" style="margin-top:12px">◐ Dark mode</button></div>
+</div></section>
+
+<section class="intro"><div class="wrap">
+  <div class="intro-main">
+    <h2>Why PROs matter in dermatology</h2>
+    <p>A patient-reported outcome (PRO) is a measurement that comes straight from the patient, with no interpretation by a clinician. In most clinical specialties PROs sit alongside the "hard" endpoints. In dermatology they often carry the result, because the burden of many skin diseases is felt rather than seen: itch that disrupts sleep, pain in hidradenitis nodules, the visibility of vitiligo patches, or the daily unpredictability of hives. Two patients with the same EASI or PASI score can have very different lives, and only the patient can report that difference.</p>
+    <p>PROs in dermatology trials fall into four broad groups:</p>
+    <ul class="kinds">
+      <li><b>Symptom scales</b> rate a single sensation over a short recall period, usually 24 hours. Examples: worst or peak itch NRS, skin pain NRS, the Hand Eczema Symptom Diary.</li>
+      <li><b>Disease-activity diaries</b> add daily scores into a weekly total. The UAS7 for chronic urticaria is the best-known example.</li>
+      <li><b>Health-related quality of life</b> instruments capture the wider impact on work, relationships and mood. Examples: DLQI, CDLQI, IDQOL, Skindex, HiSQOL, VitiQoL.</li>
+      <li><b>Patient global and control measures</b> ask the patient for an overall judgement. Examples: Vitiligo Noticeability Scale, Scalp Hair Assessment PRO, Urticaria Control Test, ADCT.</li>
+    </ul>
+    <h3>From questionnaire to endpoint</h3>
+    <p>A PRO becomes a trial endpoint only once three things are fixed in the protocol: the score, the time point, and the rule that defines success. Dermatology trials use three main designs:</p>
+    <ul class="kinds">
+      <li><b>Responder analyses</b> count patients who improve by at least a clinically meaningful amount, usually anchored to the instrument's minimal clinically important difference. The ≥4-point reduction in weekly average worst itch is now the standard itch endpoint.</li>
+      <li><b>Threshold analyses</b> count patients who reach a target state, such as DLQI 0/1, UAS7 = 0, UCT ≥12 or VNS 4–5.</li>
+      <li><b>Continuous analyses</b> compare the mean change from baseline between arms, as with UAS7 change at week 12.</li>
+    </ul>
+    <p>Responder endpoints usually restrict the analysis to patients who had room to improve at baseline (for example, itch NRS ≥4 or skin pain NRS ≥3). The registered endpoint titles in this catalogue show those restrictions word for word.</p>
+    <h3>Where PROs sit in the hierarchy</h3>
+    <p>In prurigo nodularis and chronic spontaneous urticaria, the PRO is the primary endpoint, because itch and hives are the disease. In atopic dermatitis, psoriasis, hidradenitis suppurativa, vitiligo and alopecia areata, clinician scores (EASI, PASI, HiSCR, F-VASI, SALT) are usually primary. PROs then appear as key secondary endpoints in the multiplicity-controlled testing order, which is what allows them to support labelling claims. Regulators expect a PRO used for a claim to be fit for purpose: content-valid in the target population, reliable, and able to detect change. The FDA set out this framework in its 2009 guidance on PRO measures and has expanded it in the Patient-Focused Drug Development guidance series.</p>
+  </div>
+  <aside class="intro-side">
+    <h3>Reading this catalogue</h3>
+    <ol>
+      <li>Filter by disease, concept, licence, trial phase or endpoint role.</li>
+      <li>Open a card to see the scoring, the MCID where it was confirmed, the licence holder and the usual endpoint definitions.</li>
+      <li>The trial table shows each study's <b>registered outcome title and time frame</b>, as entered on ClinicalTrials.gov, with a link to the record.</li>
+    </ol>
+    <div class="stat-row"><div><b>62</b><span>trials with endpoint text</span></div><div><b>2</b><span>PROs used as a primary endpoint</span></div></div>
+    <p class="small">Phases covered: 2, 2/3, 3, 4. Trial records checked on ClinicalTrials.gov in December 2026.</p>
+  </aside>
+</div></section>
+
+<section class="examples"><div class="wrap">
+  <h2>Worked examples: PROs as trial endpoints</h2>
+  <p class="lead">Seven pivotal programmes, one per disease area, showing how a PRO was written into the endpoint hierarchy. Endpoint wording follows the ClinicalTrials.gov registration; the publication is cited for each programme.</p>
+  <div class="ex-grid">
+    <article class="ex"><span class="ex-tag p">Primary endpoint</span><h3>Prurigo nodularis: PRIME and PRIME2</h3>
+      <p><b>PRO:</b> Worst Itch NRS (WI-NRS)<br><b>Endpoint:</b> proportion with a ≥4-point reduction in WI-NRS from baseline, at week 24 in PRIME and week 12 in PRIME2 (dupilumab vs placebo).</p>
+      <p class="why">Why it matters: itch is the defining symptom of prurigo nodularis, so a patient-reported itch responder endpoint led the testing order.</p>
+      <p class="ref">Yosipovitch G, et al. Nat Med 2023;29:1180–90. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/37142763/" target="_blank" rel="noopener">37142763</a> · <a href="https://clinicaltrials.gov/study/NCT04183335" target="_blank" rel="noopener">NCT04183335</a> · <a href="https://clinicaltrials.gov/study/NCT04202679" target="_blank" rel="noopener">NCT04202679</a></p></article>
+    <article class="ex"><span class="ex-tag p">Primary endpoint</span><h3>Prurigo nodularis: OLYMPIA 2</h3>
+      <p><b>PRO:</b> Peak Pruritus NRS (PP-NRS)<br><b>Endpoint:</b> number of participants with a ≥4-point improvement in weekly average PP-NRS at week 16 (nemolizumab vs placebo).</p>
+      <p class="why">Why it matters: like PRIME/PRIME2, it shows the itch responder definition used consistently across sponsors.</p>
+      <p class="ref">Kwatra SG, et al. N Engl J Med 2023;389:1579–89. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/37888917/" target="_blank" rel="noopener">37888917</a> · <a href="https://clinicaltrials.gov/study/NCT04501679" target="_blank" rel="noopener">NCT04501679</a></p></article>
+    <article class="ex"><span class="ex-tag p">Primary endpoint</span><h3>Chronic spontaneous urticaria: REMIX-1 and REMIX-2</h3>
+      <p><b>PRO:</b> UAS7 (with ISS7 itch and HSS7 hives scores)<br><b>Endpoint:</b> change from baseline in UAS7 at week 12. An alternative registered scenario used ISS7 and HSS7 as co-primary endpoints (remibrutinib vs placebo).</p>
+      <p class="why">Why it matters: urticaria activity is recorded in a patient diary, so the whole efficacy case rests on a PRO.</p>
+      <p class="ref">Metz M, et al. N Engl J Med 2025;392:984–94. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/40043237/" target="_blank" rel="noopener">40043237</a> · <a href="https://clinicaltrials.gov/study/NCT05030311" target="_blank" rel="noopener">NCT05030311</a> · <a href="https://clinicaltrials.gov/study/NCT05032157" target="_blank" rel="noopener">NCT05032157</a></p></article>
+    <article class="ex"><span class="ex-tag s">Key secondary endpoints</span><h3>Atopic dermatitis: Measure Up 1</h3>
+      <p><b>PROs:</b> worst pruritus NRS, POEM, DLQI, ADerm-SS and ADerm-IS<br><b>Endpoints:</b> proportions reaching ≥4-point reductions in itch NRS, POEM and DLQI, and domain-specific thresholds such as ≥12 points in ADerm-IS sleep, at week 16 (upadacitinib vs placebo).</p>
+      <p class="why">Why it matters: the co-primary endpoints were clinician-rated (EASI 75 and vIGA-AD 0/1), and a whole battery of PROs supported the claim of patient benefit.</p>
+      <p class="ref">Guttman-Yassky E, et al. Lancet 2021;397:2151–68. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/34023008/" target="_blank" rel="noopener">34023008</a> · <a href="https://clinicaltrials.gov/study/NCT03569293" target="_blank" rel="noopener">NCT03569293</a></p></article>
+    <article class="ex"><span class="ex-tag s">Key secondary endpoint</span><h3>Vitiligo: TRuE-V1 and TRuE-V2</h3>
+      <p><b>PRO:</b> Vitiligo Noticeability Scale (VNS)<br><b>Endpoint:</b> proportion of participants rating the facial lesions as a lot less noticeable or no longer noticeable (VNS 4 or 5) at week 24 (ruxolitinib cream vs vehicle).</p>
+      <p class="why">Why it matters: repigmentation measured by F-VASI does not by itself show whether patients see a difference; VNS answers that directly.</p>
+      <p class="ref">Rosmarin D, et al. N Engl J Med 2022;387:1445–55. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/36260792/" target="_blank" rel="noopener">36260792</a> · <a href="https://clinicaltrials.gov/study/NCT04052425" target="_blank" rel="noopener">NCT04052425</a> · <a href="https://clinicaltrials.gov/study/NCT04057573" target="_blank" rel="noopener">NCT04057573</a></p></article>
+    <article class="ex"><span class="ex-tag s">Key secondary endpoint</span><h3>Alopecia areata: BRAVE-AA1 and BRAVE-AA2</h3>
+      <p><b>PRO:</b> Scalp Hair Assessment PRO<br><b>Endpoint:</b> proportion with a score of 0 or 1 and a ≥2-point improvement at week 36, among participants with a baseline score ≥3 (baricitinib vs placebo).</p>
+      <p class="why">Why it matters: the PRO mirrors the clinician's SALT ≤20 endpoint, so the patient's own judgement of regrowth can be compared with the clinician's.</p>
+      <p class="ref">King B, et al. N Engl J Med 2022;386:1687–99. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/35334197/" target="_blank" rel="noopener">35334197</a> · <a href="https://clinicaltrials.gov/study/NCT03570749" target="_blank" rel="noopener">NCT03570749</a> · <a href="https://clinicaltrials.gov/study/NCT03899259" target="_blank" rel="noopener">NCT03899259</a></p></article>
+    <article class="ex"><span class="ex-tag s">Secondary endpoints</span><h3>Hidradenitis suppurativa: BE HEARD I and II</h3>
+      <p><b>PRO:</b> worst skin pain NRS<br><b>Endpoints:</b> absolute change from baseline in worst skin pain and the proportion achieving a skin pain response at week 16 (bimekizumab vs placebo).</p>
+      <p class="why">Why it matters: pain is the symptom HS patients rank highest, and HiSCR (a lesion count) does not capture it.</p>
+      <p class="ref">Kimball AB, et al. Lancet 2024;403:2504–19. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/38795716/" target="_blank" rel="noopener">38795716</a> · <a href="https://clinicaltrials.gov/study/NCT04242446" target="_blank" rel="noopener">NCT04242446</a> · <a href="https://clinicaltrials.gov/study/NCT04242498" target="_blank" rel="noopener">NCT04242498</a></p></article>
+    <article class="ex"><span class="ex-tag s">Secondary endpoints</span><h3>Chronic hand eczema: DELTA 1 and DELTA 2</h3>
+      <p><b>PRO:</b> Hand Eczema Symptom Diary (HESD)<br><b>Endpoints:</b> number of participants with a ≥4-point reduction in the weekly average HESD itch score, and in the HESD total score, at week 16 (delgocitinib cream vs vehicle).</p>
+      <p class="why">Why it matters: a disease-specific diary built to regulatory standards, used alongside the clinician-rated IGA-CHE and HECSI.</p>
+      <p class="ref">Bissonnette R, et al. Lancet 2024;404:461–73. PMID <a href="https://pubmed.ncbi.nlm.nih.gov/39033766/" target="_blank" rel="noopener">39033766</a> · <a href="https://clinicaltrials.gov/study/NCT04871711" target="_blank" rel="noopener">NCT04871711</a> · <a href="https://clinicaltrials.gov/study/NCT04872101" target="_blank" rel="noopener">NCT04872101</a></p></article>
+  </div>
+  <p class="small ex-foot">Regulatory framework: U.S. Food and Drug Administration. Guidance for Industry. Patient-Reported Outcome Measures: Use in Medical Product Development to Support Labeling Claims. December 2009; and the FDA Patient-Focused Drug Development guidance series.</p>
+</div></section>
+
+
+<style>
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.controls .wrap{padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls input[type=search]{flex:1 1 240px;height:42px;border:2px solid var(--line);border-radius:6px;padding:0 12px;background:var(--card);font-size:16px}
+.controls select{height:42px;border:2px solid var(--line);border-radius:6px;padding:0 8px;background:var(--card);max-width:200px}
+.controls input:focus,.controls select:focus{border-color:var(--blue);outline:none}
+.seg{display:flex;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{height:38px;border:0;background:var(--card);padding:0 14px;cursor:pointer;font-weight:600;font-size:13px}
+.seg button.on{background:var(--blue);color:#fff}
+.btn{height:42px;padding:0 16px;border-radius:6px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--blue-d)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.count{font-size:13px;color:var(--muted);width:100%}
+</style>
+<div class="controls"><div class="wrap">
+  <input type="search" id="q" placeholder="Search PRO, disease, trial, drug or endpoint…" aria-label="Search">
+  <select id="fArea" aria-label="Trial phase"></select>
+  <select id="fDisease" aria-label="Disease"></select>
+  <select id="fConcept" aria-label="Concept measured"></select>
+  <select id="fLic" aria-label="Licence type"></select>
+  <select id="fRole" aria-label="Endpoint role"></select>
+  <div class="seg" role="group" aria-label="View"><button id="vCards" class="on">Cards</button><button id="vTable">Table</button></div>
+  <button class="btn ghost" id="reset">Reset</button>
+  <button class="btn" id="csv">Copy CSV</button>
+  <div class="count" id="count"></div>
+</div></div>
+
+<style>
+main{padding:24px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--blue)}
+.card .ab{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--head);line-height:1}
+.card .nm{font-size:13.5px;font-weight:600;color:var(--head)}
+.card p{margin:0;font-size:13.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--blue)}
+.lic{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.l-free{background:var(--ok-bg);color:var(--ok)}.l-nc{background:var(--chip);color:var(--blue)}.l-lic{background:var(--warn-bg);color:var(--warn)}.l-dev{background:var(--red-bg);color:var(--red)}
+.meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.meta b{color:var(--head)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--head);padding:10px;border-bottom:2px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--card);cursor:pointer}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row:hover td{background:var(--soft);cursor:pointer}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+<main><div class="wrap" id="out"></div></main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(18,25,33,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:40px 16px;overflow:auto}
+.dlg.open{display:flex}
+.panel{background:var(--card);border-radius:12px;max-width:900px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.panel header{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.panel h2{font-family:var(--serif);font-size:34px;line-height:1.1}
+.panel h2 small{display:block;font:600 14px var(--sans);color:var(--muted);margin-top:6px}
+.x{border:1px solid var(--line);background:var(--card);border-radius:6px;width:44px;height:44px;cursor:pointer;font-size:18px;flex:none}
+.pbody{padding:20px 26px 26px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.fact{background:var(--soft);border-radius:8px;padding:10px 12px}.fact span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}.fact b{color:var(--head);font-size:14px}
+.pbody h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.role{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.r-p{background:var(--red-bg);color:var(--red)}.r-s{background:var(--chip);color:var(--blue)}
+.small{font-size:12.5px;color:var(--muted)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="panel"></div></div>
+
+<style>
+.methods{background:var(--soft);border-top:1px solid var(--line)}
+.methods .wrap{padding:30px 24px;display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:14px}
+.methods h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.methods ul{padding-left:18px;margin:0}
+section.site-notes{border-top:1px solid var(--line);font-size:13px}
+section.site-notes .wrap{padding:22px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--head);color:var(--card);padding:10px 18px;border-radius:6px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:110}.toast.show{opacity:1}
+@media(max-width:860px){.methods .wrap{grid-template-columns:1fr}}
+</style>
+<section class="methods"><div class="wrap">
+  <div><h3>How trial examples were found</h3><ul>
+    <li>Each trial example comes from a ClinicalTrials.gov search of the registered primary or secondary outcome measures for the instrument's name, across phase 2, 3 and 4 interventional studies.</li>
+    <li>The endpoint text is the outcome title as registered, with the record's time frame; study-period prefixes such as "Main Study:" are removed. "Primary" means a registered primary outcome; "Secondary" means a registered secondary outcome. The registry does not separate key secondary from other secondary endpoints.</li>
+    <li>Every NCT ID links to its registry record. Trial nicknames are given only where the registry title or sponsor naming is well established.</li>
+    <li>Where no qualifying trial was found in this search, the PRO is marked "No trial verified yet".</li>
+  </ul></div>
+  <div><h3>Limits</h3><ul>
+    <li>Licence notes reflect the copyright holder as generally published; terms change, so confirm before use.</li>
+    <li>MCIDs are shown only where the value was confirmed from a registry record or published source during compilation; others are left blank on purpose.</li>
+    <li>Item counts, recall periods and score ranges describe the standard version; translations and short forms may differ.</li>
+    <li>Endpoint text checked against each ClinicalTrials.gov record: 19 December 2026.</li><li>Worked examples cite the main publication; results are not summarised here.</li>
+  </ul></div>
+</div></section>
+<section class="site-notes"><div class="wrap"><span>For education and research by healthcare professionals. Not a substitute for the instruments' official manuals. PRO names belong to their developers; trial data from ClinicalTrials.gov.</span></div></section>
+<footer class="tmd-chrome tmd-foot" id="tmd-footer"><div class="tmd-wrap"><div class="tmd-cols"><div><a class="tmd-brand" href="https://trialistmd.com/" aria-label="TrialistMD home"><img src="https://trialistmd.com/wp-content/uploads/2026/03/cropped-cropped-logo-2-150x150.webp" alt="" width="46" height="46"><span><b>Trialist<span>MD</span></b><small>Clinical drug intelligence</small></span></a><p>Evidence from clinical trials to practice: FDA-approved drugs, pivotal trial designs and clinical calculators for healthcare professionals.</p></div><div><h4>Explore</h4><ul><li><a href="https://trialistmd.com/">Home</a></li><li><a href="https://trialistmd.com/fda-approved-drugs/">FDA Approved Drugs</a></li><li><a href="https://trialistmd.com/clinical-trial/">Clinical Trials</a></li><li><a href="https://trialistmd.com/calculators/">Calculators</a></li></ul></div><div><h4>TrialistMD</h4><ul><li><a href="https://trialistmd.com/about-us-2/">About us</a></li><li><a href="https://trialistmd.com/privacy/">Privacy</a></li><li><a href="https://trialistmd.com/contact-us/">Contact Us</a></li></ul></div><div><h4>Follow</h4><ul class="tmd-social"><li><a href="#" aria-label="TrialistMD on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.2l4.3 6 5-6H20l-6.3 7.4L21 21h-5.2l-4.7-6.6L5.4 21H3l7-8.2z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V8a6 6 0 0 0-6-6zm4.2 14a4.2 4.2 0 0 1-4.2 4.2H8A4.2 4.2 0 0 1 3.8 16V8A4.2 4.2 0 0 1 8 3.8h8A4.2 4.2 0 0 1 20.2 8z"/></svg></a></li><li><a href="#" aria-label="TrialistMD on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a></li></ul></div></div><div class="tmd-legal"><span>© <span class="tmd-year">2026</span> TrialistMD. For educational use by healthcare professionals; not medical advice.</span><span>Clarity in Trials, Confidence in Decisions</span></div></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* licence types: free | nc (free for non-commercial / registration) | lic (licence required) | dev (developer- or sponsor-held; request access) */
+const PROS = [
+/* ----- Dermatology ----- */
+{id:'dlqi',ab:'DLQI',nm:'Dermatology Life Quality Index',area:'Dermatology',dis:['General dermatology','Psoriasis','Atopic dermatitis','Hidradenitis suppurativa','Urticaria'],con:'Quality of life',items:'10',recall:'Past week',range:'0–30 (higher = worse)',mcid:'4 points',mcidSrc:'Acta Derm Venereol 2021 trial-tools table',age:'≥16 years',holder:'Cardiff University',lic:'lic',licNote:'Free for routine clinical use; licence needed for research, commercial and electronic use.',link:'https://www.cardiff.ac.uk/medicine/resources/quality-of-life-questionnaires/dermatology-life-quality-index',ref:'Finlay AY, Khan GK. Clin Exp Dermatol 1994;19:210–6. PMID 8033378',ep:"Change from baseline in total score; proportion with a ≥4-point improvement (among those with baseline ≥4); proportion reaching DLQI 0/1 (no effect on life)."},
+{id:'cdlqi',ab:'CDLQI',nm:"Children's Dermatology Life Quality Index",area:'Dermatology',dis:['General dermatology','Atopic dermatitis','Psoriasis'],con:'Quality of life',items:'10',recall:'Past week',range:'0–30',age:'4–16 years',holder:'Cardiff University',lic:'lic',licNote:'Same licensing route as the DLQI.',link:'https://www.cardiff.ac.uk/medicine/resources/quality-of-life-questionnaires',ref:'Lewis-Jones MS, Finlay AY. Br J Dermatol 1995;132:942–9. PMID 7662573',ep:"Change from baseline in total score; proportion with a ≥4-point improvement at prespecified weeks."},
+{id:'idqol',ab:'IDQOL',nm:"Infants' Dermatitis Quality of Life Index",area:'Dermatology',dis:['Atopic dermatitis'],con:'Quality of life',items:'10 + 1 severity item',recall:'Past week',range:'0–30',age:'<4 years (parent-completed)',holder:'Cardiff University',lic:'lic',licNote:'Cardiff licence.',link:'https://www.cardiff.ac.uk/medicine/resources/quality-of-life-questionnaires',ref:'Lewis-Jones MS, et al. Br J Dermatol 2001;144:104–10',ep:"Change from baseline in total score (parent-completed, children under 4 years)."},
+{id:'dfi',ab:'DFI',nm:'Dermatitis Family Impact Questionnaire',area:'Dermatology',dis:['Atopic dermatitis'],con:'Family / caregiver impact',items:'10',recall:'Past week',range:'0–30',age:'Parents of children with eczema',holder:'Cardiff University',lic:'lic',licNote:'Cardiff licence.',link:'https://www.cardiff.ac.uk/medicine/resources/quality-of-life-questionnaires',ref:'Lawson V, et al. Br J Dermatol 1998;138:107–13',ep:"Change from baseline in total score (impact on the family)."},
+{id:'poem',ab:'POEM',nm:'Patient-Oriented Eczema Measure',area:'Dermatology',dis:['Atopic dermatitis'],con:'Symptoms',items:'7',recall:'Past week (frequency in days)',range:'0–28',mcid:'3.4 points',mcidSrc:'ClinicalTrials.gov NCT03569293 outcome description',age:'All ages (self or proxy)',holder:'University of Nottingham',lic:'nc',licNote:'Free to use; registration with the developer is requested.',link:'https://www.nottingham.ac.uk/research/groups/cebd/resources/poem.aspx',ref:'Charman CR, et al. Arch Dermatol 2004;140:1513–9. PMID 15611432',ep:"Change from baseline in total score; proportion with a ≥4-point improvement."},
+{id:'poscorad',ab:'PO-SCORAD',nm:'Patient-Oriented SCORAD',area:'Dermatology',dis:['Atopic dermatitis'],con:'Disease severity (self-assessed)',items:'Extent, 6 signs, itch and sleep',recall:'Past 3 days',range:'0–103',age:'All ages (self or proxy)',holder:'European Task Force on Atopic Dermatitis',lic:'free',licNote:'Distributed free by the ETFAD / ISAD.',link:'https://isad.org/clinical-practice/tools',ref:'Stalder JF, et al. Allergy 2011;66:1114–21',ep:"Change from baseline in the patient-rated SCORAD index."},
+{id:'ppnrs',ab:'PP-NRS / WI-NRS',nm:'Peak Pruritus or Worst Itch Numeric Rating Scale',area:'Dermatology',dis:['Atopic dermatitis','Prurigo nodularis','Psoriasis','Chronic hand eczema'],con:'Itch',items:'1',recall:'Past 24 hours (worst itch)',range:'0–10',mcid:'2–4 points; ≥4-point improvement is the usual responder definition',mcidSrc:'Acta Derm Venereol 2021 trial-tools table; registry responder definitions',age:'≥12 years',holder:'Generic NRS; trial-specific wordings are sponsor-validated',lic:'dev',licNote:'A plain 0–10 itch NRS is free. Named validated versions (e.g. PP-NRS, WI-NRS) are held by the sponsors that validated them.',link:'https://pubmed.ncbi.nlm.nih.gov/30729499/',ref:'Yosipovitch G, et al. Br J Dermatol 2019;181:761–9. PMID 30729499',ep:"Proportion with a ≥4-point reduction in the weekly average of daily worst/peak itch; change from baseline; time to response. Primary endpoint in prurigo nodularis trials; key secondary in atopic dermatitis."},
+{id:'adct',ab:'ADCT',nm:'Atopic Dermatitis Control Tool',area:'Dermatology',dis:['Atopic dermatitis'],con:'Disease control',items:'6',recall:'Past week',range:'0–24 (≥7 suggests uncontrolled)',age:'Adults and adolescents',holder:'Sanofi (distributed via ePROVIDE)',lic:'lic',licNote:'Free for individual clinical use; licence for research.',link:'https://eprovide.mapi-trust.org/',ref:'Pariser DM, et al. Curr Med Res Opin 2020;36:367–76',ep:"Change from baseline; proportion achieving a ≥5-point improvement (responders)."},
+{id:'aderm',ab:'ADerm-SS / ADerm-IS',nm:'Atopic Dermatitis Symptom Scale and Impact Scale',area:'Dermatology',dis:['Atopic dermatitis'],con:'Symptoms and impact (sleep, emotions, activities)',items:'11 (SS) and 10 (IS)',recall:'24 hours and 7 days',range:'Domain scores, e.g. TSS-7 0–70, sleep 0–30',mcid:'TSS-7 28; skin pain 4; sleep 12; emotional 11; daily activities 14',mcidSrc:'ClinicalTrials.gov NCT03569293 outcome descriptions',age:'≥12 years',holder:'AbbVie',lic:'dev',licNote:'Sponsor-developed; request access from the developer.',link:'https://clinicaltrials.gov/study/NCT03569293',ref:'Developed for the upadacitinib Measure Up programme',ep:"Proportion reaching a domain-specific reduction (for example ≥12 points in the sleep domain, ≥4 points in skin pain)."},
+{id:'skindex',ab:'Skindex-29 / -16',nm:'Skindex',area:'Dermatology',dis:['General dermatology','Rosacea','Cutaneous lymphoma'],con:'Quality of life',items:'29 or 16',recall:'Past 4 weeks (Skindex-29); past week (Skindex-16)',range:'0–100 per domain',age:'Adults',holder:'Mary-Margaret Chren (distributed via ePROVIDE)',lic:'lic',licNote:'Licence via the developer\'s distributor; academic use often free.',link:'https://eprovide.mapi-trust.org/',ref:'Chren MM, et al. J Cutan Med Surg 2001;5:105–10',ep:"Change from baseline in domain scores (symptoms, emotions, functioning)."},
+{id:'itchyqol',ab:'ItchyQoL',nm:'Itch-specific Quality of Life',area:'Dermatology',dis:['Chronic pruritus'],con:'Quality of life (itch)',items:'22',recall:'Past week',range:'Domain and total scores',age:'Adults',holder:'Developers (Desai NS, Chen SC et al.)',lic:'dev',licNote:'Ask the developers for permission.',link:'https://pubmed.ncbi.nlm.nih.gov/18550210/',ref:'Desai NS, et al. J Am Acad Dermatol 2008;59:234–44. PMID 18550210',ep:"Change from baseline in total score."},
+{id:'pssd',ab:'PSSD',nm:'Psoriasis Symptoms and Signs Diary',area:'Dermatology',dis:['Psoriasis'],con:'Symptoms and signs',items:'11',recall:'24 hours or 7 days',range:'Symptom and sign scores 0–100',age:'Adults',holder:'Janssen',lic:'dev',licNote:'Sponsor-developed; request access.',link:'https://pubmed.ncbi.nlm.nih.gov/27790670/',ref:'Feldman SR, et al. Br J Dermatol 2016;175. PMID 27790670',ep:"Change from baseline in symptom and sign scores; proportion with a symptom score of 0."},
+{id:'psi',ab:'PSI',nm:'Psoriasis Symptom Inventory',area:'Dermatology',dis:['Psoriasis'],con:'Symptoms',items:'8',recall:'24 hours or 7 days',range:'0–32',age:'Adults',holder:'Amgen',lic:'dev',licNote:'Sponsor-developed; request access.',link:'https://pubmed.ncbi.nlm.nih.gov/23092173/',ref:'Bushnell DM, et al. J Dermatolog Treat 2013;24:356–60. PMID 23092173',ep:"Responder (total ≤8 with no item >1); total score of 0; change from baseline."},
+{id:'hisqol',ab:'HiSQOL',nm:'Hidradenitis Suppurativa Quality of Life',area:'Dermatology',dis:['Hidradenitis suppurativa'],con:'Quality of life',items:'17',recall:'Past 7 days',range:'0–68',age:'Adults',holder:'Developers (Kirby JS et al.)',lic:'dev',licNote:'Request from the developers.',link:'https://pubmed.ncbi.nlm.nih.gov/31705538/',ref:'Kirby JS, et al. Br J Dermatol 2020;183:340–8. PMID 31705538',ep:"Change from baseline in total score."},
+{id:'skinpain',ab:'Skin Pain NRS',nm:'Skin pain numeric rating scale (NRS30 responder)',area:'Dermatology',dis:['Hidradenitis suppurativa','Atopic dermatitis'],con:'Pain',items:'1',recall:'Past 24 hours (worst pain)',range:'0–10; NRS30 = ≥30% and ≥1-point reduction',age:'Adults',holder:'Generic NRS',lic:'free',licNote:'Generic scale; trial wording may be sponsor-specific.',link:'https://clinicaltrials.gov/study/NCT01468207',ref:'Used in PIONEER I/II and later HS programmes',ep:"NRS30 response: ≥30% and ≥1-point reduction in worst skin pain among patients with baseline ≥3; absolute change from baseline."},
+{id:'vns',ab:'VNS',nm:'Vitiligo Noticeability Scale',area:'Dermatology',dis:['Vitiligo'],con:'Treatment success (patient view)',items:'1',recall:'Now vs before treatment',range:'5-point; 4–5 = treatment success',age:'Adults',holder:'Developers (Batchelor JM et al., University of Nottingham)',lic:'nc',licNote:'Free for non-commercial use; contact the developers.',link:'https://pubmed.ncbi.nlm.nih.gov/26409256/',ref:'Batchelor JM, et al. Br J Dermatol 2016;174:386–94. PMID 26409256',ep:"Proportion rating their lesions “a lot less noticeable” or “no longer noticeable” (VNS 4 or 5)."},
+{id:'vitiqol',ab:'VitiQoL',nm:'Vitiligo-specific Quality of Life Instrument',area:'Dermatology',dis:['Vitiligo'],con:'Quality of life',items:'15 + 1 severity item',recall:'Past month',range:'0–90',age:'Adults',holder:'Developers (Lilly C, Pandya AG et al.)',lic:'dev',licNote:'Request from the developers.',link:'https://pubmed.ncbi.nlm.nih.gov/22365883/',ref:'Lilly E, et al. J Am Acad Dermatol 2013;69:e11–8. PMID 22365883',ep:"Change from baseline in total score."},
+{id:'shapro',ab:'Scalp Hair Assessment PRO',nm:'Scalp Hair Assessment PRO™',area:'Dermatology',dis:['Alopecia areata'],con:'Hair loss (self-rated)',items:'1',recall:'Current',range:'5 levels: 0%, 1–20%, 21–49%, 50–94%, 95–100% loss',age:'≥15 years',holder:'Eli Lilly',lic:'dev',licNote:'Trademarked sponsor instrument; request access.',link:'https://pubmed.ncbi.nlm.nih.gov/32163589/',ref:'Wyrwich KW, et al. Br J Dermatol 2020;183:1065–72. PMID 32163589',ep:"Proportion with a score of 0 or 1 and a ≥2-point improvement, among patients with a baseline score ≥3."},
+{id:'aasis',ab:'AASIS',nm:'Alopecia Areata Symptom Impact Scale',area:'Dermatology',dis:['Alopecia areata'],con:'Symptoms and impact',items:'13',recall:'Past 24 hours / week',range:'Global and subscale scores 0–10',age:'Adults',holder:'Developers (Mendoza TR et al.)',lic:'dev',licNote:'Request from the developers.',link:'https://pubmed.ncbi.nlm.nih.gov/35000236/',ref:'Winnette R, et al. J Eur Acad Dermatol Venereol 2022;36:602–9. PMID 35000236',ep:"Change from baseline in global or subscale scores."},
+{id:'uas7',ab:'UAS7 / ISS7',nm:'Urticaria Activity Score over 7 days (and Itch Severity Score)',area:'Dermatology',dis:['Urticaria'],con:'Disease activity (hives and itch)',items:'2 per day × 7 days',recall:'Daily, 24 hours',range:'UAS7 0–42; ISS7 0–21',age:'Adults and adolescents',holder:'Published in international urticaria guidelines',lic:'free',licNote:'Scoring is in the public guideline; validated diaries may be licensed.',link:'https://pubmed.ncbi.nlm.nih.gov/18445192/',ref:'Mlynek A, et al. Allergy 2008;63:777–80. PMID 18445192',ep:"Change from baseline in UAS7 (or in ISS7 itch and HSS7 hives scores); proportions with UAS7 ≤6 (well controlled) or UAS7 = 0 (complete response). Usual primary endpoint in chronic spontaneous urticaria."},
+{id:'uct',ab:'UCT',nm:'Urticaria Control Test',area:'Dermatology',dis:['Urticaria'],con:'Disease control',items:'4',recall:'Past 4 weeks',range:'0–16 (≥12 = well controlled)',age:'Adults and adolescents',holder:'MOXIE GmbH',lic:'lic',licNote:'Licence from MOXIE; clinical use often free.',link:'https://moxie-gmbh.de/',ref:'Weller K, et al. J Allergy Clin Immunol 2014;133:1365–72',ep:"Change from baseline; proportion with UCT ≥12 (well-controlled disease)."},
+{id:'aas',ab:'AAS',nm:'Angioedema Activity Score',area:'Dermatology',dis:['Urticaria','Angioedema'],con:'Angioedema activity',items:'5 per day',recall:'Daily, 24 hours',range:'AAS7 0–105; AAS28',age:'Adults and adolescents',holder:'MOXIE GmbH',lic:'lic',licNote:'Licence from MOXIE.',link:'https://moxie-gmbh.de/',ref:'Weller K, et al. Allergy 2013;68:1185–92',ep:"Change from baseline in AAS7 (angioedema activity over 7 days)."},
+{id:'cuq2ol',ab:'CU-Q2oL',nm:'Chronic Urticaria Quality of Life Questionnaire',area:'Dermatology',dis:['Urticaria'],con:'Quality of life',items:'23',recall:'Past 2 weeks',range:'0–100',age:'Adults',holder:'Developers (Baiardini I et al.)',lic:'lic',licNote:'Licence via the developers or their distributor.',link:'https://pubmed.ncbi.nlm.nih.gov/15813804/',ref:'Baiardini I, et al. Allergy 2005;60:1073–8',ep:"Change from baseline in overall score."},
+{id:'hesd',ab:'HESD',nm:'Hand Eczema Symptom Diary',area:'Dermatology',dis:['Chronic hand eczema'],con:'Itch and pain',items:'6 (itch and pain NRS among them)',recall:'Daily, 24 hours',range:'0–10 per item',age:'Adults and adolescents',holder:'LEO Pharma',lic:'dev',licNote:'Sponsor-developed; request access.',link:'https://clinicaltrials.gov/study/NCT04871711',ref:'Used in the DELTA phase 3 programme',ep:"Proportion with a ≥4-point reduction in the weekly average itch (or pain) score; change from baseline."},
+{id:'acneqol',ab:'Acne-QoL',nm:'Acne-Specific Quality of Life Questionnaire',area:'Dermatology',dis:['Acne'],con:'Quality of life',items:'19',recall:'Past week',range:'4 domain scores',age:'≥13 years',holder:'Distributed via ePROVIDE',lic:'lic',licNote:'Licence via distributor.',link:'https://eprovide.mapi-trust.org/',ref:'Girman CJ, et al. Qual Life Res 1996;5:481–90',ep:"Change from baseline in domain scores."},
+];
+
+/* Trials: pro id, NCT, name, drug, condition, phase, start year, role (P = registered primary, S = registered secondary), registered outcome title, time frame */
+const T = [
+["aas", "NCT04180488", "LIBERTY-CSU CUPID", "Dupilumab", "Chronic spontaneous urticaria", "3", 2019, "S", "Change From Baseline in Angioedema Activity Score Over 7 Days (AAS7) at Weeks 12 and 24", "Baseline (Day 1) and Weeks 12 and 24"],
+["aasis", "NCT05551793", "Dupilumab in AA with atopic background", "Dupilumab", "Alopecia areata", "2", 2023, "S", "Change in the Alopecia Areata Symptom Impact Scale (AASIS)", "Baseline and Week 48"],
+["aasis", "NCT06402630", "STS01 phase 2 study", "STS01", "Alopecia areata", "2", 2022, "S", "AA quality of life measured using Subject Alopecia Areata Symptom Impact Scale (AASIS)", "6 months"],
+["acneqol", "NCT06905210", "Cyproterone/EE acne study", "Cyproterone acetate + ethinylestradiol", "Acne vulgaris", "3", 2026, "S", "Absolute change from Baseline in the Acne-Specific Quality of Life Questionnaire (Acne-QoL) at cycle 3 and cycle 6.", "14 and 28 weeks"],
+["adct", "NCT07783425", "Tilrekimig monotherapy study", "Tilrekimig", "Atopic dermatitis", "3", 2026, "S", "Difference in the proportion of Atopic Dermatitis Control Tool (ADCT) responders achieving ≥5-point improvement from baseline between tilrekimig versus placebo.", "Weeks 8, 16, and 24"],
+["adct", "NCT05375929", "Abrocitinib India study", "Abrocitinib", "Atopic dermatitis", "3", 2022, "S", "Change From Baseline in Atopic Dermatitis Control Tool (ADCT) Score at Weeks 2, 4, 8 and 12: Main Study", "Baseline (prior to dosing on Day 1), Weeks 2, 4, 8 and 12"],
+["adct", "NCT05492578", "Amlitelimab long-term extension", "Amlitelimab", "Atopic dermatitis", "2/3", 2022, "S", "Change from feeder study baseline atopic dermatitis control tool (ADCT) in all participants entering the study [each LTS17367 visit]", "Baseline to Week 332"],
+["aderm", "NCT03569293", "Measure Up 1", "Upadacitinib", "Atopic dermatitis", "3", 2018, "S", "Percentage of Participants Achieving a Reduction of ≥ 12 Points From Baseline in Atopic Dermatitis Impact Scale (ADerm-IS) Sleep Domain Score at Week 16", "Baseline (last available rolling average before the first dose of study drug) and Week 16"],
+["cdlqi", "NCT05149313", "ADvantage", "Lebrikizumab", "Atopic dermatitis", "3", 2021, "S", "Percentage of Participants Who Achieved a 4-point Improvement in Children's Dermatology Life Quality Index (CDLQI) at Weeks 2, 4, 8, 12 and 16", "At Weeks 2, 4, 8, 12 and 16"],
+["cdlqi", "NCT04250337", "ADhere", "Lebrikizumab", "Atopic dermatitis", "3", 2020, "S", "Change From Baseline in Children's Dermatology Life Quality Index (CDLQI) at Week 16", "Baseline, Week 16"],
+["cdlqi", "NCT03345914", "LIBERTY AD PEDS", "Dupilumab", "Atopic dermatitis (6–11 y)", "3", 2017, "S", "Change From Baseline in Children's Dermatology Life Quality Index (CDLQI) at Week 16", "Baseline (Day 1), Week 16"],
+["cuq2ol", "NCT04426890", "CT-P39 vs Xolair study", "Omalizumab biosimilar", "Chronic spontaneous urticaria", "3", 2020, "S", "Change From Baseline in the Overall Chronic Urticaria Quality of Life Questionnaire Score (CU-Q2oL) Score at Week 12", "Week 12"],
+["dfi", "NCT04360187", "Crisaborole China/Japan study", "Crisaborole", "Atopic dermatitis", "3", 2020, "S", "Change From Baseline in Dermatitis Family Impact Questionnaire (DFI) Score Over Time", "Baseline, Day 15, Day 29"],
+["dfi", "NCT03796676", "JADE TEEN", "Abrocitinib", "Atopic dermatitis (12–17 y)", "3", 2019, "S", "Change From Baseline in Dermatitis Family Impact (DFI) at Week 12", "Baseline to Week 12"],
+["dlqi", "NCT07542483", "LUMINE", "Lebrikizumab", "Nummular eczema", "3", 2026, "S", "Percentage of participants with DLQI ≥4 at baseline achieving DLQI ≥4-point improvement from baseline at Week 24", "Baseline, Week 24"],
+["dlqi", "NCT06956235", "Tulisokibart HS phase 2b", "Tulisokibart", "Hidradenitis suppurativa", "2", 2025, "S", "Mean change from baseline in Dermatology Life Quality Index (DLQI) at Week 16", "Week 16"],
+["dlqi", "NCT03818035", "GUIDE", "Guselkumab", "Psoriasis", "3", 2019, "S", "Change From Baseline (Week 0) in Dermatology Life Quality Index (DLQI) Score", "Group 1: Baseline (Week 0), Week 28; Group 2a, 2b, 2c: Baseline (Week 0), Week 68; Group 3a and Group 3b:Baseline (Week 0), Week 116, 164 and 220; Group 3c: Baseline (Re-Treatment [R] Week 0), Week R24"],
+["dlqi", "NCT03569293", "Measure Up 1", "Upadacitinib", "Atopic dermatitis", "3", 2018, "S", "Percentage of Participants Achieving a Reduction of ≥ 4 Points From Baseline in Dermatology Life Quality Index (DLQI) at Week 16", "Baseline and Week 16"],
+["dlqi", "NCT03754309", "KY1005 (amlitelimab) phase 2a", "Amlitelimab", "Atopic dermatitis", "2", 2018, "S", "Change in Dermatology Quality of Life Index (DLQI)", "Baseline to Day 113"],
+["dlqi", "NCT02672852", "IMMhance", "Risankizumab", "Psoriasis", "3", 2016, "S", "Percentage of Participants Achieving a Dermatology Life Quality Index (DLQI) Score of 0 or 1 at Week 16", "Week 16"],
+["dlqi", "NCT02277743", "SOLO 1", "Dupilumab", "Atopic dermatitis", "3", 2014, "S", "Change From Baseline in Dermatology Life Quality Index (DLQI) to Week 16", "Baseline to Week 16"],
+["dlqi", "NCT02207244", "VOYAGE 2", "Guselkumab", "Psoriasis", "3", 2014, "S", "Change From Baseline in Dermatology Life Quality Index (DLQI) Score at Week 16 in the Guselkumab Group Compared to the Placebo Group", "Baseline, Week 16"],
+["hesd", "NCT05958407", "Tralokinumab atopic hand eczema study", "Tralokinumab", "Atopic hand eczema", "3", 2023, "S", "Percentage of Participants With Reduction in HESD Itch Score (Weekly Average) of ≥4 Points", "From baseline to Week 16"],
+["hesd", "NCT05259722", "DELTA FORCE", "Delgocitinib cream vs alitretinoin", "Chronic hand eczema", "3", 2022, "S", "Change in HESD Itch Score (Weekly Average) From Baseline to Week 12", "12 weeks"],
+["hesd", "NCT04871711", "DELTA 1", "Delgocitinib cream", "Chronic hand eczema", "3", 2021, "S", "Number of Participants With Reduction of HESD Itch Score (Weekly Average) of ≥4 Points From Baseline at Week 16", "16 weeks"],
+["hesd", "NCT04872101", "DELTA 2", "Delgocitinib cream", "Chronic hand eczema", "3", 2021, "S", "Number of Participants With Reduction of HESD Itch Score (Weekly Average) of ≥4 Points From Baseline at Week 16", "16 weeks"],
+["hisqol", "NCT07007637", "Sonelokimab HS extension", "Sonelokimab", "Hidradenitis suppurativa", "3", 2025, "S", "Long-term efficacy of sonelokimab: Hidradenitis Suppurativa Quality of Life (HiSQOL)", "2.5 - 3 years"],
+["hisqol", "NCT06212999", "Povorcitinib HS long-term study", "Povorcitinib", "Hidradenitis suppurativa", "3", 2024, "S", "Mean change from baseline of parent study in Hidradenitis Suppurativa Quality of Life (HiSQoL) score at each visit", "up to approximately 56 weeks"],
+["idqol", "NCT04360187", "Crisaborole China/Japan study", "Crisaborole", "Atopic dermatitis", "3", 2020, "S", "Change From Infants' Dermatitis Quality of Life Index (IDQOL) Total Score Over Time", "Baseline, Day 15, Day 29"],
+["idqol", "NCT03952559", "BREEZE-AD-PEDS", "Baricitinib", "Atopic dermatitis (paediatric)", "3", 2019, "S", "Change From Baseline in Infants' Dermatology Quality of Life Index (IDQOL) at Week 16 for Participants 2 to <4 Years at Study Entry", "Week 16"],
+["idqol", "NCT02612454", "LIBERTY AD PED-OLE", "Dupilumab", "Atopic dermatitis (paediatric)", "3", 2015, "S", "Change from baseline in Infants' Dermatology Quality of Life Index (IDQOL) for participants <4 years of age at all in-clinic visits post-baseline in which the assessments are planned to be performed", "Baseline up to week 272"],
+["itchyqol", "NCT07542483", "LUMINE", "Lebrikizumab", "Nummular eczema", "3", 2026, "S", "Absolute change in ItchyQoL from baseline at Week 24", "Baseline, Week 24"],
+["itchyqol", "NCT03497975", "PRISM", "Nalbuphine ER", "Prurigo nodularis", "2/3", 2018, "S", "Change from baseline in Itch-related Quality of Life (ItchyQoL) total score at Week 14", "Baseline, Week 14"],
+["poem", "NCT04250337", "ADhere", "Lebrikizumab", "Atopic dermatitis", "3", 2020, "S", "Change From Baseline in Patient Oriented Eczema Measure (POEM) at Week 16", "Baseline, Week 16"],
+["poem", "NCT03569293", "Measure Up 1", "Upadacitinib", "Atopic dermatitis", "3", 2018, "S", "Percentage of Participants Achieving a Reduction of ≥ 4 Points From Baseline in Patient Oriented Eczema Measure (POEM) Total Score at Week 16", "Baseline and Week 16"],
+["poem", "NCT03754309", "KY1005 (amlitelimab) phase 2a", "Amlitelimab", "Atopic dermatitis", "2", 2018, "S", "Change in Patient Orientated Eczema Measure (POEM)", "Baseline to Day 113"],
+["poem", "NCT03349060", "JADE MONO-1", "Abrocitinib", "Atopic dermatitis", "3", 2017, "S", "Change From Baseline in Patient-Oriented Eczema Measure (POEM) at Week 2, 4, 8 and 12", "Baseline, Week 2, 4, 8, 12"],
+["poem", "NCT02277743", "SOLO 1", "Dupilumab", "Atopic dermatitis", "3", 2014, "S", "Change From Baseline in Patient Oriented Eczema Measure (POEM) to Week 16", "Baseline to Week 16"],
+["poscorad", "NCT03754309", "KY1005 (amlitelimab) phase 2a", "Amlitelimab", "Atopic dermatitis", "2", 2018, "S", "Change in Patient Orientated SCORing of Atopic Dermatitis (PO-SCORAD) Index", "Baseline to Day 113"],
+["ppnrs", "NCT04202679", "PRIME2", "Dupilumab", "Prurigo nodularis", "3", 2020, "P", "Percentage of Participants With Greater Than or Equal to (>=) 4 Points Improvement (Reduction) From Baseline in Worst-Itch Numeric Rating Scale (WI-NRS) Scores at Week 12", "Baseline, Week 12"],
+["ppnrs", "NCT04501679", "OLYMPIA 2", "Nemolizumab", "Prurigo nodularis", "3", 2020, "P", "Number of Participants With an Improvement of Greater Than or Equal to (>=) 4 From Baseline in Weekly Average Peak Pruritus Numeric Rating Scale (PP NRS) at Week 16", "Baseline, Week 16"],
+["ppnrs", "NCT04183335", "PRIME", "Dupilumab", "Prurigo nodularis", "3", 2019, "P", "Percentage of Participants With Improvement (Reduction) in Worst Itch Numeric Rating Scale (WI-NRS) Scores by Greater Than or Equal to (>=) 4 Points From Baseline to Week 24", "Baseline, Week 24"],
+["ppnrs", "NCT03546816", "Serlopitant PN study 1", "Serlopitant", "Prurigo nodularis", "3", 2018, "P", "Percent of Subjects With Worst-Itch Numeric Rating Scale 4-point Responder at Week 10", "At Week 10"],
+["ppnrs", "NCT03497975", "PRISM", "Nalbuphine ER", "Prurigo nodularis", "2/3", 2018, "P", "Percentage of participants with ≥4-point decrease in 7-day average Worst Itch Numerical Rating Scale (WI-NRS) up to Week 14", "Baseline up to Week 14"],
+["ppnrs", "NCT03394677", "RVT-501 paediatric study", "RVT-501 ointment", "Atopic dermatitis (2–17 y)", "2", 2018, "P", "Efficacy - Peak Pruritus Numeric Rating Scale (NRS)", "28 days"],
+["ppnrs", "NCT03985943", "ARCADIA 1", "Nemolizumab", "Atopic dermatitis", "3", 2019, "S", "Percentage of Participants With Improvement of >=4 Points in Weekly Average Peak Pruritus Numeric Rating Scale (PP NRS) at Week 16: ITT Population", "Week 16"],
+["ppnrs", "NCT03989349", "ARCADIA 2", "Nemolizumab", "Atopic dermatitis", "3", 2019, "S", "Percentage of Participants With Improvement of >=4 Points in Weekly Average Peak Pruritus Numeric Rating Scale (PP NRS) at Week 16: ITT Population", "Week 16"],
+["ppnrs", "NCT03569293", "Measure Up 1", "Upadacitinib", "Atopic dermatitis", "3", 2018, "S", "Percentage of Participants Achieving a Reduction of ≥ 4 Points From Baseline in Worst Pruritus Numerical Rating Scale (NRS) at Week 16", "Baseline (last available rolling average before the first dose of study drug) and Week 16"],
+["ppnrs", "NCT02277743", "SOLO 1", "Dupilumab", "Atopic dermatitis", "3", 2014, "S", "Percentage of Participants With Improvement (Reduction ≥4 Points) of Pruritus Numerical Rating Scale (NRS) Score From Baseline to Week 16", "Baseline to Week 16"],
+["psi", "NCT03850483", "Topical brepocitinib (PF-06700841) dose-ranging study", "Brepocitinib cream", "Plaque psoriasis", "2", 2019, "S", "Percentage of participants who achieved PSI score of 0 (not at all) or 1 (mild) on all items", "Weeks 1–16"],
+["psi", "NCT03331835", "Brodalumab vs fumaric acid esters", "Brodalumab", "Plaque psoriasis", "4", 2017, "S", "Psoriasis Symptom Inventory (PSI) responder at Week 24 (total score ≤ 8, with no item scores > 1)", "Week 24"],
+["pssd", "NCT06586112", "ONWARD1", "Envudeucitinib", "Psoriasis", "3", 2024, "S", "To compare the Psoriasis Symptoms and Signs Diary (PSSD) between ESK-001 and placebo or apremilast", "24 weeks"],
+["pssd", "NCT06588738", "ONWARD2", "Envudeucitinib", "Psoriasis", "3", 2024, "S", "To compare the Psoriasis Symptoms and Signs Diary (PSSD) between ESK-001 and placebo or apremilast", "24 weeks"],
+["pssd", "NCT03818035", "GUIDE", "Guselkumab", "Psoriasis", "3", 2019, "S", "Change From Baseline (Week 0) in the Signs and Symptoms Aggregate Scores of the Psoriasis Symptoms and Signs Diary (PSSD) at Weeks 28, 68, 116, 164 and 220", "Group 1: Baseline (Week 0), Week 28; Group 2a, 2b, 2c: Baseline (Week 0), Week 68; Group 3a and Group 3b: Baseline (Week 0), Week 116, 164, and 220"],
+["pssd", "NCT03624127", "POETYK PSO-1", "Deucravacitinib", "Psoriasis", "3", 2018, "S", "Change From Baseline in Psoriasis Symptoms and Signs Diary (PSSD) Symptom Score in Participants Receiving BMS-986165 Compared to Apremilast at Week 16", "Baseline and Week 16"],
+["shapro", "NCT06012240", "Upadacitinib alopecia areata programme", "Upadacitinib", "Alopecia areata", "3", 2023, "S", "Percentage of Participants with the Achievement of Patient-Reported Outcome (PRO) for Scalp Hair Assessment 0/1 with ≥ 2-Point Improvement (Reduction)", "Baseline to Week 24"],
+["shapro", "NCT03899259", "BRAVE-AA2", "Baricitinib", "Alopecia areata", "3", 2019, "S", "Percentage of Participants With Patient-Reported Outcome (PRO) for Scalp Hair Assessment Score of 0 or 1 With a ≥2-point Improvement From Baseline Among Participants With a Score of ≥3 at Baseline", "Week 36"],
+["shapro", "NCT03570749", "BRAVE-AA1", "Baricitinib", "Alopecia areata", "2/3", 2018, "S", "Percentage of Participants With Patient Reported Outcome (PRO) for Scalp Hair Assessment Score of 0 or 1 With a ≥ 2 Point Improvement From Baseline Among Participants With a Score of ≥ 3 at Baseline - Phase 3", "Week 36"],
+["skindex", "NCT05205902", "Low-dose TSEBT mycosis fungoides study", "Total-skin electron beam", "Mycosis fungoides", "3", 2022, "S", "Quality of life as measured by the Skindex scale", "at inclusion"],
+["skindex", "NCT00882531", "Isotretinoin rosacea study", "Isotretinoin", "Papulopustular rosacea", "3", 2007, "S", "Improvement in patients' quality of life using the reduced Skindex-France QoL scale (30 items)", ""],
+["skinpain", "NCT04242446", "BE HEARD I", "Bimekizumab", "Hidradenitis suppurativa", "3", 2020, "S", "Absolute Change From Baseline in Worst Skin Pain Score at Week 16", "Baseline, Week 16"],
+["skinpain", "NCT04242498", "BE HEARD II", "Bimekizumab", "Hidradenitis suppurativa", "3", 2020, "S", "Absolute Change From Baseline in Worst Skin Pain Score at Week 16", "Baseline, Week 16"],
+["skinpain", "NCT03569293", "Measure Up 1 (ADerm-SS skin pain)", "Upadacitinib", "Atopic dermatitis", "3", 2018, "S", "Percentage of Participants Achieving a Reduction of ≥ 4 Points From Baseline in Atopic Dermatitis Symptom Scale (ADerm-SS) Skin Pain Score at Week 16", "Baseline (last available rolling average before the first dose of study drug) and Week 16"],
+["skinpain", "NCT01468207", "PIONEER I", "Adalimumab", "Hidradenitis suppurativa", "3", 2011, "S", "Percentage of Participants Achieving At Least 30% Reduction and At Least 1 Unit Reduction From Baseline in Patient's Global Assessment of Skin Pain (NRS30) - At Worst at Week 12 Among Participants With Baseline Skin Pain NRS ≥ 3", "Baseline (Week 0) up to Week 12"],
+["skinpain", "NCT01468233", "PIONEER II", "Adalimumab", "Hidradenitis suppurativa", "3", 2011, "S", "Percentage of Participants Achieving At Least 30% Reduction and At Least 1 Unit Reduction From Baseline in Patient's Global Assessment of Skin Pain (NRS30) - At Worst at Week 12 Among Participants With Baseline Skin Pain NRS ≥ 3", "Baseline (Week 0) up to Week 12"],
+["uas7", "NCT06445023", "EMBARQ-CSU1", "Barzolvolimab", "Chronic spontaneous urticaria", "3", 2024, "P", "Mean change from baseline to Week 12 of UAS7 (Urticaria Activity Score)", "From Day 1 (first dose) to Day 85 (Week 12)"],
+["uas7", "NCT06455202", "EMBARQ-CSU2", "Barzolvolimab", "Chronic spontaneous urticaria", "3", 2024, "P", "Mean change from baseline to Week 12 of UAS7 (Urticaria Activity Score)", "From Day 1 (first dose) to Day 85 (Week 12)"],
+["uas7", "NCT05030311", "REMIX-1", "Remibrutinib", "Chronic spontaneous urticaria", "3", 2021, "P", "Change From Baseline in Weekly Urticaria Score (UAS7) at Week 12 (Scenario 1 With UAS7 as Primary Efficacy Endpoint)", "Baseline, Week 12"],
+["uas7", "NCT05032157", "REMIX-2", "Remibrutinib", "Chronic spontaneous urticaria", "3", 2021, "P", "Mean Change From Baseline in Weekly Urticaria Activity Score (UAS7) at Week 12 (Scenario 1 With UAS7 as Primary Efficacy Endpoint)", "Baseline, Week 12"],
+["uas7", "NCT04180488", "LIBERTY-CSU CUPID", "Dupilumab", "Chronic spontaneous urticaria", "3", 2019, "P", "Change From Baseline in Weekly Itch Severity Score at Week 24", "Baseline (Day 1) and Week 24"],
+["uct", "NCT06365879", "CMAB007 vs Xolair study", "Omalizumab biosimilar", "Chronic spontaneous urticaria", "3", 2024, "S", "Change From Baseline of Urticaria Control Test (UCT) at Week 12", "Week 12"],
+["uct", "NCT04681729", "Dupilumab cold urticaria study", "Dupilumab", "Cold urticaria", "3", 2020, "S", "Change From Baseline in Urticaria Control Test (UCT) Scale Scores at Week 24", "Baseline to Week 24"],
+["uct", "NCT04180488", "LIBERTY-CSU CUPID", "Dupilumab", "Chronic spontaneous urticaria", "3", 2019, "S", "Change From Baseline in Urticaria Control Test (UCT) at Week 24", "Baseline (Day 1) and Week 24"],
+["vitiqol", "NCT06113445", "Povorcitinib vitiligo study", "Povorcitinib", "Vitiligo", "3", 2023, "S", "Change from baseline in the Vitiligo-Specific Quality of Life (VitiQoL)", "Week 52 and Week 104"],
+["vitiqol", "NCT06113471", "Povorcitinib vitiligo study 2", "Povorcitinib", "Vitiligo", "3", 2023, "S", "Change from baseline in the Vitiligo-Specific Quality of Life (VitiQoL)", "Week 52 and Week 104"],
+["vns", "NCT06113445", "Povorcitinib vitiligo study", "Povorcitinib", "Vitiligo", "3", 2023, "S", "Proportion of participants achieving a Vitiligo Noticeability Scale Score (VNS) of 4 or 5", "Week 52 and Week 104"],
+["vns", "NCT06118411", "Upadacitinib vitiligo study", "Upadacitinib", "Vitiligo", "3", 2023, "S", "Percentage of Participants Achieving a Vitiligo Noticeability Scale (VNS) score of \"A lot less noticeable (4)\" or \"No longer noticeable (5)\"", "Week 48"],
+["vns", "NCT04052425", "TRuE-V1", "Ruxolitinib cream", "Vitiligo", "3", 2019, "S", "Percentage of Participants Achieving a Vitiligo Noticeability Scale (VNS) of 4 or 5 at Week 24", "Baseline; Week 24"]
+].map(([pro,nct,name,drug,cond,phase,year,role,ep,tf])=>({pro,nct,name,drug,cond,phase,year,role,ep,tf}));
+const TT=T;
+
+const LIC = {free:'Free',nc:'Free non-commercial',lic:'Licence required',dev:'Developer/sponsor held'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+PROS.forEach(p=>{ p.trials=T.filter(t=>t.pro===p.id); p.roles=[...new Set(p.trials.map(t=>t.role))]; });
+const uniq=a=>[...new Set(a)].sort();
+const opts=(el,label,vals,fmt=v=>v)=>{ el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(fmt(v))}</option>`).join(''); };
+opts($('#fArea'),'Any trial phase',uniq(TT.map(t=>t.phase)),v=>'Phase '+v);
+opts($('#fDisease'),'All diseases',uniq(PROS.flatMap(p=>p.dis)));
+opts($('#fConcept'),'All concepts',uniq(PROS.map(p=>p.con)));
+opts($('#fLic'),'Any licence',Object.keys(LIC),k=>LIC[k]);
+opts($('#fRole'),'Any endpoint role',['P','S','none'],k=>({P:'Primary in a listed trial',S:'Secondary in a listed trial',none:'No trial verified yet'})[k]);
+
+$('#kpis').innerHTML=[[PROS.length,'dermatology PROs'],[new Set(T.map(t=>t.nct)).size,'linked trials (NCT IDs)'],[new Set(T.map(t=>t.phase)).size,'trial phases covered'],[PROS.filter(p=>p.roles.includes('P')).length,'used as a primary endpoint']]
+  .map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+
+let view='cards', sortKey='ab', sortDir=1;
+function filtered(){
+  const q=$('#q').value.trim().toLowerCase(), a=$('#fArea').value, d=$('#fDisease').value, c=$('#fConcept').value, l=$('#fLic').value, r=$('#fRole').value;
+  return PROS.filter(p=>(!a||p.trials.some(t=>t.phase===a))&&(!d||p.dis.includes(d))&&(!c||p.con===c)&&(!l||p.lic===l)
+    &&(!r||(r==='none'?!p.trials.length:p.roles.includes(r)))
+    &&(!q||[p.ab,p.nm,p.area,p.con,p.dis.join(' '),p.holder,p.trials.map(t=>t.name+' '+t.nct+' '+t.drug+' '+t.ep).join(' ')].join(' ').toLowerCase().includes(q)));
+}
+const licTag=p=>`<span class="lic l-${p.lic}">${LIC[p.lic]}</span>`;
+function render(){
+  const rows=filtered();
+  $('#count').textContent=`Showing ${rows.length} of ${PROS.length} instruments`;
+  if(!rows.length){ $('#out').innerHTML='<div class="empty">No PRO matches these filters. Try clearing a filter or searching a broader term.</div>'; return; }
+  if(view==='cards'){
+    $('#out').innerHTML=`<div class="grid">`+rows.map(p=>`<button class="card" data-id="${p.id}">
+      <span class="ab">${esc(p.ab)}</span><span class="nm">${esc(p.nm)}</span>
+      <div class="tags"><span class="tag">${esc(p.con)}</span>${licTag(p)}</div>
+      <p>${esc(p.dis.join(' · '))}</p>
+      <p class="ep">${esc(p.ep)}</p>
+      <div class="meta"><span>Items: ${esc(p.items)} · ${esc(p.recall)}</span><b>${p.trials.length?p.trials.length+' trial'+(p.trials.length>1?'s':''):'No trial verified yet'}</b></div></button>`).join('')+`</div>`;
+  } else {
+    const k=sortKey; const sorted=rows.slice().sort((x,y)=>{ const vx=k==='n'?x.trials.length:String(x[k]).toLowerCase(), vy=k==='n'?y.trials.length:String(y[k]).toLowerCase(); return (vx>vy?1:vx<vy?-1:0)*sortDir; });
+    const H=[['ab','PRO'],['ep','Typical endpoint'],['con','Concept'],['items','Items'],['recall','Recall'],['range','Score range'],['lic','Licence'],['n','Trials']];
+    $('#out').innerHTML=`<div class="scroll"><table class="stack"><thead><tr>${H.map(([k,l])=>`<th data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
+      sorted.map(p=>`<tr class="row" data-id="${p.id}"><td><b>${esc(p.ab)}</b><br><span class="small">${esc(p.nm)}</span></td><td class="ept">${esc(p.ep)}</td><td>${esc(p.con)}</td><td>${esc(p.items)}</td><td>${esc(p.recall)}</td><td>${esc(p.range)}</td><td>${licTag(p)}</td><td>${p.trials.length||'—'}</td></tr>`).join('')+`</tbody></table></div>`;
+  }
+}
+function openPro(id){
+  const p=PROS.find(x=>x.id===id); if(!p) return;
+  const fact=(l,v)=>`<div class="fact"><span>${l}</span><b>${esc(v||'—')}</b></div>`;
+  $('#panel').innerHTML=`<header><h2 id="dTitle">${esc(p.ab)}<small>${esc(p.nm)}</small></h2><button class="x" id="close" aria-label="Close">✕</button></header>
+  <div class="pbody">
+    <div class="facts">${fact('Concept',p.con)}${fact('Items',p.items)}${fact('Recall period',p.recall)}${fact('Score range',p.range)}${fact('Age group',p.age)}${fact('MCID',p.mcid)}</div>
+    ${p.mcid?`<p class="small">MCID source: ${esc(p.mcidSrc)}</p>`:'<p class="small">MCID left blank: not confirmed during compilation.</p>'}
+    <h3>How it is used as a trial endpoint</h3><div class="epbox">${esc(p.ep)}</div>
+    <h3>Diseases</h3><div class="tags">${p.dis.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}</div>
+    <h3>Licence</h3><p>${licTag(p)} <b>${esc(p.holder)}</b> — ${esc(p.licNote)} <a href="${esc(p.link)}" target="_blank" rel="noopener">Official page</a></p>
+    <h3>Validation reference</h3><p>${esc(p.ref)}</p>
+    <h3>Trials and their registered endpoints (${p.trials.length})</h3>
+    ${p.trials.length?`<div class="scroll"><table class="stack"><thead><tr><th>Trial</th><th>Drug · condition</th><th>Phase</th><th>Registered endpoint</th><th>Role</th></tr></thead><tbody>${
+      p.trials.map(t=>`<tr><td data-l="Trial"><b>${esc(t.name)}</b><br><a href="https://clinicaltrials.gov/study/${esc(t.nct)}" target="_blank" rel="noopener">${esc(t.nct)}</a> · ${t.year}</td><td data-l="Drug">${esc(t.drug)}<br><span class="small">${esc(t.cond)}</span></td><td data-l="Phase">${esc(t.phase)}</td><td data-l="Endpoint" class="ept">${esc(t.ep)}${t.tf?`<small>Time frame: ${esc(t.tf)}</small>`:''}</td><td data-l="Role"><span class="role ${t.role==='P'?'r-p':'r-s'}">${t.role==='P'?'Primary':'Secondary'}</span></td></tr>`).join('')}</tbody></table></div>`
+      :'<p class="small">No trial verified yet in the ClinicalTrials.gov search used for this catalogue.</p>'}
+  </div>`;
+  $('#dlg').classList.add('open'); $('#close').focus();
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+}
+function closeDlg(){ $('#dlg').classList.remove('open'); history.replaceState(null,'',location.pathname+location.search); }
+
+['#q','#fArea','#fDisease','#fConcept','#fLic','#fRole'].forEach(s=>$(s).addEventListener('input',render));
+$('#vCards').addEventListener('click',()=>{view='cards';$('#vCards').classList.add('on');$('#vTable').classList.remove('on');render();});
+$('#vTable').addEventListener('click',()=>{view='table';$('#vTable').classList.add('on');$('#vCards').classList.remove('on');render();});
+$('#reset').addEventListener('click',()=>{['#q','#fArea','#fDisease','#fConcept','#fLic','#fRole'].forEach(s=>$(s).value='');render();});
+$('#out').addEventListener('click',e=>{ const th=e.target.closest('th[data-k]'); if(th){ const k=th.dataset.k; sortDir=sortKey===k?-sortDir:1; sortKey=k; render(); return; }
+  const c=e.target.closest('[data-id]'); if(c) openPro(c.dataset.id); });
+$('#dlg').addEventListener('click',e=>{ if(e.target.id==='dlg'||e.target.id==='close') closeDlg(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#dlg').classList.contains('open')) closeDlg(); });
+addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(PROS.some(p=>p.id===id)) openPro(id); });
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); }
+$('#csv').addEventListener('click',()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const head=['PRO','Full name','Area','Diseases','Concept','Items','Recall','Score range','MCID','Age group','Licence holder','Licence type','Trial','NCT ID','Drug','Condition','Phase','Start year','Role','Registered endpoint','Time frame'];
+  const lines=[head.map(q).join(',')];
+  filtered().forEach(p=>{ const base=[p.ab,p.nm,p.area,p.dis.join('; '),p.con,p.items,p.recall,p.range,p.mcid,p.age,p.holder,LIC[p.lic]];
+    if(!p.trials.length) lines.push(base.concat(['','','','','','','','','']).map(q).join(','));
+    p.trials.forEach(t=>lines.push(base.concat([t.name,t.nct,t.drug,t.cond,t.phase,t.year,t.role==='P'?'Primary':'Secondary',t.ep,t.tf]).map(q).join(','))); });
+  const txt=lines.join('\n');
+  try{ navigator.clipboard.writeText(txt).then(()=>toast(`Copied ${lines.length-1} rows as CSV`)).catch(()=>toast('Copy blocked here')); }catch(e){ toast('Copy blocked here'); }
+});
+addEventListener('claude:export',e=>e.detail?.setRows?.('#out',PROS.flatMap(p=>(p.trials.length?p.trials:[{}]).map(t=>({PRO:p.ab,Name:p.nm,Area:p.area,Concept:p.con,Licence:LIC[p.lic],Trial:t.name||'',NCT:t.nct||'',Role:t.role==='P'?'Primary':t.role?'Secondary':''})))));
+
+function setTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem('tmd-theme',t);}catch(e){} }
+let saved=null; try{saved=localStorage.getItem('tmd-theme');}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+render();
+const h0=location.hash.slice(1); if(PROS.some(p=>p.id===h0)) openPro(h0);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>(function(){
+  function init(){
+    var head=document.querySelector('.tmd-head'); if(!head||head.dataset.ready) return; head.dataset.ready='1';
+    var btn=head.querySelector('.tmd-burger');
+    btn&&btn.addEventListener('click',function(){var o=head.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+    head.querySelectorAll('.has-sub>a').forEach(function(a){a.addEventListener('click',function(e){ if(window.innerWidth<=960){ var li=a.parentNode; if(!li.classList.contains('open')){ e.preventDefault(); li.classList.add('open'); } } });});
+    var p=location.pathname.replace(/\/+$/,'/')||'/';
+    head.querySelectorAll('.tmd-nav>ul>li>a').forEach(function(a){
+      var ap=new URL(a.href,location.href).pathname; var key=a.dataset.k;
+      if((ap==='/'&&p==='/')||(ap!=='/'&&p.indexOf(ap)===0)||(key==='trials'&&(p.indexOf('/category/')===0||p.indexOf('/pro/')===0))) a.classList.add('on');
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();
+document.querySelectorAll(".tmd-year").forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>
