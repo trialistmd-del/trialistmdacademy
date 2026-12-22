@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { currentUser } from '@/lib/auth';
 import NavLinks from '@/components/NavLinks';
 import { getToolMenu, getManifest } from '@/lib/content';
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <p className="wrap small roadmap">On the roadmap: {roadmap.map(r => r.title).join(' · ')}.</p>
           )}
         </footer>
+        <Analytics />
       </body>
     </html>
   );
